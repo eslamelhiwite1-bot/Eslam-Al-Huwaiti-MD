@@ -24,16 +24,16 @@ const readMore = more.repeat(4001)
 
 /*============= MAIN INFO =============*/
 global.usePairingCode = true   // true = pairing code, false = QR
-global.pairingNumber = '62xxx' // isi buat pairing code 
-global.pairingCode = '12345678'   // opsional, 8 karakter
+global.pairingNumber = '9647806099957' // isi buat pairing code 
+global.pairingCode = 'RYOMD555'   // opsional, 8 karakter
 global.owner = [
-  ['62xxx', 'Hilman', true]
+  ['9647806099957', 'Eslam', true]
 ]
 global.mods = []
 global.prems = []
-global.nomorbot = '' // ubah pake no kalian
-global.nomorown = ''// ubah pake no kalian
-global.nameown = 'Hilman' //nama Owner
+global.nomorbot = '9647806099957' // ubah pake no kalian
+global.nomorown = '9647806099957'// ubah pake no kalian
+global.nameown = 'Eslam' //nama Owner
 global.version = '12.5.0'
 global.autotyping = false // default mati
 global.autorecording = false // default mati
@@ -224,3 +224,4 @@ watchFile(file, () => {
     console.log(chalk.redBright("Update 'config.js'"))
     import(`${file}?update=${Date.now()}`)
 })
+
