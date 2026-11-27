@@ -1,4 +1,4 @@
-FROM node:18
+FROM node:20
 
 # Set working directory
 WORKDIR /usr/src/app
@@ -8,9 +8,9 @@ COPY package.json ./
 RUN npm install
 
 # Install system dependencies
-RUN apt-get update && \
-    apt-get install -y ffmpeg imagemagick webp && \
-    apt-get upgrade -y && \
+RUN apt-get update && \\
+    apt-get install -y ffmpeg imagemagick webp && \\
+    apt-get upgrade -y && \\
     rm -rf /var/lib/apt/lists/*
 
 # Copy the rest of the application files
