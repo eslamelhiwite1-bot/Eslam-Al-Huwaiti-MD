@@ -353,7 +353,7 @@ function isWebpAnimated(buf) {
 const STICKER_LINK_RE = /https?:\/\/[^\s<>()]+/i
 
 function isSupportedVideoLink(url) {
-	return /(?:tiktok\.com|facebook\.com|fb\.watch|fb\.com)/i.test(url)
+	return /(?:tiktok\.com|instagram\.com|facebook\.com|fb\.watch|fb\.com)/i.test(url)
 }
 
 async function resolveShortLink(url) {
@@ -422,6 +422,38 @@ async function resolveFacebookVideoUrl(url) {
 	const found = rows.map(r => r[2] || r[3]).find(Boolean)
 	if (found) return found.replace(/&amp;/g, '&')
 	throw new Error('Gagal mengambil video Facebook dari semua sumber.')
+}
+
+async function resolveInstagramVideoUrl(url) {
+	try {
+		const isReel = /instagram\.com\/(?:reel|reels|tv)\//i.test(url)
+		const endpoint = isReel
+			? 'https://igexport.com/api/ig-reels/?url='
+			: 'https://igexport.com/api/ig-photo/?url='
+		const res = await fetch(endpoint + encodeURIComponent(url), {
+			headers: {
+				'User-Agent': 'Mozilla/5.0',
+				'Accept': 'application/json',
+				'Referer': 'https://igexport.com/id/video-download/'
+			}
+		})
+		const data = await res.json().catch(() => null)
+		if (res.ok && data?.ok) {
+			if (isReel && data.media?.videoUrl) return data.media.videoUrl
+			const items = (data.media?.items || []).filter(i => i?.url)
+			const videoItem = items.find(i => i.type === 'video')
+			if (videoItem) return videoItem.url
+			if (!isReel && items.length) throw new Error('Postingan Instagram ini bukan video.')
+		}
+	} catch (e) {
+		if (/bukan video/i.test(e?.message || '')) throw e
+	}
+	try {
+		const sf = await savefromDownload(url)
+		const chosen = sf?.url?.find(v => v.subname === 'HD' || v.type === 'mp4' || v.ext === 'mp4') || sf?.url?.[0]
+		if (chosen?.url) return chosen.url
+	} catch {}
+	throw new Error('Gagal mengambil video Instagram dari semua sumber.')
 }
 
 async function normalizeVideoForSticker(srcPath, tmpId) {
@@ -777,7 +809,9 @@ const handler = async (m, extra = {}) => {
 			}
 			const videoUrl = /tiktok\.com/i.test(link)
 				? await resolveTikTokVideoUrl(link)
-				: await resolveFacebookVideoUrl(link)
+				: /instagram\.com/i.test(link)
+					? await resolveInstagramVideoUrl(link)
+					: await resolveFacebookVideoUrl(link)
 
 			const packText = rawText.replace(linkMatch[0], '').trim()
 			const [customPack, customAuth] = packText.includes('|')
@@ -839,7 +873,7 @@ const handler = async (m, extra = {}) => {
 			`│ ◦ Kirim/Reply *Video (maks ${MAX_DURATION} detik)* dengan \`${usedPrefix}${command}\`\n` +
 			`│   _(Otomatis jadi stiker GIF bergerak + suara video)_\n` +
 			`│ ◦ Custom Pack: \`${usedPrefix}${command} PackName|Author\`\n` +
-		`│ ◦ Dari Link: \`${usedPrefix}${command} <link TikTok/Facebook>\`\n` +
+		`│ ◦ Dari Link: \`${usedPrefix}${command} <link TikTok/IG/Facebook>\`\n` +
 			`╰───────────────`
 		)
 	}
@@ -988,8 +1022,8 @@ handler.before = async (m, extra = {}) => {
 
 handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio']
 handler.tags = ['tools']
-handler.help = ['audiosticker [pack|author|<link TikTok/FB>]']
-handler.desc = 'Membuat stiker gambar/GIF/video bersuara (Audio Sticker) maks 25 detik, dari media atau link TikTok/Facebook'
+handler.help = ['audiosticker [pack|author|<link TikTok/IG/FB>]']
+handler.desc = 'Membuat stiker gambar/GIF/video bersuara (Audio Sticker) maks 25 detik, dari media atau link TikTok/Instagram/Facebook'
 handler.limit = true
 
 export default handler
