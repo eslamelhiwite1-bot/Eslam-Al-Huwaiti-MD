@@ -3,7 +3,8 @@
 // .ق1 ... .ق14 open one section block each: title + LOGICAL command groups (4-5 each),
 // one border between groups. Borders: first 👑, last ⚜️, middle lines distinct -
 // content-matched from his 🛡️ 🛠️ 🎥 🎨 first, extras after.
-// Rows needing an input after the command carry " +" after the command name.
+// Rows needing an input after the command carry a typed symbol after the command name:
+// @ member, 📝 text, 📷 photo/media, 🔗 link, 🔢 number, ↩️ reply-to-message, 💬 message text, ✅/❌ on-off.
 
 const FOUR = ['🛡️', '🛠️', '🎥', '🎨']
 const EXTRAS = ['🧩', '📡', '🔖', '🎧', '🧰']
@@ -17,12 +18,12 @@ function borderSeq(contentSym, count, avoid = []) {
     return ['👑', ...middle, '⚜️']
 }
 
-// groups: array of row-arrays; row = [emoji, command, description, '+'?]
+// groups: array of row-arrays; row = [emoji, command, description, inputSymbol?]
 function block(title, emoji, groups, sym, palette = []) {
     let borders = borderSeq(sym, groups.length + 1, palette)
     let out = border(borders[0]) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
     groups.forEach((g, gi) => {
-        out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + (r[3] ? ' +' : '') + ' ❯*').join('\n')
+        out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + (r[3] ? ' ' + r[3] : '') + ' ❯*').join('\n')
         out += '\n' + border(borders[gi + 1])
         if (gi < groups.length - 1) out += '\n'
     })
@@ -138,12 +139,37 @@ const AR_DESC = {
     ayah: 'آية من القرآن', quran: 'القرآن الكريم', hadits: 'حديث شريف'
 }
 
-const NEEDS_INPUT = {
-    idara: ['كتم', 'فك_الكتم', 'بلوك', 'فك_البلوك', 'تعطيل_امر', 'تفعيل_امر'],
-    group: ['طرد', 'ترقية', 'تنزيل', 'اسم_الجروب', 'صورة_الجروب', 'ثبت', 'فك_ثبت', 'منشن_للكل', 'منشن_خفي', 'منشن_الادمن', 'ترحيب'],
-    radd: ['اضف_رد', 'مسح_رد', 'ملاحظة', 'مسح_ملاحظة'],
-    profile: ['صورته']
+const INPUT_MARK = {
+    // الإدارة
+    'كتم': '@', 'فك_الكتم': '@', 'بلوك': '@', 'فك_البلوك': '@', 'تعطيل_امر': '📝', 'تفعيل_امر': '📝',
+    // الجروب
+    'طرد': '@', 'ترقية': '@', 'تنزيل': '@', 'اسم_الجروب': '📝', 'صورة_الجروب': '📷',
+    'ثبت': '↩️', 'فك_ثبت': '↩️', 'منشن_للكل': '💬', 'منشن_خفي': '💬', 'منشن_الادمن': '💬', 'ترحيب': '✅/❌',
+    // الردود والملاحظات
+    'اضف_رد': '📝', 'مسح_رد': '📝', 'ملاحظة': '✏️', 'مسح_ملاحظة': '📝',
+    // الألقاب
+    'لقبي': '📝', 'مسح_لقب': '@',
+    // البروفايل
+    'صورته': '@',
+    // الأوامر القديمة المعروفة
+    sticker: '↩️', smeme: '↩️', toimg: '↩️', tourl: '↩️', qc: '↩️', hd: '↩️',
+    attp: '📝', ttp: '📝', brat: '📝',
+    play: '📝', ytmp3: '🔗', ytmp4: '🔗', tiktok: '🔗', instagram: '🔗', facebook: '🔗', mediafire: '🔗', gitclone: '🔗',
+    gpt: '📝', gemini: '📝', ai: '📝', translate: '📝', shortlink: '🔗',
+    ayah: '🔢', hadits: '📝'
 }
+
+// For unknown old commands: guess the symbol from the help-line args
+function inferMark(cmdName, helpLine) {
+    if (INPUT_MARK[cmdName]) return INPUT_MARK[cmdName]
+    if (REPLY_INPUT.includes(cmdName)) return '↩️'
+    let args = String(helpLine).trim().split(/\s+/).slice(1).join(' ')
+    if (!args) return null
+    if (/url|link|http/i.test(args)) return '🔗'
+    if (/num|amount|count|code/i.test(args)) return '🔢'
+    return '📝'
+}
+
 const REPLY_INPUT = ['sticker', 'smeme', 'toimg', 'tourl', 'qc', 'hd', 'attp', 'ttp', 'brat']
 
 function chunk5(rows) {
@@ -183,9 +209,9 @@ function dynamicGroups(key, def) {
         if (!cmdName || seen.has(cmdName)) continue
         seen.add(cmdName)
         total++
-        let needs = String(p.help[0]).trim().includes(' ') || REPLY_INPUT.includes(cmdName)
+        let mark = inferMark(cmdName, p.help[0])
         let matchedTag = tags.find(t => p.tags.includes(t))
-        if (rows.length < 30) rows.push([palette[rows.length % palette.length], cmdName, AR_DESC[cmdName] || fallbackDesc, needs ? '+' : null, matchedTag])
+        if (rows.length < 30) rows.push([palette[rows.length % palette.length], cmdName, AR_DESC[cmdName] || fallbackDesc, mark, matchedTag])
     }
     let groups
     if (key === 'downloads') groups = groupDownloads(rows)
@@ -202,7 +228,7 @@ function allSections() {
     return ORDER.map(key => {
         if (S[key]) {
             let d = S[key]
-            let groups = d[3].map(g => g.map(r => NEEDS_INPUT[key]?.includes(r[1]) ? [...r, '+'] : r))
+            let groups = d[3].map(g => g.map(r => INPUT_MARK[r[1]] ? [...r, INPUT_MARK[r[1]]] : r))
             let count = groups.reduce((a, g) => a + g.length, 0)
             return { key, title: d[0], emoji: d[1], sym: d[2], groups, total: count, count, palette: [] }
         }
