@@ -112,7 +112,7 @@ async function findFfmpeg() {
     })
     if (ok) { FF_BIN = bin; return FF_BIN }
   }
-  throw new Error('ffmpeg tidak ditemukan. Install: apt install ffmpeg -y  (atau: npm install ffmpeg-static)')
+  throw new Error('ffmpeg مش موجود. ثبته: apt install ffmpeg -y  (أو: npm install ffmpeg-static)')
 }
 
 function runFF(args) {
@@ -248,7 +248,7 @@ async function smartDownload(node, conn, store, waType) {
       try {
         const buf = await withTimeout(Promise.resolve(node.download()), CFG.dlTimeout, 'unduh media')
         if (buf && buf.length > 0) return buf
-        throw new Error('media kosong / URL media tidak tersedia')
+        throw new Error('الميديا فاضية / رابط الميديا مش متاح')
       } catch (e) { errs.push(errWhy(e)); if (i < CFG.dlRetry) await sleep(1200 * i) }
     }
   }
@@ -303,7 +303,7 @@ async function smartDownload(node, conn, store, waType) {
           const d = crypto.createDecipheriv('aes-256-cbc', keys.cipherKey, keys.iv)
           const buf = Buffer.concat([d.update(enc), d.final()])
           if (buf.length > 0) return buf
-          throw new Error('hasil dekripsi kosong')
+          throw new Error('ناتج فك التشفير فاضي')
         } catch (e) { errs.push(errWhy(e)); if (i < 2) await sleep(1200) }
       }
     } else if (url) {
@@ -321,7 +321,7 @@ async function sendWithRetry(fn, tries = CFG.sendRetry) {
   for (let i = 1; i <= tries; i++) {
     try { return await fn() } catch (e) { lastErr = e; if (i < tries) await sleep(2000 * i) }
   }
-  throw new Error('kirim/upload video gagal → ' + errWhy(lastErr))
+  throw new Error('فشل إرسال/رفع الفيديو → ' + errWhy(lastErr))
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -337,7 +337,7 @@ async function initCanvas() {
     try {
       mod = await import('@napi-rs/canvas')
     } catch {
-      throw new Error('Package @napi-rs/canvas belum terpasang. Jalankan di folder bot:\nnpm install @napi-rs/canvas')
+      throw new Error('حزمة @napi-rs/canvas مش متثبتة. شغّل في فولدر البوت:\nnpm install @napi-rs/canvas')
     }
     CV = { createCanvas: mod.createCanvas, loadImage: mod.loadImage, GlobalFonts: mod.GlobalFonts }
   }
@@ -361,7 +361,7 @@ async function ensureFonts() {
           if (buf.length > 10000) { fs.writeFileSync(dest, buf); ok = true; break }
         } catch { }
       }
-      if (!ok) console.error(`[typogaleri2] font ${file} gagal diunduh (dipakai font bawaan)`)
+      if (!ok) console.error(`[typogaleri2] الخط ${file} فشل تنزيله (هيتستخدم الخط الافتراضي)`)
     }
     try { CV.GlobalFonts.registerFromPath(dest, alias) } catch { }
   }
@@ -1007,7 +1007,7 @@ let handler = async (m, { conn, text, command, store }) => {
       || ''
     if (!/video\/|image\//.test(mime) || /webp/.test(mime))
       return reply(
-        '🎞️ *T Y P O G A L E R I 2*\n\nReply *video* (atau foto) lalu ketik:\n' +
+        '🎞️ *T Y P O G A L E R I 2*\n\nرد على *فيديو* (أو صورة) واكتب:\n' +
         '`.typogaleri2 judul|tempat`\n\nمثال:\n' +
         '`.typogaleri2 bulu wol|sigi`\n' +
         '`.typogaleri2 nelayan pantai|pantai kuta, bali`\n\n' +
@@ -1038,7 +1038,7 @@ let handler = async (m, { conn, text, command, store }) => {
     stage = 'unduh media'
     const fontsReady = initCanvas().then(() => ensureFonts())
     const buf = await smartDownload(q, conn, store, waType)
-    if (!buf || !buf.length) throw new Error('media kosong / tidak terbaca')
+    if (!buf || !buf.length) throw new Error('الميديا فاضية / مش مقروءة')
     await fontsReady
 
     const inPath = path.join(CFG.dirTmp, `in_${tmpId}.${isVideo ? 'mp4' : 'jpg'}`)
@@ -1095,7 +1095,7 @@ let handler = async (m, { conn, text, command, store }) => {
     /* ---- 4) kirim sebagai VIDEO BIASA (bukan bulat/PTV) ---- */
     stage = 'kirim'
     await react('🎞️')
-    const audioNote = isVideo && hasAudio ? '🔊 audio asli videomu' : '🎵 musik ambient'
+    const audioNote = isVideo && hasAudio ? '🔊 audio asli videomu' : '🎵 موسيقى هادية'
     const caption =
       `🎞️ *Typography Galeri Panorama* — ${cap(judul)}\n` +
       `📍 ${cap(tempatParts.join(', '))}\n` +
@@ -1122,9 +1122,9 @@ let handler = async (m, { conn, text, command, store }) => {
     await react('❌').catch(() => { })
     const why = errWhy(e)
     const hint = /fetch failed|ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ENETUNREACH|ETIMEDOUT|EHOSTUNREACH|timeout|certificate|tls/i.test(why)
-      ? '\n\n💡 Kemungkinan koneksi server ke CDN WhatsApp terganggu (sering karena IPv6 rusak/DNS). Coba lagi, atau set DNS 8.8.8.8 di server.'
+      ? '\n\n💡 غالباً اتصال السيرفر بـCDN واتساب فيه مشكلة (كتير بسبب IPv6 أو DNS). جرب تاني، أو اظبط DNS على 8.8.8.8 في السيرفر.'
       : ''
-    await reply(`❌ Typogaleri gagal [${stage}]:\n${why.slice(0, 300)}` + hint)
+    await reply(`❌ فشل Typogaleri [${stage}]:\n${why.slice(0, 300)}` + hint)
   } finally {
     for (const f of cleanup) await fs.promises.unlink(f).catch(() => { })
   }
@@ -1132,7 +1132,7 @@ let handler = async (m, { conn, text, command, store }) => {
 
 handler.command = /^(typogaleri2|typogaleri|tg2)$/i
 handler.tags = ['maker']
-handler.help = ['typogaleri2 judul|tempat (reply video/foto)']
+handler.help = ['typogaleri2 عنوان|مكان (رد على فيديو/صورة)']
 handler.limit = false
 handler.premium = false
 

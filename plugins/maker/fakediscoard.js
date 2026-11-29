@@ -16,7 +16,7 @@ import moment from 'moment-timezone'
 const handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     if (!text || !text.includes('|')) {
-      return m.reply(`🧙‍♂️ Mantra belum lengkap!\nContoh: ${usedPrefix + command} username|pesan|url_pp`);
+      return m.reply(`🧙‍♂️ التعويذة ناقصة!\nمثال: ${usedPrefix + command} username|رسالة|رابط_الصورة`);
     }
 
     let [username, pesan, ppUrl] = text.split('|').map(v => v.trim());
@@ -58,8 +58,8 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
     const buffer = canvas.toBuffer('image/png');
 
-    await m.reply('⏳ Sedang merakit Discord palsu... sabar ya bang');
-    await conn.sendFile(m.chat, buffer, 'fake-discord.png', '✅ Jadi nih bang fake Discord-nya!', m);
+    await m.reply('⏳ بجهز الديسكورد المزيف... استنى شوية');
+    await conn.sendFile(m.chat, buffer, 'fake-discord.png', '✅ الديسكورد المزيف جاهز!', m);
   } catch (e) {
     console.error(e);
     m.reply(String(e));

@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, command }) => {
     if (!text) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nContoh penggunaan:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
 
     const [namaPayload, rekPayload, saldoPayload] = text.split('|')
-    if (!namaPayload || !rekPayload || !saldoPayload) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nPastikan menggunakan pemisah tanda garis (|)\nمثال:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
+    if (!namaPayload || !rekPayload || !saldoPayload) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nاستخدم الفاصل (|)\nمثال:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
 
     const txtNama = namaPayload.trim().toUpperCase()
     const txtRek = rekPayload.trim()
@@ -83,7 +83,7 @@ let handler = async (m, { conn, text, command }) => {
 
     } catch (err) {
         console.error(err)
-        m.reply('❌ Gagal membuat gambar fake BCA\n\n' + err.message)
+        m.reply('❌ فشل إنشاء صورة BCA المزيفة\n\n' + err.message)
     }
 }
 

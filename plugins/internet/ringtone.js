@@ -6,9 +6,9 @@
 import fetch from "node-fetch"
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh: ${usedPrefix + command} Iphone`
+  if (!text) throw `مثال: ${usedPrefix + command} Iphone`
 
-  await m.reply('✨cihuy otw cari ringtone...')
+  await m.reply('✨ ثواني، بدور على نغمة...')
 
   try {
     let url = `https://anabot.my.id/api/download/ringtone?query=${encodeURIComponent(text)}&apikey=freeApikey`
@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let json = await res.json()
 
     if (!json.success || !json.data?.result?.length) 
-      throw '❌ Ringtone tidak ditemukan.'
+      throw '❌ النغمة مش موجودة.'
 
     let result = json.data.result
 

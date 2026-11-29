@@ -9,7 +9,7 @@ Ketik:
   if (!['on', 'off'].includes(input)) return m.reply('Gunakan `on` atau `off`')
 
   global.autotyping = input === 'on'
-  m.reply(`Auto Typing ${global.autotyping ? '✅ AKTIF' : '❌ NONAKTIF'}`)
+  m.reply(`الكتابة التلقائية ${global.autotyping ? '✅ شغالة' : '❌ مقفولة'}`)
 }
 
 handler.help = ['autotyping']

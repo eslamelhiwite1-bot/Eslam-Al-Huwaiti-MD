@@ -16,7 +16,7 @@ const execAsync = promisify(exec)
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text) {
-        return m.reply(`⚠️ *Contoh penggunaan:*\n${usedPrefix + command} [query]\n\n*Contoh:*\n${usedPrefix + command} anime\n${usedPrefix + command} landscape video\n${usedPrefix + command} cooking tutorial`)
+        return m.reply(`⚠️ *طريقة الاستخدام:*\n${usedPrefix + command} [كلمة]\n\n*أمثلة:*\n${usedPrefix + command} anime\n${usedPrefix + command} landscape video\n${usedPrefix + command} cooking tutorial`)
     }
     
     try {
@@ -29,17 +29,17 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         const result = await response.json()
         
         if (!result.status === 'success' || !result.data || result.data.length === 0) {
-            return m.reply('❌ *Tidak ditemukan video!* Coba dengan query lain.')
+            return m.reply('❌ *مفيش فيديو!* جرب كلمة تانية.')
         }
         
         const videoItems = result.data.filter(item => 
             item.videoUrl && 
             item.videoUrl.includes('.m3u8') && 
-            item.videoUrl !== 'gak ada'
+            item.videoUrl !== 'مفيش'
         )
         
         if (videoItems.length === 0) {
-            return m.reply('❌ *Video tidak ditemukan!* Tidak ada video .m3u8 dalam hasil pencarian.')
+            return m.reply('❌ *الفيديو مش موجود!* مفيش فيديو .m3u8 في نتايج البحث.')
         }
         
         const randomVideo = videoItems[Math.floor(Math.random() * videoItems.length)]
@@ -59,14 +59,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             await execAsync(ffmpegCmd)
             
             if (!fs.existsSync(outputPath)) {
-                throw new Error('Video gagal diunduh')
+                throw new Error('فشل تنزيل الفيديو')
             }
             
-            const caption = `📌 *PINTEREST VIDEO*\n\n` +
-                          `*Judul:* ${randomVideo.title || 'Tidak ada judul'}\n` +
-                          `*Uploader:* ${randomVideo.pinner || 'Tidak diketahui'}\n` +
-                          `*Username:* ${randomVideo.pinnerUsername || 'Tidak diketahui'}\n` +
-                          `*Board:* ${randomVideo.boardName || 'Tidak diketahui'}\n` +
+            const caption = `📌 *فيديو بنترست*\n\n` +
+                          `*العنوان:* ${randomVideo.title || 'مفيش عنوان'}\n` +
+                          `*الناشر:* ${randomVideo.pinner || 'غير معروف'}\n` +
+                          `*اسم المستخدم:* ${randomVideo.pinnerUsername || 'غير معروف'}\n` +
+                          `*اللوحة:* ${randomVideo.boardName || 'غير معروف'}\n` +
                           `*ID:* ${randomVideo.id}\n\n` +
                           `_Query: ${text}_`
             
@@ -82,15 +82,15 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         } catch (ffmpegError) {
             console.error('FFmpeg error:', ffmpegError)
             
-            const fallbackCaption = `🎬 *VIDEO DETAILS*\n\n` +
-                                  `*Judul:* ${randomVideo.title || 'Tidak ada judul'}\n` +
-                                  `*Uploader:* ${randomVideo.pinner || 'Tidak diketahui'}\n` +
-                                  `*Username:* ${randomVideo.pinnerUsername || 'Tidak diketahui'}\n` +
-                                  `*Board:* ${randomVideo.boardName || 'Tidak diketahui'}\n` +
-                                  `*Video URL:* ${m3u8Url}\n` +
+            const fallbackCaption = `🎬 *تفاصيل الفيديو*\n\n` +
+                                  `*العنوان:* ${randomVideo.title || 'مفيش عنوان'}\n` +
+                                  `*الناشر:* ${randomVideo.pinner || 'غير معروف'}\n` +
+                                  `*اسم المستخدم:* ${randomVideo.pinnerUsername || 'غير معروف'}\n` +
+                                  `*اللوحة:* ${randomVideo.boardName || 'غير معروف'}\n` +
+                                  `*رابط الفيديو:* ${m3u8Url}\n` +
                                   `*Image:* ${randomVideo.imageUrl}\n` +
                                   `*ID:* ${randomVideo.id}\n\n` +
-                                  `_Gagal mengonversi video, berikut detailnya_`
+                                  `_فشل تحويل الفيديو، دي التفاصيل_`
             
             conn.sendMessage(m.chat, { react: { text: '', key: m.key } });
             await conn.sendMessage(m.chat, {
@@ -101,7 +101,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         
     } catch (error) {
         console.error('Error:', error)
-        m.reply('❌ *Terjadi kesalahan!* Gagal memproses permintaan. Silakan coba lagi nanti.')
+        m.reply('❌ *حصل خطأ!* فشل معالجة الطلب. جرب تاني بعدين.')
     }
 }
 

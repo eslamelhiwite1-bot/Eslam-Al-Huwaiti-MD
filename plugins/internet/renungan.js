@@ -1,5 +1,5 @@
 let handler = async(m, { conn }) => {
-  await conn.sendFile(m.chat, pickRandom(global.renungan), 'renungan.jpeg', 'Nih renunganmu, jangan lupa dijadikan pelajaran yah buat masa depan nanti...', m)
+  await conn.sendFile(m.chat, pickRandom(global.renungan), 'renungan.jpeg', 'اتفضل تأمل النهاردة، متنساش تاخد منه عبرة للمستقبل...', m)
 }
 handler.help = ['renungan']
 handler.tags = ['internet']

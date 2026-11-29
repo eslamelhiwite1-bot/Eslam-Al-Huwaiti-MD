@@ -46,7 +46,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     mediaBuffer = await q.download()
   } catch (_) {}
 
-  if (!mediaBuffer) throw 'Gagal mengunduh gambar/stiker.'
+  if (!mediaBuffer) throw 'فشل تنزيل الصورة/الستيكر.'
 
   let transparentBuffer
   try {
@@ -60,7 +60,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   try {
     bgImg = await loadImage(BACKGROUND_URL)
   } catch (e) {
-    throw 'Gagal memuat mentahan background.'
+    throw 'فشل تحميل خلفية القالب.'
   }
 
   const canvasWidth = bgImg.width

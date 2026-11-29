@@ -5,8 +5,8 @@ import path from 'path'
 let handler = async (m, { text, conn }) => {
   const nama = text || m.pushName || 'Kamu'
   const alasan = pick([
-    'karena terlalu tampan hingga memicu pemanasan global',
-    'karena senyumnya bikin resah warga +62',
+    'لأنه حلو لدرجة سخّن الكوكب',
+    'لأن ابتسامته بتقلق الحي كله',
     'لأن حبه المزيف جرح قلوب كتير',
     'لأنه خلّى 7 من كل 10 ناس مش قادرين ينسوا',
     'لأنه عمل جوستنج بأناقة'
@@ -25,29 +25,29 @@ let handler = async (m, { text, conn }) => {
     ctx.fillStyle = '#e91e63'
     ctx.font = 'bold 36px Sans'
     ctx.textAlign = 'center'
-    ctx.fillText('💘 SERTIFIKAT CINTA PALSU 💘', width / 2, 100)
+    ctx.fillText('💘 شهادة حب مزيفة 💘', width / 2, 100)
 
     // Nama
     ctx.fillStyle = '#000'
     ctx.font = '28px Sans'
-    ctx.fillText(`Diberikan kepada: ${nama}`, width / 2, 200)
+    ctx.fillText(`مُنحت إلى: ${nama}`, width / 2, 200)
 
     // Alasan
     ctx.font = '22px Sans'
-    ctx.fillText(`Sebagai penghargaan`, width / 2, 260)
-    ctx.fillText(`karena ${alasan}`, width / 2, 300)
+    ctx.fillText(`تقديراً`, width / 2, 260)
+    ctx.fillText(`لأن ${alasan}`, width / 2, 300)
 
     // Footer
     ctx.font = '18px Sans'
-    ctx.fillText(`Dikeluarkan oleh: Dinas Cinta Palsu Internasional`, width / 2, 450)
-    ctx.fillText(`Tanggal: ${new Date().toLocaleDateString('id-ID')}`, width / 2, 490)
+    ctx.fillText(`صادرة عن: الإدارة الدولية للحب المزيف`, width / 2, 450)
+    ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}`, width / 2, 490)
 
     // TTD
     ctx.fillText(`____________________`, width / 2, 550)
     ctx.fillText(`Direktur Patah Hati Nasional`, width / 2, 575)
 
     const buffer = canvas.toBuffer('image/png')
-    await conn.sendFile(m.chat, buffer, 'sertifikat-cinta.jpg', `📜 شهادة *${nama}* اتعملت.`, m)
+    await conn.sendFile(m.chat, buffer, 'شهادة-الحب.jpg', `📜 شهادة *${nama}* اتعملت.`, m)
   } catch (e) {
     console.error(e)
     m.reply('❌ فشل عمل شهادة الحب المزيفة.')
@@ -58,7 +58,7 @@ function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)]
 }
 
-handler.help = ['sertifikatcinta <nama>']
+handler.help = ['sertifikatcinta <الاسم>']
 handler.tags = ['maker', 'fun']
 handler.command = /^sertifikatcinta$/i
 handler.limit = false

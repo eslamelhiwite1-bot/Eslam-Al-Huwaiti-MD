@@ -13,7 +13,7 @@ ${usedPrefix + command} Halo hilman`)
         await conn.sendFile(m.chat, data, 'cewekbrat.jpg', '', m)
     } catch (e) {
         console.error(e)
-        m.reply('Gagal membuat gambar cewek brat.')
+        m.reply('فشل إنشاء الصورة.')
     }
 }
 

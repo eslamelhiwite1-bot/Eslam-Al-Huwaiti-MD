@@ -21,7 +21,7 @@ ${usedPrefix + command} 30 @tag
       who = nomor + '@s.whatsapp.net'
     }
 
-    if (!who) throw 'User tidak ditemukan'
+    if (!who) throw 'المستخدم مش موجود'
 
     if (!global.db.data.users[who]) {
       global.db.data.users[who] = {
@@ -55,7 +55,7 @@ ${usedPrefix + command} 30 @tag
       }, { quoted: m })
     }
 
-    if (isNaN(hari)) throw 'Durasi harus angka!'
+    if (isNaN(hari)) throw 'المدة لازم تبقى رقم!'
 
     let ms = 86400000 * parseInt(hari)
 
@@ -97,7 +97,7 @@ ${usedPrefix + command} @tag
       who = nomor + '@s.whatsapp.net'
     }
 
-    if (!global.db.data.users[who]) throw 'User tidak ada di database'
+    if (!global.db.data.users[who]) throw 'المستخدم مش في قاعدة البيانات'
 
     // Cari semua varian JID (PN & lid) milik target ini, biar entry lama/duplikat ikut kebersihin
     let ids = await conn.findUserId(who).catch(() => null)

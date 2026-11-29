@@ -11,22 +11,22 @@ import cheerio from 'cheerio'
 const handler = async (m, { text, command }) => {
   switch (command) {
     case 'rrsearch':
-      if (!text) throw '🔍 Masukkan judul pencarian!'
+      if (!text) throw '🔍 اكتب كلمة البحث!'
       return await handleSearch(m, text)
 
     case 'rrdetail':
-      if (!/^https:\/\/www\.royalroad\.com\/fiction\/\d+/.test(text)) throw 'Masukkan URL valid RoyalRoad (fiction)!'
+      if (!/^https:\/\/www\.royalroad\.com\/fiction\/\d+/.test(text)) throw 'اكتب رابط RoyalRoad صالح (fiction)!'
       return await handleDetail(m, text)
 
     case 'rrlatest':
       return await handleLatest(m)
 
     case 'rrprofile':
-      if (!/^https:\/\/www\.royalroad\.com\/profile\/\d+/.test(text)) throw 'Masukkan URL profil valid RoyalRoad!'
+      if (!/^https:\/\/www\.royalroad\.com\/profile\/\d+/.test(text)) throw 'اكتب رابط بروفايل RoyalRoad صالح!'
       return await handleProfile(m, text)
 
     default:
-      throw 'Perintah tidak dikenali!'
+      throw 'أمر غير معروف!'
   }
 }
 
@@ -41,7 +41,7 @@ export default handler
 async function handleSearch(m, text) {
   const results = await RoyalRoad.search(text)
   if (results?.error) throw results.message
-  if (!results.length) throw 'Tidak ada hasil ditemukan.'
+  if (!results.length) throw 'مفيش نتايج.'
 
   const teks = results.map(v => `
 📘 *${v.title}*

@@ -12,7 +12,7 @@ const handler = async (m, { conn, usedPrefix, command }) => {
 
     if (!raw.includes("|"))
         return m.reply(
-            `Gunakan pemisah |\n\nمثال:\n${usedPrefix + command} hello|world`
+            `استخدم الفاصل |\n\nمثال:\n${usedPrefix + command} hello|world`
         );
 
     const [text1Raw, text2Raw] = raw.split("|");

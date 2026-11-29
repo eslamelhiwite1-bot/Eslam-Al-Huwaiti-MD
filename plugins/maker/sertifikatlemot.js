@@ -1,14 +1,14 @@
 import { createCanvas } from '@napi-rs/canvas'
 
 let handler = async (m, { text, conn }) => {
-  const nama = text || m.pushName || 'Orang Lemot'
+  const nama = text || m.pushName || 'بطيء'
 
   const alasan = pick([
-    'karena membalas chat 2 hari sekali',
-    'karena loading mulu padahal sinyal 5G',
-    'karena buka WA kayak nunggu sinetron tayang ulang',
-    'karena suka bales "iya" 3 minggu kemudian',
-    'karena kecepatan responnya ngalahin kura-kura pensiun'
+    'لأنه بيرد على الشات كل يومين',
+    'لأن التحميل واقف رغم إن النت ٥G',
+    'لأن فتح الواتساب عنده زي انتظار مسلسل بيتعاد',
+    'لأنه بيرد "أيوه" بعد ٣ أسابيع',
+    'لأن سرعة رده بتسبق سلحفاة على المعاش'
   ])
 
   try {
@@ -27,23 +27,23 @@ let handler = async (m, { text, conn }) => {
 
     // Nama
     ctx.font = '28px Arial'
-    ctx.fillText(`Dianugerahkan kepada: ${nama}`, 400, 170)
+    ctx.fillText(`مُنحت إلى: ${nama}`, 400, 170)
 
     // Alasan
     ctx.font = '22px Arial'
-    ctx.fillText(`Sebagai pengakuan resmi`, 400, 230)
+    ctx.fillText(`اعتراف رسمي`, 400, 230)
     ctx.fillText(`${alasan}`, 400, 270)
 
     // Footer
     ctx.font = '18px Arial'
-    ctx.fillText('Dikeluarkan oleh: Komite Anti Slow Respon Dunia', 400, 450)
-    ctx.fillText(`Tanggal: ${new Date().toLocaleDateString('id-ID')}`, 400, 490)
+    ctx.fillText('صادرة عن: لجنة مكافحة بطء الرد العالمية', 400, 450)
+    ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}`, 400, 490)
 
     ctx.fillText('_______________________', 400, 540)
     ctx.fillText('TTD: Ketua Lemot Nasional', 400, 570)
 
     const buffer = canvas.toBuffer('image/png')
-    await conn.sendFile(m.chat, buffer, 'sertif-lemot.jpg', `📜 Sertifikat resmi untuk *${nama}*`, m)
+    await conn.sendFile(m.chat, buffer, 'sertif-lemot.jpg', `📜 شهادة رسمية لـ *${nama}*`, m)
   } catch (e) {
     console.error(e)
     m.reply('❌ فشل عمل شهادة البطء.')
@@ -54,7 +54,7 @@ function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)]
 }
 
-handler.help = ['sertifikatlemot <nama>']
+handler.help = ['sertifikatlemot <الاسم>']
 handler.tags = ['maker']
 handler.command = /^sertifikatlemot$/i
 handler.limit = false

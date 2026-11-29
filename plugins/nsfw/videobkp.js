@@ -33,13 +33,13 @@ function pickRandom(list) {
 
 let handler = async (m, { conn }) => {
   const list = await getList()
-  if (!list.length) return m.reply('Video tidak tersedia')
+  if (!list.length) return m.reply('الفيديو مش متاح')
 
   const url = pickRandom(list)
 
   await conn.sendMessage(
     m.chat,
-    { text: `🎬 Video BKB\n\n${url}` },
+    { text: `🎬 فيديو\n\n${url}` },
     { quoted: m }
   )
 }

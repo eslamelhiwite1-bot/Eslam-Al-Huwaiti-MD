@@ -15,11 +15,11 @@ import axios from 'axios'
 let handler = async (m, { conn, text, command }) => {
     let q = m.quoted ? m.quoted : m
     let mime = (q.msg || q).mimetype || ''
-    if (!/image/.test(mime)) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nKirim foto atau reply foto dengan caption:\n.${command} Nama Kamu | 01:00:39`)
-    if (!text) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nMasukkan nama dan durasi!\nمثال:\n.${command} my heart ❤️ | 01:00:39`)
+    if (!/image/.test(mime)) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nابعت صورة أو رد على صورة مع الكابشن:\n.${command} اسمك | 01:00:39`)
+    if (!text) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nاكتب الاسم والمدة!\nمثال:\n.${command} my heart ❤️ | 01:00:39`)
 
     const [namaPayload, durasiPayload] = text.split('|')
-    if (!namaPayload || !durasiPayload) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nPastikan menggunakan pemisah tanda garis (|)\nمثال:\n.${command} my heart ❤️ | 01:00:39`)
+    if (!namaPayload || !durasiPayload) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nاستخدم الفاصل (|)\nمثال:\n.${command} my heart ❤️ | 01:00:39`)
 
     const txtNama = namaPayload.trim()
     const txtDurasi = durasiPayload.trim()
@@ -177,7 +177,7 @@ let handler = async (m, { conn, text, command }) => {
 
     } catch (e) {
         console.error(e)
-        m.reply('❌ Gagal membuat fake Call\n\n' + e.message)
+        m.reply('❌ فشل إنشاء المكالمة المزيفة\n\n' + e.message)
     }
 }
 

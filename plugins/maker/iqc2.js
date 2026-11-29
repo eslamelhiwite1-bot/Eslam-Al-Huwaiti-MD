@@ -8,7 +8,7 @@ ${usedPrefix + command} Halo hilman|INDOSAT|15:55|55`)
   const args = text.split('|').map(v => v.trim())
 
   const teks = args[0]
-  if (!teks) return m.reply('Masukkan teks.')
+  if (!teks) return m.reply('اكتب النص.')
 
   const now = new Date()
   const jamDefault = now.toLocaleTimeString('id-ID', {

@@ -19,8 +19,8 @@ const handler = async (m, { conn }) => {
 
         await m.reply(pesan);
     } catch (error) {
-        console.error("Kesalahan dalam mengambil waktu dunia:", error);
-        await m.reply("Maaf, tidak dapat mengambil informasi waktu saat ini.");
+        console.error("خطأ في جلب توقيت العالم:", error);
+        await m.reply("معلش، مقدرتش أجيب معلومات الوقت دلوقتي.");
     }
 };
 

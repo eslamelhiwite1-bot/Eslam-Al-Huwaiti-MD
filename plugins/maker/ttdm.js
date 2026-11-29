@@ -44,8 +44,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     return m.reply(
       `مثال:\n\n` +
       `ابعت أو رد على صورة بالنص:\n` +
-      `*${usedPrefix + command} username | pesan*\n\n` +
-      `*Contoh:* ${usedPrefix + command} mark | yahaha`
+      `*${usedPrefix + command} اسم المستخدم | الرسالة*\n\n` +
+      `*مثال:* ${usedPrefix + command} mark | أهلاً`
     )
   }
 
@@ -54,8 +54,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!username || !messageText) {
     return m.reply(
-      `Format salah!\n\n` +
-      `*Contoh:* ${usedPrefix + command} mark | yahaha`
+      `الصيغة غلط!\n\n` +
+      `*مثال:* ${usedPrefix + command} mark | أهلاً`
     )
   }
 

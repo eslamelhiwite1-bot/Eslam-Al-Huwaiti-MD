@@ -8,7 +8,7 @@ import { createCanvas } from '@napi-rs/canvas'
 import { sticker } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-    if (!text) throw `Kirimkan teks.\nContoh: ${usedPrefix + command} ini teks`
+    if (!text) throw `ابعت النص.\nمثال: ${usedPrefix + command} ده نص`
 
     const size = 512
     const canvas = createCanvas(size, size)

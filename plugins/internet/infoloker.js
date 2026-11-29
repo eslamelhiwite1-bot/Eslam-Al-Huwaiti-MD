@@ -10,11 +10,11 @@ let handler = async (m, { conn, args, usedPrefix, text, command }) => {
         let teks = res.map((item, index) => {
             return `
 🔍 *[ RESULT ${index + 1} ]*
-📰 *Title:* ${item.job || 'Tidak diketahui'}
-🏢 *Perusahaan:* ${item.perusahaan || 'Tidak diketahui'}
-📍 *Daerah:* ${item.daerah || 'Tidak diketahui'}
-🔗 *Link Detail:* ${item.link_Detail || 'Tidak diketahui'}
-⬆️ *Upload:* ${item.upload || 'Tidak diketahui'}
+📰 *Title:* ${item.job || 'غير معروف'}
+🏢 *Perusahaan:* ${item.perusahaan || 'غير معروف'}
+📍 *Daerah:* ${item.daerah || 'غير معروف'}
+🔗 *Link Detail:* ${item.link_Detail || 'غير معروف'}
+⬆️ *Upload:* ${item.upload || 'غير معروف'}
 `;
         }).filter(v => v).join("\n\n________________________\n\n");
         await m.reply(teks)

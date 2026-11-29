@@ -20,7 +20,7 @@ async function getRealTelegramLink(joinUrl) {
       return `https://t.me/${username}`
     }
   } catch (e) {
-    console.error(`Gagal ambil link asli: ${e.message}`)
+    console.error(`فشل جلب الرابط الأصلي: ${e.message}`)
   }
   return joinUrl
 }
@@ -63,14 +63,14 @@ async function searchTelegramChannels(query) {
 }
 
 let handler = async (m, { text, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} anime`
+  if (!text) throw `مثال:\n${usedPrefix + command} anime`
 
-  m.reply(`🔍 Sedang mencari channel Telegram untuk kata kunci: *${text}*...`)
+  m.reply(`🔍 بدور على قنوات تليجرام للكلمة: *${text}*...`)
 
   const results = await searchTelegramChannels(text)
-  if (!results.length) throw `Tidak ada hasil untuk kata kunci: *${text}*`
+  if (!results.length) throw `مفيش نتايج للكلمة: *${text}*`
 
-  let output = `📢 Hasil pencarian untuk *${text}*:\n`
+  let output = `📢 نتايج البحث عن *${text}*:\n`
   results.slice(0, 10).forEach((item, i) => {
     output += `\n${i + 1}. *${item.name}*\n`
     output += `   👥 ${item.members}\n`

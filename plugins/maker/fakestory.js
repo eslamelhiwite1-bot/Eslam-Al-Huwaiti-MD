@@ -29,7 +29,7 @@ ${usedPrefix + command} username|الكابشن`)
 
     try {
         const { data } = await axios.get(url, { responseType: 'arraybuffer' })
-        await conn.sendFile(m.chat, data, 'fakestory.jpg', `Fake Story by ${nama}`, m)
+        await conn.sendFile(m.chat, data, 'fakestory.jpg', `ستوري مزيف من ${nama}`, m)
     } catch (e) {
         console.error(e)
         return m.reply('❌ فشل عمل الـ Fake Story.')

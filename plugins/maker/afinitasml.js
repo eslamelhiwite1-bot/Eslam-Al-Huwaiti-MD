@@ -72,8 +72,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       return m.reply(
         `*مثال:*\n\n` +
         `ابعت أو رد على صورة بالنص:\n` +
-        `*${usedPrefix + command} <nomor background 1-4>*\n\n` +
-        `*Contoh:* ${usedPrefix + command} 1`
+        `*${usedPrefix + command} <رقم الخلفية ١-٤>*\n\n` +
+        `*مثال:* ${usedPrefix + command} 1`
       )
     }
 
@@ -106,7 +106,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['afinitasml', 'afinitasml <nomor bg>']
+handler.help = ['afinitasml', 'afinitasml <رقم الخلفية>']
 handler.tags = ['maker']
 handler.command = /^(afinitasml|afinitas)$/i
 handler.limit = true

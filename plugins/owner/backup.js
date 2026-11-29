@@ -10,7 +10,7 @@ let handler = async (m, { conn }) => {
     if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true })
     if (!fs.existsSync(tmpFile)) fs.writeFileSync(tmpFile, '')
 
-    await m.reply('✨ sedang membuat backup...')
+    await m.reply('✨ بعمل نسخة احتياطية...')
 
     const date = new Date().toLocaleDateString('id', {
       day: 'numeric',
@@ -32,7 +32,7 @@ let handler = async (m, { conn }) => {
 
       const size = (archive.pointer() / 1024 / 1024).toFixed(2)
 
-      const caption = `*\`Backup Code Bot\`*
+      const caption = `*\`نسخة البوت الاحتياطية\`*
 
 ✿ File : ${backupName}
 ✿ Size : ${size} MB
@@ -41,7 +41,7 @@ let handler = async (m, { conn }) => {
       await conn.sendFile(targetChat, backupName, backupName, caption)
 
       if (targetChat !== m.chat) {
-        await m.reply(global.backupGroup ? '✨ backup berhasil dikirim ke grup' : '✨ backup berhasil dikirim ke PM')
+        await m.reply(global.backupGroup ? '✨ النسخة الاحتياطية اتبعتت للجروب' : '✨ النسخة الاحتياطية اتبعتت على الخاص')
       }
 
       fs.unlinkSync(backupName)
@@ -75,7 +75,7 @@ let handler = async (m, { conn }) => {
     archive.finalize()
 
   } catch (e) {
-    m.reply('❌ backup gagal:\n' + e.message)
+    m.reply('❌ فشل النسخ الاحتياطي:\n' + e.message)
   }
 }
 

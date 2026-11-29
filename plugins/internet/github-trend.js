@@ -32,7 +32,7 @@ async function ghTrending() {
 async function handler(m, { conn, args }) {
     const repositories = await ghTrending();
     if (repositories.length === 0) {
-        return m.reply("❌ Gagal mengambil data dari GitHub Trending.");
+        return m.reply("❌ فشل جلب بيانات GitHub Trending.");
     }
 
     let jumlah = parseInt(args[0]) || 10;
@@ -42,7 +42,7 @@ async function handler(m, { conn, args }) {
     repositories.slice(0, jumlah).forEach((repo, index) => {
         message += `🔹 *${index + 1}.*\n`;
         message += `📌 *Repository Name* : ${repo.title}\n`;
-        message += `🔗 *Repository Link* : ${repo.repoLink}\n\n`;
+        message += `🔗 *رابط المستودع* : ${repo.repoLink}\n\n`;
         message += `📝 *Description* : ${repo.description}\n\n`;
         message += `⭐ *Total Star* : ${repo.stars}\n`;
         message += `🍴 *Total Forks* : ${repo.forks}\n\n`;

@@ -2,7 +2,7 @@ import axios from "axios"
 
 async function lyrics(title) {
   try {
-    if (!title) throw new Error('Judul lagu diperlukan!')
+    if (!title) throw new Error('لازم اسم الأغنية!')
     const { data } = await axios.get(`https://lrclib.net/api/search?q=${encodeURIComponent(title)}`, {
       headers: {
         referer: `https://lrclib.net/search/${encodeURIComponent(title)}`,
@@ -16,10 +16,10 @@ async function lyrics(title) {
 }
 
 let handler = async (m, { text }) => {
-  if (!text) throw 'Masukkan judul lagu!\n\nContoh: .lyrics bunga maaf'
+  if (!text) throw 'اكتب اسم الأغنية!\n\nمثال: .lyrics bunga maaf'
   try {
     let res = await lyrics(text)
-    if (!res || !res.length) throw 'Lirik tidak ditemukan!'
+    if (!res || !res.length) throw 'الكلمات مش موجودة!'
 
     let song = res[0]
     let hasil = `🎵 *Lyrics Finder*
@@ -29,7 +29,7 @@ let handler = async (m, { text }) => {
 *Album:* ${song.albumName || '-'}
 
 📑 *Lirik:*
-${song.plainLyrics || 'Tidak ada lirik tersedia.'}`
+${song.plainLyrics || 'مفيش كلمات متاحة.'}`
 
     m.reply(hasil)
   } catch (e) {

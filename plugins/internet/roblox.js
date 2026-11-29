@@ -25,7 +25,7 @@ let handler = async (m, { conn }) => {
           throw Error(`invalid param return type. pilih text/json/buffer`)
         }
       } catch (error) {
-        throw Error(`gagal hit. ${hitDescription}.\n${error.message}`)
+        throw Error(`فشل الطلب. ${hitDescription}.\n${error.message}`)
       }
     }
 
@@ -43,7 +43,7 @@ let handler = async (m, { conn }) => {
       })
       const { data: json1 } = await hit(`top playing now`, api1, { method: 'get' }, 'json')
       const gameList = json1?.games?.slice(0, 10)
-      if (!gameList?.length) throw Error(`lah gamelist nya kosong`)
+      if (!gameList?.length) throw Error(`قايمة الألعاب فاضية`)
 
       const payload = gameList.map(v => ({
         type: "GameIcon",
@@ -64,7 +64,7 @@ let handler = async (m, { conn }) => {
     }
 
     async function combineThumbnails(gameListObject) {
-      const imageFetchs = gameListObject.map(v => hit(`download gambar ${v.name}`, v.imageUrl, {}, 'buffer'))
+      const imageFetchs = gameListObject.map(v => hit(`تحميل صورة ${v.name}`, v.imageUrl, {}, 'buffer'))
       const imageResults = await Promise.all(imageFetchs)
       const imageBuffers = imageResults.map(v => v.data)
 

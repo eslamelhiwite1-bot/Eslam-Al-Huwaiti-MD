@@ -46,9 +46,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     return m.reply(
       `*مثال:*\n\n` +
       `ابعت أو رد على صورة بالنص:\n` +
-      `*${usedPrefix + command} <nama>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} mark\n\n` +
-      `_Catatan: Jika tanpa foto, otomatis menggunakan foto profil WhatsApp._`
+      `*${usedPrefix + command} <الاسم>*\n\n` +
+      `*مثال:* ${usedPrefix + command} mark\n\n` +
+      `_ملحوظة: من غير صورة، هتتستخدم صورة بروفايل الواتساب تلقائي._`
     )
   }
 
@@ -111,7 +111,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['fakedev <nama>']
+handler.help = ['fakedev <الاسم>']
 handler.tags = ['maker']
 handler.command = /^(fakedev|devcard)$/i
 handler.limit = true

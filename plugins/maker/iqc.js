@@ -140,7 +140,7 @@ let handler = async (m, { conn, text, command }) => {
     let mime = (q.msg || q).mimetype || ''
     
     if (!text && !/image/.test(mime)) {
-        return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nPenggunaan:\n1. Teks biasa: .${command} Teks quote kamu\n2. Custom Jam: .${command} 16.34 | Teks quote kamu\n3. Gambar + Jam: Kirim/reply gambar dengan .${command} 16.34 | Teks caption`)
+        return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nالاستخدام:\n1. نص عادي: .${command} نص الاقتباس\n2. ساعة مخصصة: .${command} 16.34 | نص الاقتباس\n3. صورة + ساعة: ابعت/رد على صورة بـ .${command}`)
     }
 
     try {

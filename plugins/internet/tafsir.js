@@ -17,24 +17,24 @@ async function topik(query) {
             })
             .get();
 
-        if (hasil.length < 5) return [{ status: 404, message: "Topik tidak ditemukan atau terlalu sedikit hasil." }];
+        if (hasil.length < 5) return [{ status: 404, message: "الموضوع مش موجود أو النتايج قليلة أوي." }];
         
         hasil = hasil.slice(0, Math.min(hasil.length, 10));
 
         return hasil;
     } catch (error) {
-        return [{ status: 500, message: "Terjadi kesalahan saat mengambil data." }];
+        return [{ status: 500, message: "حصل خطأ وانا بجيب البيانات." }];
     }
 }
 
 async function handler(m, { conn, text }) {
-    if (!text) return m.reply("Masukkan topik tafsir yang ingin dicari.\n\nContoh: *.tafsir Surga*");
+    if (!text) return m.reply("اكتب موضوع التفسير اللي عايز تدور عليه.\n\nمثال: *.tafsir الجنة*");
 
     const results = await topik(text);
-    if (results[0]?.status === 404) return m.reply("Topik tidak ditemukan atau hasil terlalu sedikit.");
-    if (results[0]?.status === 500) return m.reply("Terjadi kesalahan saat mengambil data.");
+    if (results[0]?.status === 404) return m.reply("الموضوع مش موجود أو النتايج قليلة أوي.");
+    if (results[0]?.status === 500) return m.reply("حصل خطأ وانا بجيب البيانات.");
 
-    let pesan = `*🔍 Hasil Tafsir untuk Topik: ${text}*\n\n`;
+    let pesan = `*🔍 نتايج التفسير للموضوع: ${text}*\n\n`;
     results.forEach((res, i) => {
         pesan += `*${i + 1}. Surah:* ${res.surah} (${res.type})\n`;
         pesan += `📖 *Tafsir:* ${res.tafsir}\n\n`;

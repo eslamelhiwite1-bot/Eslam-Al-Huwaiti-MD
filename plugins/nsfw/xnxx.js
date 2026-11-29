@@ -217,7 +217,7 @@ export class Xnxx {
 const xnxx = new Xnxx()
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} genshin impact`
+  if (!text) throw `مثال:\n${usedPrefix + command} genshin impact`
 
   if (text.startsWith('get|')) {
     const parts = text.split('|')
@@ -236,7 +236,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       videoLink = detail.videos.hls
     }
 
-    if (!videoLink) throw 'Gagal mengambil tautan unduhan video'
+    if (!videoLink) throw 'فشل جلب رابط تنزيل الفيديو'
 
     return await conn.sendMessage(m.chat, {
       video: { url: videoLink },
@@ -247,12 +247,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   await conn.sendMessage(m.chat, { react: { text: '🕒', key: m.key }})
 
   const searchResult = await xnxx.search(text)
-  if (!searchResult) throw 'Video tidak ditemukan'
-  if (!searchResult.results) throw 'Video tidak ditemukan'
-  if (searchResult.results.length === 0) throw 'Video tidak ditemukan'
+  if (!searchResult) throw 'الفيديو مش موجود'
+  if (!searchResult.results) throw 'الفيديو مش موجود'
+  if (searchResult.results.length === 0) throw 'الفيديو مش موجود'
 
   const hasil = searchResult.results
-  const caption = `✿ Hasil pencarian: ${text}\nTotal: ${hasil.length} video`
+  const caption = `✿ نتايج البحث: ${text}\nالإجمالي: ${hasil.length} فيديو`
 
   const btn = new Button(conn)
     .setBody(caption)
@@ -267,15 +267,15 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     } catch {}
   }
 
-  btn.addSelection('✿ Pilih Video')
-  btn.makeSection('Daftar Video')
+  btn.addSelection('✿ اختار فيديو')
+  btn.makeSection('قايمة الفيديوهات')
 
   hasil.forEach(v => {
     let dur = v.duration ? v.duration : ''
     let res = v.resolution ? v.resolution : ''
     let desc = `${dur} | ${res}`.trim()
     if (!desc) {
-      desc = 'Tap untuk download'
+      desc = 'اضغط للتحميل'
     }
 
     btn.makeRow(

@@ -102,7 +102,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
         const outPath = join(TMP_DIR, `fakegc-${Date.now()}.png`);
         await writeFile(outPath, await canvas.encode('png'));
 
-        await conn.sendFile(m.chat, outPath, 'fakegc.png', `— *FAKE GC IOS* —\n\n✎ *Grup :* ${namaInput}\n✎ *Anggota :* ${anggotaInput}`, m);
+        await conn.sendFile(m.chat, outPath, 'fakegc.png', `— *جروب مزيف IOS* —\n\n✎ *الجروب :* ${namaInput}\n✎ *الأعضاء :* ${anggotaInput}`, m);
         if (existsSync(outPath)) unlinkSync(outPath);
 
     } catch (e) {
@@ -111,7 +111,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
     }
 };
 
-handler.help = ['fakegc <Nama | Anggota>'];
+handler.help = ['fakegc <الاسم | الأعضاء>'];
 handler.tags = ['maker'];
 handler.command = ['fakegc', 'fakegrup'];
 

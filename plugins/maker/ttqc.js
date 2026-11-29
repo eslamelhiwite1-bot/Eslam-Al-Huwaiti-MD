@@ -44,9 +44,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     return m.reply(
       `مثال:\n\n` +
       `ابعت أو رد على صورة بالنص:\n` +
-      `*${usedPrefix + command} nama | teks*\n\n` +
-      `*Contoh:* ${usedPrefix + command} mark | yahahaha\n\n` +
-      `_Catatan: Jika tanpa foto, otomatis memakai foto profil WhatsApp._`
+      `*${usedPrefix + command} الاسم | النص*\n\n` +
+      `*مثال:* ${usedPrefix + command} mark | أهلاً\n\n` +
+      `_ملحوظة: من غير صورة، هتتستخدم صورة بروفايل الواتساب تلقائي._`
     )
   }
 
@@ -55,8 +55,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!name || !messageText) {
     return m.reply(
-      `Format salah!\n\n` +
-      `*Contoh:* ${usedPrefix + command} mark | yahahaha`
+      `الصيغة غلط!\n\n` +
+      `*مثال:* ${usedPrefix + command} mark | أهلاً`
     )
   }
 
@@ -114,7 +114,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['ttqc <nama> | <teks>']
+handler.help = ['ttqc <الاسم> | <النص>']
 handler.tags = ['maker']
 handler.command = /^(ttqc|fakettqc|tiktokqc)$/i
 handler.limit = true

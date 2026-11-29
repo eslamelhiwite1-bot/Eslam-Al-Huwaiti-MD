@@ -68,7 +68,7 @@ async function getSurah(query) {
 
   if (surahIndex < 1 || surahIndex > surahList.length) {
     let listSurahText = surahList.map((s, i) => `${i + 1}. ${s}`).join("\n");
-    return `*Nomor/Surah yang kamu cari tidak ada! Pastikan benar.*\n\n📜 *Berikut daftar surah dan nomor urutnya:*\n\n${listSurahText}`;
+    return `*رقم/اسم السورة اللي بتدور عليها مش موجود! اتأكد منه.*\n\n📜 *دي قايمة السور وأرقامها:*\n\n${listSurahText}`;
   }
 
   const surahListData = await listSurah();
@@ -77,7 +77,7 @@ async function getSurah(query) {
 
   let response = `*Surah ${surahContent[0].surah}*\n`;
   response += `\n${surahContent[0].bismillah}\n\n`;
-  response += `📜 *Ayat-ayatnya sebagai berikut:*\n\n`;
+  response += `📜 *الآيات كالتالي:*\n\n`;
 
   surahContent[1].forEach((ayah, index) => {
     response += `*𖦹 Ayat ${index + 1}:*\n`;
@@ -88,13 +88,13 @@ async function getSurah(query) {
     response += ` ${ayah.arti}\n\n`;
   });
 
-  response += `\n🤲 *Semoga kita diberkahi dengan petunjuk dari ayat-ayat ini.*\n`;
+  response += `\n🤲 *ربنا يهدينا ويبارك لنا بهدي الآيات دي.*\n`;
 
   return response;
 }
 
 let handler = async (m, { text, conn }) => {
-  if (!text) return m.reply("Masukkan nomor atau nama surah yang ingin dicari!");
+  if (!text) return m.reply("اكتب رقم أو اسم السورة اللي عايز تدور عليها!");
 
   let surahData = await getSurah(text);
 

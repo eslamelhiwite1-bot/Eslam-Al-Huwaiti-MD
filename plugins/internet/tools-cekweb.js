@@ -12,7 +12,7 @@ async function ipLookup(query) {
         const data = response.data;
 
         // Format hasil yang lebih rapi
-        let result = '*Hasil Pencarian Domain:*\n\n';
+        let result = '*نتايج البحث عن الدومين:*\n\n';
 
         // Iterasi semua properti dari data dan tambahkan ke hasil
         for (const [key, value] of Object.entries(data)) {
@@ -32,7 +32,7 @@ async function ipLookup(query) {
 
 const handler = async (m, { command, text }) => {
     if (!text) {
-        return m.reply('Silakan masukkan domain yang ingin dicari.');
+        return m.reply('اكتب الدومين اللي عايز تدور عليه.');
     }
 
     const result = await ipLookup(text);

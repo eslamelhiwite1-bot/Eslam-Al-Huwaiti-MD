@@ -54,7 +54,7 @@ async function ephoto(url, textInput) {
   const cookieHeader = cookies.map(cookie => cookie.split(';')[0]).join('; ')
 
   if (!token || !buildServer || !buildServerId) {
-    throw new Error('Token atau konfigurasi server tidak ditemukan.')
+    throw new Error('التوكن أو إعدادات السيرفر مش موجودة.')
   }
 
   const formData = new FormData()
@@ -78,7 +78,7 @@ async function ephoto(url, textInput) {
   const rawFormValue = $$('input[name="form_value_input"]').val()
 
   if (!rawFormValue) {
-    throw new Error('Data form hasil tidak ditemukan.')
+    throw new Error('بيانات نموذج النتيجة مش موجودة.')
   }
 
   const formValueInput = JSON.parse(rawFormValue)
@@ -189,7 +189,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (error) {
     await m.react('❌')
     console.error('Ephoto Error:', error.response?.data || error.message)
-    throw 'Gagal membuat efek teks. Silakan coba lagi nanti.'
+    throw 'فشل إنشاء تأثير النص. جرب تاني بعدين.'
   }
 }
 

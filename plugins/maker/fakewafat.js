@@ -75,10 +75,10 @@ async function fakewafat({ fotourl, nama, lahir, wafat }) {
 }
 
 let handler = async (m, { conn, text }) => {
-  if (!text) throw `مثال:\n.fakewafat Nama|1995|2026\n\nReply foto`
+  if (!text) throw `مثال:\n.fakewafat الاسم|1995|2026\n\nرد على صورة`
 
   let [nama, lahir, wafat] = text.split('|')
-  if (!nama || !lahir || !wafat) throw `مثال:\n.fakewafat Nama|1995|2026\n\nReply foto`
+  if (!nama || !lahir || !wafat) throw `مثال:\n.fakewafat الاسم|1995|2026\n\nرد على صورة`
 
   let q = m.quoted ? m.quoted : m
   let mime = (q.msg || q).mimetype || ''
@@ -89,7 +89,7 @@ let handler = async (m, { conn, text }) => {
   } else if (text.includes('http')) {
     img = text.split(' ').pop()
   } else {
-    throw `مثال:\n.fakewafat Nama|1995|2026\n\nReply foto`
+    throw `مثال:\n.fakewafat الاسم|1995|2026\n\nرد على صورة`
   }
 
   await m.reply(global.wait)

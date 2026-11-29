@@ -47,7 +47,7 @@ let handler = async (m) => {
   }
 
   let text = count
-    ? `✅ Berhasil membersihkan *${count}* item (file/folder) di direktori tmp (*${formatSize(size)}*).`
+    ? `✅ اتنضف *${count}* عنصر (ملف/فولدر) في فولدر tmp (*${formatSize(size)}*).`
     : 'ℹ️ Tidak ada file atau folder sementara yang perlu dihapus.'
 
   if (skipped) text += `\n\n${skipped} item dilewati (baru dibuat atau sedang dipakai).`

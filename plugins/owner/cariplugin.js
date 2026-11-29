@@ -3,7 +3,7 @@ import path from 'path'
 
 const handler = async (m, { text, usedPrefix, command }) => {
   if (!text) {
-    throw `Contoh:\n${usedPrefix + command} brat`
+    throw `مثال:\n${usedPrefix + command} brat`
   }
 
   const dir = './plugins'

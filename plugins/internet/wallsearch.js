@@ -1,22 +1,22 @@
 import fetch from 'node-fetch'
 
 let handler = async (m, { conn, text, args, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} nature`
+  if (!text) throw `مثال:\n${usedPrefix + command} nature`
 
   let res
   if (command == 'wallsearch') {
     res = await searchWallpaper(text)
   } else if (command == 'wallrating') {
     const allowed = ['new', 'popular', 'top_rated']
-    if (!allowed.includes(text)) throw `Gunakan:\n${usedPrefix + command} new\n${usedPrefix + command} popular\n${usedPrefix + command} top_rated`
+    if (!allowed.includes(text)) throw `استخدم:\n${usedPrefix + command} new\n${usedPrefix + command} popular\n${usedPrefix + command} top_rated`
     res = await searchRating(text)
   } else if (command == 'wallcat') {
     const allowed = ['video', 'parallax', 'ai_art', 'exclusive']
-    if (!allowed.includes(text)) throw `Gunakan:\n${usedPrefix + command} video\n${usedPrefix + command} parallax\n${usedPrefix + command} ai_art\n${usedPrefix + command} exclusive`
+    if (!allowed.includes(text)) throw `استخدم:\n${usedPrefix + command} video\n${usedPrefix + command} parallax\n${usedPrefix + command} ai_art\n${usedPrefix + command} exclusive`
     res = await searchCategory(text)
   }
 
-  if (!res || res.length === 0) throw '❌ Tidak ditemukan wallpaper'
+  if (!res || res.length === 0) throw '❌ مفيش خلفيات'
 
   let wallpapers = res.slice(0, 5).map(v => ({
     image: v.urls.original,
@@ -31,7 +31,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
         caption: wp.caption
       }, { quoted: m })
     } catch (err) {
-      console.error('Gagal kirim wallpaper:', err)
+      console.error('فشل إرسال الخلفية:', err)
     }
   }
 }

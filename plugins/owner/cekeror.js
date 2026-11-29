@@ -6,7 +6,7 @@ let handler = async (m) => {
     let errorList = []
 
     if (!fs.existsSync(pluginFolder)) {
-        return m.reply('❌ Folder *plugins* tidak ditemukan!')
+        return m.reply('❌ فولدر *plugins* مش موجود!')
     }
 
     let files = fs.readdirSync(pluginFolder)

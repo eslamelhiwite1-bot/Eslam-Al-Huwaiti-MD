@@ -1,11 +1,11 @@
 const handler = async (m, { conn, text, quoted, mime, prefix, command }) => {
-  if (!text) throw `*Penggunaan salah!*\nGunakan: ${prefix + command} teks\n\nBisa reply gambar/video untuk broadcast media.`;
+  if (!text) throw `*استخدام غلط!*\nاستخدم: ${prefix + command} النص\n\nممكن ترد على صورة/فيديو لبث ميديا.`;
 
   let getGroups = await conn.groupFetchAllParticipating();
   let groups = Object.entries(getGroups).map(entry => entry[1]);
   let groupIds = groups.map(v => v.id);
 
-  m.reply(`🔰 Mengirim broadcast ke *${groupIds.length}* grup...\nEstimasi selesai dalam *${groupIds.length * 5} detik*`);
+  m.reply(`🔰 ببعت البث لـ *${groupIds.length}* جروب...\nالوقت المتوقع *${groupIds.length * 5} ثانية*`);
 
   
   const fakeQuoted = {
@@ -33,7 +33,7 @@ const handler = async (m, { conn, text, quoted, mime, prefix, command }) => {
     }
   }
 
-  m.reply('✅ Berhasil broadcast ke semua grup!');
+  m.reply('✅ تم البث لكل الجروبات!');
 };
 
 handler.help = ['bcgc <teks>'];

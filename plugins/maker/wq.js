@@ -31,7 +31,7 @@ let handler = async (m, {
 }) => {
   if (!text) {
     return m.reply(
-      `*❮❗┇ الصيغة غلط ❯*\n\nContoh penggunaan:\n.${command} just friend kok manggil sayang dan cemburu`
+      `*❮❗┇ الصيغة غلط ❯*\n\nطريقة الاستخدام:\n.${command} صاحبي بس بتغير`
     )
   }
 
@@ -174,7 +174,7 @@ let handler = async (m, {
     }
   } catch (err) {
     console.error(err)
-    m.reply(`❌ Terjadi kesalahan saat memproses gambar\n\n${err.message}`)
+    m.reply(`❌ حصل خطأ وانا بعالج الصورة\n\n${err.message}`)
   }
 }
 

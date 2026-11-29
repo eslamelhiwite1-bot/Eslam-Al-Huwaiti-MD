@@ -64,7 +64,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     throw `❮❗┇ الصيغة غلط ❯\n\n*مثال:*\n` +
       `• Reply album 2 foto: *${usedPrefix + command} Rin | Mark*\n` +
-      `• Dengan pilihan template (1-4): *${usedPrefix + command} 1 | Rin | Mark*\n\n` +
+      `• مع اختيار قالب (١-٤): *${usedPrefix + command} 1 | Rin | Mark*\n\n` +
       `_ملحوظة: ابعت صورتين مع بعض (ألبوم)، وبعدين رد على رسالة الألبوم بالأمر اللي فوق._`
   }
 
@@ -84,7 +84,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       tpl = parts[2]
     }
   } else {
-    throw `Format nama kurang lengkap!\nContoh: *${usedPrefix + command} Rin | Mark* atau *${usedPrefix + command} 1 | Rin | Mark*`
+    throw `الاسمين مش كاملين!\nمثال: *${usedPrefix + command} Rin | Mark* أو *${usedPrefix + command} 1 | Rin | Mark*`
   }
 
   await m.react('🕒')
@@ -184,7 +184,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['mlduo <nama1> | <nama2>', 'mlduo <tpl> | <nama1> | <nama2>']
+handler.help = ['mlduo <اسم١> | <اسم٢>', 'mlduo <قالب> | <اسم١> | <اسم٢>']
 handler.tags = ['maker']
 handler.command = /^(mlduo|fakemlduo|duoml)$/i
 handler.limit = true

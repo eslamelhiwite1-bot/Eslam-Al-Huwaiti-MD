@@ -28,7 +28,7 @@ ${usedPrefix + command} الاسم|اليوزر|التعليق|verified`)
         await conn.sendFile(m.chat, data, 'faketweet.jpg', '', m)
     } catch (e) {
         console.error(e)
-        m.reply('Gagal membuat fake tweet.')
+        m.reply('فشل إنشاء التغريدة المزيفة.')
     }
 }
 

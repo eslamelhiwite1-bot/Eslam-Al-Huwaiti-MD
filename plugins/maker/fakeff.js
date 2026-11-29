@@ -10,9 +10,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!username && !text) {
     throw `*— FAKE FF LOBBY —*\n\n` +
-          `Format : *${usedPrefix + command} <nama|lobby>*\n` +
-          `Contoh : *${usedPrefix + command} mark | 3*\n` +
-          `Info : Pilihan lobby tersedia dari 1 - 30`
+          `الصيغة : *${usedPrefix + command} <الاسم|اللوبي>*\n` +
+          `مثال : *${usedPrefix + command} mark | 3*\n` +
+          `معلومة : اختيارات اللوبي من ١ لـ ٣٠`
   }
 
   const name = username?.trim() || m.pushName || 'Ditzzx'
@@ -27,13 +27,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     })
 
     if (!res || !res.result) {
-      throw new Error('Gagal me-render Fake FF Lobby.')
+      throw new Error('فشل رسم لوبي FF المزيف.')
     }
 
     const originalPath = path.resolve(res.result)
 
     if (!fs.existsSync(originalPath)) {
-      throw new Error('File hasil render tidak ditemukan.')
+      throw new Error('ملف الناتج مش موجود.')
     }
 
     const tmpDir = path.resolve('./tmp')

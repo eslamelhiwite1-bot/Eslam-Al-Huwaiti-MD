@@ -31,14 +31,14 @@ async function UhdpaperSearch(query) {
 }
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} naruto`
+  if (!text) throw `مثال:\n${usedPrefix + command} naruto`
 
   let results = await UhdpaperSearch(text)
-  if (results.length === 0) throw 'Wallpaper tidak ditemukan!'
+  if (results.length === 0) throw 'الخلفية مش موجودة!'
 
-  let list = results.map((v, i) => `*${i + 1}. ${v.title}*\n📏 *Resolusi:* ${v.resolution}\n🔗 ${v.link}`).join`\n\n`
+  let list = results.map((v, i) => `*${i + 1}. ${v.title}*\n📏 *الدقة:* ${v.resolution}\n🔗 ${v.link}`).join`\n\n`
 
-  await conn.sendMessage(m.chat, { text: `*Hasil Pencarian UHDPaper: ${text}*\n\n${list}` }, { quoted: m })
+  await conn.sendMessage(m.chat, { text: `*نتايج بحث UHDPaper: ${text}*\n\n${list}` }, { quoted: m })
 }
 
 handler.help = ['uhdpaper <query>']

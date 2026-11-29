@@ -4,11 +4,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
       `*مثال:*\n\n` +
-      `Ketik:\n` +
+      `اكتب:\n` +
       `*${usedPrefix + command} <teks>*\n` +
-      `atau dengan memilih template (1-4):\n` +
-      `*${usedPrefix + command} <teks> | <nomor template>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} Just friend kok cemburuan | 1`
+      `أو اختار قالب (١-٤):\n` +
+      `*${usedPrefix + command} <النص> | <رقم القالب>*\n\n` +
+      `*مثال:* ${usedPrefix + command} صاحبي بس بتغير | 1`
     )
   }
 

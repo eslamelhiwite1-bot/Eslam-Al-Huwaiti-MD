@@ -1,9 +1,9 @@
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh: ${usedPrefix + command} renz|mark`
+  if (!text) throw `مثال: ${usedPrefix + command} renz|mark`
 
   let [name1, name2] = text.split('|').map(v => v.trim())
 
-  if (!name1 || !name2) throw `Contoh: ${usedPrefix + command} renzytta|mark`
+  if (!name1 || !name2) throw `مثال: ${usedPrefix + command} renzytta|mark`
 
   await m.react('🕒')
 

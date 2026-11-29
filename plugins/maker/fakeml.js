@@ -47,7 +47,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       `مثال:\n\n` +
       `ابعت أو رد على صورة بالنص:\n` +
       `*${usedPrefix + command} nickname*\n\n` +
-      `*Contoh:* ${usedPrefix + command} mark`
+      `*مثال:* ${usedPrefix + command} mark`
     )
   }
 

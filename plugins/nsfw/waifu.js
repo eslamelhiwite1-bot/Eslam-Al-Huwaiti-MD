@@ -13,7 +13,7 @@ let handler = async (m, { conn, text, command }) => {
 
     if (!json.items || json.items.length === 0) {
       await m.react('❌')
-      return m.reply(`❌ Tidak ada gambar ditemukan untuk tag: ${tag}`)
+      return m.reply(`❌ مفيش صور للتاج: ${tag}`)
     }
 
     const img = json.items[0]
@@ -28,7 +28,7 @@ let handler = async (m, { conn, text, command }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Gagal mengambil gambar dari server.')
+    m.reply('❌ فشل جلب الصورة من السيرفر.')
   }
 }
 
