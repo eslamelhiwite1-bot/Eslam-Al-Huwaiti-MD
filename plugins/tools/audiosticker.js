@@ -405,6 +405,29 @@ async function trimVideoFrom(buffer, offset, length = MAX_DURATION) {
 	}
 }
 
+// يطلع البداية والنهاية من نص زي "10 30" أو "1:10 1:40"
+function extractRange(text) {
+	let rest = String(text || '').trim()
+	let start = 0
+	let len = MAX_DURATION
+	let found = false
+	let has = false
+	const timeRe = /(^|\s)(\d{1,5}(?::\d{1,2}){0,2})(?=\s|$)/
+	const a = rest.match(timeRe)
+	if (a) {
+		found = true
+		start = parseOffsetSeconds(a[2])
+		rest = rest.replace(a[0], ' ').trim()
+		const b = rest.match(timeRe)
+		if (b) {
+			const end = parseOffsetSeconds(b[2])
+			rest = rest.replace(b[0], ' ').trim()
+			if (end > start) { len = end - start; has = true }
+		}
+	}
+	return { rest, start, len, has, found }
+}
+
 async function fetchVideoBuffer(url) {
 	const res = await fetch(url, {
 		headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' }
@@ -854,21 +877,11 @@ const handler = async (m, extra = {}) => {
 					: await resolveFacebookVideoUrl(link)
 
 			let packText = rawText.replace(linkMatch[0], '').trim()
-			let startOffset = 0
-			let rangeLen = MAX_DURATION
-			let hasRange = false
-			const timeRe = /(^|\s)(\d{1,5}(?::\d{1,2}){0,2})(?=\s|$)/
-			const offTok = packText.match(timeRe)
-			if (offTok) {
-				startOffset = parseOffsetSeconds(offTok[2])
-				packText = packText.replace(offTok[0], ' ').trim()
-				const endTok = packText.match(timeRe)
-				if (endTok) {
-					const endSec = parseOffsetSeconds(endTok[2])
-					packText = packText.replace(endTok[0], ' ').trim()
-					if (endSec > startOffset) { rangeLen = endSec - startOffset; hasRange = true }
-				}
-			}
+			const lr = extractRange(packText)
+			packText = lr.rest
+			const startOffset = lr.start
+			const rangeLen = lr.len
+			const hasRange = lr.has
 			const [customPack, customAuth] = packText.includes('|')
 				? packText.split('|').map(s => s.trim())
 				: [packText, '']
@@ -929,6 +942,7 @@ const handler = async (m, extra = {}) => {
 			`│ ◦ ابعت أو رد على *فيديو (حد أقصى ${MAX_DURATION} ثانية)* بأمر \`${usedPrefix}${command}\`\n` +
 			`│   _(هيطلع ستيكر متحرك + صوت الفيديو على طول)_\n` +
 			`│ ◦ اسم مخصص: \`${usedPrefix}${command} اسم_الباكدج|اسمك\`\n` +
+			`│ ◦ تقص جزء: رد على الفيديو بـ \`${usedPrefix}${command} 10 30\` (من ثانية ١٠ لـ ٣٠، أقصى ${MAX_DURATION} ثانية)\n` +
 			`│ ◦ من لينك: \`${usedPrefix}${command} <لينك تيك توك / إنستا / فيسبوك>\`\n` +
 			`╰───────────────`
 		)
@@ -946,6 +960,14 @@ const handler = async (m, extra = {}) => {
 	try {
 		await ensurePatched()
 
+		let vidRange = { start: 0, len: MAX_DURATION, has: false, found: false }
+		{
+			const vi = hasOwnVisual ? ownInfo : quotedInfo
+			if (vi.kind === 'video') {
+				vidRange = extractRange(rawText)
+				rawText = vidRange.rest
+			}
+		}
 		const [customPack, customAuth] = rawText.includes('|')
 			? rawText.split('|').map(s => s.trim())
 			: [rawText, '']
@@ -968,16 +990,21 @@ const handler = async (m, extra = {}) => {
 		const visualNode = hasOwnVisual ? m : quoted
 		const visualInfo = hasOwnVisual ? ownInfo : quotedInfo
 		const isVideo = visualInfo.kind === 'video'
-		const videoSeconds = visualInfo.seconds || 0
+		let videoSeconds = visualInfo.seconds || 0
+		const wantsTrim = isVideo && vidRange.found
 
-		if (isVideo && videoSeconds > MAX_DURATION) {
+		if (isVideo && videoSeconds > MAX_DURATION && !wantsTrim) {
 			await react('❌')
 			return send(`⚠️ أقصى مدة للفيديو *${MAX_DURATION} ثانية* عشان يتعمل ستيكر بصوت.`)
 		}
 
-		const visualData = await downloadBuffer(visualNode, visualInfo, client)
+		let visualData = await downloadBuffer(visualNode, visualInfo, client)
 		if (!visualData || !visualData.length) {
 			throw new Error('مقدرتش أنزّل الصورة/الفيديو.')
+		}
+		if (wantsTrim) {
+			visualData = await trimVideoFrom(visualData, vidRange.start, vidRange.len)
+			videoSeconds = Math.min(MAX_DURATION, vidRange.len)
 		}
 
 		const stickerBuffer = await buildStickerWithExif(visualData, visualInfo.kind, packname, author)
