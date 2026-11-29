@@ -1,8 +1,8 @@
 // القائمة الرئيسية بالعربي: .الاوامر
-// Framed menu in the approved style: ❐═━━━═╊⊰👑⚡🔱⊱╉═━━━═❐ borders,
+// Framed menu in the approved style: ❐═━━━═╊⊰👑⊱╉═━━━═❐ borders,
 // one frame per section group, per-line ❮emoji↜الأمر┇الوصف ❯ rows.
 
-const FRAME = '❐═━━━═╊⊰👑⚡🔱⊱╉═━━━═❐'
+const FRAME = '❐═━━━═╊⊰👑⊱╉═━━━═❐'
 
 function section(title, emoji, rows) {
     let body = rows.map(r => '❮' + r[0] + '↜ .' + r[1] + ' ┇ ' + r[2] + ' ❯').join('\n')
@@ -89,7 +89,7 @@ const SECTIONS = [
 ]
 
 let handler = async (m, { conn }) => {
-    let header = FRAME + '\n        👑⚡ *أوامر البوت* ⚡👑\n' + FRAME +
+    let header = FRAME + '\n        👑 *أوامر البوت* 👑\n' + FRAME +
         '\n❮🤖↜ كل الأوامر تبدأ بـ ( . ) ❯'
     let body = SECTIONS.map(s => section(s[0], s[1], s[2])).join('\n\n')
     let footer = FRAME + '\n❮👑↜ المطور ┇ Eslam Al-Huwaiti 🦅 ❯\n' + FRAME
