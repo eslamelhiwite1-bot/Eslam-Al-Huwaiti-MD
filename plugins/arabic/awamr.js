@@ -1,14 +1,24 @@
 // القائمة الرئيسية بالعربي: .الاوامر / .اوامر / .قائمة / .القائمة
-// Main card: header rows + 14 sections in 3 groups separated by ONE border line,
-// border symbols rotating 👑 💎 🔥 🏆 in order.
-// .ق1 ... .ق14 open one section block each: title + command groups of 4-5,
-// one rotating-symbol border between groups.
+// Main card: header rows + 14 sections in 3 groups, ONE border line between groups.
+// .ق1 ... .ق14 open one section block each: title + command groups of 4-5.
+// Border rule: within one message every border line has a DIFFERENT symbol -
+// his four 🛡️ 🛠️ 🎥 🎨 first (content-matched where possible), then extras.
 
-// Symbol per group, by content: 🛡️ admin/group/titles/replies - 🛠️ tools/AI/utility -
-// 🎥 media (downloads/audio) - 🎨 stickers/animals/anime/profile/fun
+const FOUR = ['🛡️', '🛠️', '🎥', '🎨']
+const EXTRAS = ['🧩', '📡', '🔖', '🎧', '🧰']
 const border = sym => '❐═━━━═╊⊰' + sym + '⊱╉═━━━═❐'
 
-// split rows into groups of 5, last group of 1 merges into groups of 4+... => 3+3 style
+// Border sequence for one message: first 👑, last ⚜️, middle lines distinct -
+// content symbol first, then the rest of his four, then extras.
+function borderSeq(contentSym, count, avoid = []) {
+    let pool = [contentSym, ...FOUR.filter(s => s !== contentSym), ...EXTRAS.filter(s => s !== contentSym)]
+        .filter(s => !avoid.includes(s) && s !== '👑' && s !== '⚜️')
+    let middle = []
+    for (let i = 0; i < Math.max(0, count - 2); i++) middle.push(pool[i % pool.length])
+    return ['👑', ...middle, '⚜️']
+}
+
+// split rows into groups of 5, last group of 1 folds into 3+3
 function chunk(rows) {
     if (rows.length <= 5) return [rows]
     let groups = []
@@ -16,33 +26,34 @@ function chunk(rows) {
     let last = groups[groups.length - 1]
     if (last.length === 1 && groups.length > 1) {
         let prev = groups[groups.length - 2]
-        last.unshift(prev.pop(), prev.pop()) // 5+1 -> 3+3
+        last.unshift(prev.pop(), prev.pop())
     }
     return groups
 }
 
-function block(title, emoji, rows, sym) {
+function block(title, emoji, rows, sym, palette = []) {
     let groups = chunk(rows)
-    let out = border(sym) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
+    let borders = borderSeq(sym, groups.length + 1, palette)
+    let out = border(borders[0]) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
     groups.forEach((g, gi) => {
         out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + ' ❯*').join('\n')
-        out += '\n' + border(sym)
+        out += '\n' + border(borders[gi + 1])
         if (gi < groups.length - 1) out += '\n'
     })
     return out
 }
 
 const S = {
-    idara: ['الإدارة', '🛡️', [
+    idara: ['الإدارة', '👮', '🛡️', [
         ['🔇', 'كتم', 'امسح رسايل عضو على طول'],
         ['🔊', 'فك_الكتم', 'ارجع عضو مكتوم'],
         ['⛔', 'بلوك', 'بلوك من البوت كله'],
         ['✅', 'فك_البلوك', 'فك بلوك عضو'],
         ['🚫', 'تعطيل_امر', 'عطل أمر في الجروب'],
-        ['✅', 'تفعيل_امر', 'رجّع أمر معطل'],
+        ['♻️', 'تفعيل_امر', 'رجّع أمر معطل'],
         ['📋', 'الاوامر_المعطلة', 'شوف الأوامر المعطلة']
     ]],
-    group: ['الـجـروب', '⚙️', [
+    group: ['الـجـروب', '⚙️', '🛡️', [
         ['👢', 'طرد', 'طرد عضو من الجروب'],
         ['⬆️', 'ترقية', 'خلي عضو أدمن'],
         ['⬇️', 'تنزيل', 'شيل الأدمنية من عضو'],
@@ -55,50 +66,50 @@ const S = {
         ['📍', 'شيل_التثبيت', 'شيل التثبيت'],
         ['📢', 'منشن_للكل', 'منشن لكل الأعضاء'],
         ['🤫', 'منشن_خفي', 'منشن خفي للكل'],
-        ['🛡️', 'منشن_الادمن', 'منشن للأدمنز بس'],
+        ['👮', 'منشن_الادمن', 'منشن للأدمنز بس'],
         ['👋', 'ترحيب', 'شغل/اقفل الترحيب'],
-        ['⚙️', 'انفو', 'معلومات الجروب']
+        ['ℹ️', 'انفو', 'معلومات الجروب']
     ]],
-    laqab: ['الألـقـاب', '🏷️', [
-        ['🏷️', 'لقبي', 'سجل أو شوف لقبك'],
+    laqab: ['الألـقـاب', '🏷️', '🛡️', [
+        ['🎖️', 'لقبي', 'سجل أو شوف لقبك'],
         ['📋', 'الالقاب', 'ألقاب أعضاء الجروب'],
         ['🗑️', 'مسح_لقب', 'امسح لقب']
     ]],
-    radd: ['الـردود والـمـلاحـظـات', '🤖', [
+    radd: ['الـردود والـمـلاحـظـات', '💬', '🛡️', [
         ['➕', 'اضف_رد', 'رد تلقائي على كلمة'],
         ['📋', 'الردود', 'كل الردود المتسجلة'],
         ['🗑️', 'مسح_رد', 'امسح رد تلقائي'],
         ['📝', 'ملاحظة', 'سجل ملاحظة لنفسك'],
         ['📓', 'الملاحظات', 'شوف ملاحظاتك'],
-        ['🗑️', 'مسح_ملاحظة', 'امسح ملاحظة']
+        ['❌', 'مسح_ملاحظة', 'امسح ملاحظة']
     ]],
-    animals: ['الـحـيـوانـات', '🐾', [
+    animals: ['الـحـيـوانـات', '🐾', '🎨', [
         ['🐱', 'قطة', 'صورة قطة عشوائية'],
         ['🐶', 'كلب', 'صورة كلب عشوائي'],
         ['🦊', 'ثعلب', 'صورة ثعلب عشوائي'],
         ['🦆', 'بطة', 'صورة بطة عشوائية']
     ]],
-    anime: ['الأنـمـي', '🎌', [
+    anime: ['الأنـمـي', '🎌', '🎨', [
         ['🎌', 'شخصية', 'شخصية أنمي عشوائية']
     ]],
-    profile: ['الـبـروفـايـل', '👤', [
+    profile: ['الـبـروفـايـل', '👤', '🎨', [
         ['🖼️', 'صورتي', 'صورة بروفايلك'],
-        ['🖼️', 'صورته', 'صورة بروفايل عضو']
+        ['📸', 'صورته', 'صورة بروفايل عضو']
     ]],
-    bot: ['الـبـوت', '🤖', [
+    bot: ['الـبـوت', '🤖', '🛠️', [
         ['📜', 'menu', 'القائمة الكاملة بكل الأوامر'],
-        ['👑', 'المطور', 'كارت مطور البوت']
+        ['🤴', 'المطور', 'كارت مطور البوت']
     ]]
 }
 
-// Dynamic sections: rows generated from the bot's existing plugins.
+// Dynamic sections: rows generated from the bot's existing plugins, emoji cycles a palette.
 const DYN = {
-    stickers: ['الـسـتـيـكـرات', '🎭', ['sticker']],
-    downloads: ['الـتـحـمـيـلات', '📥', ['downloader']],
-    sounds: ['الـصـوتـيـات', '🎵', ['sound', 'audio', 'voice']],
-    ai: ['الـذكـاء الاصـطـنـاعـي', '🧠', ['ai']],
-    tools: ['الأدوات', '🛠️', ['tools']],
-    islamic: ['الإسـلامـي', '🕌', ['quran']]
+    stickers: ['الـسـتـيـكـرات', '🎭', '🎨', ['sticker'], ['🎭', '🃏', '🖼️', '✨', '😼']],
+    downloads: ['الـتـحـمـيـلات', '📥', '🎥', ['downloader'], ['📥', '⬇️', '🎬', '🎞️', '📦']],
+    sounds: ['الـصـوتـيـات', '🎵', '🎥', ['sound', 'audio', 'voice'], ['🎵', '🎧', '🎤', '🔊', '🎶']],
+    ai: ['الـذكـاء الاصـطـنـاعـي', '🧠', '🛠️', ['ai'], ['🧠', '🤖', '💭', '🪄', '🧪']],
+    tools: ['الأدوات', '🧰', '🛠️', ['tools'], ['🧰', '🔧', '⚙️', '📎', '🧲']],
+    islamic: ['الإسـلامـي', '🕌', '🛠️', ['quran'], ['🕌', '📖', '🤲', '📿', '🕋']]
 }
 
 const AR_DESC = {
@@ -112,7 +123,7 @@ const AR_DESC = {
     ayah: 'آية من القرآن', quran: 'القرآن الكريم', hadits: 'حديث شريف'
 }
 
-function dynamicRows(tags, emoji) {
+function dynamicRows(tags, palette) {
     let seen = new Set(), rows = [], total = 0
     for (let name in (global.plugins || {})) {
         let p = global.plugins[name]
@@ -122,7 +133,7 @@ function dynamicRows(tags, emoji) {
         if (!cmdName || seen.has(cmdName)) continue
         seen.add(cmdName)
         total++
-        if (rows.length < 30) rows.push([emoji, cmdName, AR_DESC[cmdName] || String(p.help[0])])
+        if (rows.length < 30) rows.push([palette[rows.length % palette.length], cmdName, AR_DESC[cmdName] || String(p.help[0])])
     }
     return { rows, total }
 }
@@ -131,22 +142,15 @@ function dynamicRows(tags, emoji) {
 const ORDER = ['idara', 'group', 'laqab', 'radd', 'stickers', 'downloads', 'sounds', 'animals', 'anime', 'ai', 'tools', 'islamic', 'profile', 'bot']
 const GROUP_SIZES = [4, 5, 5]
 
-// Border symbol per section, by content type
-const SYM = {
-    idara: '🛡️', group: '🛡️', laqab: '🛡️', radd: '🛡️',
-    stickers: '🎨', animals: '🎨', anime: '🎨', profile: '🎨',
-    downloads: '🎥', sounds: '🎥',
-    ai: '🛠️', tools: '🛠️', islamic: '🛠️', bot: '🛠️'
-}
-const HEADER_SYM = '🛡️' // card header: bot identity
-const GROUP_SYM = ['🛡️', '🎨', '🛠️'] // main-card group separators, by each group's content
-
 function allSections() {
     return ORDER.map(key => {
-        let def = S[key] || DYN[key]
-        if (S[key]) return { key, title: def[0], emoji: def[1], rows: def[2], total: def[2].length }
-        let { rows, total } = dynamicRows(def[2], def[1])
-        return { key, title: def[0], emoji: def[1], rows, total }
+        if (S[key]) {
+            let d = S[key]
+            return { key, title: d[0], emoji: d[1], sym: d[2], rows: d[3], total: d[3].length, palette: [] }
+        }
+        let d = DYN[key]
+        let { rows, total } = dynamicRows(d[3], d[4])
+        return { key, title: d[0], emoji: d[1], sym: d[2], rows, total, palette: d[4] }
     })
 }
 
@@ -159,22 +163,23 @@ let handler = async (m, { conn, command }) => {
         if (!s) return m.reply('❌ مفيش قسم بالرقم ده. الأقسام من .ق1 لـ .ق' + sections.length)
         let rows = s.rows
         if (s.total > rows.length) rows = rows.concat([['🔹', 'menu', 'وفيه ' + (s.total - rows.length) + ' أمر تاني في']])
-        return m.reply(block(s.title, s.emoji, rows, SYM[s.key]))
+        return m.reply(block(s.title, s.emoji, rows, s.sym, s.palette))
     }
 
-    // main card: header, then section groups; each border carries the symbol of the group it opens
-    let out = border(HEADER_SYM) + '\n' +
+    // main card: first border 👑, last ⚜️, middle distinct: 🛡️ group 1, 🎨 group 2, 🛠️ group 3
+    let cardBorders = ['👑', '🛡️', '🎨', '🛠️', '⚜️']
+    let out = border(cardBorders[0]) + '\n' +
         '*❮👋↜اهـلا┇ @' + m.sender.split('@')[0] + ' ❯*\n' +
-        '*❮🏷️↜الـنـسـخـه┇1.0 ❯*\n' +
-        '*❮👑↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n'
+        '*❮🔢↜الـنـسـخـه┇1.0 ❯*\n' +
+        '*❮🤴↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n'
     let idx = 0
     GROUP_SIZES.forEach((size, gi) => {
-        out += border(GROUP_SYM[gi]) + '\n'
+        out += border(cardBorders[gi + 1]) + '\n'
         out += sections.slice(idx, idx + size).map((s, i) => '*❮' + s.emoji + '↜' + s.title + '┇ .ق' + (idx + i + 1) + ' ❯*').join('\n')
         out += '\n'
         idx += size
     })
-    out += border(GROUP_SYM[GROUP_SIZES.length - 1])
+    out += border(cardBorders[4])
     m.reply(out, null, { mentions: [m.sender] })
 }
 
