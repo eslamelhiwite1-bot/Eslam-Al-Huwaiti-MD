@@ -384,15 +384,8 @@ for (let name in global.plugins) {
                 }
 
                 if (best && bestSim >= 45) {
-                    let card = `❐═━━━═╊⊰👑⊱╉═━━━═❐
-*↶┇🤔 أمـر مـش مـوجـود↞👑*
-*❮❌↜الأمر┇ .${__typedCmd} ❯*
-*❮💡↜قصدك┇ .${best} ❯*
-*❮🎯↜التشابه┇ ${arD(bestSim)}٪ ❯*
-❐═━━━═╊⊰🛡️⊱╉═━━━═❐
-*❮📜↜كل الأوامر┇ .الاوامر ❯*
-*❮👤↜تنبيه لـ┇ @${m.sender.split('@')[0]} ❯*
-❐═━━━═╊⊰⚜️⊱╉═━━━═❐
+                    let card = `يا @${m.sender.split('@')[0]} 👋، الأمر .${__typedCmd} مش موجود، قصدك .${best}؟ (${arD(bestSim)}٪)
+اكتب .الاوامر عشان تشوف كل الأوامر 📜
 > 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★
 > 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
                     await this.reply(m.chat, card, m, { mentions: [m.sender] })
