@@ -376,7 +376,7 @@ function parseOffsetSeconds(tok) {
 }
 
 // يقص الفيديو من ثانية معينة. لو الثانية أكبر من طول الفيديو يرجع من الأول
-async function trimVideoFrom(buffer, offset) {
+async function trimVideoFrom(buffer, offset, length = MAX_DURATION) {
 	const id = randomBytes(6).toString('hex')
 	const inP = path.join(os.tmpdir(), `as_trim_in_${id}.mp4`)
 	const outP = path.join(os.tmpdir(), `as_trim_out_${id}.mp4`)
@@ -387,10 +387,11 @@ async function trimVideoFrom(buffer, offset) {
 			const { stdout } = await execFileAsync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', inP])
 			dur = parseFloat(String(stdout).trim()) || 0
 		} catch {}
-		if (!dur || offset >= dur - 0.5) return buffer
+		if (!dur || offset >= dur - 0.5) offset = 0
+		const len = Math.max(1, Math.min(MAX_DURATION, length || MAX_DURATION))
 		await execFileAsync('ffmpeg', [
 			'-y', '-ss', String(offset), '-i', inP,
-			'-t', String(MAX_DURATION),
+			'-t', String(len),
 			'-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p',
 			'-c:a', 'aac', '-b:a', '128k', outP
 		])
@@ -854,10 +855,19 @@ const handler = async (m, extra = {}) => {
 
 			let packText = rawText.replace(linkMatch[0], '').trim()
 			let startOffset = 0
-			const offTok = packText.match(/(^|\s)(\d{1,5}(?::\d{1,2}){0,2})(?=\s|$)/)
+			let rangeLen = MAX_DURATION
+			let hasRange = false
+			const timeRe = /(^|\s)(\d{1,5}(?::\d{1,2}){0,2})(?=\s|$)/
+			const offTok = packText.match(timeRe)
 			if (offTok) {
 				startOffset = parseOffsetSeconds(offTok[2])
 				packText = packText.replace(offTok[0], ' ').trim()
+				const endTok = packText.match(timeRe)
+				if (endTok) {
+					const endSec = parseOffsetSeconds(endTok[2])
+					packText = packText.replace(endTok[0], ' ').trim()
+					if (endSec > startOffset) { rangeLen = endSec - startOffset; hasRange = true }
+				}
 			}
 			const [customPack, customAuth] = packText.includes('|')
 				? packText.split('|').map(s => s.trim())
@@ -867,7 +877,7 @@ const handler = async (m, extra = {}) => {
 
 			let videoBuf = await fetchVideoBuffer(videoUrl)
 			if (!videoBuf || !videoBuf.length) throw new Error('مقدرتش أنزّل الفيديو من اللينك.')
-			if (startOffset > 0) videoBuf = await trimVideoFrom(videoBuf, startOffset)
+			if (startOffset > 0 || hasRange) videoBuf = await trimVideoFrom(videoBuf, startOffset, rangeLen)
 
 			const stickerBuffer = await buildStickerWithExif(videoBuf, 'video', packname, author)
 			try {

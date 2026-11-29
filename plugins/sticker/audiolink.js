@@ -10,7 +10,7 @@ handler.noWait = true // هاندلر audiosticker بيبعت رسالة الا�
 handler.command = ['ستيكر_صوت', 'ستيكرصوت', 'stickersound', 'ست']
 handler.tags = ['sticker'] // listed in .ق٥ الـسـتـيـكـرات
 handler.help = ['ستيكر_صوت <لينك فيديو> [ثانية أو د:ث]']
-handler.desc = 'ستيكر بصوت من لينك فيديو، ٢٥ ثانية، وممكن تبدأ من ثانية معينة: .ست لينك 1:30'
+handler.desc = 'ستيكر بصوت من لينك فيديو، ٢٥ ثانية، وممكن تبدأ من ثانية معينة: .ست لينك 1:30 أو من/إلى: .ست لينك 1:10 1:40'
 handler.limit = true
 
 export default handler
