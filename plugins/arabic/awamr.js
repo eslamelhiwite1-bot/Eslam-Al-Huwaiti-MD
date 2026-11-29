@@ -18,6 +18,11 @@ function borderSeq(contentSym, count, avoid = []) {
     return ['👑', ...middle, '⚜️']
 }
 
+// Arabic-Indic digits for display; both .ق2 and .ق٢ trigger a section
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+const arNum = v => String(v).replace(/[0-9]/g, d => AR_DIGITS[+d])
+const enNum = s => String(s).replace(/[٠-٩]/g, d => String(AR_DIGITS.indexOf(d)))
+
 // groups: array of row-arrays; row = [emoji, command, description, inputSymbol?]
 function block(title, emoji, groups, sym, palette = []) {
     let borders = borderSeq(sym, groups.length + 1, palette)
@@ -128,15 +133,54 @@ const DYN = {
     islamic: ['الإسـلامـي', '🕌', '🛠️', ['quran'], ['🕌', '📖', '🤲', '📿', '🕋'], 'إسلامي']
 }
 
-const AR_DESC = {
-    sticker: 'ستيكر من صورة أو فيديو', smeme: 'ستيكر ميم', toimg: 'حوّل الستيكر لصورة',
-    attp: 'نص متحرك', ttp: 'ستيكر نص', brat: 'ستيكر نص برات', qc: 'ستيكر من رسالة',
-    play: 'تشغيل وتحميل أغنية', ytmp3: 'صوت من يوتيوب', ytmp4: 'فيديو من يوتيوب',
-    tiktok: 'تحميل فيديو تيك توك', instagram: 'تحميل من انستجرام', facebook: 'تحميل من فيسبوك',
-    mediafire: 'تحميل من ميديافاير', gitclone: 'تحميل مستودع جيتهاب',
-    gpt: 'اسأل ChatGPT', gemini: 'اسأل Gemini', ai: 'اسأل الذكاء الاصطناعي',
-    translate: 'ترجمة نص', tourl: 'ارفع ملف وخد رابط', shortlink: 'اختصار رابط',
-    ayah: 'آية من القرآن', quran: 'القرآن الكريم', hadits: 'حديث شريف'
+const AR_INFO = {
+    animebrat: ['ستيكر برات أنمي', '🎌'], animebratvid: ['برات أنمي متحرك', '🎞️'], brat: ['ستيكر نص برات', '😼'], bratanime: ['برات بشخصية أنمي', '🌸'],
+    bratgojo: ['برات جوجو', '🕶️'], bratgojovid: ['برات جوجو متحرك', '⚡'], brathd: ['برات بجودة عالية', '💎'], bratimg: ['برات على صورة', '🌆'],
+    bratspongebob: ['برات سبونج بوب', '🧽'], bratvid: ['ستيكر برات متحرك', '🎬'], bratvid2: ['برات فيديو تاني', '📼'], emojigif: ['إيموجي بيتحرك', '😉'],
+    emojimix: ['دمج إيموجيهين', '🔀'], emojistick: ['إيموجي كستيكر', '😀'], jarvis: ['ستيكر جارفيس', '🤖'], qc: ['ستيكر من رسالة', '🗨️'],
+    smeme: ['ستيكر ميم', '🤡'], sticker: ['ستيكر من صورة أو فيديو', '📸'], stickerly: ['ستيكر من Stickerly', '🎫'], stickersearch: ['بحث عن ستيكرات', '🔍'],
+    stickertiktok: ['ستيكر من تيك توك', '🎭'], telestick: ['ستيكر من تليجرام', '✈️'], toimg: ['حوّل الستيكر لصورة', '🖼️'], tovideo: ['حوّل الستيكر لفيديو', '📹'],
+    ttp: ['ستيكر نص', '✍️'], wm: ['حقوق على الستيكر', '©️'], hd: ['تحسين جودة', '✨'], aio: ['تحميل من أي موقع', '🌐'],
+    aio2: ['تحميل شامل تاني', '🌀'], amfinder: ['صور من تيك توك', '🌁'], applemusic: ['أغنية من آبل ميوزك', '🍎'], bilibili: ['فيديو من بيليبيلي', '📺'],
+    capcut: ['قالب كاب كات', '✂️'], dailymotion: ['فيديو من ديلي موشن', '🎦'], dlit: ['تحميل منصات متعددة', '🗃️'], douyin: ['فيديو من دوين', '🐉'],
+    facebook: ['تحميل من فيسبوك', '📘'], gdrive: ['ملف من جوجل درايف', '📁'], gitclone: ['تحميل مستودع جيتهاب', '🐙'], igaudio: ['صوت من انستجرام', '🔊'],
+    instagram: ['تحميل من انستجرام', '📸'], instagram3: ['انستجرام جودة تانية', '🎇'], mediafire: ['تحميل من ميديافاير', '🗂️'], pindl: ['صورة من بنترست', '📌'],
+    pindl2: ['بنترست طريقة تانية', '📍'], pixiv: ['صورة من بيكسيف', '🖌️'], play: ['تشغيل وتحميل أغنية', '▶️'], play2: ['تحميل أغنية تاني', '🎶'],
+    playvid: ['فيديو أغنية', '🎬'], reddit: ['فيديو من ريديت', '👽'], sfile: ['ملف من SFile', '📄'], soundcloud: ['أغنية من ساوندكلاود', '☁️'],
+    spotify: ['أغنية من سبوتيفاي', '🟢'], threads: ['تحميل من ثريدز', '🧵'], tiktokmusic: ['صوت تيك توك', '🎤'], tt: ['تحميل فيديو تيك توك', '🎞️'],
+    tt2: ['تيك توك طريقة تانية', '📹'], ttimg: ['ألبوم صور تيك توك', '🏞️'], twitter: ['تحميل من تويتر', '🐦'], videy: ['فيديو من Videy', '🍿'],
+    vimeo: ['فيديو من فيميو', '🎟️'], wallpaper: ['خلفيات HD', '🌄'], ytmp3: ['صوت من يوتيوب', '🎵'], ytmp3v2: ['صوت يوتيوب نسخة تانية', '🎙️'],
+    ytmp3v3: ['صوت يوتيوب نسخة ثالثة', '🔉'], ytmp4: ['فيديو من يوتيوب', '🎬'], ytmp4v2: ['فيديو يوتيوب نسخة تانية', '📽️'], ytmp4v3: ['فيديو يوتيوب نسخة ثالثة', '📼'],
+    mangkane: ['مؤثر صوتي برقم', '🎲'], music: ['موسيقى برقم', '🎼'], playncs: ['أغنية NCS', '🎹'], sad: ['مقطع حزين', '😢'],
+    sound: ['مكتبة مؤثرات', '📚'], bass: ['تضخيم الباس', '🔊'], tomp3: ['تحويل لـ MP3', '💿'], tovn: ['تحويل لفويس', '🎙️'],
+    zetavoice: ['تأثير على الصوت', '🎛️'], ara: ['قراءة نص عربي', '📢'], ondoku: ['صوت ياباني', '🗾'], tts: ['نص لصوت', '🔈'],
+    ttsdracin: ['صوت صيني', '🀄'], ttsvoice: ['أصوات متنوعة', '🎚️'], airealtime: ['ذكاء بالبحث المباشر', '🌐'], algolia: ['بحث ذكي', '🧭'],
+    alya: ['شات مع أليا', '🦋'], bard: ['اسأل Bard', '🎭'], blackbox: ['كود بالذكاء الاصطناعي', '💻'], bocchi: ['شات مع بوتشي', '🎸'],
+    chatgpt: ['اسأل ChatGPT', '🤖'], gpt: ['اسأل ChatGPT', '🤖'], ai: ['اسأل الذكاء الاصطناعي', '🧠'], clara: ['شات مع كلارا', '🎀'],
+    claude: ['اسأل Claude', '☁️'], deepseek: ['اسأل DeepSeek', '🐋'], dolphin: ['اسأل Dolphin', '🐬'], editimage: ['تعديل صور بالذكاء', '🖼️'],
+    epsilon: ['اسأل Epsilon', '🔬'], feelbetter: ['كلام يطمنك', '💗'], felo: ['بحث Felo', '🔭'], flux: ['توليد صورة Flux', '⚡'],
+    furina: ['شات مع فورينا', '💧'], gemini: ['اسأل Gemini', '♊'], gita: ['شات مع جيتا', '🎻'], gptprompt: ['برومبتات جاهزة', '📜'],
+    hoshino: ['شات مع هوشينو', '⭐'], hutao: ['شات مع هوتاو', '👻'], imgprompt: ['برومبت للصور', '🖌️'], jeeves: ['مساعد جيفز', '🎩'],
+    kita: ['شات مع كيتا', '☀️'], mahiru: ['شات مع ماهيرو', '🌙'], makima: ['شات مع ماكيما', '⛓️'], meguminai: ['شات مع ميجومي', '🐱'],
+    mikasa: ['شات مع ميكاسا', '⚔️'], mikuai: ['شات مع ميكو', '🎤'], nijika: ['شات مع نيجيكا', '🥁'], oguri: ['شات مع أوجوري', '🏇'],
+    perplexity: ['بحث Perplexity', '🔎'], powerbrain: ['ذكاء PowerBrain', '💪'], publicai: ['ذكاء مجاني', '🆓'], quillbot: ['إعادة صياغة نص', '🪶'],
+    ryo: ['شات مع ريو', '🐉'], text2img: ['توليد صورة من نص', '🏙️'], waguri: ['شات مع واجوري', '🌷'], amsend: ['إرسال إيميل', '📧'],
+    amverify: ['تأكيد إيميل', '✉️'], breach: ['فحص تسريب إيميل', '🕵️'], bypass: ['تخطي الروابط المختصرة', '🚪'], catbox: ['رفع ملف Catbox', '📤'],
+    ccgen: ['توليد بطاقات تجريبية', '💳'], cekidgc: ['معرفة ID الجروب', '🆔'], cekml: ['فحص حساب موبايل ليجندز', '🎮'], cekrek: ['فحص حساب بنكي', '🏦'],
+    cekresi: ['تتبع شحنة', '📦'], checkhost: ['فحص موقع من سيرفرات', '🖥️'], copynum: ['نسخ رقم', '📋'], ekspedisilist: ['قائمة شركات الشحن', '🚚'],
+    encode: ['تشفير نص', '🔐'], ghstalk: ['معلومات حساب جيتهاب', '🐙'], ghuser: ['بحث مستخدم جيتهاب', '👤'], gsmarena: ['مواصفات موبايل', '📱'],
+    hash: ['هاش لنص', '🔏'], hd2: ['تحسين جودة صورة', '✨'], hdvideo: ['تحسين جودة فيديو', '🎞️'], imagetoasci: ['صورة لأسكي', '🔡'],
+    ip: ['معرفة عنوان IP', '🌐'], iqcv2: ['كارت معلومات', '🎴'], jadwaltv: ['جدول التلفزيون', '📺'], jarak: ['مسافة بين مدينتين', '🗺️'],
+    morse: ['شفرة مورس', '📟'], nik: ['فحص رقم هوية', '🪪'], npmshield: ['فحص حزمة npm', '🧪'], nsfwcheck: ['فحص محتوى', '🔞'],
+    numbgen: ['توليد أرقام', '🎰'], ocr: ['استخراج نص من صورة', '📄'], pastebin: ['قراءة باست بين', '📑'], potolive: ['صورة لايف', '🌇'],
+    promptcode: ['كود من وصف', '⌨️'], pymodules: ['مكتبات بايثون', '🐍'], randomname: ['اسم عشوائي', '🎲'], rcweb: ['قراءة كود موقع', '🧾'],
+    readmore: ['نص طويل منسق', '📏'], readqr: ['قراءة QR', '🔲'], removebg: ['إزالة خلفية', '🪄'], rvo: ['قراءة رسالة العرض مرة واحدة', '👁️'],
+    searchgist: ['بحث في Gist', '🔎'], sfl: ['مشاركة ملف', '📎'], shareteks: ['مشاركة نص', '📨'], speedtest: ['قياس سرعة النت', '🚀'],
+    ssweb: ['سكرين شوت لموقع', '📸'], tempmail: ['إيميل مؤقت', '⏳'], toesm: ['حروف صغيرة', '🔠'], toptv: ['أعلى القنوات', '🏆'],
+    tourl: ['ارفع ملف وخد رابط', '🧷'], trackip: ['تتبع IP', '📍'], translate: ['ترجمة نص', '🌍'], tthashtag: ['هاشتاجات تيك توك', '#️⃣'],
+    uguu: ['رفع ملف Uguu', '📂'], upload: ['رفع ملف', '⬆️'], upvidey: ['رفع فيديو', '🎬'], vgist: ['عرض Gist', '📃'],
+    vocalremover: ['فصل الصوت عن الموسيقى', '🎤'], webtozip: ['موقع كملف مضغوط', '🗜️'], shortlink: ['اختصار رابط', '✂️'], ayatkursi: ['آية الكرسي', '🤲'],
+    kisahnabi: ['قصة نبي', '📖'], ayah: ['آية من القرآن', '📖'], quran: ['القرآن الكريم', '🕋'], hadits: ['حديث شريف', '📿']
 }
 
 const INPUT_MARK = {
@@ -156,7 +200,17 @@ const INPUT_MARK = {
     attp: '📝', ttp: '📝', brat: '📝',
     play: '📝', ytmp3: '🔗', ytmp4: '🔗', tiktok: '🔗', instagram: '🔗', facebook: '🔗', mediafire: '🔗', gitclone: '🔗',
     gpt: '📝', gemini: '📝', ai: '📝', translate: '📝', shortlink: '🔗',
-    ayah: '🔢', hadits: '📝'
+    ayah: '🔢', hadits: '📝',
+    tt: '🔗', tt2: '🔗', ttimg: '🔗', tiktokmusic: '📝', instagram3: '🔗', capcut: '🔗', pindl: '🔗', pindl2: '🔗',
+    applemusic: '📝', spotify: '📝', soundcloud: '📝', play2: '📝', playvid: '📝', ytmp3v3: '🔗', ytmp4v3: '🔗',
+    mangkane: '🔢', music: '🔢', sad: '🔢', sound: '🔢', bass: '↩️', tomp3: '↩️', tovn: '↩️', zetavoice: '↩️', ara: '📝',
+    chatgpt: '📝', claude: '📝', epsilon: '📝', felo: '📝', gita: '📝', jeeves: '📝', makima: '📝', meguminai: '📝',
+    mikuai: '📝', perplexity: '📝', powerbrain: '📝', publicai: '📝', quillbot: '📝', editimage: '↩️', text2img: '📝',
+    flux: '📝', imgprompt: '↩️', kisahnabi: '📝',
+    catbox: '↩️', ocr: '↩️', removebg: '↩️', readqr: '↩️', ssweb: '🔗', hd2: '↩️', hdvideo: '↩️',
+    vocalremover: '↩️', upload: '↩️', ghstalk: '📝', ghuser: '📝', cekresi: '📝', cekml: '📝', checkhost: '🔗',
+    encode: '📝', jarak: '📝', morse: '📝', readmore: '📝', rvo: '↩️', searchgist: '📝', vgist: '🔗',
+    webtozip: '🔗', pastebin: '🔗', rcweb: '🔗', sfl: '🔗'
 }
 
 // For unknown old commands: guess the symbol from the help-line args
@@ -211,7 +265,10 @@ function dynamicGroups(key, def) {
         total++
         let mark = inferMark(cmdName, p.help[0])
         let matchedTag = tags.find(t => p.tags.includes(t))
-        if (rows.length < 30) rows.push([palette[rows.length % palette.length], cmdName, AR_DESC[cmdName] || fallbackDesc, mark, matchedTag])
+        let info = AR_INFO[cmdName]
+        let rowEmoji = info ? info[1] : palette[rows.length % palette.length]
+        let rowDesc = info ? info[0] : fallbackDesc
+        if (rows.length < 30) rows.push([rowEmoji, cmdName, rowDesc, mark, matchedTag])
     }
     let groups
     if (key === 'downloads') groups = groupDownloads(rows)
@@ -242,12 +299,12 @@ function allSections() {
 let handler = async (m, { conn, command }) => {
     let sections = allSections()
 
-    if (/^ق\d{1,2}$/.test(command)) {
-        let n = parseInt(command.slice(1))
+    if (/^ق[0-9٠-٩]{1,2}$/.test(command)) {
+        let n = parseInt(enNum(command.slice(1)))
         let s = sections[n - 1]
-        if (!s) return m.reply('❌ مفيش قسم بالرقم ده. الأقسام من .ق1 لـ .ق' + sections.length)
+        if (!s) return m.reply('❌ مفيش قسم بالرقم ده. الأقسام من .ق١ لـ .ق' + arNum(sections.length))
         let groups = s.groups
-        if (s.total > s.count) groups = groups.concat([[['🔹', 'menu', 'وفيه ' + (s.total - s.count) + ' أمر تاني في']]])
+        if (s.total > s.count) groups = groups.concat([[['🔹', 'menu', 'وفيه ' + arNum(s.total - s.count) + ' أمر تاني في']]])
         return m.reply(block(s.title, s.emoji, groups, s.sym, s.palette))
     }
 
@@ -255,12 +312,12 @@ let handler = async (m, { conn, command }) => {
     let cardBorders = ['👑', '🛡️', '🎨', '🛠️', '⚜️']
     let out = border(cardBorders[0]) + '\n' +
         '*❮👋↜اهـلا┇ @' + m.sender.split('@')[0] + ' ❯*\n' +
-        '*❮🔢↜الـنـسـخـه┇1.0 ❯*\n' +
+        '*❮🔢↜الـنـسـخـه┇١.٠ ❯*\n' +
         '*❮🤴↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n'
     let idx = 0
     GROUP_SIZES.forEach((size, gi) => {
         out += border(cardBorders[gi + 1]) + '\n'
-        out += sections.slice(idx, idx + size).map((s, i) => '*❮' + s.emoji + '↜' + s.title + '┇ .ق' + (idx + i + 1) + ' ❯*').join('\n')
+        out += sections.slice(idx, idx + size).map((s, i) => '*❮' + s.emoji + '↜' + s.title + '┇ .ق' + arNum(idx + i + 1) + ' ❯*').join('\n')
         out += '\n'
         idx += size
     })
@@ -270,6 +327,6 @@ let handler = async (m, { conn, command }) => {
 
 handler.help = ['الاوامر']
 handler.tags = ['arabic-main']
-handler.command = ['الاوامر', 'اوامر', 'الأوامر', 'قائمة', 'القائمة', /^ق\d{1,2}$/]
+handler.command = ['الاوامر', 'اوامر', 'الأوامر', 'قائمة', 'القائمة', 'menu', /^ق[0-9٠-٩]{1,2}$/]
 
 export default handler

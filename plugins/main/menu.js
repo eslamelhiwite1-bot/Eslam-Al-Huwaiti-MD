@@ -365,6 +365,8 @@ ${global.dmenuf || '┗––––––––––✦'}
   }
 }
 
+// disabled: .menu and .help now open the Arabic main card (plugins/arabic/awamr.js)
+handler.disabled = true
 handler.command = /^(menu|help)$/i
 handler.tags = ['main']
 handler.help = ['menu']
