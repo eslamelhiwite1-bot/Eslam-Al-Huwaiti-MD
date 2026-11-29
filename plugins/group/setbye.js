@@ -8,7 +8,7 @@ let handler = async (m, {
 }
 handler.help = ['setbye']
 handler.tags = ['group']
-handler.command = /^(setbye)$/i
+handler.command = /^(setbye|وداع)$/i
 handler.group = true
 handler.admin = true
 

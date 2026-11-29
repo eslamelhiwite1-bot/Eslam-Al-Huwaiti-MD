@@ -159,7 +159,7 @@ async function create_ttp(text) {
 }
 
 let handler = async (m, { conn, text, command }) => {
-  if (!text) return m.reply('Mana Text Nya ?');
+  if (!text) return m.reply('فين النص؟ اكتب حاجة بعد الأمر');
 
   try {
     let rawBuffer;
@@ -168,7 +168,7 @@ let handler = async (m, { conn, text, command }) => {
     } else if (command === 'attp') {
       rawBuffer = await create_attp(text);
     } else {
-      return m.reply('Perintah tidak valid.');
+      return m.reply('الأمر مش صحيح ❌');
     }
 
     // Menambahkan Watermark / Exif via lib/core/sticker.js
@@ -177,7 +177,7 @@ let handler = async (m, { conn, text, command }) => {
     await conn.sendMessage(m.chat, { sticker: stickerBuffer }, { quoted: m });
   } catch (e) {
     console.error(e);
-    m.reply('Terjadi kesalahan saat memproses permintaan Anda.');
+    m.reply('حصلت مشكلة وأنا بجهز، جرب تاني ❌');
   }
 };
 

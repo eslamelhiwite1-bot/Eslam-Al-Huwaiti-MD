@@ -1,6 +1,6 @@
 let handler = async (m, { conn }) => {
-  const number = global.owner[0][0]
-  const name = global.owner[0][1]
+  const number = '201033284645'
+  const name = 'Eslam Al-Huwaiti 🦅'
 
   const vcard =
     'BEGIN:VCARD\n' +
@@ -24,6 +24,6 @@ let handler = async (m, { conn }) => {
 
 handler.help = ['owner', 'infoowner', 'creator']
 handler.tags = ['main']
-handler.command = /^(owner|infoowner|creator)$/i
+handler.command = /^(owner|infoowner|creator|المطور|المالك|مشرف)$/i
 
 export default handler

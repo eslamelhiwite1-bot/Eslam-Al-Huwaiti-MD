@@ -53,7 +53,7 @@ let handler = async (m, { conn, participants, groupMetadata }) => {
 
 handler.help = ['infogc']
 handler.tags = ['group']
-handler.command = /^(gro?upinfo|info(gro?up|gc))$/i
+handler.command = /^(gro?upinfo|info(gro?up|gc)|انفو)$/i
 
 handler.group = true
 

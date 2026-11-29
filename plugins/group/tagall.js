@@ -18,7 +18,7 @@ let handler = async (m, { conn, text, participants }) => {
   
   handler.help = ['tagall']
   handler.tags = ['group']
-  handler.command = ['tagall']
+  handler.command = ['tagall', 'منشن_للكل']
   handler.admin = true
   handler.group = true
   

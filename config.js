@@ -4,14 +4,14 @@ import { fileURLToPath } from 'url'
 import moment from 'moment-timezone'
 
 /*============= WAKTU =============*/
-let wibh = moment.tz('Asia/Jakarta').format('HH')
-let wibm = moment.tz('Asia/Jakarta').format('mm')
-let wibs = moment.tz('Asia/Jakarta').format('ss')
+let wibh = moment.tz('Africa/Cairo').format('HH')
+let wibm = moment.tz('Africa/Cairo').format('mm')
+let wibs = moment.tz('Africa/Cairo').format('ss')
 let wktuwib = `${wibh} H ${wibm} M ${wibs} S`
 let wktugeneral = `${wibh}:${wibm}:${wibs}`
 
 let d = new Date(new Date + 3600000)
-let locale = 'id'
+let locale = 'ar-EG'
 let weton = ['Pahing', 'Pon', 'Wage', 'Kliwon', 'Legi'][Math.floor(d / 84600000) % 5]
 let week = d.toLocaleDateString(locale, { weekday: 'long' })
 let date = d.toLocaleDateString(locale, {

@@ -26,7 +26,7 @@ let handler = async (m, { conn, text }) => {
 
 handler.help = ['setnamagc']
 handler.tags = ['group']
-handler.command = /^setnamagc$/i
+handler.command = /^(setnamagc|اسم_الجروب)$/i
 
 handler.group = true
 handler.admin = true

@@ -2,14 +2,14 @@ import sharp from 'sharp'
 
 let handler = async (m, { conn, usedPrefix, command }) => {
   if (!m.quoted) {
-    return m.reply(`Reply sticker dengan command *${usedPrefix + command}*`)
+    return m.reply(`رد على الستيكر بالأمر *${usedPrefix + command}*`)
   }
 
   let q = m.quoted
   let mime = q.mimetype || ''
 
   if (!/image\/webp/.test(mime)) {
-    return m.reply('Itu bukan sticker')
+    return m.reply('ده مش ستيكر 🚫')
   }
 
   try {
@@ -29,7 +29,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply('Gagal convert sticker ke image')
+    m.reply('مش قادر أحول الستيكر لصورة ❌')
   }
 }
 

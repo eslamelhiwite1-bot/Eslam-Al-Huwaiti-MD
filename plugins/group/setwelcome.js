@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, isROwner, isOwner, isAdmin, usedPrefix, co
 }
 handler.help = ['setwelcome']
 handler.tags = ['group']
-handler.command = /^(setwelcome|setw)$/i
+handler.command = /^(setwelcome|setw|ترحيب)$/i
 handler.group = true
 handler.admin = true
 

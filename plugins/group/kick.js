@@ -2,7 +2,7 @@ let handler = async (m, { conn, reply, participants }) => {
   const send = reply || ((txt) => m.reply(txt))
 
   if (!m.isGroup)
-    return send('❌ Perintah ini hanya bisa digunakan di grup.')
+    return send('❌ الأمر ده جوه الجروبات بس.')
 
   let target =
     m.mentionedJid?.[0] ||
@@ -10,14 +10,14 @@ let handler = async (m, { conn, reply, participants }) => {
     (m.quoted ? m.quoted.sender : null)
 
   if (!target)
-    return send('❌ Tag atau reply orang yang ingin dikeluarkan.')
+    return send('❌ اعمل منشن أو رد على اللي عايز تطرده.')
 
   if (target === conn.user.jid)
-    return send('❌ Tidak bisa mengeluarkan bot.')
+    return send('❌ مش هينفع تطردني أنا 😅')
 
   let isTargetAdmin = participants.find(p => p.id === target && p.admin)
   if (isTargetAdmin)
-    return send('❌ Tidak bisa mengeluarkan admin grup.')
+    return send('❌ مينفعش تطرد أدمن في الجروب.')
 
   let kicked = false
   try {
@@ -30,12 +30,12 @@ let handler = async (m, { conn, reply, participants }) => {
   }
 
   if (!kicked)
-    return send('❌ Gagal mengeluarkan anggota.')
+    return send('❌ معرفتش أطرد العضو.')
 }
 
 handler.help = ['kick @user', 'kick (reply pesan)']
 handler.tags = ['group']
-handler.command = ['kick']
+handler.command = ['kick', 'طرد']
 
 handler.admin = true
 handler.botAdmin = true

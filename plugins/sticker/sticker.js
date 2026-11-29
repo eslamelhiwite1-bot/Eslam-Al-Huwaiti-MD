@@ -416,7 +416,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     if (/video/g.test(mime)) {
       if ((q.msg || q).seconds > 10) {
         await m.react('❌')
-        return m.reply('Maksimal 10 detik')
+        return m.reply('الفيديو أطول من 10 ثواني 🚫')
       }
 
       const img = await q.download?.()
@@ -438,12 +438,12 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       await m.react('✅')
     } else {
       await m.react('❌')
-      m.reply(`Balas gambar/video dengan *${usedPrefix + command}*, atau kirim/reply *album* buat sticker pack.`)
+      m.reply(`رد على صورة أو فيديو بـ *${usedPrefix + command}*، أو ابعت/رد على *ألبوم* عشان تعمل باكدج ستيكرات.`)
     }
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan')
+    m.reply('❌ حصلت مشكلة، جرب تاني')
   }
 }
 

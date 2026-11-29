@@ -26,7 +26,7 @@ let handler = async (m, { conn, text, participants, usedPrefix, command }) => {
 
 handler.help = ['hidetag']
 handler.tags = ['group']
-handler.command = /^(hidetag|ht)$/i
+handler.command = /^(hidetag|ht|منشن_خفي)$/i
 
 handler.group = true
 handler.admin = true

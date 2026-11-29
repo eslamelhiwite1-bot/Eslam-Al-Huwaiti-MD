@@ -3,7 +3,7 @@ import { sticker } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, text }) => {
   if (m.quoted && m.quoted.text) text = m.quoted.text || 'hai'
-  else if (!text && !m.quoted) return m.reply('reply / masukan teks')
+  else if (!text && !m.quoted) return m.reply('رد على رسالة أو اكتب نص')
 
   try {
     await m.react('🕜')

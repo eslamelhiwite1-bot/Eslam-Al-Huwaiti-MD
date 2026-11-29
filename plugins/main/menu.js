@@ -50,7 +50,7 @@ let handler = async (m, { conn, usedPrefix, command, text, isOwner }) => {
 
     if (!fs.existsSync(MENU_IMAGE)) {
       await m.react('❌')
-      return m.reply(`File ${MENU_IMAGE} tidak ditemukan`)
+      return m.reply(`ملف الصورة ${MENU_IMAGE} مش موجود ❌`)
     }
     const mainBuffer = fs.readFileSync(MENU_IMAGE)
 
@@ -114,22 +114,22 @@ let handler = async (m, { conn, usedPrefix, command, text, isOwner }) => {
       if (!menuType || (!categories[menuType] && menuType !== 'all')) {
 
         const bodyText = `
-${toSmallCaps('hai, aku')} *${toSmallCaps(botname)}*,
-${toSmallCaps('siap bantu kamu hari ini — pilih menu yang kamu butuhin ya.')}
+أهلاً 👋 أنا *${botname}*
+جاهز أساعدك النهارده - اختار القسم اللي محتاجه
 
 ${global.dashmenu || '┅═┅═❏ *DASHBOARD* ❏═┅═┅ ⫹⫺'}
 
-${global.dmenut || 'ଓ═┅═━–〈'} *${toSmallCaps('user info')}*
-${global.dmenub2 || '┊'} ${toSmallCaps('role')}  : ${toSmallCaps(role)} ㋡
-${global.dmenub2 || '┊'} ${toSmallCaps('limit')} : ${limit}
+${global.dmenut || 'ଓ═┅═━–〈'} *بياناتك*
+${global.dmenub2 || '┊'} رول  : ${role} ㋡
+${global.dmenub2 || '┊'} ليميت : ${limit}
 ${global.dmenub2 || '┊'} XP    : ${totalexp}
 ${global.dmenuf || '┗––––––––––✦'}
 
-${global.dmenut || 'ଓ═┅═━–〈'} *${toSmallCaps('keterangan')}*
-${global.dmenub2 || '┊'} Ⓟ = ${toSmallCaps('premium')}
-${global.dmenub2 || '┊'} Ⓛ = ${toSmallCaps('limit')}
-${global.dmenub2 || '┊'} Ⓞ = ${toSmallCaps('owner')}
-${global.dmenub2 || '┊'} Ⓐ = ${toSmallCaps('admin')}
+${global.dmenut || 'ଓ═┅═━–〈'} *الرموز*
+${global.dmenub2 || '┊'} Ⓟ = بريميوم
+${global.dmenub2 || '┊'} Ⓛ = ليميت
+${global.dmenub2 || '┊'} Ⓞ = أونر
+${global.dmenub2 || '┊'} Ⓐ = أدمن
 ${global.dmenuf || '┗––––––––––✦'}
 `.trim()
 
@@ -193,18 +193,18 @@ ${global.dmenuf || '┗––––––––––✦'}
       if (!menuType || (!categories[menuType] && menuType !== 'all')) {
 
         const caption = `
-${toSmallCaps('hai, aku')} *${toSmallCaps(botname)}* ✨
-${toSmallCaps('siap bantu kamu hari ini')}
+أهلاً 👋 أنا *${botname}*
+جاهز أساعدك النهارده
 
-❏ role : ${role.toUpperCase()}
-❏ limit : ${limit}
-❏ xp : ${totalexp}
+❏ رول : ${role.toUpperCase()}
+❏ ليميت : ${limit}
+❏ نقاط : ${totalexp}
 
-${toSmallCaps('category list')}
+*الأقسام:*
 ${arrayMenu.map(t => `❏ MENU ${t.toUpperCase()}`).join('\n')}
 ❏ MENU ALL
 
-${toSmallCaps('ketik salah satu menu di atas')}
+*اكتب اسم أي قسم من اللي فوق*
 `.trim()
 
         let hdThumb = mainBuffer
@@ -230,7 +230,7 @@ ${toSmallCaps('ketik salah satu menu di atas')}
           linkPreview: {
             'matched-text': MENU_LINK,
             title: botname,
-            description: 'WhatsApp Multi Device Bot',
+            description: 'بوت واتساب',
             previewType: 0,
             jpegThumbnail: hdThumb,
             highQualityThumbnail: image,
@@ -258,54 +258,54 @@ ${toSmallCaps('siap bantu kamu hari ini — pilih menu yang kamu butuhin ya.')}
 ${global.dashmenu || '┅═┅═❏ *DASHBOARD* ❏═┅═┅ ⫹⫺'}
 
 ${global.dmenut || 'ଓ═┅═━–〈'} *${toSmallCaps('user info')}*
-${global.dmenub2 || '┊'} ${toSmallCaps('role')}  : ${toSmallCaps(role)} ㋡
-${global.dmenub2 || '┊'} ${toSmallCaps('limit')} : ${limit}
+${global.dmenub2 || '┊'} رول  : ${role} ㋡
+${global.dmenub2 || '┊'} ليميت : ${limit}
 ${global.dmenub2 || '┊'} XP    : ${totalexp}
 ${global.dmenuf || '┗––––––––––✦'}
 
 ${global.dmenut || 'ଓ═┅═━–〈'} *${toSmallCaps('keterangan')}*
-${global.dmenub2 || '┊'} Ⓟ = ${toSmallCaps('premium')}
-${global.dmenub2 || '┊'} Ⓛ = ${toSmallCaps('limit')}
-${global.dmenub2 || '┊'} Ⓞ = ${toSmallCaps('owner')}
-${global.dmenub2 || '┊'} Ⓐ = ${toSmallCaps('admin')}
+${global.dmenub2 || '┊'} Ⓟ = بريميوم
+${global.dmenub2 || '┊'} Ⓛ = ليميت
+${global.dmenub2 || '┊'} Ⓞ = أونر
+${global.dmenub2 || '┊'} Ⓐ = أدمن
 ${global.dmenuf || '┗––––––––––✦'}
 `.trim()
 
         const rowList = [
           {
             header: '',
-            title: '❏ All Menu',
-            description: 'Tampilkan semua menu',
+            title: '❏ كل الأوامر',
+            description: 'عرض كل الأقسام',
             id: `${usedPrefix}${command} all`
           },
           ...arrayMenu.map(v => ({
             header: '',
             title: `${global.pmenus || '📌'} ${formatTag(v)}`,
-            description: `Lihat menu ${formatTag(v)}`,
+            description: `عرض أوامر ${formatTag(v)}`,
             id: `${usedPrefix}${command} ${v}`
           }))
         ]
 
         const sections = [{
-          title: `✨ Semua Kategori (${arrayMenu.length + 1})`,
+          title: `✨ كل الأقسام (${arrayMenu.length + 1})`,
           highlight_label: '',
           rows: rowList
         }]
 
         await new ButtonV2(conn)
           .setTitle(`${botname}`)
-          .setSubtitle('Menu Utama')
+          .setSubtitle('القائمة الرئيسية')
           .setBody(body)
           .setFooter('ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ')
           .setThumbnail(mainBuffer)
           .addRawButton({
-            buttonText: { displayText: '❏ List Menu' },
+            buttonText: { displayText: '❏ عرض الأقسام' },
             buttonId: `${usedPrefix}${command}`,
             type: 1,
             nativeFlowInfo: {
               name: 'single_select',
               paramsJson: JSON.stringify({
-                title: 'Pilih Kategori Menu',
+                title: 'اختار القسم',
                 sections
               })
             }

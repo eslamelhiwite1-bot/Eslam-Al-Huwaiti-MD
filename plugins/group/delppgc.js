@@ -15,7 +15,7 @@ const handler = async (m, { conn }) => {
 
 handler.help = ['delppgc']
 handler.tags = ['group']
-handler.command = ['delppgc', 'removeppgc']
+handler.command = ['delppgc', 'removeppgc', 'حذف_الصورة']
 handler.group = true
 handler.admin = true
 handler.botAdmin = true

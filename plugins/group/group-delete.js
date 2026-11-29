@@ -11,7 +11,7 @@ const handler = async (m, { conn, command }) => {
 
 handler.help = ['del', 'delete','d'];
 handler.tags = ['group'];
-handler.command = /^(delete|del|hps|hapus|erase|d)$/i;
+handler.command = /^(delete|del|hps|hapus|erase|d|امسح)$/i;
 handler.admin = false;
 
 export default handler;

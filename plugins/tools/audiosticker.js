@@ -815,7 +815,7 @@ handler.before = async (m, extra = {}) => {
 	return true
 }
 
-handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio']
+handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'ss']
 handler.tags = ['tools']
 handler.help = ['audiosticker [pack|author]']
 handler.desc = 'Membuat stiker gambar/GIF bersuara (Audio Sticker) maks 25 detik dengan sistem sesi'

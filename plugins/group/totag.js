@@ -13,7 +13,7 @@ const handler = async (m, { conn, participants }) => {
 
 handler.help = ['totag']
 handler.tags = ['group']
-handler.command = /^(totag|tag)$/i
+handler.command = /^(totag|tag|منشن)$/i
 handler.admin = true
 handler.group = true
 

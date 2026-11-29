@@ -54,15 +54,15 @@ async function emojiKitchen(emoji1, emoji2) {
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
-      `— emoji mix —\n\n` +
-      `✿ usage : ${usedPrefix + command} <emoji1> <emoji2>\n` +
-      `✿ example : ${usedPrefix + command} 😂 ❤️`
+      `— دمج إيموجي —\n\n` +
+      `✿ الاستخدام : ${usedPrefix + command} <إيموجي1> <إيموجي2>\n` +
+      `✿ مثال : ${usedPrefix + command} 😂 ❤️`
     )
   }
 
   const emojis = text.trim().split(/\s+/)
   if (emojis.length < 2) {
-    return m.reply(`Harap masukkan dua emoji terpisah spasi, contoh: *${usedPrefix + command} 😂 ❤️*`)
+    return m.reply(`اكتب إيموجيين مفصولين بمسافة، مثال: *${usedPrefix + command} 😂 ❤️*`)
   }
 
   await m.react('🕒')
@@ -75,12 +75,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m })
       await m.react('✅')
     } else {
-      throw new Error('Gagal mengonversi gambar menjadi stiker.')
+      throw new Error('مش قادر أحول الصورة لستيكر.')
     }
 
   } catch (e) {
     await m.react('❌')
-    m.reply(`❌ ${typeof e === 'string' ? e : (e.message || 'Terjadi kesalahan.')}`)
+    m.reply(`❌ ${typeof e === 'string' ? e : (e.message || 'حصلت مشكلة.')}`)
   }
 }
 

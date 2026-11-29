@@ -1,6 +1,7 @@
 import fs from 'fs'
 let handler = async (m, { conn, text }) => {
-    m.reply('Tunggu Sebentar, Sedang mengambil file sesi mu')
+    if (m.isGroup) return m.reply('❌ الأمر ده على الخاص بس. ابعتهولي في الشات الخاص.')
+    m.reply('ثانية واحدة، بطلعلك ملف السيشن...')
     let sesi = await fs.readFileSync('./sessions/creds.json')
     return await conn.sendMessage(m.chat, { document: sesi, mimetype: 'application/json', fileName: 'creds.json' }, { quoted: m })
 }

@@ -21,7 +21,7 @@ let handler = async (m, { conn, participants, text }) => {
 
 handler.help = ['tagadmin']
 handler.tags = ['group']
-handler.command = /^tagadmin$/i
+handler.command = /^(tagadmin|منشن_الادمن)$/i
 handler.group = true
 
 export default handler

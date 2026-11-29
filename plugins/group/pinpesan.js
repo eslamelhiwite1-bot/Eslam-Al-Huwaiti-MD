@@ -4,10 +4,10 @@ let handler = async (m, { conn, command }) => {
 
     if (!m.quoted) {
       await m.react('❌')
-      return m.reply('Balas pesan yang ingin dipin!')
+      return m.reply('رد على الرسالة اللي عايز تثبتها!')
     }
 
-    const type = command === 'unpinpesan' ? 2 : 1
+    const type = (command === 'unpinpesan' || command === 'شيل_التثبيت') ? 2 : 1
 
     await conn.sendMessage(m.chat, {
       pin: {
@@ -20,18 +20,18 @@ let handler = async (m, { conn, command }) => {
     })
 
     await m.react('✨')
-    m.reply(type === 1 ? '📌 Pesan berhasil dipin.' : '📌 Pesan berhasil dilepas pin.')
+    m.reply(type === 1 ? '📌 الرسالة اتثبتت تمام.' : '📌 اتشال تثبيت الرسالة.')
 
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`Gagal: ${e.message || e}`)
+    m.reply(`في مشكلة: ${e.message || e}`)
   }
 }
 
 handler.help = ['pinpesan', 'unpinpesan']
 handler.tags = ['group']
-handler.command = /^(pinpesan|unpinpesan)$/i
+handler.command = /^(pinpesan|unpinpesan|تثبيت|شيل_التثبيت)$/i
 
 handler.group = true
 handler.admin = true

@@ -1,11 +1,14 @@
 let handler = async (m, { conn, args, usedPrefix, command }) => {
+    let action = (args[0] || '').toLowerCase()
+    if (command === 'فتح') action = 'open'
+    if (command === 'قفل') action = 'close'
     let isClose = { // Switch Case Like :v
         'open': 'not_announcement',
         'close': 'announcement',
-    }[(args[0] || '')]
+    }[action]
     if (isClose === undefined)
         throw `
-*Format salah! Contoh :*
+*الصيغة غلط! مثال :*
   *○ ${usedPrefix + command} close*
   *○ ${usedPrefix + command} open*
 `.trim()
@@ -13,7 +16,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 }
 handler.help = ['gc *open / close*']
 handler.tags = ['group']
-handler.command = /^(group|gc)$/i
+handler.command = /^(group|gc|فتح|قفل)$/i
 
 handler.admin = true
 handler.botAdmin = true

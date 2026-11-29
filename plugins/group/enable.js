@@ -1,5 +1,5 @@
 let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isROwner }) => {
-  let isEnable = /^(enable|on)$/i.test(command)
+  let isEnable = /^(enable|on|تفعيل)$/i.test(command)
 
   global.db.data.chats = global.db.data.chats || {}
   global.db.data.settings = global.db.data.settings || {}
@@ -29,6 +29,7 @@ let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
     global.autocorrect = botSettings.autocorrect ?? false
 
   let type = (args[0] || '').toLowerCase()
+  if (type === 'ترحيب') type = 'welcome'
   let isAll = false
 
   switch (type) {
@@ -208,18 +209,18 @@ ${usedPrefix}disable antilink
   }
 
   let target = isAll
-    ? 'untuk bot ini'
+    ? 'للبوت ده'
     : m.isGroup
-      ? 'untuk grup ini'
-      : 'untuk chat ini'
+      ? 'للجروب ده'
+      : 'للشات ده'
 
   await global.db.write?.().catch(() => null)
 
-  m.reply(`✅ Berhasil ${isEnable ? 'mengaktifkan' : 'menonaktifkan'} *${type}* ${target}`)
+  m.reply(`✅ تم ${isEnable ? 'تفعيل' : 'تعطيل'} *${type}* ${target}`)
 }
 
 handler.help = ['enable', 'disable']
 handler.tags = ['group', 'owner']
-handler.command = /^(enable|disable|on|off)$/i
+handler.command = /^(enable|disable|on|off|تفعيل|تعطيل)$/i
 
 export default handler

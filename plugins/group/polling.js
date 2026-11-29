@@ -33,7 +33,7 @@ pubg mobile`.trim())
 }
 handler.help = ['poll']
 handler.tags = ['group']
-handler.command = /^(poll|polling)$/i
+handler.command = /^(poll|polling|تصويت)$/i
 handler.group = true
 
 export default handler
