@@ -384,6 +384,7 @@ export async function participantsUpdate({ id, participants, action }) {
 
     let groupName = groupMetadata.subject || groupMetadata.name || id.split('@')[0]
     let memberCount = groupMetadata.participants?.length || 0
+    const arDigits = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
 
     for (let userObj of participants) {
         let rawId = typeof userObj === 'object'
@@ -476,7 +477,7 @@ export async function participantsUpdate({ id, participants, action }) {
         if (action === 'add') {
             text = chat.sWelcome?.trim()
                 ? chat.sWelcome
-                : `👋 Halo @${pnNumber}!\n\nSelamat datang di *${groupName}* ✨`
+                : `❐═━━━═╊⊰👑⊱╉═━━━═❐\n*↶┇👋 نـورت↞👑*\n*❮🎊↜أهلاً بيك في┇ @subject ❯*\n*❮👤↜العضو الجديد┇ @user ❯*\n❐═━━━═╊⊰🛡️⊱╉═━━━═❐\n*❮👥↜عدد الأعضاء دلوقتي┇ ${arDigits(memberCount)} ❯*\n*❮📌↜متنساش┇ تقرا قوانين الجروب ❯*\n❐═━━━═╊⊰⚜️⊱╉═━━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
 
             text = text
                 .replace(/@user/g, `@${pnNumber}`)
@@ -490,7 +491,7 @@ export async function participantsUpdate({ id, participants, action }) {
         else if (action === 'remove') {
             text = chat.sBye?.trim()
                 ? chat.sBye
-                : `✨ Sayonara ${memberName}`
+                : `❐═━━━═╊⊰👑⊱╉═━━━═❐\n*↶┇🚪 مـع الـسـلامـه↞👑*\n*❮👋↜ساب┇ @subject ❯*\n*❮👤↜العضو┇ @user ❯*\n❐═━━━═╊⊰🛡️⊱╉═━━━═❐\n*❮👥↜فاضل في الجروب┇ ${arDigits(memberCount)} ❯*\n*❮🤍↜بالتوفيق┇ نتمنى نشوفك تاني ❯*\n❐═━━━═╊⊰⚜️⊱╉═━━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
 
             text = text
                 .replace(/@user/g, memberName)
