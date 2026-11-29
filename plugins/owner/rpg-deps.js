@@ -9,7 +9,7 @@ let handler = async (m) => {
     try {
         pkg = JSON.parse(fs.readFileSync('./package.json'))
     } catch {
-        return m.reply('❌ package.json tidak ditemukan')
+        return m.reply('❌ package.json مش موجود')
     }
 
     const deps = {
@@ -99,10 +99,10 @@ let handler = async (m) => {
 
     txt += `*S T A T I S T I C S*\n`
     txt += `> Total Module  : ${Object.keys(deps).length}\n`
-    txt += `> Module Aktif  : ${active.length}\n`
+    txt += `> الوحدات الشغالة  : ${active.length}\n`
     txt += `> Unused Module : ${unused.length}\n`
     txt += `> File Ter-scan : ${files.length} file (.js)\n`
-    txt += `> Waktu Pindai  : ${elapsed} detik\n`
+    txt += `> وقت الفحص  : ${elapsed} ثانية\n`
     txt += `──────────────────────────\n\n`
 
     txt += `*L O K A S I   M O D U L E*\n\n`
@@ -117,7 +117,7 @@ let handler = async (m) => {
         }
 
         if (usage[mod].length > 20) {
-            txt += `  - dan ${usage[mod].length - 20} file lainnya\n`
+            txt += `  - و ${usage[mod].length - 20} ملف تاني\n`
         }
 
         txt += '\n'
@@ -135,7 +135,7 @@ let handler = async (m) => {
     txt += unused.sort().join(', ') || '-'
     txt += '```\n'
 
-    txt += '\n> Note: Kemungkinan module ini dipanggil secara dinamis atau memang tidak digunakan.'
+    txt += '\n> ملحوظة: ممكن الوحدة دي بتتنادى ديناميكي أو مش مستخدمة فعلاً.'
 
     await m.reply(txt)
 }

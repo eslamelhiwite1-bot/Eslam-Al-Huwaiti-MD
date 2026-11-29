@@ -7,7 +7,7 @@ let handler = async (m, { conn }) => {
     )
 
     if (!prem.length) {
-      return m.reply('✨ Tidak ada user premium saat ini')
+      return m.reply('✨ مفيش مستخدمين بريميوم دلوقتي')
     }
 
     let teks = `✨ LIST USER PREMIUM\n\n`
@@ -39,7 +39,7 @@ let handler = async (m, { conn }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply('Terjadi kesalahan saat mengambil daftar premium.')
+    m.reply('حصل خطأ وانا بجيب قايمة البريميوم.')
   }
 }
 
@@ -55,5 +55,5 @@ function msToDate(ms) {
   let h = Math.floor(ms % 86400000 / 3600000)
   let m = Math.floor(ms % 3600000 / 60000)
 
-  return `${d} Hari ${h} Jam ${m} Menit`
+  return `${d} يوم ${h} ساعة ${m} دقيقة`
 }

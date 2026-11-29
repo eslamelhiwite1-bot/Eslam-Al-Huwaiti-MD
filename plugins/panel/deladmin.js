@@ -11,7 +11,7 @@ import fetch from 'node-fetch'
 import '../../config.js'
 
 const handler = async (m, { conn, text, args, command }) => {
-  if (!text) return m.reply(`Contoh:\n\n*${command} <id_user_admin>*`)
+  if (!text) return m.reply(`مثال:\n\n*${command} <معرف_الأدمن>*`)
 
   const { domain, apikey } = global
 
@@ -30,7 +30,7 @@ const handler = async (m, { conn, text, args, command }) => {
 
     let target = users.find(e => e.attributes.id == args[0] && e.attributes.root_admin)
 
-    if (!target) return m.reply("Gagal menghapus akun!\nID user tidak ditemukan atau bukan admin.")
+    if (!target) return m.reply("فشل مسح الحساب!\nالمعرف مش موجود أو مش أدمن.")
 
     const idadmin = target.attributes.id
     const username = target.attributes.username
@@ -46,12 +46,12 @@ const handler = async (m, { conn, text, args, command }) => {
 
     if (!delusr.ok) {
       const err = await delusr.json()
-      return m.reply("Gagal menghapus:\n" + JSON.stringify(err.errors?.[0] || err, null, 2))
+      return m.reply("فشل المسح:\n" + JSON.stringify(err.errors?.[0] || err, null, 2))
     }
 
-    await m.reply(`Sukses menghapus akun admin panel *${username}* ✅`)
+    await m.reply(`تم مسح حساب أدمن البانل *${username}* ✅`)
   } catch (err) {
-    m.reply("Terjadi kesalahan: " + err.message)
+    m.reply("حصل خطأ: " + err.message)
   }
 }
 

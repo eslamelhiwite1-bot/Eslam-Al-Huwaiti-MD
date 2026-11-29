@@ -48,9 +48,9 @@ let handler = async (m) => {
 
   let text = count
     ? `✅ اتنضف *${count}* عنصر (ملف/فولدر) في فولدر tmp (*${formatSize(size)}*).`
-    : 'ℹ️ Tidak ada file atau folder sementara yang perlu dihapus.'
+    : 'ℹ️ مفيش ملفات أو فولدرات مؤقتة محتاجة تتمسح.'
 
-  if (skipped) text += `\n\n${skipped} item dilewati (baru dibuat atau sedang dipakai).`
+  if (skipped) text += `\n\n${skipped} عنصر اتخطّى (جديد أو مستخدم دلوقتي).`
 
   await m.reply(text)
 }

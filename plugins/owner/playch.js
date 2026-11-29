@@ -12,7 +12,7 @@ function isYoutubeUrl(url) {
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
 
-  if (!text) return m.reply(`Contoh:\n${usedPrefix + command} swim chase atlantic`)
+  if (!text) return m.reply(`مثال:\n${usedPrefix + command} swim chase atlantic`)
 
   // ganti id channel
   const idsal = '120363403952337689@newsletter'
@@ -33,12 +33,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       v = search.videos[0]
     }
 
-    if (!v) throw 'Lagu tidak ditemukan'
+    if (!v) throw 'الأغنية مش موجودة'
 
     const api = `https://api.nexray.web.id/downloader/ytmp3?url=${encodeURIComponent(v.url)}`
     const { data } = await axios.get(api)
 
-    if (!data.status) throw 'Audio tidak ditemukan'
+    if (!data.status) throw 'الصوت مش موجود'
 
     const audioUrl = data.result.url
 
@@ -99,11 +99,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       }
     }, { quoted: null })
 
-    await m.reply(`Berhasil kirim ke channel\n\n${v.title}`)
+    await m.reply(`اتبعت للقناة\n\n${v.title}`)
 
   } catch (e) {
     console.error(e)
-    m.reply('Gagal mengambil audio')
+    m.reply('فشل جلب الصوت')
   } finally {
     if (tempInput && fs.existsSync(tempInput)) fs.unlinkSync(tempInput)
     if (tempOutput && fs.existsSync(tempOutput)) fs.unlinkSync(tempOutput)

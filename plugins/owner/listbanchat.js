@@ -6,9 +6,9 @@ let handler = async (m, { conn }) => {
     .filter(([jid, data]) => jid.endsWith('@g.us') && data?.isBanned)
 
   if (!banned.length)
-    return m.reply('✅ Tidak ada grup yang sedang dibanned.')
+    return m.reply('✅ مفيش جروبات محظورة.')
 
-  let teks = '📛 *DAFTAR GRUP KEBANNED*\n\n'
+  let teks = '📛 *قايمة الجروبات المحظورة*\n\n'
   let flows = []
 
   for (let i = 0; i < banned.length; i++) {
@@ -31,7 +31,7 @@ let handler = async (m, { conn }) => {
 
   await conn.sendMessage(m.chat, {
     text: teks.trim(),
-    footer: '📌 Klik tombol untuk menyalin ID grup',
+    footer: '📌 اضغط الزرار عشان تنسخ معرف الجروب',
     nativeFlow: flows
   }, { quoted: m })
 }

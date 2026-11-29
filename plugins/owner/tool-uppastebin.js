@@ -2,7 +2,7 @@ import axios from 'axios';
 const PASTEBIN_API_KEY = 'PXckLHLn4g-XTbETtJ6uRH0dQh6khXRB'; // API Key Dev Pastebin
 
 const handler = async (m, { conn, text }) => {
-  if (!text) return m.reply('Harap masukkan kode yang ingin diunggah ke Pastebin!');
+  if (!text) return m.reply('اكتب الكود اللي عايز ترفعه على Pastebin!');
   await conn.sendMessage(m.chat, { text: wait }, { quoted: m });
 
   try {
@@ -23,8 +23,8 @@ const handler = async (m, { conn, text }) => {
     await conn.sendMessage(m.chat, { text: message }, { quoted: m });
 
   } catch (error) {
-    console.error('Error saat mengunggah ke Pastebin:', error.message);
-    await conn.sendMessage(m.chat, { text: `❗ Gagal mengunggah ke Pastebin: ${error.message}` }, { quoted: m });
+    console.error('خطأ وانا برفع على Pastebin:', error.message);
+    await conn.sendMessage(m.chat, { text: `❗ فشل الرفع على Pastebin: ${error.message}` }, { quoted: m });
   }
 };
 handler.help = ['up-pb'];

@@ -23,7 +23,7 @@ const handler = async (m, { conn, sock, text, command }) => {
 
     let res = await f.json()
     let servers = res.data
-    if (servers.length < 1) return m.reply("Tidak ada server panel!")
+    if (servers.length < 1) return m.reply("مفيش سيرفرات بانل!")
 
     let messageText = ""
     for (let server of servers) {
@@ -52,7 +52,7 @@ const handler = async (m, { conn, sock, text, command }) => {
     await conn.sendMessage(m.chat, { text: messageText }, { quoted: m }) 
 
   } catch (err) {
-    m.reply("Terjadi kesalahan: " + err.message)
+    m.reply("حصل خطأ: " + err.message)
   }
 }
 

@@ -1,7 +1,7 @@
 let handler = async (m, { conn }) => {
   try {
     if (!m.quoted) {
-      return m.reply('Reply pesan yang mau diambil JSON-nya')
+      return m.reply('رد على الرسالة اللي عايز تجيب الـJSON بتاعها')
     }
 
     let json = m.quoted?.msg || m.quoted?.message || m.quoted
@@ -12,7 +12,7 @@ let handler = async (m, { conn }) => {
         m.chat,
         Buffer.from(result),
         'message.json',
-        '📦 JSON terlalu panjang, dikirim sebagai file',
+        '📦 الـJSON طويل أوي، اتبعت كملف',
         m
       )
     }

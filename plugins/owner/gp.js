@@ -7,7 +7,7 @@ let handler = async (m, { conn, isROwner, usedPrefix, command, text }) => {
   if (!isROwner) return
 
   if (!text) {
-    throw `uhm.. mau ambil plugin yang mana?\n\n*Contoh penggunaan:*\n${usedPrefix + command} owner/getplugin\n\nUntuk melihat daftar semua plugin, ketik *${usedPrefix}listplugin*`
+    throw `ايه.. عايز تجيب أنهي بلجن؟\n\n*مثال:*\n${usedPrefix + command} owner/getplugin\n\nعشان تشوف كل البلجنات اكتب *${usedPrefix}listplugin*`
   }
 
   const plugins = Object.keys(global.plugins)
@@ -17,7 +17,7 @@ let handler = async (m, { conn, isROwner, usedPrefix, command, text }) => {
 
   if (!target) {
     return m.reply(
-      `❌ *Plugin tidak ditemukan!*\n\nPastikan menuliskan jalur folder dan namanya dengan benar.\nKetik *${usedPrefix}listplugin* untuk melihat daftar plugin yang ada.`
+      `❌ *البلجن مش موجود!*\n\nاتأكد من كتابة مسار الفولدر والاسم صح.\nاكتب *${usedPrefix}listplugin* عشان تشوف البلجنات الموجودة.`
     )
   }
 

@@ -3,9 +3,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 	let sticker = db.data.sticker
 
 	let getHash = () => {
-		if (!m.quoted) throw `Balas stiker dengan perintah *${usedPrefix + command}*`
+		if (!m.quoted) throw `رد على ستيكر بالأمر *${usedPrefix + command}*`
 		let mime = m.quoted.mimetype || ''
-		if (!/webp/.test(mime)) throw 'Balas *stiker* ya!'
+		if (!/webp/.test(mime)) throw 'رد على *ستيكر*!'
 		if (!m.quoted.fileSha256) throw 'SHA256 Hash Missing'
 		return m.quoted.fileSha256.toString('base64')
 	}
@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 			if (!text) throw `Penggunaan:\n${usedPrefix}setcmd <teks>`
 			let hash = getHash()
 
-			if (sticker[hash]?.locked) throw 'Sticker ini dikunci!'
+			if (sticker[hash]?.locked) throw 'الستيكر ده مقفول!'
 
 			sticker[hash] = {
 				text,
@@ -26,19 +26,19 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 				locked: false
 			}
 
-			m.reply(`✅ Berhasil set command!\n📝 ${text}`)
+			m.reply(`✅ تم تعيين الأمر!\n📝 ${text}`)
 		}
 		break
 
 		case 'delcmd': {
 			let hash = getHash()
 
-			if (!sticker[hash]) throw 'Sticker belum ada command'
-			if (sticker[hash].locked) throw 'Sticker ini dikunci!'
+			if (!sticker[hash]) throw 'الستيكر ملوش أمر'
+			if (sticker[hash].locked) throw 'الستيكر ده مقفول!'
 
 			delete sticker[hash]
 
-			m.reply('🗑️ Command sticker berhasil dihapus!')
+			m.reply('🗑️ أمر الستيكر اتمسح!')
 		}
 		break
 
@@ -47,7 +47,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 				return `${i + 1}. ${data.text}\n   Locked: ${data.locked ? 'Yes' : 'No'}`
 			}).join('\n\n')
 
-			if (!teks) teks = 'Belum ada sticker command'
+			if (!teks) teks = 'مفيش أوامر ستيكرات'
 
 			m.reply(`📋 *List Sticker CMD:*\n\n${teks}`)
 		}
@@ -56,20 +56,20 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 		case 'lockcmd': {
 			let hash = getHash()
 
-			if (!sticker[hash]) throw 'Sticker belum ada command'
+			if (!sticker[hash]) throw 'الستيكر ملوش أمر'
 
 			sticker[hash].locked = true
-			m.reply('🔒 Sticker berhasil dikunci!')
+			m.reply('🔒 الستيكر اتقفل!')
 		}
 		break
 
 		case 'unlockcmd': {
 			let hash = getHash()
 
-			if (!sticker[hash]) throw 'Sticker belum ada command'
+			if (!sticker[hash]) throw 'الستيكر ملوش أمر'
 
 			sticker[hash].locked = false
-			m.reply('🔓 Sticker berhasil dibuka!')
+			m.reply('🔓 الستيكر اتفتح!')
 		}
 		break
 	}

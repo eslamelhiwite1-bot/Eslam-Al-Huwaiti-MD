@@ -15,12 +15,12 @@ Tambahkan *noprefix* untuk mode kombinasi (command bisa dengan atau tanpa prefix
   const withNoPrefix = tokens.some(t => NOPREFIX_WORDS.includes(t.toLowerCase()))
   const prefixes = tokens.filter(t => !NOPREFIX_WORDS.includes(t.toLowerCase()))
 
-  if (!prefixes.length && !withNoPrefix) throw 'Prefix tidak valid.'
+  if (!prefixes.length && !withNoPrefix) throw 'البادئة غلط.'
 
   if (!prefixes.length) {
     global.noPrefix = true
     global.prefix = /^/
-    return m.reply('✅ Mode *no-prefix* aktif. Command bisa dipanggil tanpa simbol apapun.')
+    return m.reply('✅ وضع *من غير بادئة* شغال. الأوامر بتشتغل من غير أي رمز.')
   }
 
   const pattern = prefixes.map(escapeRe).join('|')
@@ -29,8 +29,8 @@ Tambahkan *noprefix* untuk mode kombinasi (command bisa dengan atau tanpa prefix
 
   await m.reply(
     withNoPrefix
-      ? `✅ Mode kombinasi aktif.\nPrefix: *${prefixes.join(' , ')}* + *tanpa prefix*\nContoh: *${prefixes[0]}menu* dan *menu* sama-sama jalan.`
-      : `✅ Prefix berhasil diubah menjadi: *${prefixes.join(' , ')}*`
+      ? `✅ الوضع المدمج شغال.\nالبادئة: *${prefixes.join(' , ')}* + *من غير بادئة*\nمثال: *${prefixes[0]}menu* و *menu* الاتنين بيشتغلوا.`
+      : `✅ البادئة اتغيرت لـ: *${prefixes.join(' , ')}*`
   )
 }
 

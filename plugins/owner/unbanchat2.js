@@ -1,18 +1,18 @@
 let handler = async (m, { text }) => {
   if (!text)
-    return m.reply('Masukkan ID grup.\nContoh:\n.unbanchat2 1203630xxxxx@g.us')
+    return m.reply('اكتب معرف الجروب.\nمثال:\n.unbanchat2 1203630xxxxx@g.us')
 
   let id = text.trim()
 
   if (!id.endsWith('@g.us'))
-    return m.reply('ID grup tidak valid.\nFormat: 12036xxxxx@g.us')
+    return m.reply('معرف الجروب غلط.\nالصيغة: 12036xxxxx@g.us')
 
   if (!global.db.data.chats[id])
     global.db.data.chats[id] = {}
 
   global.db.data.chats[id].isBanned = false
 
-  m.reply(`✅ Grup berhasil di-unban:\n${id}`)
+  m.reply(`✅ الجروب اتفك حظره:\n${id}`)
 }
 
 handler.help = ['unbanchat2']

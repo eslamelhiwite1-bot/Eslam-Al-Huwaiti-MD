@@ -4,7 +4,7 @@ let handler = async (m, { conn, usedPrefix }) => {
   let sorted = Object.entries(stats).sort((a, b) => b[1] - a[1])
   
   if (sorted.length === 0) {
-    return m.reply('📊 Belum ada data statistik penggunaan command yang tercatat.')
+    return m.reply('📊 مفيش بيانات إحصائيات استخدام للأوامر متسجلة لسه.')
   }
 
   let totalHits = sorted.reduce((acc, curr) => acc + curr[1], 0)

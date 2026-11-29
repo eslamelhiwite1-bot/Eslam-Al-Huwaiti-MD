@@ -9,13 +9,13 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
     who = m.mentionedJidPN?.[0] || m.mentionedJid[0]
   } else if (args[0]) {
     let number = args[0].replace(/[^0-9]/g, '')
-    if (!number) throw `Contoh penggunaan:\n${usedPrefix + command} @user\n${usedPrefix + command} 628xxx\nAtau reply pesan target dengan: *${usedPrefix + command}*`
+    if (!number) throw `طريقة الاستخدام:\n${usedPrefix + command} @user\n${usedPrefix + command} 20xxx\nأو رد على رسالة الشخص بـ: *${usedPrefix + command}*`
     who = number + '@s.whatsapp.net'
   } else {
-    throw `Contoh penggunaan:\n${usedPrefix + command} @user\n${usedPrefix + command} 628xxx\nAtau reply pesan target dengan perintah: *${usedPrefix + command}*`
+    throw `طريقة الاستخدام:\n${usedPrefix + command} @user\n${usedPrefix + command} 20xxx\nأو رد على رسالة الشخص بالأمر: *${usedPrefix + command}*`
   }
 
-  if (!who) throw 'Target user tidak ditemukan!'
+  if (!who) throw 'المستخدم المستهدف مش موجود!'
 
   if (!who.includes('@')) who = who + '@s.whatsapp.net'
 
@@ -25,7 +25,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
   let user = global.db.data.users[who]
 
   if (!user || !user.banned) {
-    return conn.reply(m.chat, `⚠️ User @${targetNumber} tidak sedang dalam status banned.`, m, {
+    return conn.reply(m.chat, `⚠️ المستخدم @${targetNumber} مش محظور.`, m, {
       mentions: [who]
     })
   }
@@ -45,7 +45,7 @@ User ini sekarang sudah dapat menggunakan bot kembali.`
   })
 }
 
-handler.help = ['unbanuser <@user/nomor/reply>', 'unban <@user/nomor/reply>']
+handler.help = ['unbanuser <@user/رقم/رد>', 'unban <@user/رقم/رد>']
 handler.tags = ['owner']
 handler.command = /^(unban|unbanuser)$/i
 handler.owner = true

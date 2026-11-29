@@ -5,7 +5,7 @@ let handler = async (m, { conn }) => {
     let mime = (q.msg || q).mimetype || ''
 
     if (!mime.startsWith('image/'))
-        return m.reply('Reply / kirim gambar untuk dijadikan thumbnail bot')
+        return m.reply('رد على صورة أو ابعت صورة تتحط كمصغّرة للبوت')
 
     let img = await q.download()
 

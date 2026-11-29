@@ -1,8 +1,8 @@
 let handler = async (m, { conn, text }) => {
-  if (!text) throw `Masukan Text Untuk Bio Baru Bot`
+  if (!text) throw `اكتب النص للنبذة الجديدة للبوت`
     try {
    await conn.updateProfileStatus(text).catch(_ => _)
-   conn.reply(m.chat, 'Sukses Mengganti Bio Bot', m)
+   conn.reply(m.chat, 'تم تغيير نبذة البوت', m)
 } catch {
       throw 'Yah Error.. :D'
     }

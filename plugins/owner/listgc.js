@@ -1,14 +1,14 @@
 import moment from 'moment-timezone'
 
 let handler = async (m, { conn, isOwner }) => {
-  if (!isOwner) return m.reply('Owner only!')
+  if (!isOwner) return m.reply('للأونر بس!')
 
   try {
     const groups = Object.values(await conn.groupFetchAllParticipating())
-    if (!groups.length) return m.reply('❌ Bot belum gabung di grup manapun.')
+    if (!groups.length) return m.reply('❌ البوت مش داخل أي جروب.')
 
     let teks = `⬣ *LIST GROUP*\n`
-    teks += `📊 Total Grup: ${groups.length}\n\n`
+    teks += `📊 إجمالي الجروبات: ${groups.length}\n\n`
 
     const buttons = []
 
@@ -34,13 +34,13 @@ let handler = async (m, { conn, isOwner }) => {
 
     await conn.sendMessage(m.chat, {
       text: teks,
-      footer: '📌 Klik tombol untuk menyalin ID grup',
+      footer: '📌 اضغط الزرار عشان تنسخ معرف الجروب',
       interactiveButtons: buttons
     }, { quoted: m })
 
   } catch (e) {
     console.error(e)
-    m.reply('❌ Gagal mengambil data grup.')
+    m.reply('❌ فشل جلب بيانات الجروبات.')
   }
 }
 

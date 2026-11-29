@@ -39,7 +39,7 @@ let handler = async (m, { conn, text, usedPrefix, command, __dirname }) => {
 
     await conn.sendMessage(
       m.chat,
-      { text: `✅ *Sukses Menyimpan Plugin*\n\n📄 *File:* ${path.basename(relTarget)}\n📁 *Path:* plugins/${relTarget.replace(/\\/g, '/')}` },
+      { text: `✅ *تم حفظ البلجن*\n\n📄 *الملف:* ${path.basename(relTarget)}\n📁 *المسار:* plugins/${relTarget.replace(/\\/g, '/')}` },
       { quoted: m }
     )
 
@@ -58,7 +58,7 @@ let handler = async (m, { conn, text, usedPrefix, command, __dirname }) => {
 
       await conn.sendMessage(
         m.chat,
-        { text: `✅ Sukses Menyimpan File Di *${text}*` },
+        { text: `✅ تم حفظ الملف في *${text}*` },
         { quoted: m }
       )
 
@@ -68,12 +68,12 @@ let handler = async (m, { conn, text, usedPrefix, command, __dirname }) => {
 
       await conn.sendMessage(
         m.chat,
-        { text: `✅ Sukses Menyimpan Media Di *${text}*` },
+        { text: `✅ تم حفظ الميديا في *${text}*` },
         { quoted: m }
       )
 
     } else {
-      throw 'Tidak Support!!'
+      throw 'مش مدعوم!!'
     }
   }
 }

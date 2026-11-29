@@ -3,7 +3,7 @@ let handler = async (m, { conn }) => {
     let res = await conn.newsletterSubscribed()
 
     if (!res || !res.length) {
-      return m.reply('…kayaknya kamu belum ngikutin channel apapun.')
+      return m.reply('…شكلك مش متابع أي قناة.')
     }
 
     let teks = `🎸 *Channel List (${res.length})*\n\n`

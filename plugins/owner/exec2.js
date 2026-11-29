@@ -1,6 +1,6 @@
 export const handler = async (m, { conn, text }) => {
   if (!text) {
-    await conn.reply(m.chat, "Contoh penggunaan: !eval 2 + 2", m);
+    await conn.reply(m.chat, "مثال: !eval 2 + 2", m);
     return;
   }
 

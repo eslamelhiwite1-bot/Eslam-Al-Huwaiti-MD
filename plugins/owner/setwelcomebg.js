@@ -6,7 +6,7 @@ const handler = async (m, { usedPrefix, command }) => {
   const mime = (q.msg || q).mimetype || ''
 
   if (!mime.startsWith('image/')) {
-    return m.reply(`Reply/kirim gambar dengan caption:\n${usedPrefix + command}`)
+    return m.reply(`رد/ابعت صورة مع الكابشن:\n${usedPrefix + command}`)
   }
 
   const dir = '/home/container/src/Aesthetic'
@@ -20,7 +20,7 @@ const handler = async (m, { usedPrefix, command }) => {
 
   fs.writeFileSync(file, buffer)
 
-  m.reply(`✅ Background welcome berhasil disimpan!\n\n📁 ${file}`)
+  m.reply(`✅ خلفية الترحيب اتحفظت!\n\n📁 ${file}`)
 }
 
 handler.help = ['setwelcomebg']

@@ -3,19 +3,19 @@ let handler = async (m, { conn }) => {
   let banned = Object.entries(users).filter(([jid, data]) => data?.banned)
 
   if (!banned.length)
-    return m.reply('✅ Tidak ada user yang sedang dibanned.')
+    return m.reply('✅ مفيش مستخدمين محظورين.')
 
-  let caption = `*\`DAFTAR USER TERBANNED\`*\n\nTotal: ${banned.length} user\n\n`
+  let caption = `*\`قايمة المستخدمين المحظورين\`*\n\nTotal: ${banned.length} user\n\n`
   let mentions = []
 
   banned.forEach(([jid, data], i) => {
     let num = jid.split('@')[0]
     caption += `${i + 1}. @${num}\n`
-    caption += `   ✿ Alasan: ${data.banReason || 'Tidak ada alasan'}\n\n`
+    caption += `   ✿ السبب: ${data.banReason || 'من غير سبب'}\n\n`
     mentions.push(jid)
   })
 
-  caption += `Gunakan *.unban @user* atau *.unban <nomor>* untuk membuka ban.`
+  caption += `استخدم *.unban @user* أو *.unban <رقم>* عشان تفك الحظر.`
 
   await conn.reply(m.chat, caption.trim(), m, { mentions })
 }

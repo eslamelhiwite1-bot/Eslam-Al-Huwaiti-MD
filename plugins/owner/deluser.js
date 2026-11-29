@@ -6,7 +6,7 @@ let handler = async (m, { conn, text }) => {
     let numbers = text.split(/\s+/).map(no);
 
     if (!numbers.length && !m.quoted) {
-        return conn.reply(m.chat, `*❏ DELETE USER*\n\nTag user, tulis nomor, atau balas member yang ingin di RESET`, m);
+        return conn.reply(m.chat, `*❏ مسح مستخدم*\n\nمنشن المستخدم أو اكتب رقمه أو رد على العضو اللي عايز تعمله ريسيت`, m);
     }
 
     let deletedUsers = [];
@@ -15,7 +15,7 @@ let handler = async (m, { conn, text }) => {
         let number = numbers[i];
 
         if (isNaN(number) || number.length > 15) {
-            conn.reply(m.chat, `*❏ DELETE USER*\n\nNomor '${number}' tidak valid!`, m);
+            conn.reply(m.chat, `*❏ مسح مستخدم*\n\nالرقم '${number}' غلط!`, m);
             continue;
         }
 
@@ -28,12 +28,12 @@ let handler = async (m, { conn, text }) => {
             delete global.db.data.users[user];
             deletedUsers.push(`@${number}`);
         } else {
-            conn.reply(m.chat, `*❏ DELETE USER*\n\nUser dengan nomor @${number} tidak ditemukan di grup ini!`, m);
+            conn.reply(m.chat, `*❏ مسح مستخدم*\n\nالمستخدم برقم @${number} مش موجود في الجروب ده!`, m);
         }
     }
 
     if (deletedUsers.length > 0) {
-        conn.reply(m.chat, `*❏ DELETE USER*\n\nBerhasil menghapus ${deletedUsers.join(', ')} dari *DATABASE*`, null, {
+        conn.reply(m.chat, `*❏ مسح مستخدم*\n\nتم مسح ${deletedUsers.join(', ')} من *قاعدة البيانات*`, null, {
             contextInfo: {
                 mentionedJid: deletedUsers.map(u => u + '@s.whatsapp.net')
             }

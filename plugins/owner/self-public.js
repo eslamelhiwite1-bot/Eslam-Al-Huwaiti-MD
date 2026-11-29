@@ -2,7 +2,7 @@ let handler = async(m, { conn, command }) => {
   let isPublic = command === "public";
   let self = global.opts["self"]
 
-  if(self === !isPublic) return m.reply(`Dah ${!isPublic ? "Self" : "Public"} dari tadi ${m.sender.split("@")[0] === global.owner[1] ? "Mbak" : "Bang"} :v`)
+  if(self === !isPublic) return m.reply(`الوضع ${!isPublic ? "خاص" : "عام"} من الأول يا ${m.sender.split("@")[0] === global.owner[1] ? "باشا" : "باشا"} :v`)
 
   global.opts["self"] = !isPublic
   global.db.data.settings = global.db.data.settings || {}
@@ -10,7 +10,7 @@ let handler = async(m, { conn, command }) => {
   global.db.data.settings[conn.user.jid].self = global.opts["self"]
   await global.db.write?.().catch(() => null)
 
-  m.reply(`Berhasil ${!isPublic ? "Self" : "Public"} bot!`)
+  m.reply(`تم تحويل البوت للوضع ${!isPublic ? "الخاص" : "العام"}!`)
 }
 
 handler.help = ["self", "public"]

@@ -7,22 +7,22 @@ const handler = async (m, { conn }) => {
 
     if (!mime?.startsWith('image/')) {
       await m.react('❌')
-      return m.reply('Reply foto yang mau dijadikan PP bot.')
+      return m.reply('رد على الصورة اللي عايزها صورة البوت.')
     }
 
     const buffer = await q.download()
-    if (!buffer) throw 'Gagal download foto!'
+    if (!buffer) throw 'فشل تنزيل الصورة!'
 
     const url = await Toolkit.toUrl(conn, buffer, 'image')
 
     await conn.updateProfilePicture(conn.user.id, { url })
 
     await m.react('✨')
-    m.reply('Foto profil bot berhasil diubah.')
+    m.reply('صورة بروفايل البوت اتغيرت.')
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`Gagal: ${e.message || e}`)
+    m.reply(`فشل: ${e.message || e}`)
   }
 }
 

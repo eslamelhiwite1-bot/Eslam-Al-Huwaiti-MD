@@ -10,7 +10,7 @@ let handler = async (m, {
 	text,
 	usedPrefix
 }) => {
-	let response = "• *OWNER SUBSCRIPTION*\n\n";
+	let response = "• *اشتراك الأونر*\n\n";
 	let totalOwner = 0;
 
 	for (let user in global.db.data.users) {
@@ -21,14 +21,14 @@ let handler = async (m, {
 			let hours = Math.abs(Math.floor((global.db.data.users[user].ownerTime - new Date()) / (60 * 60 * 1000))) % 24;
 			let minutes = Math.abs(Math.floor((global.db.data.users[user].ownerTime - new Date()) / (60 * 1000))) % 60;
 
-			response += `∝───────•••───────\n◦  *${number}*\n•  ${name}\n*Active period*: ${days} Hari ${hours} Jam ${minutes} Menit\n∝───────•••───────\n`;
+			response += `∝───────•••───────\n◦  *${number}*\n•  ${name}\n*مدة الاشتراك*: ${days} يوم ${hours} ساعة ${minutes} دقيقة\n∝───────•••───────\n`;
 
 			totalOwner++;
 		}
 	}
 
-	response += `┌  ◦  Total Owner : *${totalOwner}*\n`;
-	response += "└  ◦  Upgrade Owner: *.owner*";
+	response += `┌  ◦  إجمالي الأونرز : *${totalOwner}*\n`;
+	response += "└  ◦  ترقية أونر: *.owner*";
 
 	m.reply(response, m.from, {
 		contextInfo: {

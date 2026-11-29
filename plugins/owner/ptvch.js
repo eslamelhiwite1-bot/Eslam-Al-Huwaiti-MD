@@ -10,7 +10,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
     if (!quoted) {
         return m.reply(
-            `Balas video yang ingin dikirim sebagai PTV ke channel!\n\nContoh:\n${usedPrefix + command}`
+            `رد على الفيديو اللي عايز تبعته كـPTV للقناة!\n\nمثال:\n${usedPrefix + command}`
         )
     }
 
@@ -18,14 +18,14 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
     if (!mime.startsWith('video/')) {
         return m.reply(
-            '❗ Format tidak didukung!\n' +
-            'Hanya bisa merubah video menjadi PTV (Video Bulat).'
+            '❗ الصيغة مش مدعومة!\n' +
+            'أقدر بس أحول الفيديو لـPTV (فيديو دايري).'
         )
     }
 
     const channelId = global.chId
 
-    await m.reply(' Mengupload PTV ke channel...')
+    await m.reply('برفع الـPTV على القناة...')
     await m.react('🕒')
 
     try {
@@ -78,13 +78,13 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
         await conn.query(node)
 
-        await m.reply('Berhasil mengirim PTV ke channel!')
+        await m.reply('تم إرسال الـPTV للقناة!')
         await m.react('✅')
 
     } catch (e) {
         console.error('[ptvch]', e)
         await m.react('❌')
-        await m.reply(`❌ Gagal upload PTV: ${e.message}`)
+        await m.reply(`❌ فشل رفع الـPTV: ${e.message}`)
     }
 }
 

@@ -8,7 +8,7 @@ let handler = async (m, { conn, text }) => {
     const mime = q.mimetype || ''
 
     if (!text && !mime) {
-        throw `Contoh:\n.msgch Halo?\natau reply media`
+        throw `مثال:\n.msgch أهلاً؟\nأو رد على ميديا`
     }
 
     await conn.sendMessage(m.chat, {
@@ -64,7 +64,7 @@ let handler = async (m, { conn, text }) => {
 
     } catch (e) {
         console.error(e)
-        content = { text: text || '[Gagal ambil media]' }
+        content = { text: text || '[فشل جلب الميديا]' }
     }
 
     // clean preview
@@ -84,7 +84,7 @@ let handler = async (m, { conn, text }) => {
             react: { text: '✅', key: m.key }
         }).catch(() => {})
 
-        await m.reply('✅ Terkirim ke channel!')
+        await m.reply('✅ اتبعت للقناة!')
 
     } catch (err) {
         console.error(err)
@@ -93,7 +93,7 @@ let handler = async (m, { conn, text }) => {
             react: { text: '❌', key: m.key }
         }).catch(() => {})
 
-        await m.reply('❌ Gagal kirim ke channel (format tidak didukung)')
+        await m.reply('❌ فشل الإرسال للقناة (الصيغة مش مدعومة)')
     }
 }
 

@@ -5,7 +5,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   const pluginsDir = path.join(process.cwd(), 'plugins')
   
   if (!fs.existsSync(pluginsDir)) {
-    return m.reply('❌ Folder plugins tidak ditemukan.')
+    return m.reply('❌ فولدر البلجنات مش موجود.')
   }
 
   const getFilesRecursively = (dir) => {
@@ -30,7 +30,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   const files = getFilesRecursively(pluginsDir)
 
   if (files.length === 0) {
-    return m.reply('📦 Tidak ada plugin yang ditemukan.')
+    return m.reply('📦 مفيش بلجنات.')
   }
 
   const grouped = {}
@@ -47,7 +47,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     }
   })
 
-  let caption = `*\`DAFTAR PLUGIN BOT\`*\n✿ Total : ${files.length} plugin\n\n`
+  let caption = `*\`قايمة بلجنات البوت\`*\n✿ Total : ${files.length} plugin\n\n`
 
   for (const [folder, pluginList] of Object.entries(grouped)) {
     caption += `📁 *Folder:* ${folder.toUpperCase()}\n`
@@ -58,7 +58,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     caption += `\n`
   }
 
-  caption += `💡 *Penggunaan:* Ketik *${usedPrefix}gp <nama_folder/nama_plugin>* untuk mengambil source code.`
+  caption += `💡 *الاستخدام:* اكتب *${usedPrefix}gp <فولدر/بلجن>* عشان تجيب الكود.`
 
   await m.reply(caption.trim())
 }

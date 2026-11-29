@@ -22,13 +22,13 @@ function generatePassword(length = 10) {
 }
 
 const handler = async (m, { conn, text, args, command }) => {
-  if (!text) return m.reply(`Contoh:\n\n*${command} username,628xxx* atau *${command} username*`)
+  if (!text) return m.reply(`مثال:\n\n*${command} username,20xxx* أو *${command} username*`)
 
   let usernem, nomor
   let parts = text.split(',')
   if (parts.length > 1) {
     const [users, nom] = parts.map(s => s.trim())
-    if (!users || !nom) return m.reply(`Contoh:\n\n*${command} username,628xxx*`)
+    if (!users || !nom) return m.reply(`مثال:\n\n*${command} username,20xxx*`)
     usernem = users.toLowerCase()
     nomor = nom.replace(/\D/g, '') + '@s.whatsapp.net'
   } else {
@@ -37,7 +37,7 @@ const handler = async (m, { conn, text, args, command }) => {
   }
 
   const onWa = await conn.onWhatsApp(nomor.split("@")[0])
-  if (!onWa?.length) return m.reply("Nomor target tidak terdaftar di WhatsApp!")
+  if (!onWa?.length) return m.reply("الرقم المستهدف مش مسجل في واتساب!")
 
   const username = usernem.toLowerCase()
   const email = `${username}@gmail.com`
@@ -64,7 +64,7 @@ const handler = async (m, { conn, text, args, command }) => {
       })
     })
     const userJson = await userRes.json()
-    if (userJson.errors) return m.reply("Gagal membuat user:\n" + JSON.stringify(userJson.errors[0], null, 2))
+    if (userJson.errors) return m.reply("فشل إنشاء المستخدم:\n" + JSON.stringify(userJson.errors[0], null, 2))
     const user = userJson.attributes
 
     const teks = `
@@ -86,16 +86,16 @@ const handler = async (m, { conn, text, args, command }) => {
 
     await conn.sendMessage(nomor, { text: teks }, { quoted: m })
     if (nomor !== m.chat) {
-      await m.reply(`Berhasil membuat akun admin dan dikirim ke *${nomor.split("@")[0]}* ✅`)
+      await m.reply(`تم إنشاء حساب الأدمن واتبعت لـ *${nomor.split("@")[0]}* ✅`)
     }
   } catch (err) {
-    m.reply("Terjadi kesalahan: " + err.message)
+    m.reply("حصل خطأ: " + err.message)
   }
 }
 
 handler.command = ['cadmin']
 handler.tags = ['panel']
-handler.help = ['cadmin <username>[,nomor]']
+handler.help = ['cadmin <username>[,رقم]']
 handler.owner = false
 handler.premium = true
 

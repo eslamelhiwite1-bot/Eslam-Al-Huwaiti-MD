@@ -18,10 +18,10 @@ function generatePassword(length = 8) {
 }
 
 const handler = async (m, { conn, text, command }) => {
-  if (!text) return m.reply(`Contoh:\n\n*${command} username,628xxx* atau *${command} username*`);
+  if (!text) return m.reply(`مثال:\n\n*${command} username,20xxx* أو *${command} username*`);
 
   let [usernem, nom] = text.split(',').map(s => s.trim());
-  if (!usernem) return m.reply(`Contoh:\n\n*${command} username,628xxx* atau *${command} username*`);
+  if (!usernem) return m.reply(`مثال:\n\n*${command} username,20xxx* أو *${command} username*`);
 
   const username = usernem.toLowerCase();
   const nomor = nom
@@ -144,7 +144,7 @@ const handler = async (m, { conn, text, command }) => {
     const msg = {
       interactiveMessage: proto.Message.InteractiveMessage.create({
         body: proto.Message.InteractiveMessage.Body.create({ text: teks }),
-        footer: proto.Message.InteractiveMessage.Footer.create({ text: "Tekan tombol untuk salin data login." }),
+        footer: proto.Message.InteractiveMessage.Footer.create({ text: "اضغط الزرار عشان تنسخ بيانات الدخول." }),
         nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
           buttons: [
             {
@@ -169,12 +169,12 @@ const handler = async (m, { conn, text, command }) => {
     await conn.relayMessage(nomor, msg, { messageId: m.key.id });
 
     if (!nom && m.chat.endsWith('@g.us')) {
-      await m.reply(`Akun panel berhasil dibuat dan dikirim ke *private chat kamu!* ✅`);
+      await m.reply(`حساب البانل اتعمل واتبعت على *الخاص بتاعك!* ✅`);
     } else if (nom && nomor !== m.chat) {
-      await m.reply(`Akun panel berhasil dibuat dan dikirim ke *${nomor.split("@")[0]}* ✅`);
+      await m.reply(`حساب البانل اتعمل واتبعت لـ *${nomor.split("@")[0]}* ✅`);
     }
   } catch (err) {
-    return m.reply("Terjadi kesalahan: " + err.message);
+    return m.reply("حصل خطأ: " + err.message);
   }
 };
 

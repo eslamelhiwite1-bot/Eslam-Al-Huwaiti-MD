@@ -6,13 +6,13 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     const quoted = m.quoted || m
     const mime = quoted?.mimetype || ''
 
-    if (!mime.startsWith('audio/')) return m.reply(`Kirim/reply audio dulu!\nContoh: reply audio lalu ketik *${usedPrefix}${command}*`)
+    if (!mime.startsWith('audio/')) return m.reply(`ابعت/رد على صوت الأول!\nمثال: رد على صوت واكتب *${usedPrefix}${command}*`)
 
     const filePath = './media/tes.mp3'
     const buffer = await quoted.download()
 
     fs.writeFileSync(filePath, buffer)
-    m.reply('✅ Audio menu berhasil diupdate!')
+    m.reply('✅ صوت القايمة اتحدّث!')
 
   } catch (e) {
     console.error(e)

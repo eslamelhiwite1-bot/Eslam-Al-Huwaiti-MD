@@ -2,9 +2,9 @@ import fs from 'fs'
 import path from 'path'
 
 let handler = async (m, { conn, text, usedPrefix, command, isOwner }) => {
-  if (!isOwner) return m.reply('❌ Khusus owner.')
+  if (!isOwner) return m.reply('❌ للأونر بس.')
 
-  if (!text) return m.reply(`📦 Contoh:\n${usedPrefix + command} namaplugin\n${usedPrefix + command} owner/namaplugin`)
+  if (!text) return m.reply(`📦 مثال:\n${usedPrefix + command} اسم_البلجن\n${usedPrefix + command} owner/اسم_البلجن`)
 
   // Pastikan nama file diakhiri .js
   if (!text.endsWith('.js')) text += '.js'
@@ -14,25 +14,25 @@ let handler = async (m, { conn, text, usedPrefix, command, isOwner }) => {
   const keys = Object.keys(global.plugins || {})
   const match = keys.find(v => path.basename(v) === text || v === text)
 
-  if (!match) return m.reply('❌ Plugin tidak ditemukan.')
+  if (!match) return m.reply('❌ البلجن مش موجود.')
 
   const pluginsRoot = path.join(process.cwd(), 'plugins')
   const filePath = path.join(pluginsRoot, match)
 
   // jaga-jaga: pastikan hasil resolve tetap di dalam folder plugins/ (anti path traversal)
   if (!path.resolve(filePath).startsWith(path.resolve(pluginsRoot))) {
-    return m.reply('❌ Path tidak valid.')
+    return m.reply('❌ المسار غلط.')
   }
 
-  if (!fs.existsSync(filePath)) return m.reply('❌ Plugin tidak ditemukan.')
+  if (!fs.existsSync(filePath)) return m.reply('❌ البلجن مش موجود.')
 
   try {
     fs.unlinkSync(filePath)
     delete global.plugins[match]
-    await m.reply(`✅ Plugin *${match}* berhasil dihapus.`)
+    await m.reply(`✅ البلجن *${match}* اتمسح.`)
   } catch (e) {
     console.error(e)
-    await m.reply('❌ Gagal menghapus plugin.')
+    await m.reply('❌ فشل مسح البلجن.')
   }
 }
 

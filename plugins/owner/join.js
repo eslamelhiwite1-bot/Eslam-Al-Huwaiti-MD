@@ -1,17 +1,17 @@
 const handler = async (m, { conn, text }) => {
-  if (!text) return m.reply('Masukkan link grup WhatsApp.')
+  if (!text) return m.reply('اكتب لينك جروب واتساب.')
 
   const match = text.match(/chat\.whatsapp\.com\/([0-9A-Za-z]+)/)
-  if (!match) return m.reply('Link grup tidak valid.')
+  if (!match) return m.reply('لينك الجروب غلط.')
 
   const code = match[1]
 
   try {
     await conn.groupAcceptInvite(code)
-    m.reply('Berhasil join grup.')
+    m.reply('دخلت الجروب.')
   } catch (e) {
     console.error(e)
-    m.reply('Gagal join grup.')
+    m.reply('فشل الدخول للجروب.')
   }
 }
 

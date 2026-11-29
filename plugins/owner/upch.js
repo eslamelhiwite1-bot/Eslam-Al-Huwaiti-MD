@@ -39,8 +39,8 @@ const handler = async (m, { conn, text }) => {
 
     if (!quoted) {
         return m.reply(
-            'Balas media yang ingin diupload ke channel!\n\n' +
-            'Support: gambar, video, audio'
+            'رد على الميديا اللي عايز ترفعها للقناة!\n\n' +
+            'المدعوم: صور، فيديو، صوت'
         )
     }
 
@@ -52,14 +52,14 @@ const handler = async (m, { conn, text }) => {
 
     if (!isImage && !isVideo && !isAudio) {
         return m.reply(
-            '❗ Format tidak didukung!\n' +
-            'Hanya gambar, video, dan audio.'
+            '❗ الصيغة مش مدعومة!\n' +
+            'صور وفيديو وصوت بس.'
         )
     }
 
     const channelId = global.chId
 
-    await m.reply(' Mengupload ke channel...')
+    await m.reply('برفع على القناة...')
     await m.react('🕒')
 
     try {
@@ -172,13 +172,13 @@ const handler = async (m, { conn, text }) => {
 
         await conn.query(node)
 
-        await m.reply(' Berhasil diupload ke channel!')
+        await m.reply('تم الرفع على القناة!')
         await m.react('✅')
 
     } catch (e) {
         console.error('[upch]', e)
         await m.react('❌')
-        await m.reply(`❌ Gagal upload: ${e.message}`)
+        await m.reply(`❌ فشل الرفع: ${e.message}`)
     }
 }
 

@@ -51,7 +51,7 @@ let handler = async (m, { conn }) => {
       }
     )
 
-    m.reply('✅ Sticker berhasil dikirim ke channel!')
+    m.reply('✅ الستيكر اتبعت للقناة!')
 
   } catch (e) {
 

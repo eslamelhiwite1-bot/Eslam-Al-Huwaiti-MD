@@ -27,9 +27,9 @@ const handler = async (m, { conn }) => {
     const res = await response.json();
     const users = res.data;
 
-    if (!users || users.length === 0) return m.reply("Tidak ada admin panel.");
+    if (!users || users.length === 0) return m.reply("مفيش أدمن للبانل.");
 
-    let teks = "*Daftar Admin Panel:*\n";
+    let teks = "*قايمة أدمن البانل:*\n";
 
     for (const i of users) {
       if (i.attributes.root_admin !== true) continue;
@@ -40,11 +40,11 @@ const handler = async (m, { conn }) => {
 `;
     }
 
-    if (teks.trim() === "*Daftar Admin Panel:*") return m.reply("Tidak ditemukan admin panel.");
+    if (teks.trim() === "*قايمة أدمن البانل:*") return m.reply("مفيش أدمن للبانل.");
 
     await conn.sendMessage(m.chat, { text: teks.trim() }, { quoted: m });
   } catch (err) {
-    m.reply("Gagal mengambil data admin panel:\n" + err.message);
+    m.reply("فشل جلب بيانات أدمن البانل:\n" + err.message);
   }
 };
 

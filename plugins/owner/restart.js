@@ -1,5 +1,5 @@
 let handler = async (m, { conn }) => {
-  await m.reply('🔄 Merestart bot...')
+  await m.reply('🔄 بعمل ريستارت للبوت...')
 
   try {
     if (global.db?.data) {
@@ -7,7 +7,7 @@ let handler = async (m, { conn }) => {
       await global.db.write()
     }
   } catch (e) {
-    console.error('Gagal simpan database sebelum restart:', e)
+    console.error('فشل حفظ قاعدة البيانات قبل الريستارت:', e)
   }
 
   setTimeout(() => {

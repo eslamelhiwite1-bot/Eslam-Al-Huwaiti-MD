@@ -15,7 +15,7 @@ const handler = async (m, { conn, sock, text, command }) => {
     return text.charAt(0).toUpperCase() + text.slice(1);
   };
 
-  if (!text) return m.reply(`Contoh penggunaan: *${command} <id server>*`)
+  if (!text) return m.reply(`طريقة الاستخدام: *${command} <معرف السيرفر>*`)
 
   let sections
   let nameSrv
@@ -73,14 +73,14 @@ const handler = async (m, { conn, sock, text, command }) => {
             }
           }
 
-          return await m.reply(`Sukses menghapus server panel *${capital(nameSrv)}*`)
+          return await m.reply(`تم مسح سيرفر البانل *${capital(nameSrv)}*`)
         }
       }
     }
 
-    return m.reply("Gagal menghapus server! ID server tidak ditemukan.")
+    return m.reply("فشل مسح السيرفر! المعرف مش موجود.")
   } catch (err) {
-    return m.reply("Terjadi kesalahan: " + err.message)
+    return m.reply("حصل خطأ: " + err.message)
   }
 }
 

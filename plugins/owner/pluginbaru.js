@@ -5,7 +5,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   const pluginsDir = path.join(process.cwd(), 'plugins')
   
   if (!fs.existsSync(pluginsDir)) {
-    return m.reply('❌ Folder plugins tidak ditemukan.')
+    return m.reply('❌ فولدر البلجنات مش موجود.')
   }
 
   const getFilesRecursively = (dir) => {
@@ -33,14 +33,14 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   const files = getFilesRecursively(pluginsDir)
 
   if (files.length === 0) {
-    return m.reply('📦 Tidak ada plugin yang ditemukan.')
+    return m.reply('📦 مفيش بلجنات.')
   }
 
   files.sort((a, b) => b.mtime - a.mtime)
 
   const latest = files.slice(0, 10)
 
-  let caption = `*\`DAFTAR PLUGIN TERBARU\`*\n\n`
+  let caption = `*\`قايمة أحدث البلجنات\`*\n\n`
 
   latest.forEach((file, index) => {
     const date = new Date(file.mtime).toLocaleString('id-ID', {
@@ -51,7 +51,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     caption += `${index + 1}. *${file.path}*\n   🕒 ${date}\n\n`
   })
 
-  caption += `💡 Gunakan *${usedPrefix}gp <path>* untuk mengambil source code.`
+  caption += `💡 استخدم *${usedPrefix}gp <المسار>* عشان تجيب الكود.`
 
   await m.reply(caption.trim())
 }
