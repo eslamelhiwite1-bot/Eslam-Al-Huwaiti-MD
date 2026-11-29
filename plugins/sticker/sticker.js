@@ -346,7 +346,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
   if (rawList.length >= 2) {
     await m.react('🕒')
-    await m.reply('*⇐ لحظات يا بويا ⏳ ⇒*')
+    await m.reply('*❮⏳┇ لحظات يا بويا ❯*')
 
     try {
       const pack = []
@@ -414,7 +414,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       if (type === 'videoMessage') mime = 'video/mp4'
     }
 
-    if (/video|image/g.test(mime)) await m.reply('*⇐ لحظات يا بويا ⏳ ⇒*')
+    if (/video|image/g.test(mime)) await m.reply('*❮⏳┇ لحظات يا بويا ❯*')
 
     if (/video/g.test(mime)) {
       if ((q.msg || q).seconds > 10) {
