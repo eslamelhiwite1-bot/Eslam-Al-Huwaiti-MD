@@ -1,5 +1,5 @@
 const handler = async (m, { conn, participants }) => {
-  if (!m.quoted) throw '🍀 Reply pesan'
+  if (!m.quoted) throw '🍀 رد على رسالة'
 
   let users = participants
     .map(v => v.id)

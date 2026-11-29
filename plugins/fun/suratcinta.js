@@ -1,40 +1,40 @@
 let handler = async (m, { text }) => {
-  if (!text) return m.reply('💌 Masukkan nama orang yang mau kamu kirimi surat cinta palsu.\n\nContoh: .suratcinta Hilman')
+  if (!text) return m.reply('💌 اكتب اسم الشخص اللي عايز تبعتله جواب حب مزيف.\n\nمثال: .suratcinta إسلام')
 
   const target = text
   const pembuka = [
-    `Untukmu yang selalu hadir dalam lamunanku, ${target},`,
+    `إلى اللي دايماً في بالي، ${target}،`,
     `Dear ${target},`,
-    `Kepada ${target} yang diam-diam kucintai,`,
-    `Hai ${target}, bintang di langit malamku,`,
-    `Wahai ${target}, pemilik senyum yang menghancurkan dompetku,`
+    `إلى ${target} اللي بحبه في السر،`,
+    `أهلاً ${target}، نجمة ليلتي،`,
+    `يا ${target}، صاحب/ة الابتسامة اللي بتخرّب ميزانيتي،`
   ]
 
   const isi = [
-    `Setiap kali aku melihat status-mu, hatiku bergetar seperti sinyal WiFi tetangga.`,
-    `Kau hadir dalam hidupku bagaikan notif Shopee di tengah malam, mengejutkan tapi bikin senang.`,
-    `Aku tau kamu bukan SPBU, tapi kenapa kamu selalu ngisi hatiku?`,
-    `Kalau cinta itu buta, maka aku sudah lama tersesat di labirin wajahmu.`,
-    `Tanpamu hidupku seperti Indomie tanpa micin, hambar dan menyedihkan.`
+    `كل ما أشوف حالتك قلبي بيدق زي إشارة واي فاي الجيران.`,
+    `ظهرت في حياتي زي إشعار شحن في نص الليل، مفاجأة بس بتفرّح.`,
+    `أعرف إنك مش محطة بنزين، بس إزاي دايماً بتملا قلبي؟`,
+    `لو الحب أعمى، فأنا ضايع في متاهة وشك من زمان.`,
+    `من غيرك حياتي زي المكرونة من غير ملح، مملة ومحزنة.`
   ]
 
   const penutup = [
-    `Salam terhangat, dari seseorang yang bahkan kamu gak save nomornya.`,
-    `Dari aku, yang hanya bisa memandangmu dari status WhatsApp.`,
-    `Dengan penuh cinta palsu,`,
-    `Yang mencintaimu dalam diam dan chat yang tak pernah kamu balas.`,
-    `Sekian, sebelum kamu buang surat ini ke spam.`
+    `مع أحر التحيات، من حد انت حتى مش حافظ رقمه.`,
+    `مني أنا، اللي بس بقدر أتفرج عليك من حالة الواتساب.`,
+    `بحب مزيف كبير،`,
+    `اللي بيحبك في صمت وفي رسايل عمرك ما رديت عليها.`,
+    `انتهى، قبل ما ترمي الجواب ده في السبام.`
   ]
 
   const surat = `${pick(pembuka)}\n\n${pick(isi)}\n\n${pick(penutup)}`
-  m.reply(`💌 *Surat Cinta Palsu*\n\n${surat}`)
+  m.reply(`💌 *جواب حب مزيف*\n\n${surat}`)
 }
 
 function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)]
 }
 
-handler.help = ['suratcinta <nama>']
+handler.help = ['suratcinta <الاسم>']
 handler.tags = ['fun']
 handler.command = /^suratcinta$/i
 handler.limit = false

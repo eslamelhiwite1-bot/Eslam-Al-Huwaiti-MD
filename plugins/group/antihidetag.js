@@ -5,14 +5,14 @@ let handler = async (m, { conn, args, usedPrefix, command, isAdmin }) => {
     let chat = global.db.data.chats[m.chat]
     if (!chat) global.db.data.chats[m.chat] = {}
 
-    if (!args[0]) return m.reply(`Contoh: *${usedPrefix + command} on* atau *off*`)
+    if (!args[0]) return m.reply(`مثال: *${usedPrefix + command} on* أو *off*`)
 
     if (args[0] === 'on') {
         chat.antiHidetag = true
-        m.reply('✅ Anti-Hidetag aktif!')
+        m.reply('✅ منع الهايد تاج شغال!')
     } else if (args[0] === 'off') {
         chat.antiHidetag = false
-        m.reply('❌ Anti-Hidetag mati!')
+        m.reply('❌ منع الهايد تاج مقفول!')
     }
 }
 

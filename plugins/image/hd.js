@@ -19,15 +19,15 @@ async function upscaleImage(input, scale = 2) {
       : []
 
     if (!token || !taskId || !servers.length) {
-      throw new Error('Token, taskId, atau server tidak ditemukan')
+      throw new Error('التوكن أو رقم المهمة أو السيرفر مش موجود')
     }
 
     const buffer = Buffer.from(input)
 
-    if (!buffer.length) throw new Error('Gambar kosong')
+    if (!buffer.length) throw new Error('الصورة فاضية')
 
     if (![2, 4].includes(Number(scale))) {
-      throw new Error('Scale yang didukung: 2 atau 4')
+      throw new Error('التكبير المدعوم: ٢ أو ٤')
     }
 
     const filename = 'image.jpg'
@@ -68,7 +68,7 @@ async function upscaleImage(input, scale = 2) {
     const uploaded = JSON.parse(uploadText)
 
     if (!uploaded.server_filename) {
-      throw new Error('server_filename tidak ditemukan')
+      throw new Error('اسم الملف على السيرفر مش موجود')
     }
 
     const upscaleForm = new FormData()
@@ -92,7 +92,7 @@ async function upscaleImage(input, scale = 2) {
     const contentType = response.headers.get('content-type') || ''
 
     if (!output.length || !contentType.startsWith('image/')) {
-      throw new Error(`Output bukan gambar: ${contentType}`)
+      throw new Error(`الناتج مش صورة: ${contentType}`)
     }
 
     return {

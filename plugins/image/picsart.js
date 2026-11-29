@@ -33,7 +33,7 @@ class PicsartEnhancer {
             this.token = match[1];
             return this.token;
         }
-        throw new Error('Token otorisasi API tidak ditemukan dari server PicsArt.');
+        throw new Error('توكن التفويض مش موجود من سيرفر PicsArt.');
     }
 
     async upload(buffer) {
@@ -113,11 +113,11 @@ class PicsartEnhancer {
 
     async run(buffer, scale = 2, faceEnhance = false, faceBlend = 0.5) {
         const upload = await this.upload(buffer);
-        if (upload.status !== 'success') throw new Error('Gagal mengunggah gambar ke server PicsArt.');
+        if (upload.status !== 'success') throw new Error('فشل رفع الصورة على سيرفر PicsArt.');
 
         let responseData = await this.enhance(upload.result.url, scale, faceEnhance, faceBlend);
         if (!responseData || (responseData.status !== 'ACCEPTED' && responseData.status !== 'DONE')) {
-            throw new Error('Gagal membuat antrean pemrosesan gambar.');
+            throw new Error('فشل إنشاء طابور معالجة الصورة.');
         }
 
         const taskId = responseData.id;
@@ -131,13 +131,13 @@ class PicsartEnhancer {
 
             if (checkData.status === 'DONE' && checkData.result?.image_url) {
                 const imageFetch = await fetch(checkData.result.image_url);
-                if (!imageFetch.ok) throw new Error(`Gagal mengunduh gambar hasil dari CDN (HTTP ${imageFetch.status})`);
+                if (!imageFetch.ok) throw new Error(`فشل تنزيل الصورة الناتجة من الـCDN (HTTP ${imageFetch.status})`);
                 return Buffer.from(await imageFetch.arrayBuffer());
             } else if (checkData.status === 'FAILED' || checkData.error_message) {
-                throw new Error(`AI Picsart gagal memproses: ${checkData.error_message}`);
+                throw new Error(`ذكاء Picsart فشل في المعالجة: ${checkData.error_message}`);
             }
         }
-        throw new Error('Timeout: Batas waktu tunggu antrean server habis.');
+        throw new Error('انتهت المهلة: وقت انتظار طابور السيرفر خلص.');
     }
 }
 
@@ -153,7 +153,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
     try {
         let media = await q.download()
-        if (!media) throw new Error('Gagal mengunduh gambar dari pesan.')
+        if (!media) throw new Error('فشل تنزيل الصورة من الرسالة.')
         const pica = new PicsartEnhancer()
         const resultBuffer = await pica.run(media, 2, false, 0.5)
 

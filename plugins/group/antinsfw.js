@@ -32,19 +32,19 @@ let handler = async (m, { args, isAdmin, isOwner }) => {
   global.db.data.chats = global.db.data.chats || {}
   global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {}
 
-  if (!args[0]) return m.reply("Gunakan:\n.antinsfw on / off")
+  if (!args[0]) return m.reply("استخدم:\n.antinsfw on / off")
 
   if (args[0] === 'on') {
     global.db.data.chats[m.chat].antinsfw = true
-    return m.reply("✅ Anti NSFW aktif")
+    return m.reply("✅ منع المحتوى الخادش شغال")
   }
 
   if (args[0] === 'off') {
     global.db.data.chats[m.chat].antinsfw = false
-    return m.reply("❌ Anti NSFW mati")
+    return m.reply("❌ منع المحتوى الخادش مقفول")
   }
 
-  m.reply("Opsi salah")
+  m.reply("اختيار غلط")
 }
 
 handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
@@ -90,7 +90,7 @@ handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
       await conn.sendMessage(m.chat, { delete: m.key })
 
       await conn.sendMessage(m.chat, {
-        text: `🚫 @${who.split('@')[0]} jangan kirim NSFW`,
+        text: `🚫 @${who.split('@')[0]} متبعتش محتوى خادش`,
         mentions: [who]
       })
     }

@@ -5,11 +5,11 @@ const handler = async (m, { conn }) => {
     await conn.removeProfilePicture(m.chat)
 
     await m.react('✨')
-    m.reply('Foto profil grup berhasil dihapus.')
+    m.reply('صورة الجروب اتمسحت.')
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`Gagal: ${e.message || e}`)
+    m.reply(`فشل: ${e.message || e}`)
   }
 }
 

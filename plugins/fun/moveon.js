@@ -14,18 +14,18 @@ let handler = async (m, { conn }) => {
   const alasanGagal = [
     "*خطأ: لسه محتفظ بصورتها في المعرض*",
     "*خطأ: لسه بيتفرج على الستوري بتاعها كل ليلة*",
-    "*Error: File hati sedang digunakan oleh proses lain: 'rindu.exe'*",
-    "*Error: Gagal menghapus karena kenangan terlalu dalam*",
+    "*خطأ: ملف القلب مستخدم في عملية تانية: 'شوق.exe'*",
+    "*خطأ: فشل المسح لأن الذكريات عميقة أوي*",
     "*Error: Sistem mendeteksi denyut jantung meningkat saat melihat namanya*",
-    "*Error: Modul 'ikhlas.dll' belum terpasang*",
-    "*Error: Masih berharap tanpa sadar*",
-    "*Error: Masih ingat semua kata sandi dia*",
-    "*Error: Proses move on terhenti, karena lagu 'Kenangan Manis.mp3' diputar kembali*",
-    "*Error: Chat terakhir belum dihapus, masih dibaca berulang-ulang*"
+    "*خطأ: وحدة 'رضا.dll' مش متثبتة*",
+    "*خطأ: لسه عنده أمل من غير ما يحس*",
+    "*خطأ: لسه فاكر كل الباسوردات بتاعتها*",
+    "*خطأ: عملية النسيان وقفت لأن أغنية 'ذكريات حلوة.mp3' اتشغلت تاني*",
+    "*خطأ: آخر شات لسه ما اتمسحش، بيتقرا مرة بعد مرة*"
   ]
 
   const teks = [
-    "⏳ *Menjalankan perintah: moveon.exe*",
+    "⏳ *بنفذ الأمر: moveon.exe*",
     "⌛ Mengakses direktori kenangan...",
     "⌛ Menemukan 1.042 file terkait: mantan.jpg, tawa.mp3, chat_kita.txt, pelukan terakhir.mp4",
     "⌛ Menghapus file: mantan.jpg",
@@ -33,9 +33,9 @@ let handler = async (m, { conn }) => {
     "⌛ Menghapus file: chat_kita.txt",
     "⌛ Menghapus file: pelukan terakhir.mp4",
     "⌛ Membersihkan folder: /hati/kenangan/spesial",
-    "⌛ Menghapus log malam_nangis.log",
+    "⌛ بمسح السجل: ليلة_العياط.log",
     "⌛ Menghapus config: harapan.yaml",
-    "⌛ Menonaktifkan modul: berharap_lagi.dll",
+    "⌛ بوقف الوحدة: أمل_تاني.dll",
     "⌛ Menutup port luka_terbuka 4040",
     "⌛ Mencabut izin akses memori emosional",
     "⌛ Restart sistem perasaan...",

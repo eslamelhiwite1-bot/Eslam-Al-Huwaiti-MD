@@ -49,7 +49,7 @@ const handler = async (m, { conn, command }) => {
 			const json = await res.json();
 
 			if (!json.status) {
-				throw new Error(json.message || "Gagal memproses gambar.");
+				throw new Error(json.message || "فشل معالجة الصورة.");
 			}
 
 			const url =
@@ -57,7 +57,7 @@ const handler = async (m, { conn, command }) => {
 				json.url ||
 				json.data?.url;
 
-			if (!url) throw new Error("Gambar tidak ditemukan.");
+			if (!url) throw new Error("الصورة مش موجودة.");
 
 			const img = await fetch(url);
 

@@ -6,7 +6,7 @@ function msToDate(ms) {
   let d = Math.floor(ms / 864e5)
   let h = Math.floor(ms / 36e5) % 24
   let m = Math.floor(ms / 6e4) % 60
-  if (d === 0 && h === 0 && m === 0) return 'Baru Saja'
+  if (d === 0 && h === 0 && m === 0) return 'من شوية'
   return `${String(d).padStart(2, '0')}H ${String(h).padStart(2, '0')}J`
 }
 
@@ -57,7 +57,7 @@ const handler = async (m, { conn, text, groupMetadata }) => {
 
   const pesan = (text && text.trim())
     ? text.trim()
-    : 'Harap aktif di grup karena akan ada pembersihan member setiap saat'
+    : 'خليك نشط في الجروب لأن ممكن يحصل تنضيف للأعضاء في أي وقت'
 
   const groupName = (await conn.getName(m.chat).catch(() => '')) || groupMetadata?.subject || 'Grup'
 

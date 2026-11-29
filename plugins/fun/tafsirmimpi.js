@@ -23,7 +23,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     conn.reply(m.chat, hasil, m)
   } catch (e) {
     console.error(e)
-    conn.reply(m.chat, '⚠️ Gagal mengambil tafsir mimpi.', m)
+    conn.reply(m.chat, '⚠️ فشل جلب تفسير الحلم.', m)
   }
 }
 

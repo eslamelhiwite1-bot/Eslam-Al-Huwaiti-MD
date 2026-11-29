@@ -73,8 +73,8 @@ let handler = async (m, { text, command }) => {
     return m.reply(`
 📅 *JADWAL OTOMATIS GRUP*
 
-🔓 Buka Grup : ${chat.openTime || 'Belum diatur'}
-🔒 Tutup Grup : ${chat.closeTime || 'Belum diatur'}
+🔓 Buka Grup : ${chat.openTime || 'مش متظبط'}
+🔒 Tutup Grup : ${chat.closeTime || 'مش متظبط'}
 `.trim())
   }
 
@@ -88,10 +88,10 @@ let handler = async (m, { text, command }) => {
   mnt = parseInt(mnt)
 
   if (isNaN(jm) || jm < 0 || jm > 23)
-    return m.reply('❗ Jam harus antara 0 - 23')
+    return m.reply('❗ الساعة لازم تبقى بين ٠ و ٢٣')
 
   if (isNaN(mnt) || mnt < 0 || mnt > 59)
-    return m.reply('❗ Menit harus antara 0 - 59')
+    return m.reply('❗ الدقايق لازم تبقى بين ٠ و ٥٩')
 
   const waktu = `${String(jm).padStart(2, '0')}:${String(mnt).padStart(2, '0')}`
 
@@ -107,8 +107,8 @@ let handler = async (m, { text, command }) => {
 }
 
 handler.help = [
-  'bukajam <jam:menit>',
-  'tutupjam <jam:menit>',
+  'bukajam <ساعة:دقيقة>',
+  'tutupjam <ساعة:دقيقة>',
   'jadwal'
 ]
 

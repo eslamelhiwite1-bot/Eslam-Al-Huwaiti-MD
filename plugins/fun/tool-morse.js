@@ -46,14 +46,14 @@ let handler = async (m, { text, command, usedPrefix }) => {
     
     if (!inputText) {
         const example = isEncode ? 'hello world' : '•– / –••• / –•–• / –•• / •';
-        return m.reply(`Masukkan ${isEncode ? 'teks' : 'kode morse'}!\n\nContoh:\n${usedPrefix}${command} ${example}`);
+        return m.reply(`اكتب ${isEncode ? 'النص' : 'كود المورس'}!\n\nمثال:\n${usedPrefix}${command} ${example}`);
     }
 
     try {
         const result = isEncode ? textToMorse(inputText) : morseToText(inputText);
         m.reply(result);
     } catch (e) {
-        m.reply('Terjadi kesalahan dalam konversi');
+        m.reply('حصل خطأ في التحويل');
     }
 };
 

@@ -1,5 +1,5 @@
 const handler = async (m, { conn, command }) => {
-  if (!m.quoted) throw 'Reply pesan yang ingin dihapus';
+  if (!m.quoted) throw 'رد على الرسالة اللي عايز تمسحها';
   try {
     let bilek = m.message.extendedTextMessage.contextInfo.participant;
     let banh = m.message.extendedTextMessage.contextInfo.stanzaId;

@@ -74,7 +74,7 @@ let handler = async (m, { conn }) => {
     const totalMessages = sortedData.reduce((acc, [, total]) => acc + total, 0);
 
     const pesan = sortedData
-        .map(([jid, total], index) => `*${index + 1}.* ${jid.replace(/(\d+)@.+/, '@$1')}: *${total}* pesan`)
+        .map(([jid, total], index) => `*${index + 1}.* ${jid.replace(/(\d+)@.+/, '@$1')}: *${total}* رسالة`)
         .join('\n');
 
     // Mendapatkan tanggal dan hari
@@ -84,8 +84,8 @@ let handler = async (m, { conn }) => {
 
     // Kirim hasilnya
     await m.reply(
-        `*Total Pesan*: *${totalMessages}* pesan dari *${participants.length}* anggota\n` +
-        `*Tanggal*: ${dayName}, ${formattedDate}\n\n${pesan}`,
+        `*إجمالي الرسايل*: *${totalMessages}* رسالة من *${participants.length}* عضو\n` +
+        `*التاريخ*: ${dayName}, ${formattedDate}\n\n${pesan}`,
         null,
         {
             contextInfo: {

@@ -6,28 +6,28 @@ let handler = async (m, { args, isAdmin, isOwner }) => {
   global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {}
 
   if (!args[0]) {
-    return m.reply("Gunakan:\n.antidana on / off")
+    return m.reply("استخدم:\n.antidana on / off")
   }
 
   if (args[0] === "on") {
     if (global.db.data.chats[m.chat].antidana) {
-      return m.reply("Antidana sudah aktif.")
+      return m.reply("الحماية من روابط الأموال مفعلة بالفعل.")
     }
 
     global.db.data.chats[m.chat].antidana = true
-    return m.reply("✅ Antidana berhasil diaktifkan.")
+    return m.reply("✅ تم تفعيل الحماية من روابط الأموال.")
   }
 
   if (args[0] === "off") {
     if (!global.db.data.chats[m.chat].antidana) {
-      return m.reply("Antidana sudah nonaktif.")
+      return m.reply("الحماية من روابط الأموال مقفولة بالفعل.")
     }
 
     global.db.data.chats[m.chat].antidana = false
-    return m.reply("❌ Antidana berhasil dinonaktifkan.")
+    return m.reply("❌ تم قفل الحماية من روابط الأموال.")
   }
 
-  return m.reply("Opsi tidak valid.\nGunakan:\n.antidana on / off")
+  return m.reply("اختيار غلط.\nاستخدم:\n.antidana on / off")
 }
 
 handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
@@ -49,8 +49,8 @@ handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
   // 🔥 deteksi fleksibel
   let isScam =
     text.includes("*DANA bagi-bagi saldo") &&
-    text.includes("Aku baru saja dapat") &&
-    text.includes("Klik di sini") &&
+    text.includes("لسه واخد") &&
+    text.includes("اضغط هنا") &&
     /(http|https):\/\/[^\s]+/i.test(text)
 
   if (!isScam) return
@@ -70,7 +70,7 @@ handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
   let tag = `@${who.split('@')[0]}`
 
   return conn.sendMessage(m.chat, {
-    text: `${tag}, gausah share link scam kocak`,
+    text: `${tag}، متبعتش لينكات نصب`,
     mentions: [who]
   })
 }

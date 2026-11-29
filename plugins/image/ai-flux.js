@@ -13,7 +13,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
 
     if (contentType.includes('application/json')) {
       const j = await res.json().catch(() => null)
-      if (!j) throw new Error('Response JSON tidak bisa dibaca.')
+      if (!j) throw new Error('رد الـJSON مش مقروء.')
 
       if (j.url) return conn.sendMessage(m.chat, { image: { url: j.url }, caption: `Prompt: ${prompt}` }, { quoted: m })
       if (Array.isArray(j.images) && j.images.length) return conn.sendMessage(m.chat, { image: { url: j.images[0] }, caption: `Prompt: ${prompt}` }, { quoted: m })
@@ -37,7 +37,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
         }
       }
 
-      throw new Error('Tidak menemukan URL atau image di response.')
+      throw new Error('مفيش رابط أو صورة في الرد.')
     }
 
     if (contentType.startsWith('image/') || contentType === '') {
@@ -47,7 +47,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
     }
 
     const textRes = await res.text().catch(() => null)
-    throw new Error(`Gagal memproses response API. Response: ${textRes || 'empty'}`)
+    throw new Error(`فشل معالجة رد الـAPI. الرد: ${textRes || 'فاضي'}`)
   } catch (err) {
     const em = err?.message || String(err)
     return conn.sendMessage(m.chat, { text: `❌ الصورة متولدتش:\n${em}` }, { quoted: m })

@@ -33,7 +33,7 @@ let handler = async (m, { conn, reply, participants }) => {
     return send('❌ معرفتش أطرد العضو.')
 }
 
-handler.help = ['kick @user', 'kick (reply pesan)']
+handler.help = ['kick @user', 'kick (رد على رسالة)']
 handler.tags = ['group']
 handler.command = ['kick', 'طرد']
 

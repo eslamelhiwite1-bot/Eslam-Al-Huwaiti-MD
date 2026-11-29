@@ -1,16 +1,16 @@
 let handler = async (m, { conn, groupMetadata, usedPrefix, command, text }) => {
-    if (!text) throw `Contoh:\n${usedPrefix + command} 5 ngeselin`
+    if (!text) throw `مثال:\n${usedPrefix + command} 5 رخمين`
 
     let args = text.trim().split(' ')
     let total = parseInt(args[0])
     let alasan = isNaN(total) ? text : args.slice(1).join(' ')
 
-    if (!alasan) throw `Contoh:\n${usedPrefix + command} 5 ngeselin`
+    if (!alasan) throw `مثال:\n${usedPrefix + command} 5 رخمين`
 
     if (isNaN(total)) total = 10
 
     let participants = groupMetadata.participants
-    if (participants.length < total) return m.reply(`Anggota grup kurang dari ${total} 😅`)
+    if (participants.length < total) return m.reply(`أعضاء الجروب أقل من ${total} 😅`)
 
     function shuffle(array) {
         for (let i = array.length - 1; i > 0; i--) {
@@ -37,7 +37,7 @@ let handler = async (m, { conn, groupMetadata, usedPrefix, command, text }) => {
     }, { quoted: m })
 }
 
-handler.help = ['top [jumlah] [teks]']
+handler.help = ['top [العدد] [نص]']
 handler.tags = ['fun']
 handler.command = /^top$/i
 handler.group = true

@@ -6,16 +6,16 @@ SCRIPT BY © VYNAA VALERIE
 •• (github.com/VynaaValerie) 
 */
 let handler = async (m, { conn, command, usedPrefix, text, groupMetadata }) => {
-    if (!text) throw `Contoh:\n${usedPrefix + command} ganteng`
+    if (!text) throw `مثال:\n${usedPrefix + command} حلو`
 
     let emojis = ['😀','😂','😎','🤔','🤩','😜','🙃','😏','🥳','🥴','😇','🫡','😡']
     let praises = [
-        "Luar biasa banget! 😍",
-        "Nggak ada lawannya! 🤯",
+        "حاجة رهيبة! 😍",
+        "ملوش منافس! 🤯",
         "Beneran juara! 🏆",
         "Sungguh fenomenal! 🚀",
         "Mantap kali! 💥",
-        "Top banget deh! 🥳",
+        "جامد جداً! 🥳",
     ]
 
     function pickRandom(list) {
@@ -34,7 +34,7 @@ let handler = async (m, { conn, command, usedPrefix, text, groupMetadata }) => {
     let shuffled = shuffle([...participants])
     let target = shuffled[0].id
 
-    let teks = `Yang *paling ${text}* adalah @${target.split('@')[0]} ${pickRandom(emojis)}\n${pickRandom(praises)}`
+    let teks = `أكتر واحد *${text}* هو @${target.split('@')[0]} ${pickRandom(emojis)}\n${pickRandom(praises)}`
 
     conn.sendMessage(m.chat, {
         text: teks,

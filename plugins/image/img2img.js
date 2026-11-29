@@ -63,11 +63,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   try {
     const buffer = await extractBuffer(q)
-    if (!buffer || !buffer.length) throw new Error('Gagal mengunduh gambar.')
+    if (!buffer || !buffer.length) throw new Error('فشل تنزيل الصورة.')
 
     const upload = await uguu(buffer, 'editimg.jpg', 'image/jpeg')
     const imageUrl = upload?.url
-    if (!imageUrl) throw new Error('Gagal upload gambar ke Uguu.')
+    if (!imageUrl) throw new Error('فشل رفع الصورة على Uguu.')
 
     const promptEnc = encodeURIComponent(text.trim())
     const primaryUrl = `https://api-faa.my.id/faa/nano-banana?url=${encodeURIComponent(imageUrl)}&prompt=${promptEnc}`
@@ -80,19 +80,19 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       if (!res.ok) throw new Error(`API utama status ${res.status}`)
       const ct = res.headers.get('content-type') || ''
       const tmpBuf = Buffer.from(await res.arrayBuffer())
-      if (!tmpBuf || !tmpBuf.length || !/image/.test(ct)) throw new Error('Hasil API utama kosong/bukan gambar')
+      if (!tmpBuf || !tmpBuf.length || !/image/.test(ct)) throw new Error('ناتج الـAPI الرئيسي فاضي أو مش صورة')
       resultBuf = tmpBuf
     } catch (ePrimary) {
-      console.error('[editimg] API utama gagal, mencoba fallback editfoto:', ePrimary.message || ePrimary)
+      console.error('[editimg] الـAPI الرئيسي فشل، بجرب البديل editfoto:', ePrimary.message || ePrimary)
       const res2 = await fetch(fallbackUrl)
-      if (!res2.ok) throw new Error(`Kedua API editimg gagal (${res2.status})`)
+      if (!res2.ok) throw new Error(`الـAPI الاتنين فشلوا (${res2.status})`)
       resultBuf = Buffer.from(await res2.arrayBuffer())
-      if (!resultBuf || !resultBuf.length) throw new Error('Hasil edit kosong dari kedua API.')
+      if (!resultBuf || !resultBuf.length) throw new Error('ناتج التعديل فاضي من الـAPI الاتنين.')
     }
 
     const caption = `*\`EDIT IMAGE RESULT\`*\n\n` +
       `✿ Prompt : ${text.trim()}\n` +
-      `✿ Status : Berhasil diedit`
+      `✿ الحالة : اتعدلت بنجاح`
 
     await conn.sendMessage(m.chat, {
       image: resultBuf,

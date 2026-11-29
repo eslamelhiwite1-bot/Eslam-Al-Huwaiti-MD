@@ -9,12 +9,12 @@ let handler = async (m, { conn, args, usedPrefix, command, isAdmin }) => {
 
     if (args[0] === 'on') {
         chat.autoSticker = true
-        m.reply('✅ Auto-Sticker aktif!')
+        m.reply('✅ الستيكر التلقائي شغال!')
     } else if (args[0] === 'off') {
         chat.autoSticker = false
-        m.reply('❌ Auto-Sticker mati!')
+        m.reply('❌ الستيكر التلقائي مقفول!')
     } else {
-        m.reply(`Contoh: *${usedPrefix + command} on* atau *off*`)
+        m.reply(`مثال: *${usedPrefix + command} on* أو *off*`)
     }
 }
 

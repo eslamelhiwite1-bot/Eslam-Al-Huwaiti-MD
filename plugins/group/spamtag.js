@@ -15,7 +15,7 @@ const handler = async (m, { conn, text, args, participants }) => {
     if (!text) return m.reply('❌ اعمل منشن للشخص الأول، مثال: .spamtag @user')
 
     const mention = m.mentionedJid && m.mentionedJid.length > 0 ? m.mentionedJid[0] : ''
-    if (!mention) return m.reply('❌ Tag yang bener bang, harus pakai @user')
+    if (!mention) return m.reply('❌ اعمل منشن صح، لازم @user')
 
     const ownerNumber = '6287823745178' 
     const user = db.data.users[m.sender]

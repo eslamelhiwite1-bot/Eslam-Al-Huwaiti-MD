@@ -6,28 +6,28 @@ let handler = async (m, { args, isAdmin, isOwner }) => {
   global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {}
 
   if (!args[0]) {
-    return m.reply("Gunakan:\n.antitagsw on / off")
+    return m.reply("استخدم:\n.antitagsw on / off")
   }
 
   if (args[0] === "on") {
     if (global.db.data.chats[m.chat].antitagsw) {
-      return m.reply("Anti Tag Status WhatsApp sudah aktif.")
+      return m.reply("منع تاج الستاتس شغال بالفعل.")
     }
 
     global.db.data.chats[m.chat].antitagsw = true
-    return m.reply("✅ Anti Tag Status WhatsApp berhasil diaktifkan.")
+    return m.reply("✅ تم تفعيل منع تاج الستاتس.")
   }
 
   if (args[0] === "off") {
     if (!global.db.data.chats[m.chat].antitagsw) {
-      return m.reply("Anti Tag Status WhatsApp sudah nonaktif.")
+      return m.reply("منع تاج الستاتس مقفول بالفعل.")
     }
 
     global.db.data.chats[m.chat].antitagsw = false
-    return m.reply("❌ Anti Tag Status WhatsApp berhasil dinonaktifkan.")
+    return m.reply("❌ تم قفل منع تاج الستاتس.")
   }
 
-  return m.reply("Opsi tidak valid.\nGunakan:\n.antitagsw on / off")
+  return m.reply("اختيار غلط.\nاستخدم:\n.antitagsw on / off")
 }
 
 handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
@@ -66,7 +66,7 @@ handler.before = async (m, { conn, isBotAdmin, usedPrefix }) => {
   let tagUser = `@${m.sender.split("@")[0]}`
 
   return conn.sendMessage(m.chat, {
-    text: `*– Anti Tag Status –*\n${tagUser}, mohon tidak menandai grup di Status WhatsApp.`,
+    text: `*– منع تاج الستاتس –*\n${tagUser}، من فضلك متعملش منشن للجروب في ستاتس الواتساب.`,
     mentions: [m.sender]
   })
 }

@@ -61,7 +61,7 @@ const medals = ['🥇','🥈','🥉']
 const pesan = sortedData.map(([jid,total],i)=>{
 let nomor = jid.replace(/(\d+)@.+/,'@$1')
 let rank = medals[i] || `${i+1}.`
-return `┃ ${rank} ${nomor} — ${total} pesan`
+return `┃ ${rank} ${nomor} — ${total} رسالة`
 }).join('\n')
 
 let teks =

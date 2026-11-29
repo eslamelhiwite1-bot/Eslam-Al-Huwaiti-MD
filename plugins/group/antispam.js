@@ -3,7 +3,7 @@ let handler = async (m, { conn, args, usedPrefix, command, isAdmin }) => {
     let chat = global.db.data.chats[m.chat]
     
     chat.antiSpam = args[0] === 'on'
-    m.reply(`✅ Anti-Spam berhasil di${chat.antiSpam ? 'aktifkan' : 'matikan'}`)
+    m.reply(`✅ منع السبام اتـ${chat.antiSpam ? 'فعّل' : 'قفل'}`)
 }
 
 handler.before = async function (m, { conn }) {
@@ -21,7 +21,7 @@ handler.before = async function (m, { conn }) {
         if (user.count >= 3) {
             if (!user.warned) {
                 user.warned = true
-                await conn.reply(m.chat, `⚠️ @${m.sender.split('@')[0]} Jangan spam! Jeda 2 detik.`, m, { mentions: [m.sender] })
+                await conn.reply(m.chat, `⚠️ @${m.sender.split('@')[0]} متعملش سبام! استنى ثانيتين.`, m, { mentions: [m.sender] })
                 setTimeout(() => { if (this.spam[m.sender]) this.spam[m.sender].warned = false }, 5000)
             }
             return true // Ini akan menghentikan handler.js memproses perintah

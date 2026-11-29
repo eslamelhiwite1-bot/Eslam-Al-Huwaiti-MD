@@ -7,7 +7,7 @@ let handler = async (m, { conn, args, isBotAdmin, isAdmin }) => {
   let unit = args[1];
 
   if (!time || !unit) {
-    return m.reply(`*Contoh Penggunaan:*\n.opentime 10 second\n\n*Opsi Waktu:*\nsecond\nminute\nhour\nday`);
+    return m.reply(`*طريقة الاستخدام:*\n.opentime 10 second\n\n*وحدات الوقت:*\nsecond\nminute\nhour\nday`);
   }
 
   let timer;
@@ -17,7 +17,7 @@ let handler = async (m, { conn, args, isBotAdmin, isAdmin }) => {
     case 'hour': timer = time * 3600000; break;
     case 'day': timer = time * 86400000; break;
     default:
-      return m.reply('*Opsi tidak valid!*\nGunakan: second, minute, hour, atau day');
+      return m.reply('*اختيار غلط!*\nاستخدم: second أو minute أو hour أو day');
   }
 
   m.reply(`⏳ الجروب هيتفتح بعد *${time} ${unit}*...`);

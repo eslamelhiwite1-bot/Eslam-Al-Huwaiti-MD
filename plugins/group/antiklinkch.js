@@ -6,26 +6,26 @@ let handler = async (m, { args, isAdmin, isOwner }) => {
   global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {}
 
   if (!args[0]) {
-    return m.reply("Gunakan:\n.antilinkch on / off")
+    return m.reply("استخدم:\n.antilinkch on / off")
   }
 
   if (args[0] === "on") {
     if (global.db.data.chats[m.chat].antilinkch) {
-      return m.reply("Antilink channel sudah aktif.")
+      return m.reply("منع لينكات القنوات شغال بالفعل.")
     }
     global.db.data.chats[m.chat].antilinkch = true
-    return m.reply("✅ Antilink channel berhasil diaktifkan.")
+    return m.reply("✅ تم تفعيل منع لينكات القنوات.")
   }
 
   if (args[0] === "off") {
     if (!global.db.data.chats[m.chat].antilinkch) {
-      return m.reply("Antilink channel sudah nonaktif.")
+      return m.reply("منع لينكات القنوات مقفول بالفعل.")
     }
     global.db.data.chats[m.chat].antilinkch = false
-    return m.reply("❌ Antilink channel berhasil dimatikan.")
+    return m.reply("❌ تم قفل منع لينكات القنوات.")
   }
 
-  return m.reply("Opsi tidak valid.\nGunakan:\n.antilinkch on / off")
+  return m.reply("اختيار غلط.\nاستخدم:\n.antilinkch on / off")
 }
 
 handler.before = async (m, { conn, isBotAdmin, usedPrefix, isAdmin }) => {
@@ -64,7 +64,7 @@ handler.before = async (m, { conn, isBotAdmin, usedPrefix, isAdmin }) => {
   let who = m.mentionedJid[0] || m.quoted?.sender || m.sender
 
   return conn.sendMessage(m.chat, {
-    text: `@${who.split('@')[0]} dilarang share link saluran di sini.`,
+    text: `@${who.split('@')[0]} ممنوع تبعت لينكات القنوات هنا.`,
     mentions: [who]
   })
 }

@@ -23,14 +23,14 @@ let handler = async (m, { text, command }) => {
   }
 
   if (command === 'intro') {
-    if (!chat.intro) throw 'Intro belum diset'
+    if (!chat.intro) throw 'المقدمة مش متحددة'
     return m.reply(chat.intro)
   }
 
   if (command === 'delintro') {
-    if (!chat.intro) throw 'Intro belum ada'
+    if (!chat.intro) throw 'مفيش مقدمة'
     delete chat.intro
-    return m.reply('🗑️ Intro berhasil dihapus')
+    return m.reply('🗑️ المقدمة اتمسحت')
   }
 }
 

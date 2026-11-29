@@ -4,23 +4,23 @@ let handler = async (m, { text }) => {
 
   const komentar = [
     'Normal... kayak batu bata.',
-    'Agak nyeleneh, tapi masih bisa diajak diskusi.',
-    'Udah mulai ngaco, tolong dijaga.',
-    'Wah ini sih gila bener, cocok masuk rumah tertawa.',
-    'Level dewa... gila tapi keren.',
-    'Gila banget, sampe bot aja pusing baca chat kamu.',
-    'Kayaknya udah enggak bisa diselamatkan 😭',
-    'Kamu waras, tapi cuma kalau tidur.',
-    'Gila dalam diam... serem banget kamu.',
+    'غريب شوية، بس لسه ينفع نتكلم معاه.',
+    'بدأ يخرف، خلي بالك منه.',
+    'يا نهار! ده مجنون بجد، مكانه في المستشفى.',
+    'مستوى الآلهة... مجنون بس جامد.',
+    'مجنون جداً لدرجة إن البوت نفسه دايخ من الشات بتاعك.',
+    'شكله مفيش فايدة فيه 😭',
+    'انت عاقل، بس وانت نايم.',
+    'مجنون في صمت... مخيف أوي.',
     'Gila bergaya profesional. Respect.'
   ]
 
   const kata = komentar[Math.floor(Math.random() * komentar.length)]
 
-  m.reply(`*\`Tes Kegilaan Hari Ini\`*\n\n✿ Nama : ${nama}\n✿ Tingkat Gila : ${persen}%\n✿ Komentar : ${kata}`)
+  m.reply(`*\`اختبار الجنان النهاردة\`*\n\n✿ Nama : ${nama}\n✿ Tingkat Gila : ${persen}%\n✿ Komentar : ${kata}`)
 }
 
-handler.help = ['seberapagila <nama opsional>']
+handler.help = ['seberapagila <اسم اختياري>']
 handler.tags = ['fun']
 handler.command = /^seberapagila$/i
 handler.limit = false
