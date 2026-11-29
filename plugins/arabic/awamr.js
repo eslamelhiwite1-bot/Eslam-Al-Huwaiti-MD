@@ -140,7 +140,7 @@ const AR_INFO = {
     emojimix: ['دمج إيموجيهين', '🔀'], emojistick: ['إيموجي كستيكر', '😀'], jarvis: ['ستيكر جارفيس', '🤖'], qc: ['ستيكر من رسالة', '🗨️'],
     smeme: ['ستيكر ميم', '🤡'], sticker: ['ستيكر من صورة أو فيديو', '📸'], stickerly: ['ستيكر من Stickerly', '🎫'], stickersearch: ['بحث عن ستيكرات', '🔍'],
     stickertiktok: ['ستيكر من تيك توك', '🎭'], telestick: ['ستيكر من تليجرام', '✈️'], toimg: ['حوّل الستيكر لصورة', '🖼️'], tovideo: ['حوّل الستيكر لفيديو', '📹'],
-    ttp: ['ستيكر نص', '✍️'], wm: ['حقوق على الستيكر', '©️'], hd: ['تحسين جودة', '✨'], aio: ['تحميل من أي موقع', '🌐'],
+    ttp: ['ستيكر نص', '✍️'], wm: ['حقوق على الستيكر', '©️'], audiosticker: ['ستيكر بصوت (صورة + صوت)', '🔊'], saudio: ['ستيكر بصوت (صورة + صوت)', '🔊'], hd: ['تحسين جودة', '✨'], aio: ['تحميل من أي موقع', '🌐'],
     aio2: ['تحميل شامل تاني', '🌀'], amfinder: ['صور من تيك توك', '🌁'], applemusic: ['أغنية من آبل ميوزك', '🍎'], bilibili: ['فيديو من بيليبيلي', '📺'],
     capcut: ['قالب كاب كات', '✂️'], dailymotion: ['فيديو من ديلي موشن', '🎦'], dlit: ['تحميل منصات متعددة', '🗃️'], douyin: ['فيديو من دوين', '🐉'],
     facebook: ['تحميل من فيسبوك', '📘'], gdrive: ['ملف من جوجل درايف', '📁'], gitclone: ['تحميل مستودع جيتهاب', '🐙'], igaudio: ['صوت من انستجرام', '🔊'],
@@ -210,7 +210,7 @@ const INPUT_MARK = {
     catbox: '↩️', ocr: '↩️', removebg: '↩️', readqr: '↩️', ssweb: '🔗', hd2: '↩️', hdvideo: '↩️',
     vocalremover: '↩️', upload: '↩️', ghstalk: '📝', ghuser: '📝', cekresi: '📝', cekml: '📝', checkhost: '🔗',
     encode: '📝', jarak: '📝', morse: '📝', readmore: '📝', rvo: '↩️', searchgist: '📝', vgist: '🔗',
-    webtozip: '🔗', pastebin: '🔗', rcweb: '🔗', sfl: '🔗'
+    webtozip: '🔗', pastebin: '🔗', rcweb: '🔗', sfl: '🔗', audiosticker: '↩️', saudio: '↩️'
 }
 
 // For unknown old commands: guess the symbol from the help-line args
