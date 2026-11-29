@@ -19,7 +19,7 @@ let handler = async (m, { text, args }) => {
   let [type, jumlah] = args;
 
   if (!type || !jumlah) {
-    return m.reply(`Contoh penggunaan:\nccgen Visa 5\n\nPilihan type:\n1. Visa\n2. MasterCard\n3. American Express\n4. JCB\n\nJumlah: 5 - 20`);
+    return m.reply(`مثال:\nccgen Visa 5\n\nالأنواع المتاحة:\n1. Visa\n2. MasterCard\n3. American Express\n4. JCB\n\nJumlah: 5 - 20`);
   }
 
   let allowedTypes = ['Visa', 'MasterCard', 'American Express', 'JCB'];
@@ -38,7 +38,7 @@ let handler = async (m, { text, args }) => {
   try {
     let { data } = await axios.get(url);
     if (!Array.isArray(data) || data.length === 0) {
-      return m.reply('Gagal Dapat Respon Nya');
+      return m.reply('❌ مفيش رد');
     }
 
     let hasil = `*Generated ${type} Credit Cards (${jumlahNum}) :*\n\n`;

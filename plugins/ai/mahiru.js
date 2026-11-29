@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`💗 Contoh:\n${usedPrefix + command} lagi ngapain?`)
+    return m.reply(`💗 مثال:\n${usedPrefix + command} lagi ngapain?`)
   }
 
   await m.react('✨')
@@ -47,7 +47,7 @@ User adalah orang yang dekat denganmu.
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
     if (!res || !res.response) {
-      return m.reply('Maaf… aku tadi sedikit bingung jawabnya 😖 coba lagi ya…')
+      return m.reply('معلش… اتلخبطت شوية في الإجابة 😖 جرب تاني…')
     }
 
     sessions[user] = {
@@ -81,7 +81,7 @@ User adalah orang yang dekat denganmu.
       linkPreview: {
         'matched-text': urlB,
         title: "Mahiru AI",
-        description: "Shiina Mahiru sedang menemanimu 🤍",
+        description: "Shiina Mahiru معاك 🤍",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,
@@ -95,7 +95,7 @@ User adalah orang yang dekat denganmu.
 
   } catch (err) {
     console.error(err)
-    await conn.reply(m.chat, `❌ Terjadi kesalahan pada sistem Mahiru.\n${err.message}`, m)
+    await conn.reply(m.chat, `❌ حصل خطأ في نظام Mahiru.\n${err.message}`, m)
   }
 }
 

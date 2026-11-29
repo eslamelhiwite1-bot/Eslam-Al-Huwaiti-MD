@@ -5,9 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   const mime = q.mimetype || ''
 
   if (!/image/i.test(mime)) {
-    return m.reply(`Reply sebuah foto dengan caption:
+    return m.reply(`رد على صورة بالكابشن:
 
-${usedPrefix + command} Judul Lagu|Nama Artist`)
+${usedPrefix + command} اسم الأغنية|اسم الفنان`)
   }
 
   if (!text) {
@@ -19,9 +19,9 @@ ${usedPrefix + command} Swim|Chase Atlantic`)
   const [title, artist] = text.split('|').map(v => v.trim())
 
   if (!title || !artist) {
-    return m.reply(`Format salah.
+    return m.reply(`الصيغة غلط.
 
-Contoh:
+مثال:
 ${usedPrefix + command} Swim|Chase Atlantic`)
   }
 

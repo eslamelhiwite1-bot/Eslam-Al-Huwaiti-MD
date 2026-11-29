@@ -45,7 +45,7 @@ async function emojiKitchen(emoji1, emoji2) {
   }
 
   if (!result) {
-    throw new Error(`Kombinasi emoji ${emoji1} + ${emoji2} tidak ditemukan.`)
+    throw new Error(`❌ التوليفة ${emoji1} + ${emoji2} مش موجودة.`)
   }
 
   return result.gStaticUrl

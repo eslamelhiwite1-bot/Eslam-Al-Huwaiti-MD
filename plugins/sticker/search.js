@@ -32,9 +32,9 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
 
     const results = await searchStickerPack(text)
 
-    if (!results.length) return m.reply(`❌ Sticker pack dengan kata kunci *${text}* tidak ditemukan.`)
+    if (!results.length) return m.reply(`❌ مفيش باكدج ستيكرات بالكلمة *${text}*.`)
 
-    let list = `📦 Hasil pencarian untuk *${text}*:\n\n`
+    let list = `📦 نتايج البحث عن *${text}*:\n\n`
     results.forEach((p, i) => {
       list += `${i + 1}. *${p.title}*\n${p.url}\n\n`
     })

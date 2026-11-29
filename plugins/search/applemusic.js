@@ -4,7 +4,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await m.react('✨')
 
     if (!text) {
-        return m.reply(`Contoh penggunaan:
+        return m.reply(`مثال:
 ${usedPrefix + command} cinta untuk starla`)
     }
 
@@ -13,7 +13,7 @@ ${usedPrefix + command} cinta untuk starla`)
         const { data } = await axios.get(url)
 
         if (!data.status || !data.result.length) {
-            throw 'Lagu tidak ditemukan'
+            throw '❌ الأغنية مش موجودة'
         }
 
         const list = data.result.slice(0, 5)
@@ -32,7 +32,7 @@ ${usedPrefix + command} cinta untuk starla`)
 
     } catch (e) {
         console.error(e)
-        m.reply('Gagal mencari di Apple Music.')
+        m.reply('❌ فشل البحث في Apple Music.')
     }
 }
 

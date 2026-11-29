@@ -17,8 +17,8 @@ ${usedPrefix + command} username|caption`)
     }
 
     if (!username || !caption) {
-        return m.reply(`Format salah!
-${usedPrefix + command} username|caption`)
+        return m.reply(`الصيغة غلط!
+${usedPrefix + command} username|الكابشن`)
     }
 
     const nama = m.pushName || 'User'
@@ -32,7 +32,7 @@ ${usedPrefix + command} username|caption`)
         await conn.sendFile(m.chat, data, 'fakestory.jpg', `Fake Story by ${nama}`, m)
     } catch (e) {
         console.error(e)
-        return m.reply('Gagal membuat Fake Story.')
+        return m.reply('❌ فشل عمل الـ Fake Story.')
     }
 }
 

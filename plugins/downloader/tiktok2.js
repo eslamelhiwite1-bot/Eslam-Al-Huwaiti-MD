@@ -58,7 +58,7 @@ const input = m.quoted?.text || text
 
 if (!input) {
 return m.reply(
-'Contoh:\n' +
+'مثال:\n' +
 usedPrefix + command + ' https://vt.tiktok.com/xxxx\n' +
 usedPrefix + command + ' ryo yamada edit'
 )
@@ -75,7 +75,7 @@ if (!isUrl) {
   const searchRes = await searchTikTokNexray(input.trim())
 
   if (!searchRes) {
-    throw 'Hasil pencarian tidak ditemukan'
+    throw '❌ مفيش نتايج للبحث'
   }
 
   if (searchRes.directData) {
@@ -89,7 +89,7 @@ if (!isUrl) {
 }
 
 if (!res) {
-  throw 'Gagal mengambil data TikTok'
+  throw '❌ مقدرتش أجيب بيانات TikTok'
 }
 
 const title = (res.title || '-')
@@ -147,7 +147,7 @@ if (res.video) {
   return
 }
 
-throw 'Media TikTok tidak ditemukan'
+throw '❌ ملقتش الميديا بتاعة TikTok'
 
 } catch (e) {
 console.error(e)

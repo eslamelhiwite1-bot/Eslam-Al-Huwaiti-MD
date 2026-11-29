@@ -62,7 +62,7 @@ let handler = async (m, {
                 const info = await conn.groupGetInviteInfo(code)
                 jid = info.id
             } catch {
-                return m.reply('Link grup tidak valid / bot belum join')
+                return m.reply('❌ لينك الجروب مش صح أو البوت لسه مادخلش')
             }
         } else {
             jid = /^\d+$/.test(target)
@@ -96,11 +96,11 @@ let handler = async (m, {
 
     if (!caption && !m.quoted) {
         return m.reply(`
-Example:
+مثال:
 
-${usedPrefix}swgc halo
+${usedPrefix}swgc أهلا
 
-Reply foto/video/audio/sticker:
+رد على صورة/فيديو/أوديو/ستيكر:
 ${usedPrefix}swgc
         `.trim())
     }

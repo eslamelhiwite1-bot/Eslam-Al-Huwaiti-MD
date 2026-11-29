@@ -45,7 +45,7 @@ class KodePosScraper {
     )
 
     if (matches.length === 0) {
-      return { message: 'Data tidak ditemukan', data: [] }
+      return { message: '❌ ملقتش البيانات', data: [] }
     }
 
     const formatted = matches.map(kel => {
@@ -95,7 +95,7 @@ let handler = async (m, { conn, text }) => {
   if (!text) {
     return conn.reply(
       m.chat,
-      'Masukkan query pencarian.\nContoh: .kodepos Jakarta Barat',
+      '❮❗┇ ابعت كلمة البحث ❯\nمثال: .kodepos Jakarta Barat',
       m,
       { quoted: global.fkontak }
     )
@@ -106,10 +106,10 @@ let handler = async (m, { conn, text }) => {
   const hasil = await scraper.search(text)
 
   if (hasil.data?.length === 0 || hasil.results?.length === 0) {
-    return conn.reply(m.chat, 'Data tidak ditemukan.', m, { quoted: global.fkontak })
+    return conn.reply(m.chat, '❌ ملقتش البيانات.', m, { quoted: global.fkontak })
   }
 
-  let teks = `Hasil pencarian: ${hasil.query}\nTotal: ${hasil.total}\n\n`
+  let teks = `نتايج البحث: ${hasil.query}\nالمجموع: ${hasil.total}\n\n`
 
   hasil.results.slice(0, 10).forEach((r, i) => {
     teks += `${i + 1}. Kode Pos: ${r.kodePos}\n`

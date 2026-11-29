@@ -18,7 +18,7 @@ import * as ch from "cheerio";
 let handler = async (m, { conn, text, usedPrefix, command }) => {
     try {
         if (!m.quoted && !(text && text.startsWith("http"))) {
-            return m.reply(`*🍂 Butuh input gambar!*\n*Contoh: ${usedPrefix + command} (reply gambar atau kirim URL)*`);
+            return m.reply(`*🍂 محتاج صورة!*\n*مثال: ${usedPrefix + command} (رد على صورة أو ابعت لينكها)*`);
         }
         await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } });
 
@@ -30,7 +30,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     sourceUrl = text.trim();
     try {
         const r = await fetch(sourceUrl);
-        if (!r.ok) return m.reply(`*🍂 Gagal ambil gambar!*\n*Status:* ${r.status} ${r.statusText}`);
+        if (!r.ok) return m.reply(`*🍂 مقدرتش أجيب الصورة!*\n*الحالة:* ${r.status} ${r.statusText}`);
         buffer = Buffer.from(await r.arrayBuffer());
     } catch {
         buffer = null;
@@ -38,7 +38,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
         if (!buffer && !sourceUrl) {
-            return m.reply(`*🍂 Format tidak valid!*\n*Gunakan: reply gambar atau URL gambar.*`);
+            return m.reply(`*🍂 الصيغة مش صح!*\n*رد على صورة أو ابعت لينك صورة.*`);
         }
 
         const size = buffer ? buffer.length : 0;
@@ -123,10 +123,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             .split("<")[0]
             .trim();
 
-        return m.reply(`*🍂 Gagal convert — gambar tidak dapat diproses!*\n*Alasan:* ${cleanErr}`);
+        return m.reply(`*🍂 التحويل فشل - الصورة ماتعالجتش!*\n*السبب:* ${cleanErr}`);
     }
 
-    return m.reply(`*🍂 Gagal convert — hasil kosong!*\n*Width:* ${width}\n*Status:* ${res.status}`);
+    return m.reply(`*🍂 التحويل فشل - النتيجة فاضية!*\n*العرض:* ${width}\n*الحالة:* ${res.status}`);
     }
 
         const $ = ch.load(res.text);
@@ -135,8 +135,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
         if (!ascii) {
             const snippet = res.text.slice(0, 1200).replace(/\s+/g, " ");
-            return m.reply(`*🍂 Gagal convert — hasil kosong!*  
-*Width:* ${width}  
+            return m.reply(`*🍂 التحويل فشل - النتيجة فاضية!*  
+*العرض:* ${width}  
 *HTML:* ${snippet}`);
         }
 
@@ -148,8 +148,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         await m.reply(out);
     } catch (e) {
         const msg = e?.message ?? "unknown error";
-        m.reply(`*🍂 Terjadi kesalahan saat memproses gambar!*  
-*Error:* ${msg}`);
+        m.reply(`*🍂 حصل خطأ وأنا بعالج الصورة!*  
+*الخطأ:* ${msg}`);
     } finally {
         await conn.sendMessage(m.chat, { react: { text: "", key: m.key } });
     }

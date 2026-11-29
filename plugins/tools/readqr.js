@@ -14,7 +14,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         let q = m.quoted ? m.quoted : m;
         let mime = (q.msg || q).mimetype || "";
         if (!mime.startsWith("image/")) {
-            return m.reply(`*Reply atau kirim gambar QR Code*\n*Contoh: ${usedPrefix + command}*`);
+            return m.reply(`*رد على صورة QR Code أو ابعتها*\n*مثال: ${usedPrefix + command}*`);
         }
 
         await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } });
@@ -32,7 +32,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         let result = json?.[0]?.symbol?.[0];
 
         if (!result || result.error || !result.data) {
-            return m.reply(`🍂 *Gagal membaca QR Code.*\nPastikan gambar jelas dan tidak blur.`);
+            return m.reply(`🍂 *مقدرتش أقرا الـ QR Code.*\nاتأكد إن الصورة واضحة ومش مهزوزة.`);
         }
 
         let output = `
@@ -45,7 +45,7 @@ ${result.data}
 
         await m.reply(output);
     } catch (e) {
-        await m.reply(`🍂 *Terjadi kesalahan saat memproses QR Code.*`);
+        await m.reply(`🍂 *حصل خطأ وأنا بعالج الـ QR Code.*`);
     } finally {
         await conn.sendMessage(m.chat, { react: { text: "", key: m.key } });
     }

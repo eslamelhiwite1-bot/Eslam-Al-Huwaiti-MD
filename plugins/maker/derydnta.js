@@ -3,7 +3,7 @@ import axios from 'axios'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
-      `*Contoh penggunaan:*\n\n` +
+      `*مثال:*\n\n` +
       `Ketik:\n` +
       `*${usedPrefix + command} <teks>*\n` +
       `atau dengan memilih template (1-4):\n` +
@@ -36,11 +36,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal memproses gambar Derydnta.'
+    if (!response.data) throw '❌ فشل تجهيز صورة Derydnta.'
 
     const caption = `*\`DERYDNTA CANVAS\`*\n\n` +
       `✿ Template : ${template}\n` +
-      `✿ Status : Berhasil dibuat`
+      `✿ الحالة: اتعملت بنجاح`
 
     await conn.sendMessage(m.chat, {
       image: Buffer.from(response.data),

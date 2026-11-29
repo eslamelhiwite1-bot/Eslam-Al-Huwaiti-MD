@@ -1,11 +1,11 @@
 let handler = async (m, { text, command }) => {
-  if (!m.isGroup) throw 'Fitur ini hanya untuk grup!'
+  if (!m.isGroup) throw '❌ الفيچر دي للجروبات بس!'
 
   let chat = global.db.data.chats[m.chat] || (global.db.data.chats[m.chat] = {})
 
   if (command === 'setintro') {
-    if (!text) throw `Contoh penggunaan:
-.setintro Selamat datang di grup ini
+    if (!text) throw `مثال:
+.setintro أهلاً بيكم في الجروب
 
 \`\`\`
 ╭─〔 CARD INTRO 〕
@@ -19,7 +19,7 @@ let handler = async (m, { text, command }) => {
 \`\`\``
 
     chat.intro = text
-    return m.reply('✅ Intro grup berhasil disimpan')
+    return m.reply('✅ مقدمة الجروب اتحفظت')
   }
 
   if (command === 'intro') {

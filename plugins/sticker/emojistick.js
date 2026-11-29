@@ -18,7 +18,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text) return m.reply(`Kirim emoji:\n*${usedPrefix + command} 😂*`)
 
     const matches = [...text.matchAll(EMOJI_REGEX)]
-    if (!matches.length) return m.reply('❌ Tidak ada emoji yang terdeteksi!')
+    if (!matches.length) return m.reply('❌ مفيش إيموجي متكتشف!')
 
     const emoji = matches[0][0]
 
@@ -45,7 +45,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     } catch (e) {
         console.error('emojistick error:', e.message)
         await m.react('❌')
-        throw `❌ Emoji tidak ditemukan di noto!\nCoba emoji lain.`
+        throw `❌ الإيموجي مش موجود في noto!\nجرب إيموجي تاني.`
     }
 }
 

@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`🐎 *Oguri Cap AI*\n\nContoh:\n${usedPrefix + command} kamu mau makan apa hari ini?`)
+    return m.reply(`🐎 *Oguri Cap AI*\n\nمثال:\n${usedPrefix + command} kamu mau makan apa hari ini?`)
   }
 
   await m.react('✨')
@@ -47,7 +47,7 @@ Selalu balas sebagai Oguri Cap. Jangan keluar karakter.
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
     if (!res || !res.response) {
-      return m.reply('Maaf Trainer... perutku lapar, aku jadi sulit berpikir. Bisa coba lagi?')
+      return m.reply('معلش يا Trainer... بطني جعانة ومش قادرة أفكر. ممكن تجرب تاني؟')
     }
 
     sessions[user] = {

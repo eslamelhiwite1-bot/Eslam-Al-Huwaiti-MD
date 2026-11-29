@@ -1,7 +1,7 @@
 import { sfileSearch, sfileDownload } from '../../lib/scrape/sfile.js'
 
 let handler = async (m, { conn, text, command }) => {
-  if (!text) throw 'Masukkan query atau link!'
+  if (!text) throw '❮❗┇ ابعت كلمة البحث أو اللينك ❯'
 
   if (command === 'sfile') {
     const results = await sfileSearch(text)
@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, command }) => {
   }
 
   if (command === 'sfiledl') {
-    if (!text.includes('sfile.co')) throw 'Link tidak valid'
+    if (!text.includes('sfile.co')) throw '❌ اللينك مش صح'
 
     const { metadata, download } = await sfileDownload(text, true)
 

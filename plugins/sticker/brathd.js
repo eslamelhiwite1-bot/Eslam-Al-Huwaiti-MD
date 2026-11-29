@@ -21,7 +21,7 @@ let handler = async (m, { conn, text }) => {
       global.stickauth || global.author || 'Bot'
     )
 
-    if (!stiker) throw new Error('Gagal membuat sticker.')
+    if (!stiker) throw new Error('❌ فشل عمل الستيكر.')
 
     await conn.sendFile(m.chat, stiker, 'brathd.webp', '', m)
     await m.react('✅')

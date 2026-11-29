@@ -26,8 +26,8 @@ async function nsfwCheck(buffer) {
 }
 
 let handler = async (m, { args, isAdmin, isOwner }) => {
-  if (!m.isGroup) return m.reply("Fitur hanya untuk grup.")
-  if (!(isAdmin || isOwner)) return m.reply("Hanya admin.")
+  if (!m.isGroup) return m.reply("❌ الفيچر للجروبات بس.")
+  if (!(isAdmin || isOwner)) return m.reply("❌ للأدمنز بس.")
 
   global.db.data.chats = global.db.data.chats || {}
   global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {}

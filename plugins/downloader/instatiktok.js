@@ -8,13 +8,13 @@ import axios from 'axios'
 import cheerio from 'cheerio'
 
 let handler = async (m, { conn, args, usedPrefix, command }) => {
-  if (args.length < 2) return m.reply(`Contoh:\n${usedPrefix + command} tiktok https://vt.tiktok.com/ZSBKKk4HS/`)
+  if (args.length < 2) return m.reply(`مثال:\n${usedPrefix + command} tiktok https://vt.tiktok.com/ZSBKKk4HS/`)
 
   const platform = args[0].toLowerCase()
   const inputUrl = args[1]
 
   if (!['instagram', 'tiktok', 'facebook'].includes(platform))
-    return m.reply('Platform tidak valid! Gunakan: instagram, tiktok, atau facebook')
+    return m.reply('❌ المنصة مش صح! استخدم: instagram أو tiktok أو facebook')
 
   const SITE_URL = 'https://instatiktok.com/'
   const form = new URLSearchParams()

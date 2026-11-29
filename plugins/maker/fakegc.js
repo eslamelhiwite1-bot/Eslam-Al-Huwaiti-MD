@@ -17,16 +17,16 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
     let mime = (q.msg || q).mimetype || '';
 
     if (!/image/.test(mime)) {
-        return m.reply(`*Format Salah!*\n\nReply/kirim foto profil grup lalu beri teks:\n*Contoh:* ${usedPrefix + command} RIN MD OFFICIAL | 2 anggota`);
+        return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nرد على/ابعت صورة بروفايل الجروب واكتب:\n*مثال:* ${usedPrefix + command} RIN MD OFFICIAL | 2 عضو`);
     }
 
     if (!text) {
-        return m.reply(`*Format Teks Kosong!*\n\n*Penggunaan:* ${usedPrefix + command} Nama Grup | Jumlah Anggota\n*Contoh:* ${usedPrefix + command} RIN MD OFFICIAL | 2 anggota`);
+        return m.reply(`*❮❗┇ النص فاضي ❯*\n\n*الاستخدام:* ${usedPrefix + command} اسم الجروب | عدد الأعضاء\n*مثال:* ${usedPrefix + command} RIN MD OFFICIAL | 2 عضو`);
     }
 
     let [namaInput, anggotaInput] = text.split('|').map(v => v ? v.trim() : '');
     if (!namaInput || !anggotaInput) {
-        return m.reply(`*Input Tidak Lengkap!*\n*Contoh:* ${usedPrefix + command} RIN MD OFFICIAL | 2 anggota`);
+        return m.reply(`*❮❗┇ البيانات ناقصة ❯*\n*مثال:* ${usedPrefix + command} RIN MD OFFICIAL | 2 عضو`);
     }
 
     try {

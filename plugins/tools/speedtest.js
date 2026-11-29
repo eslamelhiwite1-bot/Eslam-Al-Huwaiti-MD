@@ -21,7 +21,7 @@ let handler = async (m, { conn }) => {
     const upload = stdout.match(/Upload:\s*([\d.]+)\s*Mbit/i)?.[1]
 
     if (!ping || !download || !upload) {
-      throw new Error('Gagal parsing hasil speedtest:\n' + stdout)
+      throw new Error('❌ فشل قراءة نتيجة السبيد تيست:\n' + stdout)
     }
 
     await m.reply(`
@@ -37,7 +37,7 @@ let handler = async (m, { conn }) => {
     const msg = e.stderr || e.message || e
 
     m.reply(
-      '❌ Gagal ngetes speed: ' +
+      '❌ فشل اختبار السرعة: ' +
       (typeof msg === 'string'
         ? msg.slice(0, 300)
         : String(msg))

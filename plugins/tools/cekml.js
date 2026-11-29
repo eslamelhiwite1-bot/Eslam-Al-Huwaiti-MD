@@ -14,7 +14,7 @@ ${usedPrefix + command} id zone`)
     let res = await fetch(url)
     let data = await res.json()
 
-    if (!data.status) throw 'Data tidak ditemukan'
+    if (!data.status) throw '❌ ملقتش البيانات'
 
     let result = data.result
 

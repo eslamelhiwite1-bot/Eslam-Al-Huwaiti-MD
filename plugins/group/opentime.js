@@ -1,7 +1,7 @@
 let handler = async (m, { conn, args, isBotAdmin, isAdmin }) => {
-  if (!m.isGroup) return m.reply('Fitur ini hanya untuk grup!');
-  if (!isAdmin) return m.reply('Fitur ini hanya bisa digunakan oleh admin grup.');
-  if (!isBotAdmin) return m.reply('Bot harus menjadi admin di grup!');
+  if (!m.isGroup) return m.reply('❌ الفيچر دي للجروبات بس!');
+  if (!isAdmin) return m.reply('❌ الفيچر دي لأدمنز الجروب بس.');
+  if (!isBotAdmin) return m.reply('❌ لازم أكون أدمن في الجروب!');
 
   let time = parseInt(args[0]);
   let unit = args[1];
@@ -20,12 +20,12 @@ let handler = async (m, { conn, args, isBotAdmin, isAdmin }) => {
       return m.reply('*Opsi tidak valid!*\nGunakan: second, minute, hour, atau day');
   }
 
-  m.reply(`⏳ Grup akan dibuka dalam *${time} ${unit}*...`);
+  m.reply(`⏳ الجروب هيتفتح بعد *${time} ${unit}*...`);
 
   setTimeout(async () => {
     await conn.groupSettingUpdate(m.chat, 'not_announcement');
     conn.sendMessage(m.chat, {
-      text: '*[ OPEN TIME ]*\nGrup telah dibuka kembali. Sekarang semua member bisa mengirim pesan.'
+      text: '*[ OPEN TIME ]*\nالجروب اتفتح تاني. دلوقتي كل الأعضاء يقدروا يبعتوا.'
     });
   }, timer);
 };

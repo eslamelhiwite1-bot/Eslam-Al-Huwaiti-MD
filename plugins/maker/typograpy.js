@@ -262,7 +262,7 @@ async function smartDownload(node, conn, store, waType) {
   }
 
   const raw = pickMediaProto(node)
-  if (!raw) throw new Error('media tidak bisa dibaca dari pesan' + (errs.length ? ' · ' + errs[0] : ''))
+  if (!raw) throw new Error('❌ مقدرتش أقرا الميديا من الرسالة' + (errs.length ? ' · ' + errs[0] : ''))
 
   // 3) downloadContentFromMessage (opsi undici agent IPv4 bila paket terpasang)
   const baid = await getBaileys()
@@ -312,7 +312,7 @@ async function smartDownload(node, conn, store, waType) {
     }
   } catch (e) { errs.push(errWhy(e)) }
 
-  throw new Error('semua metode unduh gagal → ' + errs.join(' | '))
+  throw new Error('كل طرق التحميل فشلت → ' + errs.join(' | '))
 }
 
 /** kirim dengan retry (upload ke server WA juga memakai fetch) — pola storyedit */
@@ -1008,7 +1008,7 @@ let handler = async (m, { conn, text, command, store }) => {
     if (!/video\/|image\//.test(mime) || /webp/.test(mime))
       return reply(
         '🎞️ *T Y P O G A L E R I 2*\n\nReply *video* (atau foto) lalu ketik:\n' +
-        '`.typogaleri2 judul|tempat`\n\nContoh:\n' +
+        '`.typogaleri2 judul|tempat`\n\nمثال:\n' +
         '`.typogaleri2 bulu wol|sigi`\n' +
         '`.typogaleri2 nelayan pantai|pantai kuta, bali`\n\n' +
         '🖼️ Latar = videomu bergerak • 🔊 audio asli • 📸 5 momen jadi kartu')

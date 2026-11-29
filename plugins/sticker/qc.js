@@ -125,12 +125,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   rawText = rawText ? rawText.trim() : ''
 
   const availableColors = Object.keys(COLOR_MAP).join(', ')
-  const helpMsg = `❌ *Cara Penggunaan:*
-• ${usedPrefix + command} <teks>
-• ${usedPrefix + command} [warna] <teks>
-• Reply gambar/stiker dengan *${usedPrefix + command}*
+  const helpMsg = `❌ *طريقة الاستخدام:*
+• ${usedPrefix + command} <النص>
+• ${usedPrefix + command} [اللون] <النص>
+• رد على صورة/ستيكر بـ *${usedPrefix + command}*
 
-🎨 *Daftar Warna:*
+🎨 *الألوان المتاحة:*
 ${availableColors}`
 
   if (!rawText && !isMedia) throw helpMsg

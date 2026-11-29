@@ -21,7 +21,7 @@ ${data.result.map((v, i) => `${i + 1}. ${v}`).join('\n')}`
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

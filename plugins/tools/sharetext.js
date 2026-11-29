@@ -16,7 +16,7 @@ const handler = async (m, {
 
     try {
         const link = await bikinLink(text);
-        await conn.reply(m.chat, `Nih link teks lu: ${link}`, m);
+        await conn.reply(m.chat, `اتفضل لينك النص: ${link}`, m);
     } catch (e) {
         await conn.reply(m.chat, `Waduh error: ${e}`, m);
     }
@@ -41,7 +41,7 @@ const bikinLink = async (teks) => {
         }
     });
 
-    if (!data) throw 'Gagal bikin link';
+    if (!data) throw '❌ مقدرتش أعمل اللينك';
     return `https://sharetext.io/${data}`;
 };
 

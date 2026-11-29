@@ -5,10 +5,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `*Format salah!*\n\n` +
-      `Ketik pertanyaan atau perintah untuk DeepSeek:\n` +
+      `*❮❗┇ الصيغة غلط ❯*\n\n` +
+      `❮❗┇ اكتب سؤالك أو طلبك لـ DeepSeek ❯\n` +
       `*${usedPrefix + command} <pertanyaan>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} Jelaskan cara kerja blockchain dalam bahasa Indonesia`
+      `*مثال:* ${usedPrefix + command} اشرحلي إزاي البلوكتشين بيشتغل`
     )
   }
 
@@ -24,7 +24,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     })
 
     if (!data?.status || !data?.data?.response) {
-      throw new Error(data?.message || 'Gagal mendapatkan respon dari DeepSeek AI.')
+      throw new Error(data?.message || '❌ مفيش رد من DeepSeek AI.')
     }
 
     await m.reply(data.data.response)

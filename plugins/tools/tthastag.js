@@ -5,7 +5,7 @@ ${usedPrefix + command} anime
 ${usedPrefix + command} #anime`)
   }
 
-  await m.reply('🍀 Sedang mencari hashtag TikTok...')
+  await m.reply('🍀 بدور على هاشتاجات TikTok...')
 
   try {
     const hashtag = text.startsWith('#') ? text : `#${text}`
@@ -16,7 +16,7 @@ ${usedPrefix + command} #anime`)
     const data = await res.json()
 
     if (!data?.status) {
-      return m.reply('❌ Gagal mengambil data.')
+      return m.reply('❌ ❌ مقدرتش أجيب البيانات.')
     }
 
     const { report, top10, related, trending } = data.result
@@ -52,7 +52,7 @@ ${trending.map(v => `• ${v}`).join('\n')}`
     m.reply(caption)
   } catch (e) {
     console.error(e)
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

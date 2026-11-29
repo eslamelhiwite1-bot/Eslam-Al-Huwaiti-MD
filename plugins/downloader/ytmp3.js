@@ -14,7 +14,7 @@ let handler = async (m, { conn, text }) => {
     if (!/^https?:\/\//i.test(url)) {
       const search = await yts(url)
       const video = search.videos[0]
-      if (!video) throw 'Video tidak ditemukan.'
+      if (!video) throw '❌ الفيديو مش موجود.'
       url = video.url
     }
 

@@ -128,7 +128,7 @@ async function cekresi(noresi, ekspedisi) {
       })
     } else {
       const alertError = $res('.alert.alert-danger, .alert.alert-warning')
-      result.message = alertError.length > 0 ? alertError.text().trim() : 'Tidak dapat mengambil informasi resi'
+      result.message = alertError.length > 0 ? alertError.text().trim() : '❌ مقدرتش أجيب بيانات الشحنة'
     }
 
     return result
@@ -145,10 +145,10 @@ async function cekresi(noresi, ekspedisi) {
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
 
-  if (!text) throw `Contoh:\n${usedPrefix + command} SPXID054330680586|shopee-express`
+  if (!text) throw `مثال:\n${usedPrefix + command} SPXID054330680586|shopee-express`
 
   const [resi, ekspedisi] = text.split('|').map(v => v.trim().toLowerCase())
-  if (!resi || !ekspedisi) throw `Format salah!\nContoh: ${usedPrefix + command} SPXID054330680586|shopee-express`
+  if (!resi || !ekspedisi) throw `❮❗┇ الصيغة غلط ❯\nمثال: ${usedPrefix + command} SPXID054330680586|shopee-express`
 
   const result = await cekresi(resi, ekspedisi)
 

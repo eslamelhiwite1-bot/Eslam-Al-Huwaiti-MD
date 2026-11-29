@@ -31,7 +31,7 @@ let handler = async (m, { conn }) => {
     await conn.sendFile(m.chat, urlShakemap, 'gempa.jpg', teks, m)
   } catch (e) {
     console.error(e)
-    await conn.reply(m.chat, '❌ Gagal mengambil data dari BMKG langsung.', m)
+    await conn.reply(m.chat, '❌ مقدرتش أجيب البيانات من BMKG مباشرة.', m)
   }
 }
 

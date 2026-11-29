@@ -2,7 +2,7 @@ import yts from 'yt-search'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`Contoh:\n${usedPrefix + command} judul lagu`)
+    return m.reply(`مثال:\n${usedPrefix + command} اسم الأغنية`)
   }
 
   await m.react('🕒')
@@ -33,7 +33,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('Terjadi kesalahan.')
+    m.reply('حصل خطأ.')
   }
 }
 

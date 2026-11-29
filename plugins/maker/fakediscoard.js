@@ -22,7 +22,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
     let [username, pesan, ppUrl] = text.split('|').map(v => v.trim());
 
     if (!username || !pesan) {
-      return m.reply(`⚠️ Format salah!\nGunakan: ${usedPrefix + command} username|pesan|url_pp`);
+      return m.reply(`⚠️ الصيغة غلط!\nاستخدم: ${usedPrefix + command} username|الرسالة|url_pp`);
     }
 
     const avatar = await loadImage(ppUrl || 'https://files.catbox.moe/ifx2y7.png');

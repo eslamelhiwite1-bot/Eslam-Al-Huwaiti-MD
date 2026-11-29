@@ -1,8 +1,8 @@
 import { sticker, addExif } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, args, usedPrefix, command, isAdmin }) => {
-    if (!m.isGroup) return m.reply('Hanya bisa di grup!')
-    if (!isAdmin) return m.reply('Hanya admin yang bisa pakai!')
+    if (!m.isGroup) return m.reply('❌ في الجروبات بس!')
+    if (!isAdmin) return m.reply('❌ للأدمنز بس!')
 
     let chat = global.db.data.chats[m.chat]
     if (!chat) global.db.data.chats[m.chat] = {}

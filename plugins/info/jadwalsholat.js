@@ -5,9 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return conn.reply(
       m.chat,
-      `Masukkan nama kota
+      `❮❗┇ ابعت اسم المدينة ❯
 
-Contoh:
+مثال:
 ${usedPrefix + command} tasikmalaya`,
       m
     )
@@ -38,7 +38,7 @@ Isya : ${jadwal.Isha}`
     await conn.reply(m.chat, caption, m)
 
   } catch (e) {
-    conn.reply(m.chat, 'Kota tidak ditemukan', m)
+    conn.reply(m.chat, '❌ المدينة مش موجودة', m)
   }
 }
 

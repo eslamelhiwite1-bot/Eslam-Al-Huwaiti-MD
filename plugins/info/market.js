@@ -34,7 +34,7 @@ let handler = async (m, { conn, text }) => {
 
             data = json.data.filter(v => v.market_cap_rank === rank);
             if (!data.length)
-                return m.reply(`🍂 *Market rank #${rank} tidak ditemukan.*`);
+                return m.reply(`🍂 *ملقتش الـ market rank #${rank}.*`);
         }
 
         for (let c of data) {
@@ -70,7 +70,7 @@ let handler = async (m, { conn, text }) => {
             { quoted: m }
         );
     } catch (e) {
-        await m.reply(`🍂 *Gagal mengambil data market crypto.*`);
+        await m.reply(`🍂 *مقدرتش أجيب بيانات سوق الكريبتو.*`);
     } finally {
         await conn.sendMessage(m.chat, { react: { text: "", key: m.key } });
     }

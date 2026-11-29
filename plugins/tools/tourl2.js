@@ -29,7 +29,7 @@ const handler = async (m, { conn }) => {
 
         let q = m.quoted ? m.quoted : m;
         let mime = (q.msg || q).mimetype || '';
-        if (!mime.startsWith('image')) throw 'Silakan reply gambar atau kirim gambar dengan caption command.';
+        if (!mime.startsWith('image')) throw 'رد على صورة أو ابعتها مع كابشن الأمر.';
 
         let media = await q.download();
         let imageUrl = await uploadImage(media);

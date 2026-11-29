@@ -52,7 +52,7 @@ async function searchGroups(keywords) {
           const link = tag.attr('href')
           const title = tag.attr('title')?.replace('Whatsapp group invite link: ', '') || 'Tanpa Nama'
           const description_tag = $(maindiv).find('p.descri')
-          const description = description_tag.text().trim() || 'Tidak ada deskripsi'
+          const description = description_tag.text().trim() || 'مفيش وصف'
           const group_id = link.split('/').pop()
           const group_link = `https://chat.whatsapp.com/${group_id}`
 
@@ -82,23 +82,23 @@ async function searchGroups(keywords) {
 }
 
 let handler = async (m, { text, usedPrefix, command }) => {
-  if (!text) throw `🚨 Contoh:\n${usedPrefix + command} programming,coding,belajar`
+  if (!text) throw `🚨 مثال:\n${usedPrefix + command} programming,coding,belajar`
 
-  m.reply('⏳ Sedang mencari grup, tunggu sebentar...')
+  m.reply('⏳ بدور على جروبات، ثانية...')
 
   try {
     const groups = await searchGroups(text)
 
-    if (!groups.length) return m.reply('❌ Tidak ada grup ditemukan.')
+    if (!groups.length) return m.reply('❌ مفيش جروبات.')
 
-    let teks = `*\`Hasil Pencarian Grup\`*\n\n`
+    let teks = `*\`نتايج البحث عن جروبات\`*\n\n`
     groups.forEach((group, i) => {
       teks += `${i + 1}. *${group.Name}*\n`
       teks += `✿ Link : ${group.Link}\n`
       teks += `✿ Deskripsi : ${group.Description}\n`
       teks += `✿ Keyword : ${group.Keyword}\n\n`
     })
-    teks += `✿ Total : ${groups.length} grup ditemukan`
+    teks += `✿ المجموع: ${groups.length} جروب`
 
     m.reply(teks)
 

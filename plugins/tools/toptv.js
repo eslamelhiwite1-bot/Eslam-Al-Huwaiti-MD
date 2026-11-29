@@ -5,7 +5,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   const mime = (quoted.msg || quoted).mimetype || ''
 
   if (!mime.startsWith('video/')) {
-    return m.reply(`❌ Balas video dengan perintah *${usedPrefix + command}*`)
+    return m.reply(`❌ رد على فيديو بالأمر *${usedPrefix + command}*`)
   }
 
   try {
@@ -30,7 +30,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`❌ Terjadi kesalahan: ${e.message}`)
+    m.reply(`❌ حصل خطأ: ${e.message}`)
   }
 }
 

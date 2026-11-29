@@ -431,7 +431,7 @@ async function sendStickerPack(conn, m, stickers, meta) {
 }
 
 let handler = async (m, { conn, text, command }) => {
-  if (!text) throw `Masukkan URL!\nContoh:\n${command} https://t.me/addstickers/xxxx`
+  if (!text) throw `Masukkan URL!\nمثال:\n${command} https://t.me/addstickers/xxxx`
 
   try {
     const res = await telestick(text)

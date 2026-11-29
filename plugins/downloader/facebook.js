@@ -12,7 +12,7 @@ async function getToken() {
 
   const regex = /k_exp="(.*?)".*?k_token="(.*?)"/s
   const match = html.match(regex)
-  if (!match) throw new Error('Token tidak ditemukan')
+  if (!match) throw new Error('❌ التوكن مش موجود')
 
   return {
     k_exp: match[1],
@@ -43,7 +43,7 @@ async function fbDownloader(fbUrl) {
     }
   })
 
-  if (!data || !data.data) throw new Error('Gagal mengambil data video dari FBDownloader')
+  if (!data || !data.data) throw new Error('❌ مقدرتش أجيب بيانات الفيديو من FBDownloader')
 
   const html = data.data
   const results = []
@@ -106,7 +106,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendMessage(m.chat, { react: { text: '✅', key: m.key } })
   } catch (e) {
     await conn.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
-    await m.reply(`*Gagal mengunduh video Facebook 🍂*\n\n${e.message || e}`)
+    await m.reply(`*❌ مقدرتش أحمل فيديو Facebook 🍂*\n\n${e.message || e}`)
   }
 }
 

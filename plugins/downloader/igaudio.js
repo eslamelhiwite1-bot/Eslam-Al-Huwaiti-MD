@@ -2,7 +2,7 @@ import axios from 'axios'
 import cheerio from 'cheerio'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} https://www.instagram.com/reel/xxxxx/`
+  if (!text) throw `مثال:\n${usedPrefix + command} https://www.instagram.com/reel/xxxxx/`
 
   await m.react('🕒')
 
@@ -40,7 +40,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }, { quoted: global.fstatus })
 
   } catch (e) {
-    m.reply(typeof e === 'string' ? e : '❌ Gagal mengambil audio Instagram.')
+    m.reply(typeof e === 'string' ? e : '❌ مقدرتش أجيب الصوت من Instagram.')
   }
 }
 

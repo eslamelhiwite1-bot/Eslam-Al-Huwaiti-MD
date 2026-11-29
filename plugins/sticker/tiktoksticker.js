@@ -5,7 +5,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   const match = (text || '').match(urlRegex)
 
   if (!match) {
-    return m.reply(`Contoh:\n${usedPrefix + command} https://vm.tiktok.com/ZSpgb8sNA/ [jumlah]`)
+    return m.reply(`مثال:\n${usedPrefix + command} https://vm.tiktok.com/ZSpgb8sNA/ [jumlah]`)
   }
 
   const targetUrl = match[0]
@@ -27,7 +27,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!res.ok) {
       await m.react('❌')
-      return m.reply(`❌ Gagal mengambil data (HTTP ${res.status})`)
+      return m.reply(`❌ مقدرتش أجيب البيانات (HTTP ${res.status})`)
     }
 
     const data = await res.json()
@@ -115,7 +115,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (e) {
     console.error('TikTok Sticker Error:', e)
     await m.react('❌')
-    m.reply(`❌ Gagal mengambil stiker TikTok: ${e?.message || e}`)
+    m.reply(`❌ مقدرتش أجيب ستيكر TikTok: ${e?.message || e}`)
   }
 }
 

@@ -16,14 +16,14 @@ const anu = {
 const handler = async (m, { conn, args, usedPrefix, command }) => {
     if (!args[0]) {
         return m.reply(
-            `Contoh:\n${usedPrefix + command} https://www.instagram.com/p/xxxxx/`
+            `مثال:\n${usedPrefix + command} https://www.instagram.com/p/xxxxx/`
         )
     }
 
     const url = args[0].trim()
 
     if (!/instagram\.com\/(?:p|reel|reels|tv)\//i.test(url)) {
-        return m.reply('Link Instagram tidak valid.')
+        return m.reply('❌ لينك Instagram مش صح.')
     }
 
     try {
@@ -47,14 +47,14 @@ const handler = async (m, { conn, args, usedPrefix, command }) => {
         const data = await res.json()
 
         if (!res.ok || !data?.ok) {
-            throw new Error('Media Instagram tidak ditemukan.')
+            throw new Error('❌ ملقتش الميديا بتاعة Instagram.')
         }
 
         if (isReel) {
             const media = data.media
 
             if (!media?.videoUrl) {
-                throw new Error('Video Instagram tidak ditemukan.')
+                throw new Error('❌ ملقتش الفيديو بتاع Instagram.')
             }
 
             await conn.sendMessage(
@@ -73,7 +73,7 @@ const handler = async (m, { conn, args, usedPrefix, command }) => {
         const items = (data.media?.items || []).filter(item => item?.url)
 
         if (!items.length) {
-            throw new Error('Media Instagram tidak ditemukan.')
+            throw new Error('❌ ملقتش الميديا بتاعة Instagram.')
         }
 
         if (items.length === 1) {

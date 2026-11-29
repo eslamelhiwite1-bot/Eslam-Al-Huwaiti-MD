@@ -1,6 +1,6 @@
 let handler = async (m, { conn, text }) => {
 	if (!text) {
-		return m.reply("Masukkan nama sekolah yang ingin dicari.")
+		return m.reply("❮❗┇ ابعت اسم المدرسة اللي عايز تدور عليها ❯")
 	}
 
 	try {
@@ -25,7 +25,7 @@ let handler = async (m, { conn, text }) => {
 		const data = await res.json()
 
 		if (!data?.status || !data.sekolah?.length) {
-			return m.reply("Tidak ada sekolah ditemukan.")
+			return m.reply("❌ مفيش مدارس.")
 		}
 
 		const album = data.sekolah
@@ -74,7 +74,7 @@ let handler = async (m, { conn, text }) => {
 		}
 	} catch (e) {
 		console.error(e)
-		m.reply(`Gagal mencari sekolah: ${e.message}`)
+		m.reply(`❌ فشل البحث عن المدرسة: ${e.message}`)
 	}
 }
 

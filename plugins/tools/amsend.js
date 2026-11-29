@@ -5,7 +5,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   if (!email || !email.includes('@')) {
     return m.reply(
-      `*Format salah!*\n\n` +
+      `*❮❗┇ الصيغة غلط ❯*\n\n` +
       `Ketik:\n` +
       `*${usedPrefix + command} email*\n\n` +
       `*Contoh:* ${usedPrefix + command} user@example.com`
@@ -21,7 +21,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
 ✿ Email : ${email}
 ✿ Status : Sukses terkirim
-✿ Message : ${res?.message || 'Cek kotak masuk/spam email kamu untuk tautan verifikasi.'}`
+✿ Message : ${res?.message || '📧 بص على الإيميل/السبام عندك، هتلاقي لينك التفعيل.'}`
 
     await m.reply(textSuccess)
     await m.react('✅')

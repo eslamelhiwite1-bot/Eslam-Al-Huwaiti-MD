@@ -5,10 +5,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `*Format salah!*\n\n` +
-      `Ketik pertanyaan atau tugas coding:\n` +
+      `*❮❗┇ الصيغة غلط ❯*\n\n` +
+      `❮❗┇ اكتب سؤالك أو مهمة الكود ❯\n` +
       `*${usedPrefix + command} <pertanyaan>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} buatkan fungsi javascript untuk menjumlahkan array`
+      `*مثال:* ${usedPrefix + command} اكتبلي فانكشن javascript تجمع عناصر array`
     )
   }
 
@@ -24,7 +24,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     })
 
     if (!data?.status || !data?.data?.response) {
-      throw new Error(data?.message || 'Gagal mendapatkan respon dari Blackbox AI.')
+      throw new Error(data?.message || '❌ مفيش رد من Blackbox AI.')
     }
 
     await m.reply(data.data.response)

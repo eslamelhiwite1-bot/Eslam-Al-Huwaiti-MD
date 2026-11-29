@@ -18,7 +18,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     conn.reply(m.chat, json.result.trim(), m)
   } catch (e) {
     console.error(e)
-    conn.reply(m.chat, '⚠️ Gagal mengambil jawaban.', m)
+    conn.reply(m.chat, '⚠️ ❌ مقدرتش أجيب الإجابة.', m)
   }
 }
 

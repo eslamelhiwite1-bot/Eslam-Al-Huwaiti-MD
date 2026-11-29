@@ -22,7 +22,6 @@ let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
   if (!('autodl' in chat)) chat.autodl = false
   if (!('antiPromosi' in chat)) chat.antiPromosi = false
   if (!('detect' in chat)) chat.detect = true
-  if (!('rpgs' in chat)) chat.rpgs = true
   if (!('autolevelup' in chat)) chat.autolevelup = false
   if (!('autosolat' in chat)) chat.autosolat = false
   if (global.autocorrect === undefined)
@@ -84,11 +83,6 @@ let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
     case 'detect':
       if (m.isGroup && !(isAdmin || isOwner)) return global.dfail('admin', m, conn)
       chat.detect = isEnable
-      break
-
-    case 'rpg':
-      if (m.isGroup && !(isAdmin || isOwner)) return global.dfail('admin', m, conn)
-      chat.rpgs = isEnable
       break
 
     case 'autosolat':
@@ -159,7 +153,6 @@ let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
         chat.autogpt,
         chat.autosimi,
         chat.autodl,
-        chat.rpgs,
         chat.autosolat,
         !global.opts.self,
         global.opts.self,

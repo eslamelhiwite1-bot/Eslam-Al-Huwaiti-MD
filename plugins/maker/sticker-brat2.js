@@ -61,12 +61,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         const buffer = canvas.toBuffer('image/png')
         const stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
 
-        if (!stickerBuffer) throw 'Gagal mengonversi canvas ke stiker'
+        if (!stickerBuffer) throw '❌ فشل تحويل الكانفاس لستيكر'
 
         await conn.sendMessage(m.chat, { sticker: stickerBuffer }, { quoted: m })
     } catch (e) {
         console.error(e)
-        m.reply(typeof e === 'string' ? e : 'Terjadi kesalahan saat membuat stiker')
+        m.reply(typeof e === 'string' ? e : '❌ حصل خطأ وأنا بعمل الستيكر')
     }
 }
 

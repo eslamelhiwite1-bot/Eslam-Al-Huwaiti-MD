@@ -5,10 +5,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `*Format salah!*\n\n` +
-      `Ketik pertanyaan atau pencarian dokumen:\n` +
+      `*❮❗┇ الصيغة غلط ❯*\n\n` +
+      `❮❗┇ اكتب سؤالك أو بحثك في المستندات ❯\n` +
       `*${usedPrefix + command} <pertanyaan>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} cara integrasi Algolia DocSearch`
+      `*مثال:* ${usedPrefix + command} طريقة دمج Algolia DocSearch`
     )
   }
 
@@ -24,7 +24,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     })
 
     if (!data?.status || !data?.data?.answer) {
-      throw new Error(data?.message || 'Gagal mendapatkan respon dari Algolia AI.')
+      throw new Error(data?.message || '❌ مفيش رد من Algolia AI.')
     }
 
     let replyText = data.data.answer

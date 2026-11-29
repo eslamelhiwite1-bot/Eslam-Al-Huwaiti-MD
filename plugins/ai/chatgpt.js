@@ -23,7 +23,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     )
 
     if (!result.response) {
-      throw new Error('Tidak mendapat respon dari ChatGPT.')
+      throw new Error('❌ مفيش رد من ChatGPT.')
     }
 
     conn.chatgptSessions[sessionId] = {
@@ -84,7 +84,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     rich.addSuggest([
       'Jelaskan lebih detail',
-      'Berikan contoh',
+      'اديني مثال',
       'Ringkas jawaban'
     ])
 

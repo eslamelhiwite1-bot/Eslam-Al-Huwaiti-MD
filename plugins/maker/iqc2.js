@@ -1,7 +1,7 @@
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`Contoh:
-${usedPrefix + command} Halo hilman
+    return m.reply(`مثال:
+${usedPrefix + command} أهلا hilman
 ${usedPrefix + command} Halo hilman|INDOSAT|15:55|55`)
   }
 

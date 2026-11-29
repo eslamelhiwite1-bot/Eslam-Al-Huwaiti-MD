@@ -21,7 +21,7 @@ async function scrapeSaveTwitter(url) {
 
   const json = await res.json()
   const html = json?.data
-  if (!html) throw new Error('Gagal mengambil data video dari SaveTwitter.')
+  if (!html) throw new Error('❌ مقدرتش أجيب بيانات الفيديو من SaveTwitter.')
 
   const title = html.match(/<h3>(.*?)<\/h3>/)?.[1]?.trim() || 'Twitter Video'
   const duration = html.match(/<p>(\d+:\d+)<\/p>/)?.[1] || '-'
@@ -33,7 +33,7 @@ async function scrapeSaveTwitter(url) {
       url: v[1]
     }))
 
-  if (!mp4.length) throw new Error('Video tidak ditemukan di SaveTwitter.')
+  if (!mp4.length) throw new Error('❌ ملقتش الفيديو في SaveTwitter.')
 
   return {
     title,
@@ -98,7 +98,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendMessage(m.chat, { react: { text: '✅', key: m.key } })
   } catch (e) {
     await conn.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
-    await m.reply(`*Terjadi kesalahan saat memproses video 🍂*\n\n${e.message || e}`)
+    await m.reply(`*❌ حصل خطأ وأنا بجهز الفيديو 🍂*\n\n${e.message || e}`)
   }
 }
 

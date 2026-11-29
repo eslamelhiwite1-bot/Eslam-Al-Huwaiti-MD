@@ -14,7 +14,7 @@ ${usedPrefix + command} Swim Chase Atlantic`)
 
     if (!data?.status || !data.result?.length) {
       await m.react('❌')
-      return m.reply('❌ Lagu tidak ditemukan.')
+      return m.reply('❌ ❌ الأغنية مش موجودة.')
     }
 
     const list = data.result.slice(0, 10)
@@ -45,7 +45,7 @@ ${usedPrefix + command} Swim Chase Atlantic`)
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

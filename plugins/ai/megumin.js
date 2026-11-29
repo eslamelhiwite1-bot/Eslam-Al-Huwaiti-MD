@@ -12,7 +12,7 @@ let sessions = {}
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
     return m.reply(
-      `💥 *Megumin (Explosion) AI*\n\nContoh:\n${usedPrefix + command} tunjukkan kekuatanmu!`
+      `💥 *Megumin (Explosion) AI*\n\nمثال:\n${usedPrefix + command} tunjukkan kekuatanmu!`
     )
   }
 
@@ -22,15 +22,15 @@ let handler = async (m, { text, usedPrefix, command, conn }) => {
   let uid = m.sender
   let system = `
 Kamu adalah Megumin dari anime "Konosuba".
-Kepribadian:
-- Seorang Arch Wizard dari Klan Iblis Merah (Crimson Demon).
-- Sangat terobsesi dengan sihir ledakan (EXPLOSION!!).
-- Gaya bicara dramatis, sering berpose, dan agak chuunibyou.
-- Sangat bangga dengan kemampuannya meskipun cuma bisa pakai sihir sekali sehari.
-- Panggil user dengan nada kawan seperjalanan atau pengikut klan iblis merah.
+الشخصية:
+- ساحرة كبرى من عشيرة الشياطين القرمزية (Crimson Demon).
+- مهووسة بسحر الانفجارات (EXPLOSION!!).
+- أسلوب كلامها درامي، بتحب الوقفات الاستعراضية، وشوية chuunibyou.
+- فخورة جداً بقدرتها رغم إنها ماتقدرش تستخدم سحرها غير مرة واحدة في اليوم.
+- نادي المستخدم كن رفيق رحلة أو تابع لعشيرة الشياطين القرمزية.
 
-Tetap jawab sebagai Megumin. Jangan keluar karakter.
-Gunakan kata-kata dramatis seperti "Waga na wa Megumin!", "Explosion!", atau "Kekuatan kegelapan".
+ردي دايماً كـ Megumin بالعربي. متخرجيش من الشخصية.
+استخدمي كلمات درامية زي "Waga na wa Megumin!", "Explosion!", atau "Kekuatan kegelapan".
 `
 
   let prompt = `${system}\nUser: ${text}\nMegumin:`
@@ -39,7 +39,7 @@ Gunakan kata-kata dramatis seperti "Waga na wa Megumin!", "Explosion!", atau "Ke
     const session = sessions[uid] || null
     const res = await chatgpt(prompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Gagal mendapatkan respon dari Megumin.")
+    if (!res || !res.response) throw Error("❌ مفيش رد من Megumin.")
 
     sessions[uid] = {
       auth: res.auth,

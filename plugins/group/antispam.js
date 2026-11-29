@@ -1,5 +1,5 @@
 let handler = async (m, { conn, args, usedPrefix, command, isAdmin }) => {
-    if (!isAdmin) return m.reply('Hanya admin yang bisa pakai!')
+    if (!isAdmin) return m.reply('❌ للأدمنز بس!')
     let chat = global.db.data.chats[m.chat]
     
     chat.antiSpam = args[0] === 'on'

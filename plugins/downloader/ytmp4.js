@@ -4,7 +4,7 @@ import { saveTube } from '../../lib/scrape/youtube.js'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     throw (
-      'Contoh:\n' +
+      'مثال:\n' +
       usedPrefix + command + ' https://youtu.be/dQw4w9WgXcQ\n' +
       usedPrefix + command + ' dj remix\n' +
       usedPrefix + command + ' dj remix|720'
@@ -26,7 +26,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const video = search.videos[0]
 
       if (!video) {
-        throw 'Video tidak ditemukan.'
+        throw '❌ الفيديو مش موجود.'
       }
 
       url = video.url

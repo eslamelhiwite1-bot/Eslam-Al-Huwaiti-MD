@@ -33,7 +33,7 @@ let handler = async (m, { conn }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply('✨ Gagal upload ke CDN.')
+    m.reply('✨ فشل الرفع على الـ CDN.')
   }
 }
 

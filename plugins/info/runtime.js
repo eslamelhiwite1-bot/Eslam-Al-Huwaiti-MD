@@ -24,7 +24,7 @@ let handler = async (m, { conn }) => {
       .send(m.chat, { quoted: m })
 
   } catch (e) {
-    m.reply('🌷 Terjadi kesalahan saat mengambil data runtime.')
+    m.reply('🌷 حصل خطأ وأنا بجيب بيانات التشغيل.')
   }
 }
 

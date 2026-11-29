@@ -78,7 +78,7 @@ if (m.quoted?.sender?.endsWith('@lid')) {
         if (m.messageStubType === 22 && m.chat?.endsWith('@g.us')) {
             let chats = global.db.data.chats?.[m.chat]
             if (chats?.detect) {
-                await this.sendMessage(m.chat, { text: chats.sIcon || '```Icon grup diganti```' }).catch(console.error)
+                await this.sendMessage(m.chat, { text: chats.sIcon || '```اتغيرت صورة الجروب```' }).catch(console.error)
             }
         }
 
@@ -283,11 +283,6 @@ for (let name in global.plugins) {
                     m.reply('⚠️ الأمر ده متعطل في الجروب ده من الإدارة.')
                     continue
                 }
-                
-                if (plugin.rpg && m.isGroup && !chat?.rpgs) {
-                    m.reply('🎮 Mode RPG di grup ini belum aktif\n\nKetik:\n.enable rpg')
-                    continue
-                }
 
                 if (chat?.isBanned && !isOwner) return 
                 if (user?.banned && !isOwner) return
@@ -306,13 +301,8 @@ for (let name in global.plugins) {
                 let xp = 'exp' in plugin ? parseInt(plugin.exp) : 17
                 if (xp < 200 && (global.db.data.chats[m.chat]?.autolevelup || user?.autolevelup)) m.exp += xp
 
-                if (!isPrems && plugin.limit && user.limit < plugin.limit * 1) {
-                    this.reply(m.chat, `[❗] Limit harian kamu telah habis`, m)
-                    continue 
-                }
-                
                 if (plugin.level > user.level) {
-                    this.reply(m.chat, `[💬] Diperlukan level ${plugin.level} untuk perintah ini\n*Level mu:* ${user.level} 📊`, m)
+                    this.reply(m.chat, `*❮💬┇ الأمر ده محتاج ليفل ${plugin.level} ❯*\n*❮📊┇ الليفل بتاعك: ${user.level} ❯*`, m)
                     continue 
                 }
 
@@ -334,7 +324,6 @@ for (let name in global.plugins) {
 
                 try {
                     await plugin.call(this, m, extra)
-                    if (!isPrems) m.limit = m.limit || plugin.limit || false
                 } catch (e) {
                     m.error = e
                     console.error(e)
@@ -350,7 +339,6 @@ for (let name in global.plugins) {
                             console.error(e)
                         }
                     }
-                    if (m.limit) m.reply(+m.limit + ' Limit terpakai')
                 }
                 break
             }
@@ -421,7 +409,6 @@ for (let name in global.plugins) {
             user.exp += (m.exp || 0)
         }
         
-        if (user && m.limit) user.limit -= (m.limit * 1)
         
         await global.db.write?.()
 
@@ -439,7 +426,8 @@ export async function participantsUpdate({ id, participants, action }) {
     if (global.db.data == null) await global.loadDatabase()
 
     let chat = global.db.data.chats[id]
-    if (!chat || !chat.welcome) return
+    if (!chat) chat = global.db.data.chats[id] = {}
+    if (chat.welcome === false) return
 
     let groupMetadata = await this.groupMetadata(id).catch(() => null)
     if (!groupMetadata || !groupMetadata.subject) {
@@ -668,14 +656,14 @@ export async function groupsUpdate(groupsUpdate) {
         if (!id) continue
         let chats = global.db.data.chats[id], text = ''
         if (!chats?.detect) continue
-        if (groupUpdate.desc) text = (chats.sDesc || this.sDesc || 'Deskripsi telah diubah menjadi \n@desc').replace('@desc', groupUpdate.desc)
-        if (groupUpdate.subject) text = (chats.sSubject || this.sSubject || 'Judul grup telah diubah menjadi \n@subject').replace('@subject', groupUpdate.subject)
-        if (groupUpdate.icon) text = (chats.sIcon || this.sIcon || 'Icon grup telah diubah!')
-        if (groupUpdate.revoke) text = (chats.sRevoke || this.sRevoke || 'Link group telah diubah ke \n@revoke').replace('@revoke', groupUpdate.revoke)
-        if (groupUpdate.announce == true) text = this.sAnnounceOn || 'Group telah di tutup!\nsekarang hanya admin yang dapat mengirim pesan.'
-        if (groupUpdate.announce == false) text = this.sAnnounceOff || 'Group telah di buka!\nsekarang semua peserta dapat mengirim pesan.'
-        if (groupUpdate.restrict == true) text = this.sRestrictOn || 'Edit Info Grup di ubah ke hanya admin!'
-        if (groupUpdate.restrict == false) text = this.sRestrictOff || 'Edit Info Grup di ubah ke semua peserta!'
+        if (groupUpdate.desc) text = (chats.sDesc || this.sDesc || 'وصف الجروب اتغير لـ \n@desc').replace('@desc', groupUpdate.desc)
+        if (groupUpdate.subject) text = (chats.sSubject || this.sSubject || 'اسم الجروب اتغير لـ \n@subject').replace('@subject', groupUpdate.subject)
+        if (groupUpdate.icon) text = (chats.sIcon || this.sIcon || 'صورة الجروب اتغيرت!')
+        if (groupUpdate.revoke) text = (chats.sRevoke || this.sRevoke || 'لينك الجروب اتغير لـ \n@revoke').replace('@revoke', groupUpdate.revoke)
+        if (groupUpdate.announce == true) text = this.sAnnounceOn || 'الجروب اتقفل!\nدلوقتي الأدمنز بس اللي يقدروا يبعتوا.'
+        if (groupUpdate.announce == false) text = this.sAnnounceOff || 'الجروب اتفتح!\nدلوقتي كل الأعضاء يقدروا يبعتوا.'
+        if (groupUpdate.restrict == true) text = this.sRestrictOn || 'تعديل معلومات الجروب بقى للأدمنز بس!'
+        if (groupUpdate.restrict == false) text = this.sRestrictOff || 'تعديل معلومات الجروب بقى لكل الأعضاء!'
 
         if (!text) continue
         this.reply(id, text.trim())
@@ -690,7 +678,7 @@ export async function deleteUpdate(message) {
         if (!msg || !global.db.data.chats[msg.chat]?.delete) return
 
         const who = (participant || msg.sender).split('@')[0]
-        await this.reply(msg.chat, `Terdeteksi @${who} telah menghapus pesan.`, msg, { mentions: [participant || msg.sender] })
+        await this.reply(msg.chat, `اتكتشف إن @${who} مسح رسالة.`, msg, { mentions: [participant || msg.sender] })
         await this.copyNForward(msg.chat, msg).catch(() => {})
     } catch (e) {
         console.error(e)

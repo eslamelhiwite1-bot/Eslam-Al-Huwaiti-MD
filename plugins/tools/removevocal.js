@@ -21,7 +21,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     let tempFile;
     try {
         if (!m.quoted || !/audio/.test(m.quoted.mimetype || "")) {
-            return m.reply(`*Contoh: reply audio lalu ketik ${usedPrefix + command}*`);
+            return m.reply(`*مثال: رد على أوديو واكتب ${usedPrefix + command}*`);
         }
 
         await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } });
@@ -44,7 +44,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
             body: form
         }).then(r => r.json());
 
-        if (!upload?.file_name) throw new Error("Upload audio gagal");
+        if (!upload?.file_name) throw new Error("❌ رفع الأوديو فشل");
 
         const body = new URLSearchParams({
             file_name: upload.file_name,
@@ -65,7 +65,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         }).then(r => r.json());
 
         if (!process?.instrumental_path || !process?.vocal_path) {
-            throw new Error("Proses pemisahan audio gagal");
+            throw new Error("❌ فصل الأوديو فشل");
         }
 
         await conn.sendMessage(
@@ -88,10 +88,10 @@ let handler = async (m, { conn, usedPrefix, command }) => {
             { quoted: m }
         );
 
-        await m.reply(`*Berhasil memisahkan audio!* 🎶✨\n\n*• Instrumental*\n*• Vocal*`);
+        await m.reply(`*✅ الأوديو اتفصل!* 🎶✨\n\n*• موسيقى*\n*• صوت*`);
 
     } catch (e) {
-        await m.reply(`*Gagal memproses audio* 🍂\n\n${e.message}`);
+        await m.reply(`*❌ فشل تجهيز الأوديو* 🍂\n\n${e.message}`);
     } finally {
         if (tempFile && fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
         await conn.sendMessage(m.chat, { react: { text: "", key: m.key } });

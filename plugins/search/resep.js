@@ -33,7 +33,7 @@ const handler = async (m, { conn, text }) => {
     response += `${index + 1}. *${item.namaResep}*\n✿ Pembuat : ${item.pembuat}\n✿ Waktu : ${item.waktuMasak}\n✿ Link : ${item.linkResep}\n\n`;
   });
 
-  response += "=====================\nJadilah yang pertama membagikannya. Yuk ikut berbagi resep dan bantu pengguna lainnya!";
+  response += "=====================\nكن أول واحد يشاركها. شارك وصفتك وساعد باقي المستخدمين!";
   
   conn.sendMessage(m.chat, { text: response }, { quoted: m });
 }

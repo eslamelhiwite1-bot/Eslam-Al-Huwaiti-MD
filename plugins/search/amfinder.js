@@ -23,7 +23,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!res.ok) {
       await m.react('❌')
-      return m.reply(`❌ Gagal mengambil data (HTTP ${res.status})`)
+      return m.reply(`❌ مقدرتش أجيب البيانات (HTTP ${res.status})`)
     }
 
     const json = await res.json()
@@ -86,7 +86,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (e) {
     console.error('AM Finder Error:', e)
     await m.react('❌')
-    m.reply(`❌ Terjadi kesalahan: ${e?.message || e}`)
+    m.reply(`❌ حصل خطأ: ${e?.message || e}`)
   }
 }
 

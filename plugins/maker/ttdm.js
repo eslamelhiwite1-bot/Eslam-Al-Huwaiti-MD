@@ -42,8 +42,8 @@ async function extractBuffer(item) {
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
-      `Contoh penggunaan:\n\n` +
-      `Kirim/reply foto dengan teks:\n` +
+      `مثال:\n\n` +
+      `ابعت أو رد على صورة بالنص:\n` +
       `*${usedPrefix + command} username | pesan*\n\n` +
       `*Contoh:* ${usedPrefix + command} mark | yahaha`
     )
@@ -86,7 +86,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
     if (!photoUrl) {
-      throw `Silakan kirim atau reply foto dengan format:\n*${usedPrefix + command} ${username} | ${messageText}*`
+      throw `ابعت أو رد على صورة بالصيغة:\n*${usedPrefix + command} ${username} | ${messageText}*`
     }
 
     let apiUrl = `${global.APIs.xrina}/canvas/ttdm?url=${encodeURIComponent(photoUrl)}&username=${encodeURIComponent(username)}&text=${encodeURIComponent(messageText)}`
@@ -99,7 +99,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal memproses gambar TikTok DM.'
+    if (!response.data) throw '❌ فشل تجهيز صورة TikTok DM.'
 
     await conn.sendMessage(m.chat, {
       image: Buffer.from(response.data)

@@ -19,10 +19,10 @@ let handler = async (m, { conn }) => {
   const invisible = '\u200B'.repeat(400)
 
   let text = `
-*SUPPORT BOT ESLAM AL-HUWAITI MD* 🤍
+*ادعم بوت ESLAM AL-HUWAITI MD* 🤍
 
-Jika bot ini bermanfaat untukmu,
-kamu bisa memberikan dukungan lewat donasi ✨
+لو البوت مفيد ليك،
+تقدر تدعمه بالتبرع ✨
 
 https://saweria.co/Hilmanytta
 `

@@ -7,12 +7,12 @@ const handler = async (m, { conn, usedPrefix, command }) => {
 
     if (!raw)
         return m.reply(
-            `Format:\n${usedPrefix + command} teks atas|teks bawah\n\nContoh:\n${usedPrefix + command} p|salam`
+            `الصيغة:\n${usedPrefix + command} النص اللي فوق|النص اللي تحت\n\nمثال:\n${usedPrefix + command} p|سلام`
         );
 
     if (!raw.includes("|"))
         return m.reply(
-            `Gunakan pemisah |\n\nContoh:\n${usedPrefix + command} hello|world`
+            `Gunakan pemisah |\n\nمثال:\n${usedPrefix + command} hello|world`
         );
 
     const [text1Raw, text2Raw] = raw.split("|");

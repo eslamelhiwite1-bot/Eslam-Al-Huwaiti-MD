@@ -37,7 +37,7 @@ let handler = async (m, {
             const instants = $('div.instant');
 
             if (instants.length === 0) {
-                return m.reply('Suara tidak ditemukan dengan nama tersebut.');
+                return m.reply('❌ مفيش صوت بالاسم ده.');
             }
 
             let list = '';
@@ -50,7 +50,7 @@ let handler = async (m, {
 
         } catch (err) {
             console.error(err);
-            m.reply('Terjadi kesalahan saat mengambil suara.');
+            m.reply('❌ حصل خطأ وأنا بجيب الصوت.');
         }
     } else if (command === 'soundmeme-random') {
         const url = 'https://www.myinstants.com/en/index/id/';
@@ -97,7 +97,7 @@ let handler = async (m, {
 
         } catch (err) {
             console.error(err);
-            m.reply('Terjadi kesalahan saat mengambil suara.');
+            m.reply('❌ حصل خطأ وأنا بجيب الصوت.');
         }
     } else if (command === 'soundmeme-search') {
         if (!text) {
@@ -120,7 +120,7 @@ let handler = async (m, {
             const instants = $('div.instant');
 
             if (instants.length === 0) {
-                return m.reply('Suara tidak ditemukan dengan nama tersebut.');
+                return m.reply('❌ مفيش صوت بالاسم ده.');
             }
 
             let closestMatch = '';
@@ -170,7 +170,7 @@ let handler = async (m, {
 
         } catch (err) {
             console.error(err);
-            m.reply('Terjadi kesalahan saat mengambil suara.');
+            m.reply('❌ حصل خطأ وأنا بجيب الصوت.');
         }
     }
 };

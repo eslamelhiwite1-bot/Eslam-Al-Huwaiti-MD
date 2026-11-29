@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`💗 Contoh:\n${usedPrefix + command} apa pendapat Waguri tentang aku?`)
+    return m.reply(`💗 مثال:\n${usedPrefix + command} apa pendapat Waguri tentang aku?`)
   }
 
   await m.react('✨')
@@ -40,7 +40,7 @@ User adalah orang yang cukup dekat dan kamu sukai.
     const session = sessions[user] || null
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Gagal mendapatkan respon.")
+    if (!res || !res.response) throw Error("❌ مفيش رد.")
 
     sessions[user] = {
       auth: res.auth,
@@ -73,7 +73,7 @@ User adalah orang yang cukup dekat dan kamu sukai.
       linkPreview: {
         'matched-text': urlB,
         title: "Waguri AI",
-        description: "Kaoruko Waguri sedang mendengarkanmu",
+        description: "Kaoruko Waguri بتسمعك",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,

@@ -7,7 +7,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   if (!email || !link || !email.includes('@') || !link.startsWith('http')) {
     return m.reply(
-      `*Format salah!*\n\n` +
+      `*❮❗┇ الصيغة غلط ❯*\n\n` +
       `Ketik:\n` +
       `*${usedPrefix + command} email link_verifikasi*\n\n` +
       `*Contoh:* ${usedPrefix + command} user@example.com https://alightcreative.com/signin?oobCode=xxxx`

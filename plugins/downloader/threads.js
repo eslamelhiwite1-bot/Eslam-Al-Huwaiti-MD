@@ -11,7 +11,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const data = await download(text.trim())
 
     if (!data.url || !data.url.length) {
-      throw new Error('Media tidak ditemukan atau format tidak didukung.')
+      throw new Error('❌ الميديا مش موجودة atau format tidak didukung.')
     }
 
     const title = data.meta?.title || data.id || 'Threads Post'

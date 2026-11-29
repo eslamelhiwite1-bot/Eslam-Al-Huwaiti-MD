@@ -36,7 +36,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   let isMedia = /image|sticker/.test(mime)
 
   if (!isMedia) {
-    throw `❌ *Cara Penggunaan:*\nKirim atau reply gambar/stiker dengan *${usedPrefix + command}*`
+    throw `❌ *طريقة الاستخدام:*\nابعت أو رد على صورة/ستيكر بـ *${usedPrefix + command}*`
   }
 
   await m.react('🕒')

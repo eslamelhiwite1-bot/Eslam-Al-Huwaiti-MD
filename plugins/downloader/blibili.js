@@ -16,7 +16,7 @@ const execPromise = promisify(exec)
 async function bilibilidl(url, quality = '480P') {
   try {
     let aid = /\/video\/(\d+)/.exec(url)?.[1]
-    if (!aid) throw new Error('ID Video tidak ditemukan')
+    if (!aid) throw new Error('ID ❌ الفيديو مش موجود')
 
     const appInfo = await axios.get(url).then(res => res.data)
     const $ = cheerio.load(appInfo)
@@ -44,7 +44,7 @@ async function bilibilidl(url, quality = '480P') {
     }).then(res => res.data)
 
     const selectedVideo = response.data.playurl.video.find(v => v.stream_info.desc_words === quality)
-    if (!selectedVideo) throw new Error('Video tidak ditemukan dengan kualitas itu')
+    if (!selectedVideo) throw new Error('❌ الفيديو مش موجود dengan kualitas itu')
 
     const videoUrl = selectedVideo.video_resource.url || selectedVideo.video_resource.backup_url[0]
     const audioUrl = response.data.playurl.audio_resource[0].url || response.data.playurl.audio_resource[0].backup_url[0]

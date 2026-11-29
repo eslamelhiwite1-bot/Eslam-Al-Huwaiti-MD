@@ -7,7 +7,7 @@ import { tmpdir } from 'os'
 let handler = async (m, { conn, usedPrefix, command }) => {
   let q = m.quoted || m
   let mime = (q.msg || q).mimetype || ''
-  if (!mime) throw `Balas media dengan perintah *${usedPrefix + command}*`
+  if (!mime) throw `رد على الميديا بالأمر *${usedPrefix + command}*`
 
   try {
     const media = await q.download()
@@ -27,7 +27,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     m.reply(`✅ *Upload berhasil!*\n${data}`)
   } catch (err) {
     console.error('❌ Error upload:', err)
-    throw '❌ Gagal upload ke catbox.moe'
+    throw '❌ فشل الرفع على catbox.moe'
   }
 }
 

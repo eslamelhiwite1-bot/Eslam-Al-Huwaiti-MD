@@ -10,7 +10,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   let [negara, nomor] = text.split('|').map(v => v?.trim())
 
   if (!text) {
-    return m.reply(`Contoh:\n${usedPrefix + command} russia\n${usedPrefix + command} russia|79654138229`)
+    return m.reply(`مثال:\n${usedPrefix + command} russia\n${usedPrefix + command} russia|79654138229`)
   }
 
   const headers = {
@@ -37,13 +37,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const res = await axios.get(`https://lubansms.com/v2/api/freeCountries?language=en`, { headers })
       const country = res.data?.msg?.find(c => c.name.toLowerCase() === negara.toLowerCase())
 
-      if (!country) throw `Negara ${negara} tidak ditemukan`
+      if (!country) throw `❌ الدولة ${negara} مش موجودة`
       if (!country.online) throw `Negara ${negara} sedang offline`
 
       const result = await axios.get(`https://lubansms.com/v2/api/freeNumbers?countries=${negara}`, { headers })
       const list = result.data?.msg?.filter(n => !n.is_archive) || []
 
-      if (!list.length) throw `Gagal ambil nomor`
+      if (!list.length) throw `❌ فشل جلب الرقم`
 
       const sorted = list.sort((a, b) => atom(a.data_humans) - atom(b.data_humans))
       const top = sorted.slice(0, 5)
@@ -74,7 +74,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       }, { quoted: m })
 
     } catch (e) {
-      m.reply(typeof e === 'string' ? e : 'Gagal ambil nomor')
+      m.reply(typeof e === 'string' ? e : '❌ فشل جلب الرقم')
     }
   }
 
@@ -92,7 +92,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
       m.reply(`Pesan untuk ${nomor} (${negara.toUpperCase()})\n\n${pesan}`)
     } catch (e) {
-      m.reply(typeof e === 'string' ? e : 'Gagal cek pesan')
+      m.reply(typeof e === 'string' ? e : '❌ فشل فحص الرسايل')
     }
   }
 }

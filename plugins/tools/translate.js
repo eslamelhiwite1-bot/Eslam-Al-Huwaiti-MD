@@ -47,15 +47,15 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       .join('\n')
 
     return m.reply(
-`*Error:* Gunakan format:
-${usedPrefix + command} <kode_bahasa> <teks>
-atau reply pesan yang ingin diterjemahkan.
+`*خطأ:* استخدم الصيغة دي:
+${usedPrefix + command} <كود_اللغة> <النص>
+أو رد على الرسالة اللي عايز تترجمها.
 
-Contoh:
-*${usedPrefix + command} en Selamat pagi*
-*${usedPrefix + command} id* (balas pesan)
+مثال:
+*${usedPrefix + command} en صباح الخير*
+*${usedPrefix + command} ar* (رد على رسالة)
 
-*Kode Bahasa yang Tersedia:*
+*أكواد اللغات المتاحة:*
 ${langList}`.trim()
     )
   }
@@ -79,7 +79,7 @@ ${langList}`.trim()
     await m.reply(replyText)
   } catch (e) {
     console.error(e)
-    m.reply(`❌ Gagal menerjemahkan teks.\n\n*Error:* ${e.message || e}`)
+    m.reply(`❌ فشلت الترجمة.\n\n*الخطأ:* ${e.message || e}`)
   }
 }
 

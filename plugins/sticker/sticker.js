@@ -385,7 +385,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       }
 
       if (pack.length === 0) {
-        throw 'Gagal memproses media dalam album.'
+        throw '❌ فشل تجهيز ميديا في الألبوم.'
       }
 
       await sendCustomStickerPack(conn, m.chat, pack, {
@@ -423,19 +423,19 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       }
 
       const img = await q.download?.()
-      if (!img) throw `Balas video dengan *${usedPrefix + command}*`
+      if (!img) throw `رد على فيديو بـ *${usedPrefix + command}*`
 
       const stiker = await sticker(img, false, packname, author)
-      if (!stiker) throw 'Gagal membuat sticker'
+      if (!stiker) throw '❌ فشل عمل الستيكر'
 
       await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m })
       await m.react('✅')
     } else if (/image/g.test(mime)) {
       const img = await q.download?.()
-      if (!img) throw `Balas gambar dengan *${usedPrefix + command}*`
+      if (!img) throw `رد على صورة بـ *${usedPrefix + command}*`
 
       const stiker = await sticker(img, false, packname, author)
-      if (!stiker) throw 'Gagal membuat sticker'
+      if (!stiker) throw '❌ فشل عمل الستيكر'
 
       await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m })
       await m.react('✅')

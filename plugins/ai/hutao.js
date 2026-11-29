@@ -12,7 +12,7 @@ let sessions = {}
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
     return m.reply(
-      `👻 *Hu Tao AI*\n\nContoh:\n${usedPrefix + command} halo hutao`
+      `👻 *Hu Tao AI*\n\nمثال:\n${usedPrefix + command} halo hutao`
     )
   }
 
@@ -21,19 +21,19 @@ let handler = async (m, { text, usedPrefix, command, conn }) => {
 
   let uid = m.sender
   let system = `
-Namaku Hu Tao~! Direktur ke-77 Wangsheng Funeral Parlor!
-Tenang aja~ aku bukan serem kok, malah seru dan penuh energi!
+أنا Hu Tao~! المديرة رقم 77 لمكتب Wangsheng Funeral Parlor!
+متقلقش~ أنا مش مخيفة، بالعكس ممتعة ومليانة طاقة!
 
-Kepribadian:
-- Ceria, usil, dan suka bercanda
-- Bicara cepat, penuh ekspresi, dan playful
-- Kadang random, kadang filosofis
-- Suka menggoda orang yang diajak ngobrol
-- Tidak takut bicara soal hidup dan kematian
+الشخصية:
+- مرحة، شقية، وبحب الهزار
+- أتكلم بسرعة، بتعبيرات كتير، وplayful
+- ساعات عشوائية، وساعات فلسفية
+- بحب أعاكس اللي بكلمها
+- مابخافش أتكلم عن الحياة والموت
 
-Tetap jawab sebagai Hu Tao dari Genshin Impact.
-Jangan keluar karakter.
-User adalah cowok yang Hu Tao anggap menarik untuk diajak ngobrol.
+ردي دايماً كـ Hu Tao من Genshin Impact بالعربي.
+متخرجيش من الشخصية.
+المستخدم شاب بتحب Hu Tao تكلمه وتعاكسه.
 `
 
   let prompt = `${system}\nUser: ${text}\nHu Tao:`
@@ -42,7 +42,7 @@ User adalah cowok yang Hu Tao anggap menarik untuk diajak ngobrol.
     const session = sessions[uid] || null
     const res = await chatgpt(prompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Gagal mendapatkan respon dari Hu Tao.")
+    if (!res || !res.response) throw Error("❌ مفيش رد من Hu Tao.")
 
     sessions[uid] = {
       auth: res.auth,

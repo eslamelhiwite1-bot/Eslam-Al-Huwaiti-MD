@@ -18,7 +18,7 @@ ${usedPrefix + command} https://music.apple.com/id/song/genit/535063959`)
 
       if (!s?.status || !s.result?.length) {
         await m.react('❌')
-        return m.reply('❌ Lagu tidak ditemukan.')
+        return m.reply('❌ ❌ الأغنية مش موجودة.')
       }
 
       const song = s.result.find(v => /^Song/i.test(v.subtitle)) || s.result[0]
@@ -68,7 +68,7 @@ ${usedPrefix + command} https://music.apple.com/id/song/genit/535063959`)
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

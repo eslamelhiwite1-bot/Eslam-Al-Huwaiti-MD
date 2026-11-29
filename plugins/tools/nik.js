@@ -8,7 +8,7 @@ import axios from 'axios'
 
 const handler = async (m, { args, usedPrefix, command }) => {
   const nik = args[0]
-  if (!nik) return m.reply(`Masukkan NIK!\nContoh:\n${usedPrefix + command} 3275010202010001`)
+  if (!nik) return m.reply(`Masukkan NIK!\nمثال:\n${usedPrefix + command} 3275010202010001`)
   if (nik.length !== 16) return m.reply('❌ Panjang NIK harus 16 digit.')
 
   try {
@@ -46,11 +46,11 @@ async function parseNIK(nik) {
   const provinceId = nik.slice(0, 2)
   const regencies = Object.fromEntries((await axios.get(`https://emsifa.github.io/api-wilayah-indonesia/api/regencies/${provinceId}.json`)).data.map(r => [r.id, r.name.toUpperCase()]))
   const regencyId = nik.slice(0, 4)
-  if (!regencies[regencyId]) throw new Error('Kode kabupaten/kota tidak valid.')
+  if (!regencies[regencyId]) throw new Error('❌ كود المحافظة/المدينة مش صح.')
 
   const districts = Object.fromEntries((await axios.get(`https://emsifa.github.io/api-wilayah-indonesia/api/districts/${regencyId}.json`)).data.map(d => [d.id.slice(0, -1), d.name.toUpperCase()]))
   const districtId = nik.slice(0, 6)
-  if (!districts[districtId]) throw new Error('Kode kecamatan tidak valid.')
+  if (!districts[districtId]) throw new Error('❌ كود المنطقة مش صح.')
 
   const city = regencies[regencyId]
   const province = provinces[provinceId]
@@ -66,7 +66,7 @@ async function parseNIK(nik) {
   const yearNow = new Date().getFullYear()
   const year = +yearCode <= +String(yearNow).slice(2) ? `20${yearCode}` : `19${yearCode}`
   const birth = new Date(year, month - 1, birthDay)
-  if (isNaN(birth)) throw new Error('Tanggal lahir tidak valid.')
+  if (isNaN(birth)) throw new Error('❌ تاريخ الميلاد مش صح.')
 
   const today = new Date()
   let years = today.getFullYear() - birth.getFullYear()

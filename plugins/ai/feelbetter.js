@@ -6,7 +6,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!input) {
     return m.reply(
       `Hai! Lagi merasa kurang baik atau ingin curhat?\n\n` +
-      `*Contoh:* ${usedPrefix + command} halo, hari ini aku capek dan stres banget`
+      `*مثال:* ${usedPrefix + command} أهلاً، النهارده تعبان ومضغوط جداً`
     )
   }
 
@@ -22,7 +22,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     })
 
     if (!data?.status || !data?.data?.response) {
-      throw new Error(data?.message || 'Gagal mendapatkan respon dari FeelBetter AI.')
+      throw new Error(data?.message || '❌ مفيش رد من FeelBetter AI.')
     }
 
     await m.reply(data.data.response)

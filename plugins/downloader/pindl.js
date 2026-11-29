@@ -32,7 +32,7 @@ async function pindl(url) {
 }
 
 const handler = async (m, { conn, text }) => {
-    if (!text) return conn.sendMessage(m.chat, { text: 'Kirimkan link Pinterest untuk download gambar atau video' }, { quoted: m });
+    if (!text) return conn.sendMessage(m.chat, { text: '❮❗┇ ابعت لينك Pinterest عشان أحمل الصورة أو الفيديو ❯' }, { quoted: m });
 
     const url = text.trim();
     const result = await pindl(url);

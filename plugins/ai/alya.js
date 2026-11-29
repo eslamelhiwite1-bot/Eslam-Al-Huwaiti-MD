@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`💗 Contoh:\n${usedPrefix + command} lagi ngapain?`)
+    return m.reply(`💗 مثال:\n${usedPrefix + command} lagi ngapain?`)
   }
 
   await m.react('✨')
@@ -95,7 +95,7 @@ User adalah seseorang yang menarik perhatianmu diam-diam.
 
   } catch (err) {
     console.error(err)
-    await conn.reply(m.chat, `❌ Terjadi kesalahan pada sistem Alya.\n${err.message}`, m)
+    await conn.reply(m.chat, `❌ حصل خطأ في نظام Alya.\n${err.message}`, m)
   }
 }
 

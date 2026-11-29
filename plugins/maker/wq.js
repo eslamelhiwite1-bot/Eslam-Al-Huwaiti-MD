@@ -31,7 +31,7 @@ let handler = async (m, {
 }) => {
   if (!text) {
     return m.reply(
-      `*Format salah!*\n\nContoh penggunaan:\n.${command} just friend kok manggil sayang dan cemburu`
+      `*❮❗┇ الصيغة غلط ❯*\n\nContoh penggunaan:\n.${command} just friend kok manggil sayang dan cemburu`
     )
   }
 
@@ -39,7 +39,7 @@ let handler = async (m, {
     'https://raw.githubusercontent.com/ryyntwx/allimagerin/refs/heads/main/wdws.png'
 
   try {
-    await m.reply('⏳ Memproses pembuatan gambar...')
+    await m.reply('⏳ بجهز الصورة...')
 
     const ASSETS_DIR = join(process.cwd(), 'assets', 'wdws_meme')
     const FONTS_DIR = join(ASSETS_DIR, 'fonts')

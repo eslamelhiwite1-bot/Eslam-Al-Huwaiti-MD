@@ -13,7 +13,7 @@ const getImageUrl = (prompt) => {
 }
 
 let handler = async (m, { text, conn }) => {
-  if (!text) throw 'Masukkan prompt, contoh: .text2img Polisi tilang warga sambil minta duit'
+  if (!text) throw '❮❗┇ ابعت البرومبت ❯ مثال: .text2img قطة بتلعب كورة في الجنينة'
 
   const urlImage = getImageUrl(text)
   await conn.sendMessage(m.chat, {

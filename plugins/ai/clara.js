@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!input) {
     return m.reply(
       `Halo! Aku Clara 🥰\n\n` +
-      `*Contoh:* ${usedPrefix + command} halo Clara, hari ini aku capek banget`
+      `*مثال:* ${usedPrefix + command} أهلا Clara، النهارده تعبان جداً`
     )
   }
 
@@ -22,7 +22,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     })
 
     if (!data?.status || !data?.data?.response) {
-      throw new Error(data?.message || 'Gagal mendapatkan respon dari Clara.')
+      throw new Error(data?.message || '❌ مفيش رد من Clara.')
     }
 
     await m.reply(data.data.response)

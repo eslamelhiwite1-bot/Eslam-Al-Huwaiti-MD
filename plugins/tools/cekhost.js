@@ -212,13 +212,13 @@ const checkHost = {
 
 const handler = async (m, { conn, args, usedPrefix, command }) => {
     if (!args[0]) {
-        return m.reply(`Mana host/domain nya??
+        return m.reply(`فين الـ host/الدومين??
 
-Cara pakai:
+طريقة الاستخدام:
 ${usedPrefix}${command} host type
 ${usedPrefix}${command} host type port/record
 
-Tipe yang tersedia:
+الأنواع المتاحة:
 • ping
 • http
 • tcp (+ port)
@@ -226,7 +226,7 @@ Tipe yang tersedia:
 • dns (+ record type)
 • info
 
-Contoh:
+مثال:
 ${usedPrefix}${command} google.com ping
 ${usedPrefix}${command} google.com tcp 80
 ${usedPrefix}${command} google.com dns A`)

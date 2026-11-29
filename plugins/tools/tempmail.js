@@ -102,12 +102,12 @@ let handler = async (m, { command, args, text, usedPrefix }) => {
         const res = await tempail.createEmail()
         if (!res.success) return m.reply(res.result.error)
 
-        m.reply(`📫 *Email Sementara berhasil dibuat!*
-📧 Email: ${res.email}
-🔐 Token: ${res.emailToken}
-🕐 Expired: ${res.deletedIn}
+        m.reply(`📫 *الإيميل المؤقت اتعمل!*
+📧 الإيميل: ${res.email}
+🔐 التوكن: ${res.emailToken}
+🕐 بينتهي: ${res.deletedIn}
 
-Gunakan token ini untuk cek inbox:
+استخدم التوكن ده عشان تشوف الإنبوكس:
 *${usedPrefix}cekmail ${res.emailToken}*`)
       }
       break
@@ -131,7 +131,7 @@ Gunakan token ini untuk cek inbox:
     case 'pesanmail':
       {
         const id = text.trim()
-        if (!id) return m.reply('Contoh: .pesanmail <message_id>')
+        if (!id) return m.reply('مثال: .pesanmail <message_id>')
 
         const res = await tempail.getMessage(id)
         if (!res.success) return m.reply(res.result.error)
@@ -144,7 +144,7 @@ Gunakan token ini untuk cek inbox:
 🆔 ID: ${msg.id}
 
 📬 Pesan:
-${msg.content ? msg.content.replace(/<[^>]*>/g, '') : '(Tidak ada isi)'}`)
+${msg.content ? msg.content.replace(/<[^>]*>/g, '') : '(فاضي)'}`)
       }
       break
   }

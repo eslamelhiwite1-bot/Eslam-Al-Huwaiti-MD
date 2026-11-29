@@ -1,8 +1,8 @@
 let handler = async (m, { text, usedPrefix, command }) => {
 	if (!text) {
 		return m.reply(
-			`Masukkan URL Safelink.\n\n` +
-			`Contoh:\n` +
+			`❮❗┇ ابعت لينك Safelink ❯\n\n` +
+			`مثال:\n` +
 			`${usedPrefix + command} https://sfl.gl/ntCx0RF`
 		)
 	}
@@ -20,7 +20,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		const json = await res.json()
 
 		if (!json.status) {
-			return m.reply("❌ Gagal membypass URL.")
+			return m.reply("❌ فشل تجاوز اللينك.")
 		}
 
 		const d = json.result

@@ -39,7 +39,7 @@ let handler = async (m, { conn, args }) => {
     let buffer = canvas.toBuffer('image/jpeg')
     await conn.sendFile(m.chat, buffer, 'nulis.jpg', '*Hati² ketahuan:v*', m)
   } catch (e) {
-    m.reply('❌ Terjadi kesalahan!\n\n' + e.message)
+    m.reply('❌ حصل خطأ!\n\n' + e.message)
   }
 }
 

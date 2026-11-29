@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(` *Mikasa Ackerman AI*\n\nContoh:\n${usedPrefix + command} Apakah kamu akan melindungiku?`)
+    return m.reply(` *Mikasa Ackerman AI*\n\nمثال:\n${usedPrefix + command} هتحميني؟`)
   }
 
   await m.react('✨')
@@ -40,7 +40,7 @@ Jaga bicaramu agar tetap tenang dan penuh dedikasi.
     const session = sessions[user] || null
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Mikasa sedang fokus dalam pertempuran.")
+    if (!res || !res.response) throw Error("Mikasa مركزة في القتال دلوقتي.")
 
     sessions[user] = {
       auth: res.auth,

@@ -104,7 +104,7 @@ let handler = async (m, { text }) => {
 
     m.reply(teks)
   } catch {
-    m.reply('Terjadi kesalahan saat mengambil nama random, coba lagi nanti ya Senpai.')
+    m.reply('❌ حصل خطأ وأنا بجيب اسم عشوائي، جرب تاني بعدين.')
   }
 }
 

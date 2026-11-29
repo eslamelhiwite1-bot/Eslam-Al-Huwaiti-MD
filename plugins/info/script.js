@@ -1,11 +1,11 @@
 let handler = async (m, { conn }) => {
   const rich = new AIRich(conn)
     .addText(
-      `Hai kak!
+      `أهلاً!
 
-❏ *Eslam Al-Huwaiti MD* kini tersedia di channel resmi.
+❏ *Eslam Al-Huwaiti MD* متاح على القناة الرسمية.
 
-Silakan klik tombol *Channel* untuk mengakses script.`,
+دوس على زرار *Channel* عشان توصل للسكريبت.`,
       { id: 'intro' }
     )
     .addReels({

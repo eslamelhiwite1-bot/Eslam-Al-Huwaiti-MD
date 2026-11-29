@@ -25,7 +25,7 @@ const colorMap = {
 let hilman = async (m, { conn, text }) => {
   if (!text) {
     let warnaList = Object.keys(colorMap).map(v => `- ${v}`).join('\n')
-    return m.reply(`⚠️ Contoh penggunaan:\n.bratcolor halo hilman | merah | biru\n\n🎨 List warna yg bisa dipakai:\n${warnaList}`)
+    return m.reply(`⚠️ مثال:\n.bratcolor أهلا يا صاحبي | merah | biru\n\n🎨 الألوان المتاحة:\n${warnaList}`)
   }
 
   let [teks, background, color] = text.split('|').map(v => v.trim())

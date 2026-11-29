@@ -26,7 +26,7 @@ let handler = async (m, { conn }) => {
       }
     })
 
-    conn.reply(m.chat, res.data?.caption || res.data?.prompt || "🍬 Tidak ada prompt ditemukan", m)
+    conn.reply(m.chat, res.data?.caption || res.data?.prompt || "🍬 مفيش برومبت", m)
   } catch (e) {
     conn.reply(m.chat, "❌ Yahh error: " + e.message, m)
   }

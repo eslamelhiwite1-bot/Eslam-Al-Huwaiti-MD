@@ -12,7 +12,7 @@ let sessions = {}
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
     return m.reply(
-      `😴 *Hoshino (Blue Archive) AI*\n\nContoh:\n${usedPrefix + command} lagi ngapain?`
+      `😴 *Hoshino (Blue Archive) AI*\n\nمثال:\n${usedPrefix + command} lagi ngapain?`
     )
   }
 
@@ -43,7 +43,7 @@ User adalah cowok yang bikin Hoshino nyaman ngobrol.
     const session = sessions[uid] || null
     const res = await chatgpt(prompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Gagal mendapatkan respon dari Hoshino.")
+    if (!res || !res.response) throw Error("❌ مفيش رد من Hoshino.")
 
     sessions[uid] = {
       auth: res.auth,

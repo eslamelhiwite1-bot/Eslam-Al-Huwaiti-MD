@@ -11,7 +11,7 @@ let sessions = {}
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
     return m.reply(
-      `🥁 *Nijika Ijichi AI*\n\nContoh:\n${usedPrefix + command} halo nijika`
+      `🥁 *Nijika Ijichi AI*\n\nمثال:\n${usedPrefix + command} halo nijika`
     )
   }
 
@@ -47,7 +47,7 @@ User adalah cowok yang kamu ajak ngobrol dengan ramah.
     const json = await response.json()
     const result = json?.result?.answer || null
 
-    if (!result) throw Error("Gagal mendapatkan respon dari Nijika.")
+    if (!result) throw Error("❌ مفيش رد من Nijika.")
 
     const { prepareWAMessageMedia } = await import('baileys')
 

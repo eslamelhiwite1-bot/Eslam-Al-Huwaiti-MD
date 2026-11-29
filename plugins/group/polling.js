@@ -19,7 +19,7 @@ pubg mobile`.trim())
     }
 
     if (values.length < 2) {
-        return m.reply(`*Berikan minimal 2 kata yang ingin dipoll*\n\n⌕ Contoh:\n.poll mending mana\npaolo maldini\nsergio ramos`)
+        return m.reply(`*❮❗┇ اكتب على الأقل كلمتين للتصويت ❯*\n\n⌕ مثال:\n.poll مين أحسن\npaolo maldini\nsergio ramos`)
     }
 
     let poll = {

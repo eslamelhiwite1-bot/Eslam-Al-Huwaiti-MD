@@ -4,7 +4,7 @@ import fetch from 'node-fetch'
 
 let handler = async (m, { conn, args }) => {
   if (!args[0]) {
-    return m.reply('Masukkan link Douyin!\n\nContoh:\n.douyin https://v.douyin.com/xxxxx')
+    return m.reply('❮❗┇ ابعت لينك Douyin ❯\n\nمثال:\n.douyin https://v.douyin.com/xxxxx')
   }
 
   try {
@@ -15,7 +15,7 @@ let handler = async (m, { conn, args }) => {
     let json = await res.json()
 
     if (!json.status || !json.result) {
-      throw 'Gagal mengambil data Douyin'
+      throw '❌ مقدرتش أجيب بيانات Douyin'
     }
 
     let data = json.result
@@ -26,7 +26,7 @@ let handler = async (m, { conn, args }) => {
     let video = medias.find(v => v.type === 'video')
 
     if (!video?.url) {
-      return m.reply('Video tidak ditemukan')
+      return m.reply('❌ الفيديو مش موجود')
     }
 
     let caption = `
@@ -49,7 +49,7 @@ let handler = async (m, { conn, args }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply('Terjadi kesalahan saat mengambil video')
+    m.reply('❌ حصل خطأ وأنا بجيب الفيديو')
   }
 }
 

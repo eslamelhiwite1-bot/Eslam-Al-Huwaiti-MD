@@ -13,7 +13,7 @@ ${usedPrefix + command} lookism`)
         const { data } = await axios.get(url)
 
         if (!data.status || !data.result.original.length) {
-            throw 'Webtoon tidak ditemukan'
+            throw '❌ الويبتون مش موجود'
         }
 
         const w = data.result.original[0]
@@ -36,7 +36,7 @@ ${usedPrefix + command} lookism`)
 
     } catch (e) {
         console.error(e)
-        m.reply('Gagal mencari Webtoon.')
+        m.reply('❌ فشل البحث عن Webtoon.')
     }
 }
 

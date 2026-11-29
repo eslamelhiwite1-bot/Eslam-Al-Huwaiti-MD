@@ -404,7 +404,7 @@ async function processAndSendPack(conn, m, urls, meta) {
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`Contoh:\n${usedPrefix + command} patrick`)
+    return m.reply(`مثال:\n${usedPrefix + command} patrick`)
   }
 
   if (text.includes('|')) {
@@ -456,7 +456,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   const firstPackWithCover = packs.find(v => v.prefix && v.files?.length)
   const coverUrl = firstPackWithCover ? firstPackWithCover.prefix + firstPackWithCover.files[0] : null
 
-  const caption = `✿ *HASIL STICKER.LY*\n\nHasil pencarian untuk: *${text}*\nTotal: ${packs.length} pack`
+  const caption = `✿ *نتايج STICKER.LY*\n\nبحثت عن: *${text}*\nالمجموع: ${packs.length} باكدج`
 
   const btn = new Button(conn)
     .setBody(caption)

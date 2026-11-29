@@ -12,7 +12,7 @@ jangan hapus wm ini banggg
 
 const handler = async (m, { conn, text, args, participants }) => {
   try {
-    if (!text) return m.reply('❌ Tag orangnya dulu bang, contoh: .spamtag @user')
+    if (!text) return m.reply('❌ اعمل منشن للشخص الأول، مثال: .spamtag @user')
 
     const mention = m.mentionedJid && m.mentionedJid.length > 0 ? m.mentionedJid[0] : ''
     if (!mention) return m.reply('❌ Tag yang bener bang, harus pakai @user')

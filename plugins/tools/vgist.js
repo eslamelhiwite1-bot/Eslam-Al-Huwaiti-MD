@@ -2,7 +2,7 @@ import axios from "axios"
 
 async function getGistFiles(input) {
 	const match = input.match(/([0-9a-f]{20,40})/i)
-	if (!match) throw new Error('ID Gist tidak valid!')
+	if (!match) throw new Error('❌ ID الـ Gist مش صح!')
     const apiUrl = `https://api.github.com/gists/${match[1]}`
     try {
     const res = await axios.get(apiUrl, {
@@ -34,11 +34,11 @@ async function getGistFiles(input) {
 }
 
 let handler = async (m, { conn, text }) => {
-    if (!text) return m.reply(`Contoh:\n.gist https://gist.github.com/user/abc123`)
+    if (!text) return m.reply(`مثال:\n.gist https://gist.github.com/user/abc123`)
     await m.reply('⏳ Mengambil isi Gist...')
     try {
         const files = await getGistFiles(text)
-        if (!files.length) return m.reply('Tidak ada file di dalam Gist.')
+        if (!files.length) return m.reply('❌ مفيش ملفات في الـ Gist.')
         for (let file of files) {
             let teks = `*GIST GITHUB*\n> *Filename:* ${file.fileName}\n> *Language:* ${file.language}\n> *Size:* ${formatUkuranMedia(file.fileSize)}\n> *Raw:* ${file.url}`
             await conn.sendMessage(
@@ -54,7 +54,7 @@ let handler = async (m, { conn, text }) => {
         }
     } catch (err) {
         console.error(err)
-        m.reply('❌ Gagal mengambil Gist.' + err.message)
+        m.reply('❌ مقدرتش أجيب الـ Gist.' + err.message)
     }
 }
 

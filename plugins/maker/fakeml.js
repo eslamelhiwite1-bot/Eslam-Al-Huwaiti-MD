@@ -44,8 +44,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!nickname) {
     return m.reply(
-      `Contoh penggunaan:\n\n` +
-      `Kirim/reply foto dengan teks:\n` +
+      `مثال:\n\n` +
+      `ابعت أو رد على صورة بالنص:\n` +
       `*${usedPrefix + command} nickname*\n\n` +
       `*Contoh:* ${usedPrefix + command} mark`
     )
@@ -78,7 +78,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
     if (!avatarUrl) {
-      throw `Silakan kirim atau reply foto dengan format:\n*${usedPrefix + command} ${nickname}*`
+      throw `ابعت أو رد على صورة بالصيغة:\n*${usedPrefix + command} ${nickname}*`
     }
 
     let apiUrl = `${global.APIs.xrina}/canvas/fakeml?avatar=${encodeURIComponent(avatarUrl)}&username=${encodeURIComponent(nickname)}`
@@ -91,7 +91,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal memproses gambar Fake ML Lobby.'
+    if (!response.data) throw '❌ فشل تجهيز صورة Fake ML Lobby.'
 
     await conn.sendMessage(m.chat, {
       image: Buffer.from(response.data)

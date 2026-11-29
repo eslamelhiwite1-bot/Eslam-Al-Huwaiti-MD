@@ -1,7 +1,7 @@
 import scraper from '@zenaveline/scraper'
 
 let handler = async (m, { conn, text }) => {
-  if (!text) throw `Contoh:\n.mediafire https://www.mediafire.com/file/xxxxx`
+  if (!text) throw `مثال:\n.mediafire https://www.mediafire.com/file/xxxxx`
 
   await m.react('🕒')
 

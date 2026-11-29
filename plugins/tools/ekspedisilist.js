@@ -7,7 +7,7 @@ let handler = async (m, { conn }) => {
     'ark-xpress', 'standard-express-lwe', 'luar-negeri-bea-cukai'
   ]
 
-  let teks = `📦 *Daftar Ekspedisi yang Tersedia:*\n\n${ekspedisi.map(v => `• ${v}`).join('\n')}`
+  let teks = `📦 *شركات الشحن المتاحة:*\n\n${ekspedisi.map(v => `• ${v}`).join('\n')}`
 
   await conn.reply(m.chat, teks, m)
 }

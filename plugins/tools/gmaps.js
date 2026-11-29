@@ -35,7 +35,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
         return;
     }
 
-    conn.reply(m.chat, "Tunggu sebentar yah, sedang diminta peta nya...", m);
+    conn.reply(m.chat, "⏳ ثانية، بجيب الخريطة...", m);
 
     let result = await jarak(dari, ke);
 

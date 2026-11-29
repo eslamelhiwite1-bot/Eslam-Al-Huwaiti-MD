@@ -44,7 +44,6 @@ let handler = async (m, { conn, usedPrefix, command, text, isOwner }) => {
 
     const botname = global.namebot || conn.user?.name || 'ʀyᴏ ʏᴀᴍᴀᴅᴀ - ᴍᴅ'
 
-    const limit = (isOwner || user.premiumTime >= 1) ? '∞ Unlimited' : user.limit
     const role = isOwner ? 'Owner' : (user.role || 'Newbie')
     const totalexp = user.totalexp || user.exp || 0
 
@@ -89,7 +88,6 @@ let handler = async (m, { conn, usedPrefix, command, text, isOwner }) => {
             const prefix = item.prefix ? usedPrefix : ''
             let info = ''
             if (item.premium) info += ` ${global.lopr}`
-            if (item.limit) info += ` ${global.lolm}`
             if (item.owner) info += ' Ⓞ'
             if (item.admin) info += ' Ⓐ'
             out.push(`${global.cmenub}${prefix}${toSmallCaps(cmd)}${info}`)
@@ -121,13 +119,11 @@ ${global.dashmenu || '┅═┅═❏ *DASHBOARD* ❏═┅═┅ ⫹⫺'}
 
 ${global.dmenut || 'ଓ═┅═━–〈'} *بياناتك*
 ${global.dmenub2 || '┊'} رول  : ${role} ㋡
-${global.dmenub2 || '┊'} ليميت : ${limit}
 ${global.dmenub2 || '┊'} XP    : ${totalexp}
 ${global.dmenuf || '┗––––––––––✦'}
 
 ${global.dmenut || 'ଓ═┅═━–〈'} *الرموز*
 ${global.dmenub2 || '┊'} Ⓟ = بريميوم
-${global.dmenub2 || '┊'} Ⓛ = ليميت
 ${global.dmenub2 || '┊'} Ⓞ = أونر
 ${global.dmenub2 || '┊'} Ⓐ = أدمن
 ${global.dmenuf || '┗––––––––––✦'}
@@ -197,7 +193,6 @@ ${global.dmenuf || '┗––––––––––✦'}
 جاهز أساعدك النهارده
 
 ❏ رول : ${role.toUpperCase()}
-❏ ليميت : ${limit}
 ❏ نقاط : ${totalexp}
 
 *الأقسام:*
@@ -252,20 +247,18 @@ ${arrayMenu.map(t => `❏ MENU ${t.toUpperCase()}`).join('\n')}
       if (!menuType || (!categories[menuType] && menuType !== 'all')) {
 
         const body = `
-${toSmallCaps('hai, aku')} *${toSmallCaps(botname)}*,
-${toSmallCaps('siap bantu kamu hari ini — pilih menu yang kamu butuhin ya.')}
+أهلاً 👋 أنا *${botname}*
+جاهز أساعدك النهارده - اختار القسم اللي محتاجه
 
 ${global.dashmenu || '┅═┅═❏ *DASHBOARD* ❏═┅═┅ ⫹⫺'}
 
-${global.dmenut || 'ଓ═┅═━–〈'} *${toSmallCaps('user info')}*
+${global.dmenut || 'ଓ═┅═━–〈'} *بياناتك*
 ${global.dmenub2 || '┊'} رول  : ${role} ㋡
-${global.dmenub2 || '┊'} ليميت : ${limit}
 ${global.dmenub2 || '┊'} XP    : ${totalexp}
 ${global.dmenuf || '┗––––––––––✦'}
 
-${global.dmenut || 'ଓ═┅═━–〈'} *${toSmallCaps('keterangan')}*
+${global.dmenut || 'ଓ═┅═━–〈'} *الرموز*
 ${global.dmenub2 || '┊'} Ⓟ = بريميوم
-${global.dmenub2 || '┊'} Ⓛ = ليميت
 ${global.dmenub2 || '┊'} Ⓞ = أونر
 ${global.dmenub2 || '┊'} Ⓐ = أدمن
 ${global.dmenuf || '┗––––––––––✦'}

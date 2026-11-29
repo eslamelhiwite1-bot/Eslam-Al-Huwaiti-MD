@@ -39,7 +39,7 @@ const codeAI = {
                 { prompt: prompt.trim(), language: langId, ip_address: codeAI.ip() },
                 { headers: codeAI.headers }
             )
-            if (data.Status !== 1) return { success: false, result: { error: data.Message || 'Gagal generate code' } }
+            if (data.Status !== 1) return { success: false, result: { error: data.Message || '❌ فشل توليد الكود' } }
             return { success: true, result: data.Data }
         } catch {
             return { success: false, result: { error: 'Error bree 🙃' } }
@@ -54,7 +54,7 @@ const codeAI = {
                 { code: code.trim(), ip_address: codeAI.ip() },
                 { headers: codeAI.headers }
             )
-            if (data.Status !== 1) return { success: false, result: { error: data.Message || 'Gagal detect bug' } }
+            if (data.Status !== 1) return { success: false, result: { error: data.Message || '❌ فشل كشف البج' } }
             return { success: true, result: data.Data }
         } catch {
             return { success: false, result: { error: 'Error bree 🫵🏻🤣' } }
@@ -70,7 +70,7 @@ const codeAI = {
                 { prompt: sourceLanguage ? `${sourceLanguage}\n\n${code}` : code.trim(), language: targetId, ip_address: codeAI.ip() },
                 { headers: codeAI.headers }
             )
-            if (data.Status !== 1) return { success: false, result: { error: data.Message || 'Gagal convert code' } }
+            if (data.Status !== 1) return { success: false, result: { error: data.Message || '❌ فشل تحويل الكود' } }
             return { success: true, result: data.Data }
         } catch {
             return { success: false, result: { error: 'Error bree 😂' } }
@@ -107,7 +107,7 @@ const codeAI = {
                 formData,
                 { headers: formData.getHeaders() }
             )
-            if (data.Status !== 1) return { success: false, result: { error: data.Message || 'Gagal solve image' } }
+            if (data.Status !== 1) return { success: false, result: { error: data.Message || '❌ فشل حل الصورة' } }
             return { success: true, result: data.Data }
         } catch (err) {
             return { success: false, result: { error: err.message || 'Error bree 😂' } }

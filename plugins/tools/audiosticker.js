@@ -532,7 +532,7 @@ async function videoBufferToAnimatedWebp(buffer) {
 				}
 			}
 		}
-		if (!webp) throw lastErr || new Error('Konversi video ke stiker gagal.')
+		if (!webp) throw lastErr || new Error('❌ تحويل الفيديو لستيكر فشل.')
 		return webp
 	} finally {
 		await fs.unlink(inPath).catch(() => {})

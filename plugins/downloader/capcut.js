@@ -8,7 +8,7 @@ let handler = async (m, { conn, text }) => {
     const res = await fetch(`${global.APIs.nexray}/downloader/capcut?url=${encodeURIComponent(text)}`)
     const json = await res.json()
 
-    if (!json.status) throw new Error(json.message || 'Gagal mengambil video.')
+    if (!json.status) throw new Error(json.message || 'مقدرتش أجيب الفيديو.')
 
     const data = json.result
 
@@ -37,7 +37,7 @@ let handler = async (m, { conn, text }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    throw e.message || 'Terjadi kesalahan.'
+    throw e.message || 'حصل خطأ.'
   }
 }
 

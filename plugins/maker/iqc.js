@@ -140,7 +140,7 @@ let handler = async (m, { conn, text, command }) => {
     let mime = (q.msg || q).mimetype || ''
     
     if (!text && !/image/.test(mime)) {
-        return m.reply(`*Format salah!*\n\nPenggunaan:\n1. Teks biasa: .${command} Teks quote kamu\n2. Custom Jam: .${command} 16.34 | Teks quote kamu\n3. Gambar + Jam: Kirim/reply gambar dengan .${command} 16.34 | Teks caption`)
+        return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nPenggunaan:\n1. Teks biasa: .${command} Teks quote kamu\n2. Custom Jam: .${command} 16.34 | Teks quote kamu\n3. Gambar + Jam: Kirim/reply gambar dengan .${command} 16.34 | Teks caption`)
     }
 
     try {
@@ -394,7 +394,7 @@ let handler = async (m, { conn, text, command }) => {
 
     } catch (e) {
         console.error(e)
-        m.reply("❌ Terjadi kesalahan saat memproses IQC\n\n" + (e.message || e))
+        m.reply("❌ حصل خطأ وأنا بجهز الـ IQC\n\n" + (e.message || e))
     }
 }
 

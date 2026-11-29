@@ -66,7 +66,7 @@ async function handler(m, { text, args, command }) {
             m.reply(`*Base64 Decode*\n\n▢ *Base64:* ${args.join(' ')}\n\n▢ *Hasil:* ${result.result}`)
         } catch (error) {
             console.error(error)
-            m.reply('Kayaknya text yang kamu kasih bukan base64 deh, atau ada error. Coba cek lagi ya!')
+            m.reply('النص اللي بعته مش base64 على الأرجح، أو فيه خطأ. اتأكد وجرب تاني!')
         }
     }
 }

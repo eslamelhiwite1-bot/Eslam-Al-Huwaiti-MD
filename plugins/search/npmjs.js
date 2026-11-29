@@ -32,7 +32,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
       caption += `${index + 1}. ✿ name :\n${data.name}\n\n`;
       caption += `✿ version :\n${data.version}\n\n`;
-      caption += `✿ description :\n${data.description || 'Tidak ada deskripsi'}\n\n`;
+      caption += `✿ description :\n${data.description || 'مفيش وصف'}\n\n`;
       caption += `✿ author :\n${data.author?.name || 'Unknown'}\n\n`;
       caption += `✿ url :\n${data.links?.npm || 'N/A'}\n\n`;
       caption += '—————————————\n\n';
@@ -43,7 +43,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
   } catch (error) {
     await m.react('❌');
-    conn.reply(m.chat, `Terjadi kesalahan: ${error.message}`, m);
+    conn.reply(m.chat, `حصل خطأ: ${error.message}`, m);
   }
 };
 

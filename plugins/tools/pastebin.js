@@ -1,16 +1,16 @@
 import fetch from 'node-fetch'
 
 let handler = async (m, { conn, text }) => {
-  if (!text) throw `⚠️ Masukkan link Pastebin!\n\nContoh:\n.pastebin https://pastebin.com/kwLd6w7N`
+  if (!text) throw `⚠️ ابعت لينك Pastebin!\n\nمثال:\n.pastebin https://pastebin.com/kwLd6w7N`
 
   try {
     let url = `https://api.princetechn.com/api/download/pastebin?apikey=prince&url=${encodeURIComponent(text)}`
     let res = await fetch(url)
     let data = await res.json()
 
-    if (!data.success) throw `❌ Gagal mengambil data dari Pastebin.`
+    if (!data.success) throw `❌ مقدرتش أجيب البيانات من Pastebin.`
 
-    let hasil = data.result || 'Tidak ada hasil.'
+    let hasil = data.result || '❌ مفيش نتايج.'
     await conn.reply(m.chat, hasil, m)
   } catch (e) {
     console.error(e)

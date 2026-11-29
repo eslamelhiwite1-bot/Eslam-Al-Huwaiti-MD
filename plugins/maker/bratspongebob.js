@@ -10,7 +10,7 @@ import { sticker } from "../../lib/core/sticker.js"
 let handler = async (m, { text, conn, usedPrefix, command }) => {
   if (!text)
     return m.reply(
-      `Masukkan teks!\n\nContoh:\n${usedPrefix + command} halo hilman`
+      `❮❗┇ ابعت النص ❯\n\nمثال:\n${usedPrefix + command} أهلا يا صاحبي`
     )
 
   try {
@@ -74,7 +74,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
     const pngBuffer = canvas.toBuffer("image/png")
     const stickerBuffer = await sticker(pngBuffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
 
-    if (!stickerBuffer) throw "Gagal mengonversi canvas ke stiker"
+    if (!stickerBuffer) throw "❌ فشل تحويل الكانفاس لستيكر"
 
     await conn.sendMessage(
       m.chat,
@@ -83,7 +83,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
     )
   } catch (e) {
     console.error(e)
-    m.reply("❌ Gagal membuat stiker SpongeBob Brat")
+    m.reply("❌ فشل عمل ستيكر SpongeBob Brat")
   }
 }
 

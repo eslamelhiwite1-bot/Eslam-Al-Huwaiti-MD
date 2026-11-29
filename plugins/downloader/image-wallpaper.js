@@ -8,7 +8,7 @@ let handler = async (m, { conn, command, text, usedPrefix }) => {
         let wallpapers = await wallpaper(query);
         
         if (!wallpapers || !wallpapers.length) {
-            return m.reply('Gambar tidak ditemukan.');
+            return m.reply('❌ ملقتش الصورة.');
         }
 
         const album = wallpapers.slice(0, 10).map((url, i) => ({

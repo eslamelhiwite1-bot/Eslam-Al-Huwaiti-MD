@@ -9,7 +9,7 @@ import fetch from "node-fetch"
 let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) return m.reply(`🎧 *Miku Nakano AI*\n\nContoh:\n${usedPrefix + command} halo miku, lagi apa?`)
+  if (!text) return m.reply(`🎧 *Miku Nakano AI*\n\nمثال:\n${usedPrefix + command} halo miku, lagi apa?`)
 
   await m.react('✨')
   let user = m.sender
@@ -43,7 +43,7 @@ Selalu balas sebagai Miku. Jangan keluar karakter.
     })
     const json = await res.json()
     const result = json?.result?.answer || null
-    if (!result) throw Error("Miku sedang malu...")
+    if (!result) throw Error("Miku خجولة دلوقتي...")
 
     sessions[user].chat.push(`Miku: ${result}`)
     const { prepareWAMessageMedia } = await import('baileys')
@@ -82,7 +82,7 @@ Selalu balas sebagai Miku. Jangan keluar karakter.
       favicon: { url: img }
     }, { quoted: m })
   } catch (e) {
-    m.reply(`Maaf... sistemku error. Hilman pasti sedih.`)
+    m.reply(`معلش... النظام بتاعي فيه خطأ.`)
   }
 }
 

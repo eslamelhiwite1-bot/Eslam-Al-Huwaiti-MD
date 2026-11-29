@@ -26,10 +26,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   let mime = (q?.mimetype || m.mimetype || '')
 
   if (!text && !/image/.test(mime)) {
-    return m.reply(`✨ Kirim gambar atau reply + caption
+    return m.reply(`✨ ابعت صورة أو رد عليها + كابشن
 
-Contoh:
-${usedPrefix + command} halo cihuyy`)
+مثال:
+${usedPrefix + command} أهلا يا قمر`)
   }
 
   let imageUrl
@@ -79,7 +79,7 @@ ${usedPrefix + command} halo cihuyy`)
 
   } catch (e) {
     console.error(e)
-    throw '❌ Gagal proses!'
+    throw '❌ فشلت العملية!'
   }
 }
 

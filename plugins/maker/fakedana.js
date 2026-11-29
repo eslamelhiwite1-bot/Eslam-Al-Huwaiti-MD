@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import axios from 'axios';
 
 let handler = async (m, { conn, text, command }) => {
-    if (!text) return m.reply(`*Format salah!*\n\nContoh:\n.${command} 50.000`);
+    if (!text) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nمثال:\n.${command} 50.000`);
 
     try {
         await m.reply("⏳ Memproses Fake Saldo DANA...");
@@ -104,7 +104,7 @@ let handler = async (m, { conn, text, command }) => {
 
     } catch (e) {
         console.error(e);
-        m.reply("❌ Gagal membuat canvas Fake DANA\n\n" + e.message);
+        m.reply("❌ فشل عمل كانفاس Fake DANA\n\n" + e.message);
     }
 };
 

@@ -38,7 +38,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   } catch (e) {
     console.error(e)
-    conn.reply(m.chat, '⚠️ Gagal mengambil audio.', m)
+    conn.reply(m.chat, '⚠️ مقدرتش أجيب الصوت.', m)
   }
 }
 

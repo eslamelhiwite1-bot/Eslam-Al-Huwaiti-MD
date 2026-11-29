@@ -4,7 +4,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   const headers = { 'user-agent': 'NB Android/1.0.0' }
 
   if (/^copy$/i.test(command)) {
-    if (!args[0] || !args[1]) throw `Format salah!\nContoh:\n${usedPrefix}copy email nama@tempmail.lol`
+    if (!args[0] || !args[1]) throw `❮❗┇ الصيغة غلط ❯\nمثال:\n${usedPrefix}copy email nama@tempmail.lol`
     const [tipe, ...teks] = args
     const isi = teks.join(' ')
     return m.reply(`Disalin:\n${isi}`)
@@ -12,7 +12,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
   if (/cek$/i.test(command)) {
     const token = args[0]
-    if (!token) throw `Masukkan token!\n\nContoh:\n${usedPrefix + command} <token>`
+    if (!token) throw `Masukkan token!\n\nمثال:\n${usedPrefix + command} <token>`
 
     try {
       const { data } = await axios.get(`https://api.tempmail.lol/v2/inbox?token=${token}`, { headers })
@@ -74,7 +74,7 @@ ${usedPrefix}temboxcek ${data.token}`
     }, { quoted: m })
 
   } catch (e) {
-    throw `Gagal membuat email:\n${e?.response?.data?.error || e.message}`
+    throw `❌ فشل إنشاء الإيميل:\n${e?.response?.data?.error || e.message}`
   }
 }
 

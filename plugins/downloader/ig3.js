@@ -2,7 +2,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
   let input = clean(text || args?.[0])
 
   if (!input) {
-    throw `Contoh:\n${usedPrefix + command} https://instagram.com/...`
+    throw `مثال:\n${usedPrefix + command} https://instagram.com/...`
   }
 
   await m.react('✨')
@@ -18,7 +18,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
     let data = await resApi.json()
 
     if (!data.status || !data.result?.media?.length) {
-      throw 'Media tidak ditemukan'
+      throw '❌ الميديا مش موجودة'
     }
 
     let res = data.result

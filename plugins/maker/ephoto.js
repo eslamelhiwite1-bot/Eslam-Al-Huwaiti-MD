@@ -99,7 +99,7 @@ async function ephoto(url, textInput) {
   )
 
   if (!finalResponse.data?.image) {
-    throw new Error('URL gambar hasil tidak ditemukan.')
+    throw new Error('❌ ملقتش لينك الصورة الناتجة.')
   }
 
   return new URL(finalResponse.data.image, buildServer).href
@@ -150,7 +150,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     return m.reply(
       'EPHOTO EFFECTS\n\n' +
-      'Daftar efek teks:\n\n' +
+      'قايمة تأثيرات النص:\n\n' +
       effectText +
       `\n\nContoh: ${usedPrefix}glitchtext Elaina`
     )
@@ -159,13 +159,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   const inputText = text?.trim()
 
   if (!inputText) {
-    throw `Masukkan teks yang ingin dibuat.\nContoh: ${usedPrefix}${command} Elaina`
+    throw `❮❗┇ ابعت النص اللي عايز تعمله ❯\nمثال: ${usedPrefix}${command} Elaina`
   }
 
   const effectUrl = EFFECT_URLS[command]
 
   if (!effectUrl) {
-    throw 'Efek tidak ditemukan.'
+    throw '❌ التأثير مش موجود.'
   }
 
   try {

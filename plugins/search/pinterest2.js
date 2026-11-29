@@ -43,7 +43,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (e) {
     console.error('[Pinterest Search]', e)
     await m.react('❌')
-    await m.reply(`Gagal mencari Pinterest:\n${e.message || 'Terjadi kesalahan.'}`)
+    await m.reply(`Gagal mencari Pinterest:\n${e.message || 'حصل خطأ.'}`)
   }
 }
 

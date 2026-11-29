@@ -44,8 +44,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!name) {
     return m.reply(
-      `*Contoh penggunaan:*\n\n` +
-      `Kirim atau reply foto dengan teks:\n` +
+      `*مثال:*\n\n` +
+      `ابعت أو رد على صورة بالنص:\n` +
       `*${usedPrefix + command} <nama>*\n\n` +
       `*Contoh:* ${usedPrefix + command} mark\n\n` +
       `_Catatan: Jika tanpa foto, otomatis menggunakan foto profil WhatsApp._`
@@ -92,11 +92,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal memproses gambar Fake Developer.'
+    if (!response.data) throw '❌ فشل تجهيز صورة Fake Developer.'
 
     const caption = `*\`FAKE DEVELOPER\`*\n\n` +
       `✿ Name : ${name}\n` +
-      `✿ Status : Berhasil dibuat`
+      `✿ الحالة: اتعملت بنجاح`
 
     await conn.sendMessage(m.chat, {
       image: Buffer.from(response.data),

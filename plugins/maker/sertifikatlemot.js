@@ -46,7 +46,7 @@ let handler = async (m, { text, conn }) => {
     await conn.sendFile(m.chat, buffer, 'sertif-lemot.jpg', `📜 Sertifikat resmi untuk *${nama}*`, m)
   } catch (e) {
     console.error(e)
-    m.reply('❌ Gagal membuat sertifikat lemot.')
+    m.reply('❌ فشل عمل شهادة البطء.')
   }
 }
 

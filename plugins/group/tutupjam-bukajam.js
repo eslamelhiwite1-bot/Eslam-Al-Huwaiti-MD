@@ -29,7 +29,7 @@ setInterval(async () => {
             )
 
             await global.conn.sendMessage(jid, {
-              text: '✅ Grup telah dibuka.\nSekarang semua peserta dapat mengirim pesan.'
+              text: '✅ الجروب اتفتح.\nدلوقتي كل الأعضاء يقدروا يبعتوا.'
             })
 
             setTimeout(() => delete schedules[key], 60000)
@@ -48,7 +48,7 @@ setInterval(async () => {
             )
 
             await global.conn.sendMessage(jid, {
-              text: '✅ Grup telah ditutup.\nSekarang hanya admin yang dapat mengirim pesan.'
+              text: '✅ الجروب اتقفل.\nدلوقتي الأدمنز بس اللي يقدروا يبعتوا.'
             })
 
             setTimeout(() => delete schedules[key], 60000)
@@ -81,7 +81,7 @@ let handler = async (m, { text, command }) => {
   let [jm, mnt] = text.split(':')
 
   if (!jm || !mnt) {
-    return m.reply(`Contoh:\n.${command} 18:00`)
+    return m.reply(`مثال:\n.${command} 18:00`)
   }
 
   jm = parseInt(jm)
@@ -97,12 +97,12 @@ let handler = async (m, { text, command }) => {
 
   if (command === 'bukajam') {
     chat.openTime = waktu
-    return m.reply(`✅ Jadwal buka grup berhasil diatur ke ${waktu} WIB`)
+    return m.reply(`✅ ميعاد فتح الجروب اتحدد على ${waktu}`)
   }
 
   if (command === 'tutupjam') {
     chat.closeTime = waktu
-    return m.reply(`✅ Jadwal tutup grup berhasil diatur ke ${waktu} WIB`)
+    return m.reply(`✅ ميعاد قفل الجروب اتحدد على ${waktu}`)
   }
 }
 

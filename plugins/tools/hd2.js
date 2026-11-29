@@ -26,7 +26,7 @@ async function ihancer(buffer) {
       body: form
    })
 
-   if (!res.ok) throw new Error('Gagal enhance')
+   if (!res.ok) throw new Error('❌ فشل التحسين')
 
    return Buffer.from(await res.arrayBuffer())
 }
@@ -35,7 +35,7 @@ let handler = async (m, { conn }) => {
    let q = m.quoted ? m.quoted : m
    let mime = (q.msg || q).mimetype || ''
 
-   if (!mime.startsWith('image/')) throw 'Reply gambar dengan command .hd2'
+   if (!mime.startsWith('image/')) throw 'رد على صورة بالأمر .hd2'
 
    let media = await q.download()
    await m.reply('⏳ Processing...')
@@ -46,7 +46,7 @@ let handler = async (m, { conn }) => {
       await conn.sendFile(m.chat, result, 'hd.jpg', '✨ Done HD', m)
    } catch (e) {
       console.error(e)
-      throw 'Gagal enhance gambar'
+      throw '❌ فشل تحسين الصورة'
    }
 }
 

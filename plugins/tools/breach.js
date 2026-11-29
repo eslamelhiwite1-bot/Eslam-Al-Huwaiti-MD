@@ -55,16 +55,16 @@ async function checkDataBreach(email) {
 
 let handler = async (m, { conn, args, command }) => {
   if (!args[0] || !args[0].includes('@')) {
-    return m.reply(`Masukkan email yang valid!\nContoh: .${command} email@domain.com`)
+    return m.reply(`❮❗┇ ابعت إيميل صح ❯\nمثال: .${command} email@domain.com`)
   }
 
   try {
-    m.reply('🔍 Sedang memeriksa data breach...')
+    m.reply('🔍 بفحص بيانات التسريبات...')
 
     const result = await checkDataBreach(args[0])
 
     if (result.length === 0) {
-      return m.reply(`✅ Email *${args[0]}* tidak ditemukan dalam database kebocoran.`)
+      return m.reply(`✅ الإيميل *${args[0]}* مش موجود في قواعد التسريبات.`)
     }
 
     let txt = `⚠️ Email *${args[0]}* ditemukan dalam ${result.length} kebocoran:\n\n`

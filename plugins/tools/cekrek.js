@@ -2,13 +2,13 @@ import axios from 'axios'
 
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) {
-    throw `Contoh:\n${usedPrefix + command} Dana|0855xxxxx`
+    throw `مثال:\n${usedPrefix + command} Dana|0855xxxxx`
   }
 
   let [bank, number] = text.split('|')
 
   if (!bank || !number) {
-    throw `Format salah!\n\nContoh:\n${usedPrefix + command} Dana|0855xxxx`
+    throw `❮❗┇ الصيغة غلط ❯\n\nمثال:\n${usedPrefix + command} Dana|0855xxxx`
   }
 
   try {
@@ -25,7 +25,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
 ❏ Bank : ${bank}
 ❏ Nomor : ${number}
-❏ Status : ${result.success ? 'Valid' : 'Tidak Valid'}
+❏ Status : ${result.success ? 'Valid' : '❌ مش صح'}
 ❏ Pesan : ${result.error?.message || result.message || '-'}
 
 ❏ Response Time : ${data.response_time || '-'}`
@@ -34,7 +34,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply('Gagal melakukan pengecekan rekening.')
+    m.reply('❌ فشل فحص الحساب.')
   }
 }
 

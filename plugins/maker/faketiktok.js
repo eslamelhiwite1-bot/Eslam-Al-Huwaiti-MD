@@ -22,10 +22,10 @@ ${usedPrefix + command} Hilman|Halo semuanya 😂`)
   const chat = msg.join('|').trim()
 
   if (!username?.trim() || !chat) {
-    return m.reply(`Format salah.
+    return m.reply(`الصيغة غلط.
 
-Contoh:
-${usedPrefix + command} Hilman|Halo semuanya 😂`)
+مثال:
+${usedPrefix + command} Hilman|أهلا يا جماعة 😂`)
   }
 
   await m.react('🕒')

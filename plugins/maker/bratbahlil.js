@@ -14,7 +14,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
   if (!text) {
     return conn.sendMessage(
       m.chat,
-      { text: `✨ Contoh:\n${usedPrefix + command} halo member` },
+      { text: `✨ مثال:\n${usedPrefix + command} halo member` },
       { quoted: global.fkontak }
     )
   }
@@ -98,7 +98,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
     const pngBuffer = canvas.toBuffer("image/png")
     const stickerBuffer = await sticker(pngBuffer, false, "ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ", "ʙy ᴇsʟᴀᴍ")
 
-    if (!stickerBuffer) throw "Gagal mengonversi canvas ke stiker"
+    if (!stickerBuffer) throw "❌ فشل تحويل الكانفاس لستيكر"
 
     await conn.sendMessage(
       m.chat,
@@ -109,7 +109,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
     console.error(e)
     await conn.sendMessage(
       m.chat,
-      { text: "❌ Gagal membuat stiker" },
+      { text: "❌ فشل عمل الستيكر" },
       { quoted: global.fkontak }
     )
   }

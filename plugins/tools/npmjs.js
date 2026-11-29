@@ -6,7 +6,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 
   const query = text.trim();
-  const msg = await conn.reply(m.chat, 'Sedang mencari package...', m);
+  const msg = await conn.reply(m.chat, '⏳ بدور على الباكدج...', m);
 
   try {
     const response = await fetch(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(query)}&size=10`);
@@ -22,7 +22,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
       const package_data = pkg.package;
       caption += `${index + 1}. ✿ name :\n${package_data.name}\n\n`;
       caption += `✿ version :\n${package_data.version}\n\n`;
-      caption += `✿ description :\n${package_data.description || 'Tidak ada deskripsi'}\n\n`;
+      caption += `✿ description :\n${package_data.description || 'مفيش وصف'}\n\n`;
       caption += `✿ author :\n${package_data.author?.name || 'Unknown'}\n\n`;
       caption += `✿ url :\n${package_data.links?.npm || 'N/A'}\n\n`;
       caption += '—————————————\n\n';
@@ -30,7 +30,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
     await conn.edit(msg, caption.trim(), m);
   } catch (error) {
-    conn.reply(m.chat, 'Terjadi kesalahan: ' + error.message, m);
+    conn.reply(m.chat, 'حصل خطأ: ' + error.message, m);
   }
 };
 

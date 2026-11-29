@@ -50,7 +50,7 @@ ${text.trim()}
 
   } catch (e) {
     console.log(e)
-    m.reply('❌ Gagal melakukan OCR.')
+    m.reply('❌ فشل الـ OCR.')
   }
 }
 

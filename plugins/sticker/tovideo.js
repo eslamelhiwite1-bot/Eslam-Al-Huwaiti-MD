@@ -94,7 +94,7 @@ async function webpToMp4(buffer) {
 
 let handler = async (m, { conn }) => {
   if (!m.quoted || m.quoted.mtype !== 'stickerMessage') {
-    return m.reply('Reply ke sticker yang mau di-convert jadi video ya')
+    return m.reply('رد على الستيكر اللي عايز تحوله لفيديو')
   }
 
   try {

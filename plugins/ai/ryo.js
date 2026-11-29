@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`Contoh:\n${usedPrefix + command} halo ryo`)
+    return m.reply(`مثال:\n${usedPrefix + command} halo ryo`)
   }
 
   await m.react('✨')
@@ -36,7 +36,7 @@ User adalah orang yang cukup dekat dan menarik perhatianmu.
     const session = sessions[userId] || null
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Gagal mendapatkan respon dari AI.")
+    if (!res || !res.response) throw Error("❌ مفيش رد من الـ AI.")
 
     sessions[userId] = {
       auth: res.auth,
@@ -83,7 +83,7 @@ User adalah orang yang cukup dekat dan menarik perhatianmu.
 
   } catch (err) {
     console.error(err)
-    await m.reply("Maaf, sepertinya ada masalah dengan ingatanku (Scrape Error).")
+    await m.reply("معلش، فيه مشكلة في ذاكرتي (Scrape Error).")
   }
 }
 

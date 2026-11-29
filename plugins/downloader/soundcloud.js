@@ -8,7 +8,7 @@ import {
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
-      `Masukkan link SoundCloud atau judul lagu!\n\n*Contoh:*\n• ${usedPrefix + command} https://soundcloud.com/chaseatlantic/swim-2\n• ${usedPrefix + command} swim chase atlantic`
+      `❮❗┇ ابعت لينك SoundCloud أو اسم الأغنية ❯\n\n*مثال:*\n• ${usedPrefix + command} https://soundcloud.com/chaseatlantic/swim-2\n• ${usedPrefix + command} swim chase atlantic`
     )
   }
 

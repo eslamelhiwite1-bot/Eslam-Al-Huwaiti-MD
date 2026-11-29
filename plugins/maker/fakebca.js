@@ -13,17 +13,17 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 let handler = async (m, { conn, text, command }) => {
-    if (!text) return m.reply(`*Format salah!*\n\nContoh penggunaan:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
+    if (!text) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nContoh penggunaan:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
 
     const [namaPayload, rekPayload, saldoPayload] = text.split('|')
-    if (!namaPayload || !rekPayload || !saldoPayload) return m.reply(`*Format salah!*\n\nPastikan menggunakan pemisah tanda garis (|)\nContoh:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
+    if (!namaPayload || !rekPayload || !saldoPayload) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nPastikan menggunakan pemisah tanda garis (|)\nمثال:\n.${command} RIN IMUP|111 - 222 - 3333|1,000,000`)
 
     const txtNama = namaPayload.trim().toUpperCase()
     const txtRek = rekPayload.trim()
     const txtSaldo = saldoPayload.trim()
 
     try {
-        await m.reply('⏳ Memproses gambar Fake BCA...')
+        await m.reply('⏳ بجهز صورة Fake BCA...')
 
         const BG_URL = 'https://raw.githubusercontent.com/ryyntwx/allimagerin/refs/heads/main/F1.png'
         const ASSETS_DIR = join(process.cwd(), 'assets', 'bcadash')

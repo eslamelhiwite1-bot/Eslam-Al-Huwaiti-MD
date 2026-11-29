@@ -16,11 +16,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let res = await fetch(url)
     let json = await res.json()
 
-    if (!json.status) throw 'Gagal mengambil jawaban.'
+    if (!json.status) throw '❌ مقدرتش أجيب الإجابة.'
 
     conn.reply(m.chat, json.result.trim(), m)
   } catch (e) {
-    conn.reply(m.chat, 'Terjadi kesalahan saat mengambil data.', m)
+    conn.reply(m.chat, '❌ حصل خطأ وأنا بجيب البيانات.', m)
   }
 }
 

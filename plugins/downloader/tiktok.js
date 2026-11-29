@@ -78,7 +78,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `Contoh penggunaan:\n\n` +
+      `مثال:\n\n` +
       `${usedPrefix + command} https://vt.tiktok.com/xxxx\n` +
       `${usedPrefix + command} ryo yamada edit`
     )
@@ -92,18 +92,18 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const searchRes = await searchTikTokNexray(input)
 
       if (!searchRes)
-        throw new Error('Hasil pencarian tidak ditemukan')
+        throw new Error('❌ مفيش نتايج للبحث')
 
       res = searchRes.directData || await tikdown(searchRes.url)
     } else {
       if (!/tiktok\.com\//i.test(input))
-        throw new Error('URL TikTok tidak valid')
+        throw new Error('❌ لينك TikTok مش صح')
 
       res = await tikdown(input)
     }
 
     if (!res)
-      throw new Error('Gagal mengambil data TikTok')
+      throw new Error('❌ مقدرتش أجيب بيانات TikTok')
 
     const title = (res.title || '-').replace(/\s+/g, ' ').trim()
     const uploader = res.author || '-'
@@ -182,7 +182,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         { quoted: m }
       )
     } else {
-      throw new Error('Video tidak ditemukan')
+      throw new Error('❌ الفيديو مش موجود')
     }
 
     if (res.audio) {
@@ -198,7 +198,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   } catch (e) {
     console.error('[TIKTOK DOWNLOADER ERROR]', e)
-    return m.reply(`Gagal memproses TikTok:\n${e.message || e}`)
+    return m.reply(`❌ حصلت مشكلة في معالجة TikTok:\n${e.message || e}`)
   }
 }
 

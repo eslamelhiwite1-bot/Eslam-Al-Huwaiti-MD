@@ -70,8 +70,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!imageUrl) {
       return m.reply(
-        `*Contoh penggunaan:*\n\n` +
-        `Kirim atau reply foto dengan teks:\n` +
+        `*مثال:*\n\n` +
+        `ابعت أو رد على صورة بالنص:\n` +
         `*${usedPrefix + command} <nomor background 1-4>*\n\n` +
         `*Contoh:* ${usedPrefix + command} 1`
       )
@@ -87,11 +87,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal memproses gambar Afinitas ML.'
+    if (!response.data) throw '❌ فشل تجهيز صورة Afinitas ML.'
 
     const caption = `*\`AFINITAS MLBB\`*\n\n` +
       `✿ Background : ${bg}\n` +
-      `✿ Status : Berhasil dibuat`
+      `✿ الحالة: اتعملت بنجاح`
 
     await conn.sendMessage(m.chat, {
       image: Buffer.from(response.data),

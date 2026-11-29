@@ -4,8 +4,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 	if (m.quoted?.text) text = m.quoted.text
 	else if (!text) {
 		return m.reply(
-			`Masukkan teks atau reply pesan.\n\n` +
-			`Contoh:\n` +
+			`❮❗┇ ابعت نص أو رد على رسالة ❯\n\n` +
+			`مثال:\n` +
 			`${usedPrefix + command} Jarvis, bukan kah ini my`
 		)
 	}

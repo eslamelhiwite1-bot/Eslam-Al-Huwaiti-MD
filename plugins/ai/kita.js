@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
-    return m.reply(`🎸 *Kita Ikuyo AI*\n\nContoh:\n${usedPrefix + command} kamu siapa?`)
+    return m.reply(`🎸 *Kita Ikuyo AI*\n\nمثال:\n${usedPrefix + command} kamu siapa?`)
   }
 
   // Memberikan reaksi emoji ✨
@@ -36,7 +36,7 @@ User adalah cowok yang kamu ajak ngobrol santai.
     const session = sessions[uid] || null
     const res = await chatgpt(prompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Gagal mendapatkan respon dari Kita.")
+    if (!res || !res.response) throw Error("❌ مفيش رد من Kita.")
 
     sessions[uid] = {
       auth: res.auth,

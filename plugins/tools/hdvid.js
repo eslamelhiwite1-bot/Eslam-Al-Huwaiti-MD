@@ -12,9 +12,9 @@ import crypto from 'crypto'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
     let q = m.quoted ? m.quoted : m
     let mime = (q.msg || q).mimetype || ''
-    if (!/video/.test(mime)) return m.reply(`Balas video dengan perintah *${usedPrefix + command}*`)
+    if (!/video/.test(mime)) return m.reply(`رد على فيديو بالأمر *${usedPrefix + command}*`)
 
-    m.reply('Sedang memproses video, mohon tunggu sebentar (bisa memakan waktu beberapa menit)...')
+    m.reply('⏳ بعالج الفيديو، استنى شوية (ممكن ياخد كام دقيقة)...')
 
     try {
         let videoBuffer = await q.download()
@@ -70,16 +70,16 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             }
         }
 
-        if (!outputUrl) return m.reply('Proses timeout atau gagal.')
+        if (!outputUrl) return m.reply('❌ العملية انتهت بالتايم آوت أو فشلت.')
 
         await conn.sendMessage(m.chat, { 
             video: { url: outputUrl }, 
-            caption: '✅ Video Berhasil di-Enhance (2K)' 
+            caption: '✅ الفيديو اتحسّن (2K)' 
         }, { quoted: m })
 
     } catch (e) {
         console.error(e)
-        m.reply('Terjadi kesalahan saat memproses video.')
+        m.reply('❌ حصل خطأ وأنا بعالج الفيديو.')
     }
 }
 

@@ -62,10 +62,10 @@ async function extractBuffer(item) {
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    throw `Format salah!\n\n*Contoh penggunaan:*\n` +
+    throw `❮❗┇ الصيغة غلط ❯\n\n*مثال:*\n` +
       `• Reply album 2 foto: *${usedPrefix + command} Rin | Mark*\n` +
       `• Dengan pilihan template (1-4): *${usedPrefix + command} 1 | Rin | Mark*\n\n` +
-      `_Catatan: Kirim 2 foto secara bersamaan (album), lalu reply pesan album tersebut dengan command di atas._`
+      `_ملحوظة: ابعت صورتين مع بعض (ألبوم)، وبعدين رد على رسالة الألبوم بالأمر اللي فوق._`
   }
 
   const parts = text.split('|').map(v => v.trim())
@@ -151,7 +151,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
     if (!pp1Url || !pp2Url) {
-      throw `Silakan reply pesan *album (2 foto)* dengan caption:\n*${usedPrefix + command} ${name1} | ${name2}*`
+      throw `رد على رسالة *الألبوم (صورتين)* بالكابشن:\n*${usedPrefix + command} ${name1} | ${name2}*`
     }
 
     const apiUrl = `${global.APIs.xrina}/canvas/mlduo?tpl=${encodeURIComponent(tpl)}&name1=${encodeURIComponent(name1)}&name2=${encodeURIComponent(name2)}&pp1=${encodeURIComponent(pp1Url)}&pp2=${encodeURIComponent(pp2Url)}`
@@ -164,7 +164,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal mengunduh hasil canvas ML Duo.'
+    if (!response.data) throw '❌ فشل تحميل نتيجة كانفاس ML Duo.'
 
     const caption = `*\`MLBB DUO CANVAS\`*\n\n` +
       `✿ Template : ${tpl}\n` +

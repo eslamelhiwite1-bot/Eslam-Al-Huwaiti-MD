@@ -30,7 +30,7 @@ async function getTikTok(url) {
   )
 
   if (!data || data.code !== 0) {
-    throw 'Gagal mengambil data TikTok'
+    throw '❌ مقدرتش أجيب بيانات TikTok'
   }
 
   return data.data
@@ -43,7 +43,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `Contoh:\n` +
+      `مثال:\n` +
       `${usedPrefix + command} https://vt.tiktok.com/xxxx\n` +
       `${usedPrefix + command} kurumi edit`
     )
@@ -59,7 +59,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const res = await getTikTok(url)
 
     if (!res.music) {
-      throw 'Audio TikTok tidak ditemukan'
+      throw '❌ ملقتش الصوت بتاع TikTok'
     }
 
     const title = (res.title || '-').replace(/\s+/g, ' ').trim()

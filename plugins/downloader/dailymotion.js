@@ -2,7 +2,7 @@ import { download } from '../../lib/scrape/savefrom.js'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`*Contoh: ${usedPrefix + command} https://www.dailymotion.com/video/x7tgad0*`)
+    return m.reply(`*مثال: ${usedPrefix + command} https://www.dailymotion.com/video/x7tgad0*`)
   }
 
   await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
@@ -11,7 +11,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const data = await download(text.trim())
 
     if (!data.url || !data.url.length) {
-      throw new Error('Media tidak ditemukan atau format tidak didukung.')
+      throw new Error('❌ الميديا مش موجودة atau format tidak didukung.')
     }
 
     const title = data.meta?.title || data.id || 'Dailymotion Video'
@@ -37,7 +37,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendMessage(m.chat, { react: { text: '✅', key: m.key } })
   } catch (e) {
     await conn.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
-    await m.reply(`*Gagal mengunduh video Dailymotion 🍂*\n\n${e.message || e}`)
+    await m.reply(`*❌ مقدرتش أحمل فيديو Dailymotion 🍂*\n\n${e.message || e}`)
   }
 }
 

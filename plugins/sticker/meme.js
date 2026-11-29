@@ -185,14 +185,14 @@ async function processAnimatedWebp(buffer, canvasBuffer, outputPath) {
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
 	if (!text) {
-		throw `Format: ${usedPrefix + command} <teks atas>|<teks bawah>`
+		throw `الصيغة: ${usedPrefix + command} <النص اللي فوق>|<النص اللي تحت>`
 	}
 
 	let q = m.quoted ? m.quoted : m
 	let mime = (q.msg || q).mimetype || ''
 
 	if (!mime) {
-		throw `Balas media dengan perintah\n\n${usedPrefix + command} <teks atas>|<teks bawah>`
+		throw `رد على ميديا بالأمر\n\n${usedPrefix + command} <النص اللي فوق>|<النص اللي تحت>`
 	}
 
 	await m.react('🕒')
@@ -284,7 +284,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 		console.timeEnd('[smeme] total')
 	} catch (e) {
 		await m.react('❌')
-		throw `Gagal memproses meme:\n${e.message}`
+		throw `❌ فشل تجهيز الميم:\n${e.message}`
 	} finally {
 		safeUnlink(inputPath, canvasPath, outputPath)
 	}

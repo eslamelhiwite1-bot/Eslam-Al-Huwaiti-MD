@@ -7,15 +7,15 @@ follow my channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 import yts from 'yt-search'
 
 let handler = async (m, { text, conn, usedPrefix, command }) => {
-  if (!text) throw `Masukkan judul!
+  if (!text) throw `❮❗┇ ابعت العنوان ❯
 
-Contoh:
+مثال:
 ${usedPrefix + command} dj 30 detik`
 
   let search = await yts(text)
   let videos = search.videos.slice(0, 10)
 
-  if (!videos.length) throw 'Video tidak ditemukan.'
+  if (!videos.length) throw '❌ الفيديو مش موجود.'
 
   let caption = `*\`YouTube Search\`*\n`
   caption += `Query: ${text}\n\n`

@@ -358,6 +358,6 @@ let handler = async (m, { conn, command }) => {
 
 handler.help = ['الاوامر']
 handler.tags = ['arabic-main']
-handler.command = ['الاوامر', 'اوامر', 'الأوامر', 'قائمة', 'القائمة', 'menu', /^ق[0-9٠-٩]{1,2}$/]
+handler.command = ['الاوامر', 'اوامر', 'الأوامر', 'قائمة', 'القائمة', 'قايمة', 'القايمة', 'منيو', 'menu', /^ق[0-9٠-٩]{1,2}$/]
 
 export default handler

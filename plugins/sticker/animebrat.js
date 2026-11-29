@@ -1,7 +1,7 @@
 import { sticker } from '../../lib/core/sticker.js'
 
 const handler = async (m, { conn, text }) => {
-  if (!text) return m.reply('Masukkan teks untuk stiker.')
+  if (!text) return m.reply('❮❗┇ ابعت النص بتاع الستيكر ❯')
 
   try {
     const url = `https://api.nexray.web.id/maker/bratanime?text=${encodeURIComponent(text)}`
@@ -10,7 +10,7 @@ const handler = async (m, { conn, text }) => {
     await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m })
   } catch (e) {
     console.error(e)
-    m.reply('Terjadi kesalahan saat membuat stiker.')
+    m.reply('❌ حصل خطأ وأنا بعمل الستيكر.')
   }
 }
 

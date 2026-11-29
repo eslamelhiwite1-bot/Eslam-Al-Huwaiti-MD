@@ -5,7 +5,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   let mime = (q.msg || q).mimetype || ''
 
   if (!mime.startsWith('image/')) {
-    throw `Reply / kirim gambar dengan caption ${usedPrefix + command}`
+    throw `رد على صورة أو ابعتها بالكابشن ${usedPrefix + command}`
   }
 
   await m.react('✨')

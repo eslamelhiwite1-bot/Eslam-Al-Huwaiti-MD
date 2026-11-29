@@ -1,7 +1,7 @@
 import scraper from '@zenaveline/scraper'
 
 let handler = async (m, { text }) => {
-  if (!text) throw `Contoh:\n.bypass https://sfl.gl/ntCx0RF`
+  if (!text) throw `مثال:\n.bypass https://sfl.gl/ntCx0RF`
 
   try {
     const result = await scraper.bypasstools(text)
@@ -14,7 +14,7 @@ let handler = async (m, { text }) => {
     )
   } catch (e) {
     console.error(e)
-    throw 'Gagal melakukan bypass shortlink.'
+    throw '❌ فشل تجاوز اللينك المختصر.'
   }
 }
 

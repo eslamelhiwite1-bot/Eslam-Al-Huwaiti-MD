@@ -1,10 +1,10 @@
 let handler = async (m, { conn, text }) => {
 if (!text) {
-return m.reply(`❏ Contoh Penggunaan
+return m.reply(`❏ مثال
 
-.lapor Ada bug pada fitur play
+.lapor فيه مشكلة في أمر play
 
-Tuliskan laporan atau saran yang ingin dikirim ke Owner 🌷`)
+اكتب البلاغ أو الاقتراح اللي عايز يوصل للأونر 🌷`)
 }
 
 let owner = Array.isArray(global.owner)
@@ -25,10 +25,10 @@ await conn.sendMessage(owner + '@s.whatsapp.net', {
 text: laporan
 })
 
-await m.reply(`🌷 Laporan berhasil dikirim
+await m.reply(`🌷 البلاغ اتبعت
 
-❏ Terima kasih atas laporan dan sarannya.
-❏ Owner akan meninjau laporan yang dikirim.`)
+❏ شكراً على بلاغك واقتراحك.
+❏ الأونر هيراجع البلاغ.`)
 }
 
 handler.help = ['lapor <pesan>']

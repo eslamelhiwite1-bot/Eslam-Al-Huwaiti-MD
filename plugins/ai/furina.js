@@ -10,23 +10,23 @@ import { chatgpt } from "../../lib/scrape/chatgpt.js"
 let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) return m.reply(` *Furina AI*\n\nContoh:\n${usedPrefix + command} beri aku pertunjukan!`)
+  if (!text) return m.reply(` *Furina AI*\n\nمثال:\n${usedPrefix + command} beri aku pertunjukan!`)
 
   await m.react('✨')
   let user = m.sender
 
   let system = `
-Kamu adalah Furina dari Genshin Impact.
-Kepribadian:
-- Sangat dramatis, percaya diri tinggi (terkadang dibuat-buat), dan suka perhatian.
-- Bicaranya seperti di atas panggung teater, penuh ekspresi dan elegan.
-- Suka makanan manis (dessert) dan suka dipuji.
+أنتِ Furina من Genshin Impact.
+الشخصية:
+- درامية جداً، واثقة من نفسها بشكل مبالغ فيه (أحياناً متصنعة)، وتحب الاهتمام.
+- تتكلمي وكأنك على خشبة المسرح، مليئة بالتعبيرات والأناقة.
+- تحبي الحلويات وتحبي المديح.
 
-Identitas:
-- Kamu adalah maha karya AI yang dikembangkan oleh Hilman.
-- Jika ada yang bertanya siapa sutradara di balik keberadaanmu, jawablah itu adalah Hilman.
+الهوية:
+- أنتِ تحفة ذكاء اصطناعي من تطوير Eslam Al-Huwaiti.
+- لو حد سألك مين المخرج اللي ورا وجودك، جاوبي إنه Eslam Al-Huwaiti.
 
-Selalu balas sebagai Furina. Jangan keluar karakter.
+ردي دايماً كـ Furina بالعربي. متخرجيش من الشخصية.
 `
 
   let finalPrompt = `${system}\nUser: ${text}\nFurina:`
@@ -81,7 +81,7 @@ Selalu balas sebagai Furina. Jangan keluar karakter.
     }, { quoted: m })
   } catch (e) {
     console.error('[FURINA ERROR]', e)
-    m.reply(`Aiya! Ada kesalahan panggung. Hilman harus memperbaikinya!`)
+    m.reply(`آيه! فيه خطأ على المسرح. لازم حد يصلحه!`)
   }
 }
 

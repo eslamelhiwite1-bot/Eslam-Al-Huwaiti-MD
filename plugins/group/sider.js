@@ -52,7 +52,7 @@ const handler = async (m, { conn, text, groupMetadata }) => {
   const participants = groupMetadata?.participants || []
   const sum = participants.length
   if (!sum) {
-    return await conn.reply(m.chat, '*Gagal memuat daftar anggota grup.*', m)
+    return await conn.reply(m.chat, '*❌ فشل تحميل قايمة أعضاء الجروب.*', m)
   }
 
   const pesan = (text && text.trim())
@@ -102,7 +102,7 @@ const handler = async (m, { conn, text, groupMetadata }) => {
   }
 
   if (sider.length === 0) {
-    return await conn.reply(m.chat, '*Di grup ini tidak terdapat sider.*', m)
+    return await conn.reply(m.chat, '*مفيش سايدرز في الجروب ده.*', m)
   }
 
   const listSider = sider.map(s => {
@@ -111,9 +111,9 @@ const handler = async (m, { conn, text, groupMetadata }) => {
     return `  ○ @${num} ${status}`
   }).join('\n')
 
-  const caption = `*${sider.length}/${sum}* anggota grup *${groupName}* adalah sider dengan alasan :\n` +
-    `1. Tidak aktif selama lebih dari 7 hari\n` +
-    `2. Baru join tetapi tidak pernah nimbrung\n\n` +
+  const caption = `*${sider.length}/${sum}* من أعضاء جروب *${groupName}* سايدرز للأسباب دي:\n` +
+    `1. مش نشيط من أكتر من 7 أيام\n` +
+    `2. لسه داخل بس مابيشاركش أبداً\n\n` +
     `_“${pesan}”_\n\n` +
     `*LIST SIDER :*\n` +
     `${listSider}`

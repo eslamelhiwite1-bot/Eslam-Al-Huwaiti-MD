@@ -15,7 +15,7 @@ ${usedPrefix + command} satpam|Jakarta`)
         const { data } = await axios.get(url)
 
         if (!data.status || !data.result.length) {
-            throw 'Lowongan tidak ditemukan'
+            throw '❌ مفيش وظايف'
         }
 
         const list = data.result.slice(0, 5)
@@ -43,7 +43,7 @@ ${usedPrefix + command} satpam|Jakarta`)
 
     } catch (e) {
         console.error(e)
-        m.reply('Gagal mencari lowongan Jobstreet.')
+        m.reply('❌ فشل البحث عن وظايف Jobstreet.')
     }
 }
 

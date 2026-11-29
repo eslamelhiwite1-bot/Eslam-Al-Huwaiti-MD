@@ -12,8 +12,8 @@ ${usedPrefix + command} hilman|anu|halo hilman|true`)
     let [name, username, comment, verified] = text.split('|')
 
     if (!name || !username || !comment) {
-        return m.reply(`Format salah!
-${usedPrefix + command} name|username|comment|verified`)
+        return m.reply(`الصيغة غلط!
+${usedPrefix + command} الاسم|اليوزر|التعليق|verified`)
     }
 
     verified = (verified || 'false').trim().toLowerCase()

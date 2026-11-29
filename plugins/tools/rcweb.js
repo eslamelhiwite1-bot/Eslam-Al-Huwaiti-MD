@@ -28,7 +28,7 @@ const devices = [
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    throw `Contoh:\n${usedPrefix + command} https://example.com`
+    throw `مثال:\n${usedPrefix + command} https://example.com`
   }
 
   if (text.includes("|")) {
@@ -46,7 +46,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     const json = await res.json()
 
-    if (!json.status) throw json.message || "Gagal merekam website."
+    if (!json.status) throw json.message || "❌ فشل تسجيل الموقع."
 
     const d = json.result
 
@@ -71,7 +71,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }))
 
   return await conn.sendMessage(m.chat, {
-    text: `Pilih device untuk merekam website.\n\nURL : ${text}`,
+    text: `اختار الجهاز اللي هيتسجل عليه الموقع.\n\nURL : ${text}`,
     footer: "Website Record",
     nativeFlow: [{
       text: "✿ Pilih Device",

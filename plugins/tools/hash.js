@@ -5,7 +5,7 @@ const execFileAsync = promisify(execFile)
 
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`Masukkan teks.\n\nContoh:\n*${usedPrefix + command} halo dunia*`)
+    return m.reply(`❮❗┇ ابعت النص ❯\n\nمثال:\n*${usedPrefix + command} أهلا بالعالم*`)
   }
 
   try {
@@ -59,7 +59,7 @@ ${result.SHA512}
     console.error('hash error:', e)
 
     await m.reply(
-      '❌ Gagal membuat hash: ' +
+      '❌ فشل عمل الـ hash: ' +
       (e.stderr || e.message || e)
     )
   }

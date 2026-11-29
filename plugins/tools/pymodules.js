@@ -38,7 +38,7 @@ print("\\n".join(modules))
     console.error('pymodules error:', e)
 
     m.reply(
-      '❌ Gagal mengecek module:\n' +
+      '❌ فشل فحص الموديول:\n' +
       (e.stderr || e.message || e)
     )
   }

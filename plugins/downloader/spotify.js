@@ -18,7 +18,7 @@ ${usedPrefix + command} https://open.spotify.com/track/3M0lSi5WW79CXQamgSBIjx`)
 
       if (!s?.status || !s.result?.length) {
         await m.react('❌')
-        return m.reply('❌ Lagu tidak ditemukan.')
+        return m.reply('❌ ❌ الأغنية مش موجودة.')
       }
 
       url = s.result[0].url
@@ -76,7 +76,7 @@ ${usedPrefix + command} https://open.spotify.com/track/3M0lSi5WW79CXQamgSBIjx`)
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

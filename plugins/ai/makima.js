@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`🐾 *Makima AI*\n\nContoh:\n${usedPrefix + command} Apa perintahmu hari ini?`)
+    return m.reply(`🐾 *Makima AI*\n\nمثال:\n${usedPrefix + command} Apa perintahmu hari ini?`)
   }
 
   // Reaksi emoji ✨
@@ -41,7 +41,7 @@ Gunakan panggilan seperti "Anak baik" atau "Peliharaan" jika merasa perlu member
     const session = sessions[user] || null
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
-    if (!res || !res.response) throw Error("Makima sedang tidak ingin bicara.")
+    if (!res || !res.response) throw Error("Makima مش عايزة تتكلم دلوقتي.")
 
     sessions[user] = {
       auth: res.auth,

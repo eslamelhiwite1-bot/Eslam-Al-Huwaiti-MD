@@ -1,6 +1,6 @@
 let handler = async (m, { args, isAdmin, isOwner }) => {
-  if (!m.isGroup) return m.reply("Fitur ini hanya dapat digunakan dalam grup.")
-  if (!(isAdmin || isOwner)) return m.reply("Maaf, fitur ini hanya dapat digunakan oleh admin grup.")
+  if (!m.isGroup) return m.reply("❌ الفيچر دي شغالة جوه الجروبات بس.")
+  if (!(isAdmin || isOwner)) return m.reply("❌ الفيچر دي لأدمنز الجروب بس.")
 
   global.db.data.chats = global.db.data.chats || {}
   global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {}

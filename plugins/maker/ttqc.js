@@ -42,8 +42,8 @@ async function extractBuffer(item) {
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
-      `Contoh penggunaan:\n\n` +
-      `Kirim/reply foto dengan teks:\n` +
+      `مثال:\n\n` +
+      `ابعت أو رد على صورة بالنص:\n` +
       `*${usedPrefix + command} nama | teks*\n\n` +
       `*Contoh:* ${usedPrefix + command} mark | yahahaha\n\n` +
       `_Catatan: Jika tanpa foto, otomatis memakai foto profil WhatsApp._`
@@ -100,7 +100,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 60000
     })
 
-    if (!response.data) throw 'Gagal memproses gambar TikTok QC.'
+    if (!response.data) throw '❌ فشل تجهيز صورة TikTok QC.'
 
     await conn.sendMessage(m.chat, {
       image: Buffer.from(response.data)

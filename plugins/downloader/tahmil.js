@@ -34,6 +34,8 @@ let handler = async (m, { conn, text, usedPrefix, command, ...rest }) => {
     for (let name in plugins) {
         const p = plugins[name]
         if (!p || p.disabled) continue
+        const pTags = Array.isArray(p.tags) ? p.tags : [p.tags]
+        if (!pTags.includes('downloader')) continue
         const cmds = Array.isArray(p.command) ? p.command : [p.command]
         const match = cmds.some(c => c instanceof RegExp ? c.test(target) : String(c).toLowerCase() === target)
         if (match) {

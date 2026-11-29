@@ -47,7 +47,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!text) {
     return m.reply(
-      `Masukkan kata kunci TikTok.\n\nContoh:\n${usedPrefix + command} Makima edit`
+      `Masukkan kata kunci TikTok.\n\nمثال:\n${usedPrefix + command} Makima edit`
     )
   }
 

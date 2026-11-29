@@ -2,7 +2,7 @@ import { sticker } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, text }) => {
   try {
-    if (!text) throw `Masukkan teks\nContoh: .bratanime halo hilman`
+    if (!text) throw `❮❗┇ ابعت النص ❯\nمثال: .bratanime أهلا يا صاحبي`
 
     const url = `https://api.nexray.web.id/maker/bratanime?text=${encodeURIComponent(text)}`
     
@@ -17,7 +17,7 @@ let handler = async (m, { conn, text }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply(typeof e === 'string' ? e : 'Terjadi kesalahan saat membuat sticker')
+    m.reply(typeof e === 'string' ? e : '❌ حصل خطأ وأنا بعمل الستيكر')
   }
 }
 

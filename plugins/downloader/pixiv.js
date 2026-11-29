@@ -5,13 +5,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-`Mau cari apa di Pixiv?
+`عايز تدور على إيه في Pixiv؟
 
-*Contoh Penggunaan:*
-• *${usedPrefix + command} miku* (Cari gambar di Pixiv)
-• *${usedPrefix + command} daily* (Album Top Ranking Harian)
-• *${usedPrefix + command} weekly* (Album Top Ranking Mingguan)
-• *${usedPrefix + command} 151801969* (Unduh karya via ID)
+*أمثلة:*
+• *${usedPrefix + command} miku* (دور على صورة في Pixiv)
+• *${usedPrefix + command} daily* (ألبوم الأعلى تقييماً اليومي)
+• *${usedPrefix + command} weekly* (ألبوم الأعلى تقييماً الأسبوعي)
+• *${usedPrefix + command} 151801969* (حمل شغل بالـ ID)
 • *${usedPrefix + command} https://pixiv.net/artworks/151801969*`
     )
   }
@@ -23,10 +23,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     // 1. Mode Ranking Pixiv (daily, weekly, monthly, rookie, dll)
     if (isRanking) {
-      await m.reply(`Sedang mengambil album ranking Pixiv (${input.toLowerCase()})...`)
+      await m.reply(`⏳ بجيب ألبوم ترتيب Pixiv (${input.toLowerCase()})...`)
 
       const list = await pixiv.ranking({ mode: input.toLowerCase() })
-      if (!list?.length) return m.reply('Tidak ada hasil ranking ditemukan.')
+      if (!list?.length) return m.reply('❌ مفيش نتايج ترتيب.')
 
       const sliceList = list.slice(0, 10)
       const albumTasks = sliceList.map(async (v, i) => {
@@ -45,7 +45,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const downloaded = await Promise.all(albumTasks)
       const album = downloaded.filter(Boolean)
 
-      if (!album.length) return m.reply('Tidak ada gambar ditemukan.')
+      if (!album.length) return m.reply('❌ مفيش صور.')
 
       if (album.length >= 2) {
         return await conn.sendAlbum(m.chat, album, { quoted: m, delay: 1500 })
@@ -57,7 +57,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     // 2. Mode Artwork by ID atau URL Pixiv
     if (idMatch) {
       const id = idMatch[1]
-      await m.reply('Sedang mengunduh artwork Pixiv...')
+      await m.reply('⏳ بحمل الشغل من Pixiv...')
 
       const art = await pixiv.detail(id)
       let pages = []
@@ -91,7 +91,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
       // Jika hanya 1 gambar
       const downloadUrl = art.urls.regular || art.urls.original || art.urls.small || art.urls.thumb
-      if (!downloadUrl) return m.reply('Tidak ada gambar ditemukan.')
+      if (!downloadUrl) return m.reply('❌ مفيش صور.')
 
       const buf = await pixiv.download(downloadUrl)
       const caption =
@@ -110,7 +110,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     const results = await pixiv.search(input)
     if (!results?.length) {
-      return m.reply('Tidak ada hasil ditemukan.')
+      return m.reply('❌ مفيش نتايج.')
     }
 
     const sliceResults = results.slice(0, 10)
@@ -133,7 +133,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const album = downloaded.filter(Boolean)
 
     if (!album.length) {
-      return m.reply('Tidak ada gambar ditemukan.')
+      return m.reply('❌ مفيش صور.')
     }
 
     if (album.length >= 2) {
@@ -144,7 +144,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   } catch (e) {
     console.error('Pixiv Error:', e)
-    m.reply('Gagal mengambil gambar.')
+    m.reply('❌ مقدرتش أجيب الصورة.')
   }
 }
 

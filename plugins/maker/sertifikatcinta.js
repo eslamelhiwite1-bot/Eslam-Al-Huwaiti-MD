@@ -7,9 +7,9 @@ let handler = async (m, { text, conn }) => {
   const alasan = pick([
     'karena terlalu tampan hingga memicu pemanasan global',
     'karena senyumnya bikin resah warga +62',
-    'karena cinta palsunya berhasil menyakiti banyak hati',
-    'karena telah membuat 7 dari 10 orang gagal move on',
-    'karena berhasil ghosting dengan cara elegan'
+    'لأن حبه المزيف جرح قلوب كتير',
+    'لأنه خلّى 7 من كل 10 ناس مش قادرين ينسوا',
+    'لأنه عمل جوستنج بأناقة'
   ])
 
   try {
@@ -47,10 +47,10 @@ let handler = async (m, { text, conn }) => {
     ctx.fillText(`Direktur Patah Hati Nasional`, width / 2, 575)
 
     const buffer = canvas.toBuffer('image/png')
-    await conn.sendFile(m.chat, buffer, 'sertifikat-cinta.jpg', `📜 Sertifikat untuk *${nama}* berhasil dibuat.`, m)
+    await conn.sendFile(m.chat, buffer, 'sertifikat-cinta.jpg', `📜 شهادة *${nama}* اتعملت.`, m)
   } catch (e) {
     console.error(e)
-    m.reply('❌ Gagal membuat sertifikat cinta palsu.')
+    m.reply('❌ فشل عمل شهادة الحب المزيفة.')
   }
 }
 

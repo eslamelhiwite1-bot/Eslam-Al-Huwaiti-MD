@@ -3,7 +3,7 @@ import { tiktokScrape } from '../../lib/scrape/tikwm.js'
 let handler = async (m, { text, conn }) => {
 if (!text) {
 return m.reply(
-'Contoh:\n.ttimg https://vt.tiktok.com/xxxx'
+'مثال:\n.ttimg https://vt.tiktok.com/xxxx'
 )
 }
 
@@ -13,7 +13,7 @@ try {
 const result = await tiktokScrape(text.trim())
 
 if (!result) {
-  return m.reply('Gagal mengambil data TikTok.')
+  return m.reply('❌ مقدرتش أجيب بيانات TikTok.')
 }
 
 const images = Array.isArray(result.images)

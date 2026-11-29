@@ -15,11 +15,11 @@ import axios from 'axios'
 let handler = async (m, { conn, text, command }) => {
     let q = m.quoted ? m.quoted : m
     let mime = (q.msg || q).mimetype || ''
-    if (!/image/.test(mime)) return m.reply(`*Format salah!*\n\nKirim foto atau reply foto dengan caption:\n.${command} Nama Kamu | 01:00:39`)
-    if (!text) return m.reply(`*Format salah!*\n\nMasukkan nama dan durasi!\nContoh:\n.${command} my heart ❤️ | 01:00:39`)
+    if (!/image/.test(mime)) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nKirim foto atau reply foto dengan caption:\n.${command} Nama Kamu | 01:00:39`)
+    if (!text) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nMasukkan nama dan durasi!\nمثال:\n.${command} my heart ❤️ | 01:00:39`)
 
     const [namaPayload, durasiPayload] = text.split('|')
-    if (!namaPayload || !durasiPayload) return m.reply(`*Format salah!*\n\nPastikan menggunakan pemisah tanda garis (|)\nContoh:\n.${command} my heart ❤️ | 01:00:39`)
+    if (!namaPayload || !durasiPayload) return m.reply(`*❮❗┇ الصيغة غلط ❯*\n\nPastikan menggunakan pemisah tanda garis (|)\nمثال:\n.${command} my heart ❤️ | 01:00:39`)
 
     const txtNama = namaPayload.trim()
     const txtDurasi = durasiPayload.trim()

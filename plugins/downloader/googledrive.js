@@ -26,7 +26,7 @@ let handler = async (m, { args, usedPrefix, command, conn }) => {
   if (!url) throw `Contoh: ${usedPrefix + command} https://drive.google.com/file/d/xxxxxxxxx/view`
 
   const fileId = await extractGDrive(url)
-  if (!fileId) throw 'URL Google Drive tidak valid!'
+  if (!fileId) throw '❌ لينك Google Drive مش صح!'
 
   try {
     const apiKey = 'AIzaSyAA9ERw-9LZVEohRYtCWka_TQc6oXmvcVU'
@@ -57,7 +57,7 @@ let handler = async (m, { args, usedPrefix, command, conn }) => {
 
   } catch (err) {
     console.error(err)
-    throw typeof err === 'string' ? err : `Terjadi kesalahan: ${err.response?.status} ${err.response?.statusText}`
+    throw typeof err === 'string' ? err : `حصل خطأ: ${err.response?.status} ${err.response?.statusText}`
   }
 }
 

@@ -19,7 +19,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
         let path = text.trim()
         if (!path.startsWith('/')) {
-            return m.reply(`🍂 *Path tidak valid.*\nGunakan:\n*/npm/dw/react*`)
+            return m.reply(`🍂 *المسار مش صح.*\nاستخدم:\n*/npm/dw/react*`)
         }
 
         const url = `https://img.shields.io${path}?format=json`
@@ -69,7 +69,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
         throw new Error('SVG parse failed')
     } catch (e) {
-        await m.reply(`🍂 *Gagal memproses badge.*\nEndpoint tidak bisa dibaca.`)
+        await m.reply(`🍂 *فشل تجهيز الشارة.*\nالـ endpoint مش قابل للقراءة.`)
     } finally {
         await conn.sendMessage(m.chat, { react: { text: '', key: m.key } })
     }

@@ -22,8 +22,8 @@ let handler = async (m, { conn }) => {
   let q = m.quoted ? m.quoted : m
   let mime = (q.msg || q).mimetype || ''
 
-  if (!mime) throw `Reply/kirim gambar`
-  if (!/image|webp/.test(mime)) throw `Format tidak didukung!`
+  if (!mime) throw `رد على صورة أو ابعتها`
+  if (!/image|webp/.test(mime)) throw `❌ الصيغة دي مش مدعومة!`
 
   let media = await q.download()
   let res = await nsfwCheck(media)

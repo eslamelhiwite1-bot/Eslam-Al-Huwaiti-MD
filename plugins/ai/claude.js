@@ -1,7 +1,7 @@
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`Contoh:
-${usedPrefix + command} Halo`)
+    return m.reply(`مثال:
+${usedPrefix + command} أهلا`)
   }
 
   try {
@@ -11,13 +11,13 @@ ${usedPrefix + command} Halo`)
     const data = await res.json()
 
     if (!data?.status || !data?.result) {
-      return m.reply('Gagal mendapatkan respons AI.')
+      return m.reply('❌ مفيش رد من الـ AI.')
     }
 
     m.reply(data.result)
   } catch (e) {
     console.error(e)
-    m.reply('Terjadi kesalahan.')
+    m.reply('حصل خطأ.')
   }
 }
 

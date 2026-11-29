@@ -4,7 +4,7 @@ const handler = async (m, { conn, text, command, isOwner }) => {
 
     if (/^(cekidgc|cekidgrup)$/i.test(command)) {
       if (!isOwner) return m.reply('❌ Khusus owner.')
-      if (!m.isGroup) return m.reply('❌ Fitur ini hanya bisa dipakai di grup.')
+      if (!m.isGroup) return m.reply('❌ ❌ الفيچر دي في الجروبات بس.')
 
       let id = m.chat
 
@@ -13,11 +13,11 @@ const handler = async (m, { conn, text, command, isOwner }) => {
 
     if (/^(cekidch|idch)$/i.test(command)) {
       if (!text) {
-        return m.reply('❌ Masukkan link channel WhatsApp.')
+        return m.reply('❌ ابعت لينك قناة الواتساب.')
       }
 
       if (!text.includes('https://whatsapp.com/channel/')) {
-        return m.reply('❌ Link channel tidak valid.')
+        return m.reply('❌ لينك القناة مش صح.')
       }
 
       let result = text.split('https://whatsapp.com/channel/')[1].split('?')[0].trim()
@@ -31,7 +31,7 @@ const handler = async (m, { conn, text, command, isOwner }) => {
 
   } catch (e) {
     console.log(e)
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 
