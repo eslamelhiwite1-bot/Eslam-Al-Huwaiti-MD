@@ -365,6 +365,7 @@ async function resolveLinkToVideoBuffer(link) {
 	let lastErr = null
 	try {
 		const r = await resolveAny(url)
+		if (r?.getBuffer) { try { return await r.getBuffer() } catch (e) { lastErr = e } }
 		for (const vu of (r?.videos || [])) {
 			try { return await fetchVideoBuffer(vu) } catch (e) { lastErr = e }
 		}

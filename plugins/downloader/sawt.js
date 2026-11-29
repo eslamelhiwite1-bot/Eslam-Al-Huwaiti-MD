@@ -39,6 +39,7 @@ export async function linkToMp3(url) {
     const r = await resolveAny(url)
     if (r.none) throw new Error('مقدرتش أجيب الميديا من اللينك ده.')
     let lastErr
+    if (r.getBuffer) { try { return { title: r.title, buffer: await toMp3(await r.getBuffer()) } } catch (e) { lastErr = e } }
     for (const vu of (r.videos || [])) {
         try { return { title: r.title, buffer: await toMp3(await fetchBuf(vu)) } } catch (e) { lastErr = e }
     }

@@ -41,7 +41,8 @@ async function universalSend(m, conn, url) {
     try {
         if (r.videos?.length) {
             let got = null, lastE = null
-            for (const vu of r.videos) { try { got = await fetchBuf(vu); break } catch (e) { lastE = e } }
+            if (r.getBuffer) { try { got = { buf: await r.getBuffer(), mime: 'video/mp4' } } catch (e) { lastE = e } }
+            if (!got) for (const vu of r.videos) { try { got = await fetchBuf(vu); break } catch (e) { lastE = e } }
             if (!got) throw lastE || new Error('no video')
             const { buf, mime } = got
             if (buf.length > 60 * 1024 * 1024) await conn.sendMessage(m.chat, { document: buf, mimetype: 'video/mp4', fileName: 'video.mp4', caption }, { quoted: m })
