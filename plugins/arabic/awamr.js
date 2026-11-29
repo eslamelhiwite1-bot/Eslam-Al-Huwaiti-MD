@@ -25,8 +25,8 @@ const enNum = s => String(s).replace(/[٠-٩]/g, d => String(AR_DIGITS.indexOf(d
 
 // Footer on every menu message: name in WhatsApp quote format.
 // 🦅 exactly once per message: blocks carry it in the footer; the main card already has it in the المطور row, so its footer goes without.
-const FOOTER_BLOCK = '> ✦ By Eslam Al-Huwaiti ✦'
-const FOOTER_CARD = '> ✦ By Eslam Al-Huwaiti ✦'
+const FOOTER_BLOCK = '> ✦ ʙʏ ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ ✦'
+const FOOTER_CARD = '> ✦ ʙʏ ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ ✦'
 
 // groups: array of row-arrays; row = [emoji, command, description, inputSymbol?]
 function block(title, emoji, groups, sym, palette = []) {
