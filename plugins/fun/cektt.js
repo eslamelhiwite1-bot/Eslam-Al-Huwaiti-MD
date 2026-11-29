@@ -1,18 +1,17 @@
 let handler = async (m, { conn, command, text }) => {
-	
-    if (!text) return conn.reply(m.chat, '• *Example :* .cektt elaina', m)
-	
+  if (!text) return conn.reply(m.chat, '• *مثال :* .cektt إسلام', m)
+
   conn.reply(m.chat, `
-╭━━━━°「 *TT nya ${text}* 」°
+╭━━━━°「 *شخصية ${text}* 」°
 ┃
-┊• Nama : ${text}
-┃• TT : ${pickRandom(['Putih','Hitam','Putih mulus','أسود أوي','Karatan ☠️'])}
-┊• Pentil : ${pickRandom(['Hytam','Pink','kecil','Perfect'])}
-┃• Ukuran : ${pickRandom(['Tepos','Spek Nasi KFC','Tobrut','32','34','36'])}
+┊• الاسم : ${text}
+┃• الطيبة : ${pickRandom(['عالية أوي','متوسطة','قمر','ملاك'])}
+┃• الهدوء : ${pickRandom(['هادي','شقي شوية','بركان','نسمة'])}
+┃• الكاريزما : ${pickRandom(['خرافية','٩٠٪','٨٥٪','١٠٠٪'])}
 ╰═┅═━––––––๑
 `.trim(), m)
 }
-handler.help = ['cektt *<name>*']
+handler.help = ['cektt <الاسم>']
 handler.tags = ['fun']
 handler.command = /^cekpentil|cektt/i
 

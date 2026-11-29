@@ -1,20 +1,19 @@
 let handler = async (m, { conn, command, text }) => {
-	
-    if (!text) return conn.reply(m.chat, '• *Example :* .cekkontol Bapak Komintod', m)
-	
+  if (!text) return conn.reply(m.chat, '• *مثال :* .cekkontol إسلام', m)
+
   conn.reply(m.chat, `
-╭━━━━°「 *kontolnya ${text}* 」°
+╭━━━━°「 *حالة ${text}* 」°
 ┃
-┊• Nama : ${text}
-┃• kontol : ${pickRandom(['Putih mulus','Putih','Hitam'])}
-┊• Jembut : ${pickRandom(['Lebat','Tipis','Gada Jembut', 'Bersih'])}
-┃• Status : ${pickRandom(['perjaka','Ga perjaka','Besar','Panjang','Disunat','Blom Disunat'])}
+┊• الاسم : ${text}
+┃• الطاقة : ${pickRandom(['فل','تمام','مش أوي','محتاج راحة'])}
+┃• الشجاعة : ${pickRandom(['أسد','أرنب','نص ونص','ملك'])}
+┃• الأناقة : ${pickRandom(['ملوك','عادي','فوق الممتاز','شياكة'])}
 ╰═┅═━––––––๑
 `.trim(), m)
 }
-handler.help = ['cekkontol *<name>*']
+handler.help = ['cekkontol <الاسم>']
 handler.tags = ['fun']
-handler.command = /^cekkontol/i
+handler.command = /^cekkontol|cekktl/i
 
 export default handler
 

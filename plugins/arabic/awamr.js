@@ -8,7 +8,7 @@
 
 const FOUR = ['🛡️', '🛠️', '🎥', '🎨']
 const EXTRAS = ['🧩', '📡', '🔖', '🎧', '🧰']
-const border = sym => '❐═━━━═╊⊰' + sym + '⊱╉═━━━═❐'
+const border = sym => '❐═╊⊰' + sym + '⊱╉═❐'
 
 function borderSeq(contentSym, count, avoid = []) {
     let pool = [contentSym, ...FOUR.filter(s => s !== contentSym), ...EXTRAS.filter(s => s !== contentSym)]

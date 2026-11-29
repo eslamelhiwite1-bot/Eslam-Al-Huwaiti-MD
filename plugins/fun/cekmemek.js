@@ -1,18 +1,17 @@
 let handler = async (m, { conn, command, text }) => {
-	
-    if (!text) return conn.reply(m.chat, '• *Example :* .cekmemek elaina', m)
-	
+  if (!text) return conn.reply(m.chat, '• *مثال :* .cekmemek إسلام', m)
+
   conn.reply(m.chat, `
-╭━━━━°「 *Memeknya ${text}* 」°
+╭━━━━°「 *طاقة ${text}* 」°
 ┃
-┊• Nama : ${text}
-┃• Memek : ${pickRandom(['Putih mulus','Hitam','Pink','Pink Mulus','Hitam mulus'])}
-┊• Jembut : ${pickRandom(['Lebat','Tipis','Gada Jembut', 'Bersih'])}
-┃• Lobang : ${pickRandom(['Perawan','Ga Perawan','Besar','Sempit'])}
+┊• الاسم : ${text}
+┃• الحظ : ${pickRandom(['معاك','حلو','جامد','ببلاش'])}
+┃• المزاج : ${pickRandom(['رايق','متعكنن','فرفوش','نايم'])}
+┃• الذكاء : ${pickRandom(['عبقري','شاطر','ماشي حاله','محتاج قهوة'])}
 ╰═┅═━––––––๑
 `.trim(), m)
 }
-handler.help = ['cekmemek *<name>*']
+handler.help = ['cekmemek <الاسم>']
 handler.tags = ['fun']
 handler.command = /^cekmemek|cekmmk/i
 

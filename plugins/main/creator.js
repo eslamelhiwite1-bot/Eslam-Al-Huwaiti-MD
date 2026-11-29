@@ -24,6 +24,6 @@ let handler = async (m, { conn }) => {
 
 handler.help = ['owner', 'infoowner', 'creator']
 handler.tags = ['main']
-handler.command = /^(owner|infoowner|creator|المطور|المالك|مشرف)$/i
+handler.command = /^(owner|infoowner|creator|المطور|مطور|المالك|مشرف)$/i
 
 export default handler

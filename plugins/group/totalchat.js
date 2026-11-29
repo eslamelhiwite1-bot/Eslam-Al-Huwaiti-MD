@@ -65,7 +65,7 @@ return `┃ ${rank} ${nomor} — ${total} رسالة`
 }).join('\n')
 
 let teks =
-`╭━━━〔 📊 TOTAL CHAT 〕━━━
+`╭━━━〔 📊 إجمالي الشات 〕━━━
 ${pesan}
 ╰━━━━━━━━━━━━━━`
 

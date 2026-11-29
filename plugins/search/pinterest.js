@@ -4,7 +4,7 @@ import { takeCarouselFlag, sendImageCarousel } from '../../lib/carousel-images.j
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const arNum = v => String(v).replace(/[0-9]/g, d => AR_DIGITS[+d])
 const FOOTER = '> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★'
-const border = sym => '❐═━━━═╊⊰' + sym + '⊱╉═━━━═❐'
+const border = sym => '❐═╊⊰' + sym + '⊱╉═❐'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   const flagged = takeCarouselFlag(m.quoted ? m.quoted.text : text)

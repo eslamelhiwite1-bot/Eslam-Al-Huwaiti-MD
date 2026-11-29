@@ -17,7 +17,7 @@ const DEFAULT_RULES = [
 
 const arDigits = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
 const FOOTER = '> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★'
-const border = sym => `❐═━━━═╊⊰${sym}⊱╉═━━━═❐`
+const border = sym => `❐═╊⊰${sym}⊱╉═❐`
 
 function rulesCard(rules, custom) {
     let rows = rules.map((r, i) => `*❮${arDigits(i + 1)}↜${r} ❯*`).join('\n')
