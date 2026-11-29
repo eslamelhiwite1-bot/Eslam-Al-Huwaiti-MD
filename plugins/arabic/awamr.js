@@ -134,7 +134,6 @@ let handler = async (m, { conn, command }) => {
 
     // main card + section list
     let card = FRAME + '\n' +
-        '*↶┇حــمــدان بــوت↞👑*\n' +
         '*❮👋↜اهـلا┇ @' + m.sender.split('@')[0] + ' ❯*\n' +
         '*❮🏷️↜الـنـسـخـه┇1.0 ❯*\n' +
         '*❮👑↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n' +
