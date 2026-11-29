@@ -461,7 +461,8 @@ export async function participantsUpdate({ id, participants, action }) {
             memberName = pnNumber || 'Member'
         }
 
-        let pp = 'https://i.ibb.co/1s8T3sY/48f7ce63c7aa.jpg'
+        const DEFAULT_AVATAR = 'https://i.ibb.co/1s8T3sY/48f7ce63c7aa.jpg'
+        let pp = DEFAULT_AVATAR
         try {
             pp = await this.profilePictureUrl(pnJid, 'image')
         } catch {
@@ -524,6 +525,23 @@ export async function participantsUpdate({ id, participants, action }) {
         } else {
             continue
         }
+
+        // Prefer the member's real profile photo with the text as caption.
+        // pp stays DEFAULT_AVATAR when the photo is private/missing (profilePictureUrl throws),
+        // so the generated card below stays as the fallback.
+        let sentWithPhoto = false
+        if ((action === 'add' || action === 'remove') && pp && pp !== DEFAULT_AVATAR) {
+            try {
+                const photoOptions = { image: { url: pp }, caption: text }
+                if (mentions.length) photoOptions.mentions = mentions
+                await this.sendMessage(id, photoOptions)
+                sentWithPhoto = true
+            } catch (e) {
+                console.log('PROFILE PHOTO SEND ERROR:', e)
+            }
+        }
+
+        if (sentWithPhoto) continue
 
         try {
             const {
