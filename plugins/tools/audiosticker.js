@@ -577,6 +577,7 @@ async function consumeSessionWithAudio(m, client, send, react, session, audioNod
 	const key = getSessionKey(m)
 	session.processing = true
 	await react('⏳')
+	await send('*⇐ لحظات يا بويا ⏳ ⇒*')
 
 	try {
 		const audioBuf = await downloadBuffer(audioNode, audioInfo, client)
@@ -724,6 +725,7 @@ const handler = async (m, extra = {}) => {
 		const isAnimated = isVideo || isWebpAnimated(stickerBuffer)
 
 		if (hasOwnVisual && hasQuotedAudio) {
+			await send('*⇐ لحظات يا بويا ⏳ ⇒*')
 			const audioBuf = await downloadBuffer(quoted, quotedInfo, client)
 			if (!audioBuf || !audioBuf.length) throw new Error('مقدرتش أنزّل الصوت اللي رديت عليه.')
 			const ext = /ogg|opus/i.test(quotedInfo.mime) ? 'ogg' : /mp4|m4a|aac/i.test(quotedInfo.mime) ? 'm4a' : 'mp3'
@@ -736,6 +738,7 @@ const handler = async (m, extra = {}) => {
 
 		if (isVideo) {
 			try {
+				await send('*⇐ لحظات يا بويا ⏳ ⇒*')
 				const audioMsg = await buildAudioMessageFromBuffer(client, visualData, 'mp4', videoSeconds)
 				await sendCombinedAudioSticker(client, m.chat, stickerBuffer, true, audioMsg)
 				clearUserSession(key)
