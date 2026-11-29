@@ -492,7 +492,7 @@ export async function participantsUpdate({ id, participants, action }) {
         else if (action === 'remove') {
             text = chat.sBye?.trim()
                 ? chat.sBye
-                : `❐═━━━═╊⊰🥀⊱╉═━━━═❐\n*↶┇🚪 مـع الـسـلامـه↞🥀*\n*❮👤↜العضو┇ @user ❯*\n❐═━━━═╊⊰🛡️⊱╉═━━━═❐\n*❮👥↜فاضل في الجروب┇ ${arDigits(memberCount)} ❯*\n*❮👋🏻↜سكة السلامة انت ❯*\n❐═━━━═╊⊰⚜️⊱╉═━━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
+                : `❐═━━━═╊⊰👑⊱╉═━━━═❐\n*↶┇🚪 مـع الـسـلامـه↞👑*\n*❮👤↜العضو┇ @user ❯*\n❐═━━━═╊⊰🛡️⊱╉═━━━═❐\n*❮👥↜فاضل في الجروب┇ ${arDigits(memberCount)} ❯*\n*❮👋↜سكة السلامة انت ❯*\n❐═━━━═╊⊰⚜️⊱╉═━━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
 
             text = text
                 .replace(/@user/g, memberName)
