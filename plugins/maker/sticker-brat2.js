@@ -59,7 +59,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     try {
         const buffer = canvas.toBuffer('image/png')
-        const stickerBuffer = await sticker(buffer, false, 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ', 'ʙy ʜɪʟᴍᴀɴ')
+        const stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
 
         if (!stickerBuffer) throw 'Gagal mengonversi canvas ke stiker'
 

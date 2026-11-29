@@ -40,7 +40,7 @@ let hilman = async (m, { conn, text }) => {
     let { data } = await axios.get(url, { responseType: 'arraybuffer' })
     let buffer = Buffer.from(data)
 
-    let stickerBuffer = await sticker(buffer, false, 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ', 'ʙy ʜɪʟᴍᴀɴ')
+    let stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
     if (!stickerBuffer) throw 'Gagal mengonversi gambar menjadi stiker'
 
     await conn.sendFile(m.chat, stickerBuffer, 'brat.webp', '', m)

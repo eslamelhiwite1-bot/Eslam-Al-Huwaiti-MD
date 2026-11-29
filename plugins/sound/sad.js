@@ -24,7 +24,7 @@ let handler = async (m, { conn, args }) => {
     contextInfo: {
       externalAdReplyOffOffOff: {
         title: "🎧 Sad Music",
-        body: "Powered by Ryo Yamada MD",
+        body: "Powered by Eslam Al-Huwaiti MD",
         thumbnail: thumb,
         sourceUrl: "https://github.com/Rangelofficial/Sad-Music",
         mediaType: 2,

@@ -40,7 +40,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const stickers = data.data.stickers
     const video = data.data.video || {}
     const authorName = video.author ? `TikTok @${video.author}` : 'TikTok'
-    const packAuthor = global.packname || 'ʜɪʟᴍᴀɴ'
+    const packAuthor = global.packname || 'ᴇsʟᴀᴍ'
 
     const unique = []
     const seen = new Set()

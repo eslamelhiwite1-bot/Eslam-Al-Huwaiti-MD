@@ -52,15 +52,15 @@ let handler = async (m, { conn }) => {
 ❏ Hilman (Creator Ryo Yamada - MD)
 
 ❏ Semua Supporter
-❏ Semua User Ryo Yamada MD
+❏ Semua User Eslam Al-Huwaiti MD
 `.trim()
 
     await conn.sendMessage(m.chat, {
         text: `${urlB}\n\n${teks}`,
         linkPreview: {
             'matched-text': urlB,
-            title: 'Ryo Yamada MD',
-            description: 'Ryo Yamada - MD',
+            title: 'Eslam Al-Huwaiti MD',
+            description: 'Eslam Al-Huwaiti - MD',
             previewType: 0,
             jpegThumbnail: thumb,
             highQualityThumbnail: image,

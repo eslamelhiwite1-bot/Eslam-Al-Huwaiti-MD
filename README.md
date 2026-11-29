@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:a970ff,100:ff69b4&height=210&section=header&text=RYO%20YAMADA%20MD&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=WhatsApp%20Multi-Device%20Bot&descSize=18&descAlignY=58" width="100%" alt="RYO YAMADA MD"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:a970ff,100:ff69b4&height=210&section=header&text=ESLAM%20AL-HUWAITI%20MD&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=WhatsApp%20Multi-Device%20Bot&descSize=18&descAlignY=58" width="100%" alt="ESLAM AL-HUWAITI MD"/>
 
-<img src="https://raw.githubusercontent.com/himanackerman/Image/main/1768265694471-117.jpeg" width="320" style="border-radius:16px" alt="RYO YAMADA"/>
+<img src="https://raw.githubusercontent.com/himanackerman/Image/main/1768265694471-117.jpeg" width="320" style="border-radius:16px" alt="ESLAM AL-HUWAITI MD"/>
 
-<a href="https://github.com/himanackerman/RYO-YAMADA-MD-"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=C77DFF&center=true&vCenter=true&width=560&lines=Modular+%E2%8B%85+Ringan+%E2%8B%85+Plugin+Based;Login+lewat+Pairing+Code+atau+QR;Prefix+fleksibel+atau+tanpa+prefix;Plugin+dimuat+otomatis+tanpa+restart" alt="Typing SVG"/></a>
+<a href="https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=C77DFF&center=true&vCenter=true&width=560&lines=Modular+%E2%8B%85+Ringan+%E2%8B%85+Plugin+Based;Login+lewat+Pairing+Code+atau+QR;Prefix+fleksibel+atau+tanpa+prefix;Plugin+dimuat+otomatis+tanpa+restart" alt="Typing SVG"/></a>
 
 <br>
 
@@ -17,11 +17,11 @@
 
 <br>
 
-[![Clone Repo](https://img.shields.io/badge/⬇_Clone_Repo-a970ff?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/himanackerman/RYO-YAMADA-MD-.git)
-[![Download ZIP](https://img.shields.io/badge/📦_Download_ZIP-7bed9f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/himanackerman/RYO-YAMADA-MD-/archive/refs/heads/master.zip)
-[![View Source](https://img.shields.io/badge/📂_View_Source-ff69b4?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/himanackerman/RYO-YAMADA-MD-)
-[![Report Issue](https://img.shields.io/badge/🐛_Report_Issue-ffd54f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/himanackerman/RYO-YAMADA-MD-/issues)
-[![License](https://img.shields.io/github/license/himanackerman/RYO-YAMADA-MD-?style=for-the-badge&color=6fd6ff&label=📜%20License&labelColor=1a1a2e)](https://github.com/himanackerman/RYO-YAMADA-MD-/blob/master/LICENSE)
+[![Clone Repo](https://img.shields.io/badge/⬇_Clone_Repo-a970ff?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD.git)
+[![Download ZIP](https://img.shields.io/badge/📦_Download_ZIP-7bed9f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/archive/refs/heads/master.zip)
+[![View Source](https://img.shields.io/badge/📂_View_Source-ff69b4?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD)
+[![Report Issue](https://img.shields.io/badge/🐛_Report_Issue-ffd54f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/issues)
+[![License](https://img.shields.io/github/license/himanackerman/RYO-YAMADA-MD-?style=for-the-badge&color=6fd6ff&label=📜%20License&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/blob/master/LICENSE)
 
 <br>
 
@@ -39,7 +39,7 @@
 
 ## ⊹ ࣪ ˖ Tentang
 
-**RYO YAMADA MD** adalah bot WhatsApp Multi-Device berbasis Node.js & Baileys dengan sistem **plugin modular**. Dibuat untuk hiburan, downloader, AI, sticker, game, dan otomatisasi WhatsApp — semuanya rapi dalam satu ekosistem plugin yang gampang dikembangkan.
+**ESLAM AL-HUWAITI MD** adalah bot WhatsApp Multi-Device berbasis Node.js & Baileys dengan sistem **plugin modular**. Dibuat untuk hiburan, downloader, AI, sticker, game, dan otomatisasi WhatsApp — semuanya rapi dalam satu ekosistem plugin yang gampang dikembangkan.
 
 <br>
 
@@ -99,7 +99,7 @@
 **Pakai Git**
 
 ```bash
-git clone https://github.com/himanackerman/RYO-YAMADA-MD-.git
+git clone https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD.git
 cd RYO-YAMADA-MD-
 npm install
 ```
@@ -121,7 +121,7 @@ Edit `config.js`:
 
 ```js
 global.owner = [...]
-global.namebot = 'RYO YAMADA MD'
+global.namebot = 'ESLAM AL-HUWAITI MD'
 
 global.usePairingCode = true        // true = pairing code, false = QR
 global.pairingNumber = '628xxxxxxxxxx'   // nomor WhatsApp bot (format 62, tanpa + / spasi)
@@ -389,7 +389,7 @@ Project ini dibuat untuk pembelajaran dan penggunaan pribadi. Jangan gunakan unt
 
 ⭐ **Suka project ini? Kasih bintang ya~** ⭐
 
-**RYO YAMADA MD**
+**ESLAM AL-HUWAITI MD**
 *Simple ⋅ Fast ⋅ Modular*
 
 made with Node.js

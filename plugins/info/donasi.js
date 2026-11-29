@@ -19,7 +19,7 @@ let handler = async (m, { conn }) => {
   const invisible = '\u200B'.repeat(400)
 
   let text = `
-*SUPPORT BOT RYO YAMADA MD* 🤍
+*SUPPORT BOT ESLAM AL-HUWAITI MD* 🤍
 
 Jika bot ini bermanfaat untukmu,
 kamu bisa memberikan dukungan lewat donasi ✨
@@ -31,7 +31,7 @@ https://saweria.co/Hilmanytta
     text: `${urlB}${invisible}\n\n${text}`,
     linkPreview: {
       'matched-text': urlB,
-      title: "Dukung Ryo Yamada MD",
+      title: "Dukung Eslam Al-Huwaiti MD",
       description: "Saweria - Hilmanytta",
       previewType: 0,
       jpegThumbnail: thumb,

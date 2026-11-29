@@ -14,8 +14,8 @@ let handler = async (m, { conn, args }) => {
   let player = global.db.data.users[m.sender]
   if (!player) throw "Data pengguna tidak ditemukan. Pastikan Anda terdaftar!"
 
-  const packname = 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ'
-  const author = 'ʙy ʜɪʟᴍᴀɴ'
+  const packname = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
+  const author = 'ʙy ᴇsʟᴀᴍ'
 
   if (terbang === "atas") {
     res = "https://cdn-icons-png.flaticon.com/512/1490/1490832.png"

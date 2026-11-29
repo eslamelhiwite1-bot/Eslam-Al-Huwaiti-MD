@@ -1,6 +1,6 @@
 let handler = async (m, { conn }) => {
   try {
-    const ryo = `*\`Ryo Yamada\`*
+    const ryo = `*\`Eslam Al-Huwaiti\`*
 
 ✿ Status : Online.
 ✿ Info : Ketik *.menu* untuk melihat semua fitur.
@@ -8,7 +8,7 @@ let handler = async (m, { conn }) => {
 Jangan ganggu aku lagi latihan bass...`
 
     await new Button(conn)
-      .setTitle('Ryo Yamada')
+      .setTitle('Eslam Al-Huwaiti')
       .setBody(ryo)
       .addButton('inapp_signup', {})
       .send(m.chat, { quoted: m })

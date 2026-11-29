@@ -9,7 +9,7 @@ let handler = async (m, { conn, text }) => {
     const res = await fetch(url)
     const buffer = Buffer.from(await res.arrayBuffer())
 
-    const stickerBuffer = await sticker(buffer, false, 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ', 'ʙy ʜɪʟᴍᴀɴ')
+    const stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
 
     if (!stickerBuffer) throw 'Gagal membuat stiker'
 

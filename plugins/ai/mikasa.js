@@ -73,7 +73,7 @@ Jaga bicaramu agar tetap tenang dan penuh dedikasi.
       linkPreview: {
         'matched-text': urlB,
         title: "Mikasa Ackerman AI",
-        description: "Ryo Yamada - MD",
+        description: "Eslam Al-Huwaiti - MD",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,

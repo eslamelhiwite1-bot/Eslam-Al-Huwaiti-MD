@@ -19,7 +19,7 @@ let handler = async (m, { conn }) => {
       timeZone: 'Asia/Jakarta'
     })
 
-    const backupName = `Ryo Yamada - MD - ${date}.zip`
+    const backupName = `Eslam Al-Huwaiti - MD - ${date}.zip`
     const output = fs.createWriteStream(backupName)
     const archive = archiver('zip', { zlib: { level: 1 } })
 

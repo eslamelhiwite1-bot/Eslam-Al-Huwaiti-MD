@@ -70,7 +70,7 @@ Selalu balas sebagai Miku. Jangan keluar karakter.
       linkPreview: {
         'matched-text': urlB,
         title: "Miku Nakano AI",
-        description: "Ryo Yamada - MD",
+        description: "Eslam Al-Huwaiti - MD",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,

@@ -25,7 +25,7 @@ const readMore = more.repeat(4001)
 /*============= MAIN INFO =============*/
 global.usePairingCode = true   // true = pairing code, false = QR
 global.pairingNumber = '9647806099957' // isi buat pairing code 
-global.pairingCode = 'RYOMD555'   // opsional, 8 karakter
+global.pairingCode = 'ESLAM555'   // opsional, 8 karakter
 global.owner = [
   ['9647806099957', 'Eslam', true]
 ]
@@ -43,14 +43,14 @@ global.backupGroup = '' // opsional kalo mau kirim backup ke grup tertentu isi i
 
 /*============= WATERMARK =============*/
 global.readMore = readMore
-global.author = 'ʜɪʟᴍᴀɴ'
-global.namebot = 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ'
-global.wm = 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ'
+global.author = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ'
+global.namebot = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
+global.wm = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
 global.watermark = wm
 global.botdate = `⫹⫺ DATE: ${week} ${date}\n⫹⫺ 𝗧𝗶𝗺𝗲: ${wktuwib}`
 global.bottime = `T I M E : ${wktuwib}`
-global.stickpack = `ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ ✦\nPowered by ${namebot}\nwa.me/${nomorbot}`
-global.stickauth = `ʙy ʜɪʟᴍᴀɴ`
+global.stickpack = `ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ ✦\nPowered by ${namebot}\nwa.me/${nomorbot}`
+global.stickauth = `ʙy ᴇsʟᴀᴍ`
 global.week = `${week} ${date}`
 global.wibb = `${wktuwib}`
 

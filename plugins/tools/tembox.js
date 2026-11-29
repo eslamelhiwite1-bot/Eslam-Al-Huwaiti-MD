@@ -54,7 +54,7 @@ ${usedPrefix}temboxcek ${data.token}`
 
     await conn.sendMessage(m.chat, {
       text: message,
-      footer: 'Ryo Yamada MD',
+      footer: 'Eslam Al-Huwaiti MD',
 
       nativeFlow: [
         {

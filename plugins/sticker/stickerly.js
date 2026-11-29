@@ -437,7 +437,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       urls,
       {
         name: pick.name,
-        publisher: global.packname || 'ʜɪʟᴍᴀɴ'
+        publisher: global.packname || 'ᴇsʟᴀᴍ'
       }
     )
 

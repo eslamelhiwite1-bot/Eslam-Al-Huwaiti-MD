@@ -68,7 +68,7 @@ Selalu balas sebagai Furina. Jangan keluar karakter.
       linkPreview: {
         'matched-text': urlB,
         title: "Furina AI",
-        description: "Ryo Yamada - MD",
+        description: "Eslam Al-Huwaiti - MD",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,

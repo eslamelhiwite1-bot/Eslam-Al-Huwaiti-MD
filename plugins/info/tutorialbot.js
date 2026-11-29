@@ -40,7 +40,7 @@ let hlmn = `
 ├  Gunakan fitur dengan benar dan seperlunya
 ├  Beri jeda agar bot tetap stabil
 │
-└─「 Ryo Yamada md 」
+└─「 Eslam Al-Huwaiti MD 」
 `
 
 conn.reply(m.chat, hlmn.trim(), global.fkontak)

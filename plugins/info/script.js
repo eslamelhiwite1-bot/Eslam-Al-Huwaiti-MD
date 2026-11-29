@@ -3,7 +3,7 @@ let handler = async (m, { conn }) => {
     .addText(
       `Hai kak!
 
-❏ *Ryo Yamada MD* kini tersedia di channel resmi.
+❏ *Eslam Al-Huwaiti MD* kini tersedia di channel resmi.
 
 Silakan klik tombol *Channel* untuk mengakses script.`,
       { id: 'intro' }
@@ -24,7 +24,7 @@ Silakan klik tombol *Channel* untuk mengakses script.`,
         id: 'footer1'
       }
     )
-    .setFooter('Ryo Yamada MD')
+    .setFooter('Eslam Al-Huwaiti MD')
 
   await rich.send(m.chat, { quoted: m })
 }

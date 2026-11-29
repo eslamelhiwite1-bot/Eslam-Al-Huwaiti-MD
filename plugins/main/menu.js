@@ -136,7 +136,7 @@ ${global.dmenuf || '┗––––––––––✦'}
         const btn = new Button(conn)
           .setBody(bodyText)
           .setImage(mainBuffer)
-          .setFooter('ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ')
+          .setFooter('ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
           .addSelection('Pilih Kategori', { icon: 'DEFAULT' })
           .makeSection('Semua Kategori')
 
@@ -296,7 +296,7 @@ ${global.dmenuf || '┗––––––––––✦'}
           .setTitle(`${botname}`)
           .setSubtitle('القائمة الرئيسية')
           .setBody(body)
-          .setFooter('ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ')
+          .setFooter('ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
           .setThumbnail(mainBuffer)
           .addRawButton({
             buttonText: { displayText: '❏ عرض الأقسام' },

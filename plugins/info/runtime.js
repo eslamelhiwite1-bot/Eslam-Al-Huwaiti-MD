@@ -15,7 +15,7 @@ let handler = async (m, { conn }) => {
 ❏ Arch : ${os.arch()}
 ❏ RAM : ${(os.totalmem() / 1024 / 1024).toFixed(0)} MB
 
-✨ Ryo Yamada MD`
+✨ Eslam Al-Huwaiti MD`
 
     await new Button(conn)
       .setTitle('Runtime Bot')

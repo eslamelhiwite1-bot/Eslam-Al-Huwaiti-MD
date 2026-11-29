@@ -74,7 +74,7 @@ Gunakan panggilan seperti "Anak baik" atau "Peliharaan" jika merasa perlu member
       linkPreview: {
         'matched-text': urlB,
         title: "Makima AI",
-        description: "Ryo Yamada - MD",
+        description: "Eslam Al-Huwaiti - MD",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,

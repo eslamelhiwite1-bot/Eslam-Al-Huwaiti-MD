@@ -56,7 +56,7 @@ let handler = async (m, { text, usedPrefix, command, conn }) => {
   const btn = new Button(conn)
     .setTitle('✿ التسجيل')
     .setBody(caption)
-    .setFooter('ʀʏᴏ ʏᴀᴍᴀᴅᴀ - ᴍᴅ')
+    .setFooter('ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
 
   if (thumbnail) btn.setImage(thumbnail)
 

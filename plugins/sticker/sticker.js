@@ -326,12 +326,12 @@ function getMediaContent(obj) {
 let handler = async (m, { conn, args, usedPrefix, command }) => {
   let [packname, ...authorArr] = args.join(' ').split('|')
 
-  packname = packname || global.stickpack || 'ʀʏᴏ ʏᴀᴍᴀᴅᴀ - ᴍᴅ'
+  packname = packname || global.stickpack || 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
 
   let author =
     authorArr.join('|') ||
     global.stickauth ||
-    'ʙʏ ʜɪʟᴍᴀɴ'
+    'ʙʏ ᴇsʟᴀᴍ'
 
   let q = m.quoted ? m.quoted : m
   const rawList = []

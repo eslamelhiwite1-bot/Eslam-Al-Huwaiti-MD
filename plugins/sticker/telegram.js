@@ -443,7 +443,7 @@ let handler = async (m, { conn, text, command }) => {
     await sendStickerPack(conn, m, res.stickers, {
       name: `✨ ${res.title}`,
       publisher: 'Hilman',
-      description: 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ'
+      description: 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
     })
 
   } catch (e) {

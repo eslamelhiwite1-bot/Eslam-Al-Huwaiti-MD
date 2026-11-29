@@ -39,7 +39,7 @@ async function sendImage(conn, m, img) {
 `Size : ${img.width}x${img.height}
 Rating : ${img.rating}
 ID : ${img.id}`,
-    footer: 'ʀʏᴏ ʏᴀᴍᴀᴅᴀ - ᴍᴅ',
+    footer: 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ',
 
     nativeFlow: [
       {

@@ -5,7 +5,7 @@ const handler = async (m, { conn, text }) => {
 
   try {
     const url = `https://api.nexray.web.id/maker/bratanime?text=${encodeURIComponent(text)}`
-    let stiker = await sticker(false, url, 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ', 'ʙy ʜɪʟᴍᴀɴ')
+    let stiker = await sticker(false, url, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
 
     await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m })
   } catch (e) {

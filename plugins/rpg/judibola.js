@@ -59,7 +59,7 @@ Hadiah: seluruh pool taruhan dibagi rata ke pemenang`;
       text: message,
       contextInfo: {
         externalAdReplyOffOffOff: {
-          title: 'RYO YAMADA - MD',
+          title: 'ESLAM AL-HUWAITI - MD',
           body: 'Ayo ikut dan menangkan hadiahnya!',
           thumbnailUrl: 'https://telegra.ph/file/3463760976052aeac5f21.jpg',
           sourceUrl: "",
