@@ -276,9 +276,19 @@ function groupDownloads(rows) {
 }
 
 // sounds grouped by their plugin tag family
+// أسماء عربية بسيطة للصوتيات (بتتحول لأوامرها الإنجليزي في handler.js)
+const AR_AUDIO_ROWS = [
+    ['🎶', 'شغل', 'شغّل أغنية (اسمها أو لينك)'], ['🎶', 'اغنية', 'نفس شغل'], ['🎶', 'سمعني', 'نفس شغل'],
+    ['🎵', 'يوتيوب_صوت', 'صوت mp3 من يوتيوب'], ['🎥', 'يوتيوب_فيديو', 'فيديو من يوتيوب'],
+    ['🎧', 'صوت', 'mp3 من أي لينك أو فيديو'], ['🎧', 'لصوت', 'فيديو لـ mp3 (رد عليه)'], ['🎙️', 'فويس', 'صوت لرسالة صوتية (رد)'],
+    ['🔊', 'باص', 'تضخيم الباس (رد على صوت)'], ['⏩', 'سريع', 'تسريع الصوت (رد)'], ['⏪', 'بطيء', 'تبطيء الصوت (رد)'],
+    ['🤖', 'روبوت', 'صوت روبوت (رد)'], ['🌙', 'ناي', 'تأثير نايتكور (رد)'], ['🔉', 'عميق', 'صوت عميق (رد)'],
+    ['🔁', 'عكس', 'عكس الصوت (رد)'], ['🗣️', 'انطق', 'حوّل نص لصوت']
+]
 function groupSounds(rows) {
     let byTag = t => rows.filter(r => r[4] === t).map(r => r.slice(0, 4))
-    return [...chunk5(byTag('sound')), ...chunk5(byTag('voice')), ...chunk5(byTag('audio'))]
+    let alias = AR_AUDIO_ROWS.map(r => [r[0], r[1], r[2], inferMark(r[1], r[1])])
+    return [...chunk5(byTag('sound')), ...chunk5(byTag('voice')), ...chunk5(byTag('audio')), ...chunk5(alias)]
 }
 
 function dynamicGroups(key, def) {

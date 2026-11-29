@@ -238,6 +238,11 @@ for (let name in global.plugins) {
             }
         
             command = (command || '').toLowerCase()
+            // أسماء عربية بسيطة لأوامر الصوتيات (الإنجليزي لسه شغال)
+            {
+                const AR_AUDIO = { 'شغل': 'play', 'اغنية': 'play', 'أغنية': 'play', 'سمعني': 'play', 'يوتيوب_صوت': 'ytmp3', 'يوتيوب_فيديو': 'ytmp4', 'لصوت': 'tomp3', 'فويس': 'tovn', 'باص': 'bass', 'سريع': 'fast', 'بطيء': 'slow', 'روبوت': 'robot', 'ناي': 'nightcore', 'عميق': 'deep', 'عكس': 'reverse', 'انطق': 'tts' }
+                if (AR_AUDIO[command]) command = AR_AUDIO[command]
+            }
             if (command && !__typedCmd) __typedCmd = command
 
             // Space form for underscore commands: ".اسم الجروب" -> command "اسم_الجروب"
