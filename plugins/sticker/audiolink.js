@@ -7,10 +7,10 @@ let handler = async (m, extra = {}) => {
 }
 
 handler.noWait = true // هاندلر audiosticker بيبعت رسالة الانتظار بنفسه في مسار اللينكات
-handler.command = ['ستيكر_صوت', 'ستيكرصوت', 'stickersound']
+handler.command = ['ستيكر_صوت', 'ستيكرصوت', 'stickersound', 'ست']
 handler.tags = ['sticker'] // listed in .ق٥ الـسـتـيـكـرات
-handler.help = ['ستيكر_صوت <لينك فيديو>']
-handler.desc = 'ستيكر بصوت من لينك فيديو (تيك توك / إنستجرام / فيسبوك)، أول ٢٥ ثانية، من غير علامة مائية'
+handler.help = ['ستيكر_صوت <لينك فيديو> [ثانية أو د:ث]']
+handler.desc = 'ستيكر بصوت من لينك فيديو، ٢٥ ثانية، وممكن تبدأ من ثانية معينة: .ست لينك 1:30'
 handler.limit = true
 
 export default handler

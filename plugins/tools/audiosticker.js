@@ -19,7 +19,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
 
-import { tikdown } from '../../lib/scrape/tikdown.js'
+import { tiktokResolve as tikdown } from '../../lib/scrape/tikwm.js'
 import { download as savefromDownload } from '../../lib/scrape/savefrom.js'
 
 const execFileAsync = promisify(execFile)
@@ -365,6 +365,42 @@ async function resolveShortLink(url) {
 		return res.url || url
 	} catch {
 		return url
+	}
+}
+
+// يحول 10 أو 1:30 أو 1:02:03 لثواني
+function parseOffsetSeconds(tok) {
+	const parts = String(tok).split(':').map(n => parseInt(n, 10))
+	if (parts.some(n => Number.isNaN(n))) return 0
+	return parts.reduce((acc, n) => acc * 60 + n, 0)
+}
+
+// يقص الفيديو من ثانية معينة. لو الثانية أكبر من طول الفيديو يرجع من الأول
+async function trimVideoFrom(buffer, offset) {
+	const id = randomBytes(6).toString('hex')
+	const inP = path.join(os.tmpdir(), `as_trim_in_${id}.mp4`)
+	const outP = path.join(os.tmpdir(), `as_trim_out_${id}.mp4`)
+	try {
+		await fs.writeFile(inP, buffer)
+		let dur = 0
+		try {
+			const { stdout } = await execFileAsync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', inP])
+			dur = parseFloat(String(stdout).trim()) || 0
+		} catch {}
+		if (!dur || offset >= dur - 0.5) return buffer
+		await execFileAsync('ffmpeg', [
+			'-y', '-ss', String(offset), '-i', inP,
+			'-t', String(MAX_DURATION),
+			'-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p',
+			'-c:a', 'aac', '-b:a', '128k', outP
+		])
+		const out = await fs.readFile(outP)
+		return out.length ? out : buffer
+	} catch {
+		return buffer
+	} finally {
+		fs.unlink(inP).catch(() => {})
+		fs.unlink(outP).catch(() => {})
 	}
 }
 
@@ -816,15 +852,22 @@ const handler = async (m, extra = {}) => {
 					? await resolveInstagramVideoUrl(link)
 					: await resolveFacebookVideoUrl(link)
 
-			const packText = rawText.replace(linkMatch[0], '').trim()
+			let packText = rawText.replace(linkMatch[0], '').trim()
+			let startOffset = 0
+			const offTok = packText.match(/(^|\s)(\d{1,5}(?::\d{1,2}){0,2})(?=\s|$)/)
+			if (offTok) {
+				startOffset = parseOffsetSeconds(offTok[2])
+				packText = packText.replace(offTok[0], ' ').trim()
+			}
 			const [customPack, customAuth] = packText.includes('|')
 				? packText.split('|').map(s => s.trim())
 				: [packText, '']
 			const packname = customPack || global.packname || global.stickpack || global.namaBot || 'Eslam Al-Huwaiti MD'
 			const author = customAuth || global.author || global.stickauth || global.namaOwner || m.pushName || 'Sticker'
 
-			const videoBuf = await fetchVideoBuffer(videoUrl)
+			let videoBuf = await fetchVideoBuffer(videoUrl)
 			if (!videoBuf || !videoBuf.length) throw new Error('مقدرتش أنزّل الفيديو من اللينك.')
+			if (startOffset > 0) videoBuf = await trimVideoFrom(videoBuf, startOffset)
 
 			const stickerBuffer = await buildStickerWithExif(videoBuf, 'video', packname, author)
 			try {

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { tikdown } from '../../lib/scrape/tikdown.js'
+import { tiktokResolve as tikdown } from '../../lib/scrape/tikwm.js'
 
 async function sendCustomMessage(client, jid, content, options = {}) {
   const isMedia = content.video || content.image
