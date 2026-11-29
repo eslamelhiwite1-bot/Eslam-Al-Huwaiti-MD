@@ -56,7 +56,7 @@ ${text.trim()}
 
 handler.help = ['ocr']
 handler.tags = ['image']
-handler.command = /^ocr$/i
+handler.command = /^(ocr|اقرا_الصورة|اقرأ_الصورة)$/i
 handler.limit = true
 handler.register = true
 

@@ -74,7 +74,7 @@ let handler = async (m, { conn }) => {
 
 handler.help = ['toblonde']
 handler.tags = ['image']
-handler.command = /^toblonde$/i
+handler.command = /^(toblonde|[اأإ]شقر)$/i
 handler.limit = true
 
 export default handler

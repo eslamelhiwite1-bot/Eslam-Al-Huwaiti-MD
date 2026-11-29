@@ -174,7 +174,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
 handler.help = ['picsart']
 handler.tags = ['image']
-handler.command = /^(picsart)$/i
+handler.command = /^(picsart|وضح)$/i
 handler.limit = true
 
 export default handler

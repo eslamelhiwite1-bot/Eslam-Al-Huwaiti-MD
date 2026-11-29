@@ -162,7 +162,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
 handler.help = ['hd <2/4>']
 handler.tags = ['image']
-handler.command = /^hd$/i
+handler.command = /^(hd|جود[ةه])$/i
 handler.limit = true
 
 export default handler

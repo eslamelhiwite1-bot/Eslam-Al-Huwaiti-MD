@@ -109,7 +109,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
 handler.help = ['editimg <prompt>', 'img2img <prompt>']
 handler.tags = ['image']
-handler.command = /^(editimg|img2img)$/i
+handler.command = /^(editimg|img2img|عدل_صورة)$/i
 handler.limit = 5
 handler.register = true
 

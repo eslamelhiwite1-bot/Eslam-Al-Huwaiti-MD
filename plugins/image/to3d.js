@@ -13,6 +13,7 @@ const endpoint = {
 };
 
 const handler = async (m, { conn, command }) => {
+	if (command === 'ستايلات') command = 'to3d';
 	const q = m.quoted ? m.quoted : m;
 	const mime = (q.msg || q).mimetype || "";
 
@@ -86,7 +87,7 @@ handler.help = [
 handler.tags = ["image"];
 
 handler.command =
-	/^(to3d|toanime|tocyberpunk|todisney|toghibli|tojepang|tolego|tomanga|tooil|topixar|tosketch)$/i;
+	/^(to3d|toanime|tocyberpunk|todisney|toghibli|tojepang|tolego|tomanga|tooil|topixar|tosketch|ستايلات)$/i;
 
 handler.limit = true;
 

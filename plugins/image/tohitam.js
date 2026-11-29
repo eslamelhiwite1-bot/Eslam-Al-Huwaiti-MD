@@ -28,6 +28,7 @@ async function uguu(buffer) {
 }
 
 let handler = async (m, { conn, command }) => {
+  if (command === 'فلاتر') command = 'tohitam'
   try {
     await m.react("✨")
 
@@ -76,7 +77,7 @@ handler.help = [
 
 handler.tags = ['image']
 
-handler.command = /^(tobotak|tochibi|tofunk|tofigura|tofigurav2|tofigurav3|toghibli|tohijab|tojapanese|tojepang|tokacamata|tokamboja|tolego|toliquor|tomaid|tomirror|tomoai|tomonyet|topacar|topeci|topiramida|toputih|toreal|toroblox|toroh|totato|totua|toviking|tozombie|tounderground|tohitam)$/i
+handler.command = /^(tobotak|tochibi|tofunk|tofigura|tofigurav2|tofigurav3|toghibli|tohijab|tojapanese|tojepang|tokacamata|tokamboja|tolego|toliquor|tomaid|tomirror|tomoai|tomonyet|topacar|topeci|topiramida|toputih|toreal|toroblox|toroh|totato|totua|toviking|tozombie|tounderground|tohitam|فلاتر)$/i
 
 handler.limit = true
 export default handler

@@ -52,7 +52,7 @@ let handler = async (m, { conn }) => {
 
 handler.help = ['hd2']
 handler.tags = ['image']
-handler.command = /^hd2$/i
+handler.command = /^(hd2|تحسين)$/i
 handler.limit = true
 
 export default handler

@@ -56,7 +56,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
 
 handler.help = ['flux <prompt>']
 handler.tags = ['image']
-handler.command = /^((flux|fluximg|flux-image))$/i
+handler.command = /^((flux|fluximg|flux-image|تخيل))$/i
 handler.limit = true
 
 export default handler
