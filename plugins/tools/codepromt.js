@@ -85,7 +85,7 @@ const codeAI = {
                 { code: code.trim(), optional_param: language || '', ip_address: codeAI.ip() },
                 { headers: codeAI.headers }
             )
-            if (data.Status !== 1) return { success: false, result: { error: data.Message || 'Gagal jelasin code' } }
+            if (data.Status !== 1) return { success: false, result: { error: data.Message || 'فشل شرح الكود' } }
             return { success: true, result: data.Data }
         } catch {
             return { success: false, result: { error: 'Error bree 😂' } }
@@ -94,7 +94,7 @@ const codeAI = {
 
     imageToSolve: async (prompt, imagex, language) => {
         const langId = codeAI.languages[language?.toLowerCase()]
-        if (!langId || !imagex) return { success: false, result: { error: 'Bahasa & gambar wajib ada 🗿' } }
+        if (!langId || !imagex) return { success: false, result: { error: 'اللغة والصورة لازم يبقوا موجودين 🗿' } }
         try {
             let formData = new FormData()
             formData.append('prompt', prompt || '')
@@ -159,7 +159,7 @@ let handler = async (m, { conn, command, text, usedPrefix }) => {
             let prompt = prm.join('|').trim()
             let q = m.quoted ? m.quoted : m
             let mime = (q.msg || q).mimetype || ''
-            if (!/image/.test(mime)) return m.reply('Kirim/reply gambar dengan command ini')
+            if (!/image/.test(mime)) return m.reply('ابعت/رد على صورة مع الأمر ده')
             let img = await q.download()
             let path = `./tmp/${Date.now()}.jpg`
             fs.writeFileSync(path, img)

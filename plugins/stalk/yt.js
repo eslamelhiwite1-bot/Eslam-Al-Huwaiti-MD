@@ -1,6 +1,6 @@
 const handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return conn.reply(m.chat, `Gunakan: ${usedPrefix}${command} <channel>`, m);
+    return conn.reply(m.chat, `استخدم: ${usedPrefix}${command} <القناة>`, m);
   }
 
   const channel = encodeURIComponent(text.trim());
@@ -12,7 +12,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
     const json = await res.json();
 
     if (!json.success) {
-      return conn.reply(m.chat, 'Gagal mengambil data channel.', m);
+      return conn.reply(m.chat, 'فشل جلب بيانات القناة.', m);
     }
 
     const data = json.data;
@@ -52,7 +52,7 @@ ${data.about}`;
     await m.react('✅');
   } catch (e) {
     await m.react('❌');
-    conn.reply(m.chat, `Terjadi kesalahan:\n${e.message}`, m);
+    conn.reply(m.chat, `حصل خطأ:\n${e.message}`, m);
   }
 };
 

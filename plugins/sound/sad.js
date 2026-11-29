@@ -4,14 +4,14 @@ let handler = async (m, { conn, args }) => {
   const sadNumber = parseInt(args[0] || '', 10)
 
   if (isNaN(sadNumber) || sadNumber < 1 || sadNumber > 34)
-    throw 'Masukkan nomor antara 1 dan 34\nContoh: .sad 2'
+    throw 'اكتب رقم بين ١ و ٣٤\nمثال: .sad 2'
 
   const audioUrl = `https://github.com/Rangelofficial/Sad-Music/raw/main/audio-sad/sad${sadNumber}.mp3`
 
   m.reply('🍬 Mengirim audio...')
 
   const res = await fetch(audioUrl)
-  if (!res.ok) throw 'Gagal mengunduh audio.'
+  if (!res.ok) throw 'فشل تنزيل الصوت.'
   const audioBuffer = Buffer.from(await res.arrayBuffer())
 
   const thumbUrl = 'https://files.catbox.moe/y5b7l6.jpg'
@@ -34,7 +34,7 @@ let handler = async (m, { conn, args }) => {
   }, { quoted: m })
 }
 
-handler.help = ['sad <nomor>']
+handler.help = ['sad <رقم>']
 handler.tags = ['sound']
 handler.command = /^sad$/i
 handler.limit = true

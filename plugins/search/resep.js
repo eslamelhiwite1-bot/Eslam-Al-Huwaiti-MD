@@ -25,12 +25,12 @@ const handler = async (m, { conn, text }) => {
   const results = await resep(query);
 
   if (results.length === 0) {
-    return conn.sendMessage(m.chat, { text: "Maaf, resep tidak ditemukan." }, { quoted: m });
+    return conn.sendMessage(m.chat, { text: "معلش، الوصفة مش موجودة." }, { quoted: m });
   }
 
-  let response = "*\`Pencarian Resep\`*\n\n";
+  let response = "*\`بحث وصفات\`*\n\n";
   results.forEach((item, index) => {
-    response += `${index + 1}. *${item.namaResep}*\n✿ Pembuat : ${item.pembuat}\n✿ Waktu : ${item.waktuMasak}\n✿ Link : ${item.linkResep}\n\n`;
+    response += `${index + 1}. *${item.namaResep}*\n✿ الناشر : ${item.pembuat}\n✿ الوقت : ${item.waktuMasak}\n✿ الرابط : ${item.linkResep}\n\n`;
   });
 
   response += "=====================\nكن أول واحد يشاركها. شارك وصفتك وساعد باقي المستخدمين!";

@@ -1,24 +1,24 @@
 let handler = async (m, { text, command, usedPrefix }) => {
-  if (!m.isGroup) throw 'Fitur ini hanya untuk grup!'
+  if (!m.isGroup) throw 'الميزة دي للجروبات بس!'
 
   let chat = global.db.data.chats[m.chat] || (global.db.data.chats[m.chat] = {})
   chat.listmsg = chat.listmsg || {}
 
   if (command === 'addlist') {
-    if (!m.quoted) throw 'Reply pesan yang ingin disimpan'
-    if (!text) throw `Contoh:\n${usedPrefix}addlist tes`
+    if (!m.quoted) throw 'رد على الرسالة اللي عايز تحفظها'
+    if (!text) throw `مثال:\n${usedPrefix}addlist تجربة`
 
     let key = text.trim().toLowerCase()
 
     chat.listmsg[key] = m.quoted.fakeObj || m.quoted
 
-    return m.reply(`✅ Berhasil menambahkan list *${key}*`)
+    return m.reply(`✅ تم إضافة القايمة *${key}*`)
   }
 
   if (command === 'list') {
     let keys = Object.keys(chat.listmsg)
 
-    if (!keys.length) throw 'List masih kosong'
+    if (!keys.length) throw 'القايمة لسه فاضية'
 
     let teks = '📋 *LIST MESSAGE*\n\n'
     teks += keys.map((v, i) => `${i + 1}. ${v}`).join('\n')
@@ -27,15 +27,15 @@ let handler = async (m, { text, command, usedPrefix }) => {
   }
 
   if (command === 'dellist') {
-    if (!text) throw `Contoh:\n${usedPrefix}dellist tes`
+    if (!text) throw `مثال:\n${usedPrefix}dellist تجربة`
 
     let key = text.trim().toLowerCase()
 
-    if (!chat.listmsg[key]) throw 'List tidak ditemukan'
+    if (!chat.listmsg[key]) throw 'القايمة مش موجودة'
 
     delete chat.listmsg[key]
 
-    return m.reply(`🗑️ Berhasil menghapus list *${key}*`)
+    return m.reply(`🗑️ تم مسح القايمة *${key}*`)
   }
 }
 

@@ -14,7 +14,7 @@ ${usedPrefix + command} Ronaldo`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ Username tidak ditemukan.')
+      return m.reply('❌ اسم المستخدم مش موجود.')
     }
 
     const r = data.result
@@ -62,7 +62,7 @@ ${usedPrefix + command} Ronaldo`)
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

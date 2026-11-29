@@ -48,8 +48,8 @@ async function cekresi(noresi, ekspedisi) {
       'luar-negeri-bea-cukai': 'BEACUKAI'
     }
 
-    if (!noresi) throw new Error('Nomor resi kosong!')
-    if (!Object.keys(_ekspedisi).includes(ekspedisi)) throw new Error(`Ekspedisi salah! Pilih: ${Object.keys(_ekspedisi).join(', ')}`)
+    if (!noresi) throw new Error('رقم الشحنة فاضي!')
+    if (!Object.keys(_ekspedisi).includes(ekspedisi)) throw new Error(`شركة الشحن غلط! اختار: ${Object.keys(_ekspedisi).join(', ')}`)
 
     const { data: html } = await axios.get('https://cekresi.com/')
     const $ = cheerio.load(html)
@@ -104,7 +104,7 @@ async function cekresi(noresi, ekspedisi) {
         if (cells.length >= 3) {
           const label = $res(cells[0]).text().trim()
           const value = $res(cells[2]).text().trim()
-          if (label === 'Tanggal Pengiriman') result.data.tanggalKirim = value
+          if (label === 'تاريخ الشحن') result.data.tanggalKirim = value
           if (label === 'Status') result.data.status = value
         }
       })

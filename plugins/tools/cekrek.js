@@ -38,7 +38,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['cekrek <bank>|<nomor>']
+handler.help = ['cekrek <البنك>|<الرقم>']
 handler.tags = ['tools']
 handler.command = /^(cekrek|cekrekening)$/i
 handler.limit = true

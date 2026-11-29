@@ -1,5 +1,5 @@
 /* 
-`[ Cari Grup ]`
+`[ بحث عن جروب ]`
 type : plugins esm 
 sumber scrape : https://whatsapp.com/channel/0029VafzAqeFSAszE4uo132D/384
 */
@@ -50,7 +50,7 @@ async function searchGroups(keywords) {
           if (!tag.length) continue
 
           const link = tag.attr('href')
-          const title = tag.attr('title')?.replace('Whatsapp group invite link: ', '') || 'Tanpa Nama'
+          const title = tag.attr('title')?.replace('Whatsapp group invite link: ', '') || 'من غير اسم'
           const description_tag = $(maindiv).find('p.descri')
           const description = description_tag.text().trim() || 'مفيش وصف'
           const group_id = link.split('/').pop()
@@ -94,7 +94,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     let teks = `*\`نتايج البحث عن جروبات\`*\n\n`
     groups.forEach((group, i) => {
       teks += `${i + 1}. *${group.Name}*\n`
-      teks += `✿ Link : ${group.Link}\n`
+      teks += `✿ الرابط : ${group.Link}\n`
       teks += `✿ Deskripsi : ${group.Description}\n`
       teks += `✿ Keyword : ${group.Keyword}\n\n`
     })
@@ -103,7 +103,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply(teks)
 
   } catch (e) {
-    m.reply(`❌ Terjadi error: ${e.message}`)
+    m.reply(`❌ حصل خطأ: ${e.message}`)
   }
 }
 

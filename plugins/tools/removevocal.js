@@ -27,7 +27,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         await conn.sendMessage(m.chat, { react: { text: "⏳", key: m.key } });
 
         const buffer = await m.quoted.download();
-        if (!buffer) throw new Error("Gagal mengunduh audio");
+        if (!buffer) throw new Error("فشل تنزيل الصوت");
 
         const tmpDir = os.tmpdir();
         tempFile = path.join(tmpDir, `${Date.now()}.mp3`);

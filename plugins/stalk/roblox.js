@@ -29,7 +29,7 @@ if (fs.existsSync(FONT_TEXT_PATH)) {
 }
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) return m.reply(`Contoh:\n${usedPrefix + command} <username>`)
+  if (!text) return m.reply(`مثال:\n${usedPrefix + command} <اسم_المستخدم>`)
 
   await m.react('🕒')
 
@@ -37,7 +37,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let json = await robloxStalk(text)
     if (!json) {
       await m.react('❌')
-      return m.reply('❌ Gagal mengambil data. Username mungkin tidak ditemukan.')
+      return m.reply('❌ فشل جلب البيانات. غالباً اسم المستخدم مش موجود.')
     }
 
     let { account, presence, stats, badges } = json
@@ -131,7 +131,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     ctx.fillText(`Display    : ${displayDisplay}`, 255, 205)
     ctx.fillText(`Friends    : ${stats.friendCount}  |  Followers : ${stats.followers}`, 255, 235)
     ctx.fillText(`Following  : ${stats.following}`, 255, 265)
-    ctx.fillText(`Verified   : ${account.hasVerifiedBadge ? 'Ya' : 'Tidak'}  |  Banned : ${account.isBanned ? 'Ya' : 'Tidak'}`, 255, 295)
+    ctx.fillText(`موثّق   : ${account.hasVerifiedBadge ? 'أيوه' : 'لأ'}  |  محظور : ${account.isBanned ? 'أيوه' : 'لأ'}`, 255, 295)
 
     drawNeubrutalCard(40, 355, 720, 85, '#FFECEC', 12, 5)
     ctx.fillStyle = '#000000'
@@ -177,7 +177,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (err) {
     console.error(err)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan saat mengambil data Roblox.')
+    m.reply('❌ حصل خطأ وانا بجيب بيانات Roblox.')
   }
 }
 
@@ -207,10 +207,10 @@ async function robloxStalk(username) {
       const p = res.data?.userPresences?.[0] || {}
       return {
         isOnline: p.userPresenceType === 2,
-        lastOnline: p.lastOnline || 'Tidak tersedia',
-        location: p.lastLocation || 'Tidak sedang bermain apa pun (offline)'
+        lastOnline: p.lastOnline || 'مش متاح',
+        location: p.lastLocation || 'مش بيلعب حاجة دلوقتي (أوفلاين)'
       }
-    }).catch(() => ({ isOnline: false, lastOnline: 'Tidak tersedia', location: 'Tidak sedang bermain apa pun (offline)' }))
+    }).catch(() => ({ isOnline: false, lastOnline: 'مش متاح', location: 'مش بيلعب حاجة دلوقتي (أوفلاين)' }))
 
     const getFriendCount = id => axios.get(`https://friends.roblox.com/v1/users/${id}/friends/count`, { headers }).then(res => res.data?.count || 0).catch(() => 0)
     const getFollowers = id => axios.get(`https://friends.roblox.com/v1/users/${id}/followers/count`, { headers }).then(res => res.data?.count || 0).catch(() => 0)
@@ -218,7 +218,7 @@ async function robloxStalk(username) {
     const getBadges = id => axios.get(`https://badges.roblox.com/v1/users/${id}/badges?limit=10&sortOrder=Desc`, { headers }).then(res => res.data?.data?.map(b => ({ name: b.name, description: b.description, iconImageId: b.iconImageId })) || []).catch(() => [])
 
     const userData = await getUsernameData()
-    if (!userData) throw new Error('Username tidak ditemukan.')
+    if (!userData) throw new Error('اسم المستخدم مش موجود.')
 
     const id = userData.id
     const [userDetails, profilePicture, presence, friendCount, followers, following, badges] = await Promise.all([

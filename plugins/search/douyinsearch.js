@@ -24,7 +24,7 @@ ${usedPrefix + command} beautiful dance`)
 
     } catch (e) {
         console.error(e)
-        m.reply('Gagal mencari video Douyin.')
+        m.reply('فشل البحث عن فيديو Douyin.')
     }
 }
 

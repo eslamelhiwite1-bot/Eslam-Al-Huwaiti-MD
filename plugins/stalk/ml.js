@@ -118,12 +118,12 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
       await conn.reply(m.chat, `*\`Mobile Legends Stalker\`*\n\n✿ Status : Akun tidak ditemukan\n✿ Catatan : Pastikan User ID dan Server ID sudah benar.`, m)
       await m.react('❌')
     } else {
-      await conn.reply(m.chat, '❌ Terjadi kesalahan saat mengambil data.', m)
+      await conn.reply(m.chat, '❌ حصل خطأ وانا بجيب البيانات.', m)
       await m.react('❌')
     }
   } catch (error) {
     console.error(error)
-    await conn.reply(m.chat, '❌ Terjadi kesalahan saat mengambil data Mobile Legends.', m)
+    await conn.reply(m.chat, '❌ حصل خطأ وانا بجيب بيانات Mobile Legends.', m)
     await m.react('❌')
   }
 }

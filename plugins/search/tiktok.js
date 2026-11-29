@@ -47,7 +47,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!text) {
     return m.reply(
-      `Masukkan kata kunci TikTok.\n\nمثال:\n${usedPrefix + command} Makima edit`
+      `اكتب كلمة البحث في تيك توك.\n\nمثال:\n${usedPrefix + command} Makima edit`
     )
   }
 
@@ -63,18 +63,18 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!data?.status || !Array.isArray(data.result) || data.result.length === 0) {
       await m.react('❌')
-      return m.reply('Video TikTok tidak ditemukan.')
+      return m.reply('مفيش فيديو تيك توك.')
     }
 
     const result = data.result.find(v => v?.data)
 
     if (!result) {
       await m.react('❌')
-      return m.reply('Media video tidak ditemukan pada hasil pencarian.')
+      return m.reply('مفيش ميديا فيديو في نتايج البحث.')
     }
 
     const caption = `*\`TikTok Search\`*\n\n` +
-      `✿ Judul : ${result.title || 'TikTok Video'}\n` +
+      `✿ العنوان : ${result.title || 'فيديو تيك توك'}\n` +
       `✿ Uploader : ${result.author?.nickname || 'Unknown'}`
 
     await sendCustomMessage(

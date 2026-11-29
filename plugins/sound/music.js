@@ -1,7 +1,7 @@
 let handler = async (m, { conn, args }) => {
   if (!args[0]) {
     return m.reply(
-      `Contoh penggunaan:\n` +
+      `طريقة الاستخدام:\n` +
       `.music 1\n` +
       `.music 65`
     )
@@ -10,7 +10,7 @@ let handler = async (m, { conn, args }) => {
   const num = parseInt(args[0])
 
   if (isNaN(num) || num < 1 || num > 65) {
-    return m.reply('Masukkan nomor dari 1 sampai 65.')
+    return m.reply('اكتب رقم من ١ لـ ٦٥.')
   }
 
   const musicUrl = `https://github.com/Rez4-3yz/Music-rd/raw/master/music/music${num}.mp3`
@@ -27,7 +27,7 @@ let handler = async (m, { conn, args }) => {
       { quoted: m }
     )
   } catch {
-    m.reply('❌ Sound tidak ditemukan atau gagal diambil.')
+    m.reply('❌ الصوت مش موجود أو فشل جلبه.')
   }
 }
 

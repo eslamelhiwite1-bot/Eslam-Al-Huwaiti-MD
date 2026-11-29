@@ -17,7 +17,7 @@ async function webpToMp4(buffer) {
   const height = img.height
 
   if (!img.hasAnim || !img.frames || img.frames.length === 0) {
-    throw new Error('Sticker ini bukan animasi (cuma 1 frame), nggak perlu di-convert ke video')
+    throw new Error('الستيكر ده مش متحرك (فريم واحد)، مش محتاج تحويل لفيديو')
   }
 
   const frameBuffers = []
@@ -104,7 +104,7 @@ let handler = async (m, { conn }) => {
 
     const media = await m.quoted.download()
 
-    if (!media) throw new Error('Gagal download sticker')
+    if (!media) throw new Error('فشل تنزيل الستيكر')
 
     const video = await webpToMp4(media)
 
@@ -124,7 +124,7 @@ let handler = async (m, { conn }) => {
       react: { text: '❌', key: m.key }
     }).catch(() => {})
 
-    m.reply('❌ Gagal convert sticker ke video: ' + (e.message || e))
+    m.reply('❌ فشل تحويل الستيكر لفيديو: ' + (e.message || e))
   }
 }
 

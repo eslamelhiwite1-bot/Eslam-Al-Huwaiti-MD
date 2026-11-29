@@ -1,8 +1,8 @@
 const handler = async (m, { conn, text, usedPrefix, command }) => {
 	if (!text) {
 		return m.reply(
-			`Masukkan username member JKT48.\n\n` +
-			`Contoh:\n` +
+			`اكتب اسم مستخدم عضو JKT48.\n\n` +
+			`مثال:\n` +
 			`${usedPrefix + command} Freya`
 		);
 	}
@@ -20,7 +20,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 		const json = await res.json();
 
 		if (!json.status) {
-			return m.reply(`❌ ${json.message || "Member tidak ditemukan."}`);
+			return m.reply(`❌ ${json.message || "العضو مش موجود."}`);
 		}
 
 		const d = json.result;
@@ -64,7 +64,7 @@ ${d.jikosokai}
 
 			const img = await fetch(proxy);
 
-			if (!img.ok) throw new Error("Gagal mengambil gambar.");
+			if (!img.ok) throw new Error("فشل جلب الصورة.");
 
 			image = Buffer.from(await img.arrayBuffer());
 		}

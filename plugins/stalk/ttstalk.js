@@ -12,7 +12,7 @@ ${usedPrefix + command} jokowi`)
         const url = `${global.APIs.deline}/stalker/ttstalk?username=${encodeURIComponent(text)}`
         const { data } = await axios.get(url)
 
-        if (!data.status) throw 'User tidak ditemukan'
+        if (!data.status) throw 'المستخدم مش موجود'
 
         const u = data.result.user
         const s = data.result.stats
@@ -39,7 +39,7 @@ ${usedPrefix + command} jokowi`)
 
     } catch (e) {
         console.error(e)
-        m.reply('Gagal melakukan TikTok Stalk.')
+        m.reply('فشل تيك توك ستالك.')
     }
 }
 

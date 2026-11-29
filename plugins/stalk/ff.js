@@ -14,7 +14,7 @@ ${usedPrefix + command} <uid>`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ UID tidak ditemukan.')
+      return m.reply('❌ الـUID مش موجود.')
     }
 
     const r = data.result
@@ -70,7 +70,7 @@ ${usedPrefix + command} <uid>`)
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

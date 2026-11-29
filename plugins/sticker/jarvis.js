@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 		return m.reply(
 			`❮❗┇ ابعت نص أو رد على رسالة ❯\n\n` +
 			`مثال:\n` +
-			`${usedPrefix + command} Jarvis, bukan kah ini my`
+			`${usedPrefix + command} Jarvis, ده مش my`
 		)
 	}
 

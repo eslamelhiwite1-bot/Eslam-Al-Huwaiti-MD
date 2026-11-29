@@ -14,7 +14,7 @@ ${usedPrefix + command} <username>`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ Username tidak ditemukan.')
+      return m.reply('❌ اسم المستخدم مش موجود.')
     }
 
     const r = data.result
@@ -25,7 +25,7 @@ ${usedPrefix + command} <username>`)
       ['Bio', r.description],
       ['Followers', r.followers],
       ['Total Like', r.total_like],
-      ['Total Video', r.total_video]
+      ['إجمالي الفيديوهات', r.total_video]
     ]
 
     let caption = `   *SnackVideo Stalker*\n\n`
@@ -55,7 +55,7 @@ ${usedPrefix + command} <username>`)
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('❌ Terjadi kesalahan.')
+    m.reply('❌ حصل خطأ.')
   }
 }
 

@@ -4,7 +4,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   const headers = { 'user-agent': 'NB Android/1.0.0' }
 
   if (/^copy$/i.test(command)) {
-    if (!args[0] || !args[1]) throw `❮❗┇ الصيغة غلط ❯\nمثال:\n${usedPrefix}copy email nama@tempmail.lol`
+    if (!args[0] || !args[1]) throw `❮❗┇ الصيغة غلط ❯\nمثال:\n${usedPrefix}copy email name@tempmail.lol`
     const [tipe, ...teks] = args
     const isi = teks.join(' ')
     return m.reply(`Disalin:\n${isi}`)
@@ -12,12 +12,12 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
   if (/cek$/i.test(command)) {
     const token = args[0]
-    if (!token) throw `Masukkan token!\n\nمثال:\n${usedPrefix + command} <token>`
+    if (!token) throw `اكتب التوكن!\n\nمثال:\n${usedPrefix + command} <token>`
 
     try {
       const { data } = await axios.get(`https://api.tempmail.lol/v2/inbox?token=${token}`, { headers })
 
-      if (data.expired) throw 'Email sudah expired'
+      if (data.expired) throw 'الإيميل انتهت صلاحيته'
 
       const emails = data.emails?.map((e, i) => `
 Email ${i + 1}
@@ -26,11 +26,11 @@ Subjek: ${e.subject}
 Waktu: ${e.createdAt}
 
 ${e.body}
-`.trim()).join('\n\n') || 'Belum ada email masuk'
+`.trim()).join('\n\n') || 'مفيش إيميلات واردة لسه'
 
       return m.reply(`Inbox ${token}\n\n${emails}`)
     } catch (e) {
-      throw `Gagal cek inbox:\n${e?.response?.data?.error || e.message}`
+      throw `فشل فحص الوارد:\n${e?.response?.data?.error || e.message}`
     }
   }
 

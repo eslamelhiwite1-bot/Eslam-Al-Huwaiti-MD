@@ -19,7 +19,7 @@ async function uploadImage(imageBuffer) {
 
         return `https://www.pic.surf/${identifier}`;
     } catch (error) {
-        throw new Error(`Upload gagal: ${error.response ? error.response.data : error.message}`);
+        throw new Error(`فشل الرفع: ${error.response ? error.response.data : error.message}`);
     }
 }
 

@@ -17,7 +17,7 @@ async function checkDataBreach(email) {
     const $ = cheerio.load(response.data)
     const info = $('.text-center.col-md-6.col-lg-5 > div > h2').text()
 
-    if (info === 'WAH SELAMAT!') {
+    if (info === 'مبروك!') {
       return []
     }
 
@@ -67,17 +67,17 @@ let handler = async (m, { conn, args, command }) => {
       return m.reply(`✅ الإيميل *${args[0]}* مش موجود في قواعد التسريبات.`)
     }
 
-    let txt = `⚠️ Email *${args[0]}* ditemukan dalam ${result.length} kebocoran:\n\n`
+    let txt = `⚠️ الإيميل *${args[0]}* موجود في ${result.length} تسريب:\n\n`
     for (let i = 0; i < result.length; i++) {
       const item = result[i]
-      txt += `*${i + 1}. ${item.title}*\n📅 Tanggal : ${item.date}\n🗂️ Data    : ${item.breached_data}\n📊 Jumlah  : ${item.total_breach}\n\n`
+      txt += `*${i + 1}. ${item.title}*\n📅 التاريخ : ${item.date}\n🗂️ البيانات    : ${item.breached_data}\n📊 العدد  : ${item.total_breach}\n\n`
     }
 
     await conn.reply(m.chat, txt, m)
 
   } catch (e) {
     console.error(e)
-    m.reply('❌ Terjadi error saat memeriksa data breach.')
+    m.reply('❌ حصل خطأ وانا بفحص التسريبات.')
   }
 }
 

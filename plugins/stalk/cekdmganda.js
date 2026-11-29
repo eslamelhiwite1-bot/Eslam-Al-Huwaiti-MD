@@ -12,7 +12,7 @@ import axios from "axios"
 
 let handler = async (m, { args, usedPrefix, command }) => {
     if (args.length < 2) {
-        return m.reply(`┌˚₊ ๑│ ᴍ ʟ ʙ ʙ   ᴄ ʜ ᴇ ᴄ ᴋ ᴇ ʀ │๑˚₊ 🎮\n┇ \n│ ❌ *Input kurang lengkap cuy!*\n│ \n│ 📌 *Cara pakai:*\n│ ${usedPrefix + command} 12345678 123\n│ \n│ 📝 *Contoh:*\n│ ${usedPrefix + command} 987654321 2345\n┇ \n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
+        return m.reply(`┌˚₊ ๑│ ᴍ ʟ ʙ ʙ   ᴄ ʜ ᴇ ᴄ ᴋ ᴇ ʀ │๑˚₊ 🎮\n┇ \n│ ❌ *البيانات ناقصة!*\n│ \n│ 📌 *طريقة الاستخدام:*\n│ ${usedPrefix + command} 12345678 123\n│ \n│ 📝 *مثال:*\n│ ${usedPrefix + command} 987654321 2345\n┇ \n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
     }
 
     const [uid, zone] = args
@@ -42,7 +42,7 @@ let handler = async (m, { args, usedPrefix, command }) => {
         const shop = data?.data?.shop_info
         const user = data?.data?.user_info
 
-        if (!shop || !user) throw new Error("Data akun atau zona tidak valid / Server Maintenance.")
+        if (!shop || !user) throw new Error("بيانات الحساب أو المنطقة غلط / السيرفر في صيانة.")
 
         const parseGoods = (goods) =>
             goods
@@ -59,12 +59,12 @@ let handler = async (m, { args, usedPrefix, command }) => {
 
         if (!firstRecharge.length) {
             await m.react("❌")
-            return m.reply(`┌˚₊ ๑│ ᴍ ʟ ʙ ʙ   ᴄ ʜ ᴇ ᴄ ᴋ ᴇ ʀ │๑˚₊ 🎮\n┇ \n│ ❌ *Promo First Recharge Tidak Ditemukan.*\n│ Akun ini kemungkinan sudah mengambil semua bonus event.\n┇ \n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
+            return m.reply(`┌˚₊ ๑│ ᴍ ʟ ʙ ʙ   ᴄ ʜ ᴇ ᴄ ᴋ ᴇ ʀ │๑˚₊ 🎮\n┇ \n│ ❌ *عرض أول شحن مش موجود.*\n│ غالباً الحساب ده خد كل مكافآت الحدث.\n┇ \n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
         }
 
         let listHasil = ""
         firstRecharge.forEach((v, i) => {
-            listHasil += `│   ${i + 1}. ${v.title}\n│      *Status:* ${v.available ? "✅ Tersedia" : "❌ Sudah Dibeli"}\n│\n`
+            listHasil += `│   ${i + 1}. ${v.title}\n│      *الحالة:* ${v.available ? "✅ متاح" : "❌ اتشترى"}\n│\n`
         })
 
         let caption = `┌˚₊ ๑│ ᴍ ʟ ʙ ʙ   ᴄ ʜ ᴇ ᴄ ᴋ ᴇ ʀ │๑˚₊ 🎮\n┇ \n` +
@@ -83,7 +83,7 @@ let handler = async (m, { args, usedPrefix, command }) => {
     } catch (e) {
         console.error('[MLBB CEK DM GANDA ERROR]', e)
         await m.react("❌")
-        m.reply(`┌˚₊ ๑│ ꜱ ʏ ꜱ ᴛ ᴇ ᴍ   ᴇ ʀ ʀ ᴏ ʀ │๑˚₊ ❌\n┇ Gagal melakukan pengecekan akun.\n┇ *Detail:* ${e.message || e}\n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
+        m.reply(`┌˚₊ ๑│ ꜱ ʏ ꜱ ᴛ ᴇ ᴍ   ᴇ ʀ ʀ ᴏ ʀ │๑˚₊ ❌\n┇ فشل فحص الحساب.\n┇ *التفاصيل:* ${e.message || e}\n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
     }
 }
 

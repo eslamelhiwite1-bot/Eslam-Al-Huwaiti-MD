@@ -37,11 +37,11 @@ async function getDuration(file) {
 
 const handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text) {
-        return m.reply(`Gunakan:\n${usedPrefix + command} <teks bahasa Jepang>`)
+        return m.reply(`استخدم:\n${usedPrefix + command} <نص بالياباني>`)
     }
 
     if (!/[\u3040-\u30ff\u4e00-\u9faf]/.test(text)) {
-        return m.reply('Hanya mendukung bahasa Jepang')
+        return m.reply('بيدعم اليابانية بس')
     }
 
     const tts = new TTSQueue()
@@ -60,7 +60,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
         )
 
         if (!audioData?.url) {
-            return m.reply('Gagal mengambil audio')
+            return m.reply('فشل جلب الصوت')
         }
 
         const wavPath = path.join(tmpdir(), `tts_${Date.now()}.wav`)
@@ -99,7 +99,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
     } catch (err) {
         console.error('[TTS ERROR]', err)
-        await m.reply('Gagal generate TTS')
+        await m.reply('فشل توليد الصوت')
     }
 }
 

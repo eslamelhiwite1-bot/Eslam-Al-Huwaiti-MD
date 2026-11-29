@@ -142,8 +142,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
         let out = `*✨ Image To Ascii (Auto-Width) ✨*\n\n`;
         out += `*🖼️ Width otomatis:* *${width}*\n\n`;
-        out += `*📄 Hasil ASCII:*\n\`\`\`\n${ascii}\n\`\`\``;
-        if (share) out += `\n*🔗 Share Link:* ${share}`;
+        out += `*📄 نتيجة ASCII:*\n\`\`\`\n${ascii}\n\`\`\``;
+        if (share) out += `\n*🔗 رابط المشاركة:* ${share}`;
 
         await m.reply(out);
     } catch (e) {

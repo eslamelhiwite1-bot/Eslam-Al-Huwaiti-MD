@@ -22,7 +22,7 @@ print("\\n".join(modules))
     const modules = stdout.trim()
 
     if (!modules) {
-      return m.reply('Tidak ada module tambahan yang ditemukan.')
+      return m.reply('مفيش وحدات إضافية.')
     }
 
     const maxLength = 3500
@@ -30,7 +30,7 @@ print("\\n".join(modules))
     await m.reply(
       `🐍 *Python Modules*\n\n${
         modules.length > maxLength
-          ? modules.slice(0, maxLength) + '\\n\\n...masih ada lagi.'
+          ? modules.slice(0, maxLength) + '\\n\\n...وفيه كمان.'
           : modules
       }`
     )

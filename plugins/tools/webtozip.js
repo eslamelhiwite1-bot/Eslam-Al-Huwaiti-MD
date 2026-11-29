@@ -15,7 +15,7 @@ ${usedPrefix + command} https://example.com`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ Gagal mengambil website.')
+      return m.reply('❌ فشل جلب الموقع.')
     }
 
     const r = data.result

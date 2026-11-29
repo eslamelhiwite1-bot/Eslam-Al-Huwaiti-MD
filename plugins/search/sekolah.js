@@ -79,7 +79,7 @@ let handler = async (m, { conn, text }) => {
 }
 
 handler.command = /^(sekolah|carisekolah)$/i
-handler.help = ["sekolah <nama>"]
+handler.help = ["sekolah <الاسم>"]
 handler.tags = ["search"]
 handler.register = true
 handler.limit = true

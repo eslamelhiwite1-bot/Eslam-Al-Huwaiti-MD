@@ -3,12 +3,12 @@ const handler = async (m, { conn, text, command, isOwner }) => {
     await m.react('🆔')
 
     if (/^(cekidgc|cekidgrup)$/i.test(command)) {
-      if (!isOwner) return m.reply('❌ Khusus owner.')
+      if (!isOwner) return m.reply('❌ للأونر بس.')
       if (!m.isGroup) return m.reply('❌ ❌ الفيچر دي في الجروبات بس.')
 
       let id = m.chat
 
-      return await conn.sendMessage(m.chat, { text: `✨ *ID Grup:*\n${id}` }, { quoted: m })
+      return await conn.sendMessage(m.chat, { text: `✨ *معرف الجروب:*\n${id}` }, { quoted: m })
     }
 
     if (/^(cekidch|idch)$/i.test(command)) {

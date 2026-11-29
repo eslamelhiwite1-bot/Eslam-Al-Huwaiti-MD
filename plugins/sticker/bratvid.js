@@ -2,7 +2,7 @@ import { sticker } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, args }) => {
   const text = args.join(' ') || (m.quoted && m.quoted.text)
-  if (!text) return m.reply(`✨ Masukin teks dong!\nContoh: .bratvid halo hilman`)
+  if (!text) return m.reply(`✨ اكتب النص الأول!\nمثال: .bratvid أهلاً`)
 
   try {
     const url = `https://brat.siputzx.my.id/gif?text=${encodeURIComponent(text)}`

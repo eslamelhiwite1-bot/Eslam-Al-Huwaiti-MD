@@ -11,7 +11,7 @@ let handler = async (m, { conn, text }) => {
 
     const stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
 
-    if (!stickerBuffer) throw 'Gagal membuat stiker'
+    if (!stickerBuffer) throw 'فشل إنشاء الستيكر'
 
     await conn.sendFile(m.chat, stickerBuffer, 'sticker.webp', '', m)
 

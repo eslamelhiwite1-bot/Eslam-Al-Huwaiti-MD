@@ -81,7 +81,7 @@ let handler = async (m, { text }) => {
     usage = kategoriRaw.toLowerCase().split(',').map(k => k.trim()).filter(k => ALL_CATEGORIES.includes(k))
   }
 
-  m.reply('Sedang mencari nama random, tunggu sebentar ya Senpai...')
+  m.reply('بدور على اسم عشوائي، استنى شوية...')
 
   try {
     let names = await generateRandomName({
@@ -91,15 +91,15 @@ let handler = async (m, { text }) => {
       customSurname,
       usage
     })
-    if (!names.length) return m.reply('Gagal mendapatkan nama random, coba lagi ya Senpai.')
+    if (!names.length) return m.reply('فشل جلب الاسم العشوائي، جرب تاني.')
 
     let namaJadi = names.join(' ')
 
     let teks = `*Random Name Generator*\n`
     teks += `• Gender: ${gender === 'm' ? 'Cowok' : gender === 'f' ? 'Cewek' : 'Bebas'}\n`
-    teks += `• Jumlah Kata: ${number}\n`
-    teks += `• Surname: ${surnameType === 'random' ? 'Random' : (customSurname ? customSurname : 'Tidak ada')}\n`
-    teks += `• Kategori: ${usage.length ? usage.join(', ') : 'Semua'}\n\n`
+    teks += `• عدد الكلمات: ${number}\n`
+    teks += `• اللقب: ${surnameType === 'random' ? 'عشوائي' : (customSurname ? customSurname : 'مفيش')}\n`
+    teks += `• التصنيف: ${usage.length ? usage.join(', ') : 'الكل'}\n\n`
     teks += `*${namaJadi}*`
 
     m.reply(teks)

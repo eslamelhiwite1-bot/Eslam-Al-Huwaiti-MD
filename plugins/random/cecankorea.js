@@ -6,7 +6,7 @@ let handler = async (m, { conn }) => {
     await conn.sendFile(m.chat, url, 'cecan.jpg', caption, m)
   } catch (e) {
     console.error(e)
-    m.reply(`❌ Gagal ambil gambar cecan.\n${e}`)
+    m.reply(`❌ فشل جلب الصورة.\n${e}`)
   }
 }
 

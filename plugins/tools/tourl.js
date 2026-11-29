@@ -5,13 +5,13 @@ let handler = async (m, { conn }) => {
   let q = m.quoted ? m.quoted : m
   let mime = (q.msg || q).mimetype || ''
 
-  if (!mime) return m.reply('✨ Reply/kirim file yang mau diupload.')
+  if (!mime) return m.reply('✨ رد/ابعت الملف اللي عايز ترفعه.')
 
   try {
     await m.react('✨')
 
     let buffer = await q.download()
-    if (!buffer) throw 'Gagal download media'
+    if (!buffer) throw 'فشل تنزيل الميديا'
 
     let ext = mime.split('/')[1] || 'bin'
     let filename = `upload_${Date.now()}.${ext}`
@@ -25,11 +25,11 @@ let handler = async (m, { conn }) => {
       { headers: form.getHeaders() }
     )
 
-    if (!data?.files?.length) throw 'Upload gagal'
+    if (!data?.files?.length) throw 'فشل الرفع'
 
     let url = data.files[0].url || data.files[0]
 
-    await conn.sendMessage(m.chat, { text: `✨ *Berhasil Upload ke CDN!*\n\n✨ ${url}` }, { quoted: m })
+    await conn.sendMessage(m.chat, { text: `✨ *تم الرفع على CDN!*\n\n✨ ${url}` }, { quoted: m })
 
   } catch (e) {
     console.error(e)

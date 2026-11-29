@@ -8,32 +8,32 @@ import axios from 'axios'
 
 const handler = async (m, { args, usedPrefix, command }) => {
   const nik = args[0]
-  if (!nik) return m.reply(`Masukkan NIK!\nمثال:\n${usedPrefix + command} 3275010202010001`)
-  if (nik.length !== 16) return m.reply('❌ Panjang NIK harus 16 digit.')
+  if (!nik) return m.reply(`اكتب الرقم القومي!\nمثال:\n${usedPrefix + command} 3275010202010001`)
+  if (nik.length !== 16) return m.reply('❌ الرقم القومي لازم يبقى ١٦ رقم.')
 
   try {
     const res = await parseNIK(nik)
-    m.reply(`📄 *Hasil Parsing NIK*\n\n` +
+    m.reply(`📄 *نتيجة تحليل الرقم القومي*\n\n` +
       `• *NIK:* ${res.nik}\n` +
       `• *Jenis Kelamin:* ${res.kelamin}\n` +
-      `• *Tanggal Lahir:* ${res.lahir_lengkap} (${res.lahir})\n` +
+      `• *تاريخ الميلاد:* ${res.lahir_lengkap} (${res.lahir})\n` +
       `• *Umur:* ${res.tambahan.usia} (${res.tambahan.kategori_usia})\n` +
       `• *Zodiak:* ${res.tambahan.zodiak}\n` +
       `• *Ultah:* ${res.tambahan.ultah}\n` +
       `• *Pasaran:* ${res.tambahan.pasaran}\n\n` +
       `📍 *Wilayah*\n` +
-      `• Provinsi: ${res.provinsi.nama}\n` +
+      `• المحافظة: ${res.provinsi.nama}\n` +
       `• ${res.kotakab.jenis}: ${res.kotakab.nama}\n` +
-      `• Kecamatan: ${res.kecamatan.nama}\n` +
+      `• القسم: ${res.kecamatan.nama}\n` +
       `• Kode Wilayah: ${res.kode_wilayah}\n` +
-      `• No Urut: ${res.nomor_urut}`
+      `• رقم التسلسل: ${res.nomor_urut}`
     )
   } catch (err) {
     m.reply('❌ ' + err.message)
   }
 }
 
-handler.help = ['nik <nomor>']
+handler.help = ['nik <رقم>']
 handler.tags = ['tools']
 handler.command = /^nik$/i
 export default handler
@@ -41,7 +41,7 @@ export default handler
 // === Fungsi Utama (Mandiri) ===
 async function parseNIK(nik) {
   const provinces = Object.fromEntries((await axios.get('https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json')).data.map(p => [p.id, p.name.toUpperCase()]))
-  if (!provinces[nik.slice(0, 2)]) throw new Error('Kode provinsi tidak valid.')
+  if (!provinces[nik.slice(0, 2)]) throw new Error('كود المحافظة غلط.')
 
   const provinceId = nik.slice(0, 2)
   const regencies = Object.fromEntries((await axios.get(`https://emsifa.github.io/api-wilayah-indonesia/api/regencies/${provinceId}.json`)).data.map(r => [r.id, r.name.toUpperCase()]))
@@ -74,11 +74,11 @@ async function parseNIK(nik) {
   let days = today.getDate() - birth.getDate()
   if (days < 0) { days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); months-- }
   if (months < 0) { months += 12; years-- }
-  const age = `${years} Tahun ${months} Bulan ${days} Hari`
+  const age = `${years} سنة ${months} شهر ${days} يوم`
   const category = years < 12 ? 'Anak-anak' : years < 18 ? 'Remaja' : years < 60 ? 'Dewasa' : 'Lansia'
 
   const nextBday = new Date(today.getMonth() < month - 1 ? today.getFullYear() : today.getFullYear() + 1, month - 1, birthDay)
-  const countdown = `${Math.floor((nextBday - today) / (1000 * 60 * 60 * 24 * 30))} Bulan ${Math.floor((nextBday - today) / (1000 * 60 * 60 * 24) % 30)} Hari`
+  const countdown = `${Math.floor((nextBday - today) / (1000 * 60 * 60 * 24 * 30))} شهر ${Math.floor((nextBday - today) / (1000 * 60 * 60 * 24) % 30)} يوم`
 
   const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
   const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']

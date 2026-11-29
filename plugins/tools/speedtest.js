@@ -6,7 +6,7 @@ const execAsync = promisify(exec)
 const SPEEDTEST_SCRIPT = path.join(process.cwd(), 'speed.py')
 
 let handler = async (m, { conn }) => {
-  await m.reply(' Lagi ngetes kecepatan koneksi server, tunggu bentar ya...')
+  await m.reply('بفحص سرعة اتصال السيرفر، استنى شوية...')
 
   try {
     const { stdout } = await execAsync(

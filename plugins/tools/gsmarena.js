@@ -63,18 +63,18 @@ async function scrapeAllSpecs(url) {
 }
 
 let handler = async (m, { conn, text }) => {
-  if (!text) return m.reply('Mau Cari Hp Ap');
+  if (!text) return m.reply('عايز تدور على أنهي موبايل');
   
   m.reply('Search for HP Specifications...');
   
   const phoneUrl = await searchPhone(text);
   if (!phoneUrl) {
-    return m.reply(`HP "${text}" tidak ditemukan!`);
+    return m.reply(`الموبايل "${text}" مش موجود!`);
   }
 
   const result = await scrapeAllSpecs(phoneUrl);
   if (!result) {
-    return m.reply(`Gagal mendapatkan data untuk "${text}"`);
+    return m.reply(`فشل جلب بيانات "${text}"`);
   }
 
   const { phoneName, specs, prices, imageUrl } = result;
@@ -102,7 +102,7 @@ let handler = async (m, { conn, text }) => {
   }
 };
 
-handler.help = ['gsmarena <nama hp>'];
+handler.help = ['gsmarena <اسم الموبايل>'];
 handler.command = ['gsmarena', 'gsmspek', 'hpspek'];
 handler.tags = ['tools', 'internet'];
 

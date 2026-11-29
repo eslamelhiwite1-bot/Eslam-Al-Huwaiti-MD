@@ -110,7 +110,7 @@ let handler = async (m, { conn }) => {
       await conn.sendMessage(
         jid,
         {
-          text: "Ini bukan sticker WEBP biasa. Untuk lottie/application/was beda cara.",
+          text: "ده مش ستيكر WEBP عادي. الـlottie/application/was ليها طريقة تانية.",
         },
         { quoted: m },
       );
@@ -183,12 +183,12 @@ let handler = async (m, { conn }) => {
       messageId: msg.key.id,
     });
 
-    console.log("✅ Sticker berhasil diberi EXIF/atribut dan dikirim ulang");
+    console.log("✅ الستيكر اتحط عليه الـEXIF واتبعت تاني");
   } catch (e) {
     console.error("❌ Error inject sticker metadata:", e);
     await conn.sendMessage(
       m.chat || m.key.remoteJid,
-      { text: "Gagal inject atribut sticker. Cek console." },
+      { text: "فشل حقن خصائص الستيكر. شوف الكونسول." },
       { quoted: m },
     );
   }

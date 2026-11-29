@@ -2,7 +2,7 @@ import { sticker } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, args }) => {
   const text = args.join(' ') || (m.quoted && m.quoted.text)
-  if (!text) return m.reply(`Masukin emoji dong!\nContoh: .emojigif 😋`)
+  if (!text) return m.reply(`ابعت إيموجي الأول!\nمثال: .emojigif 😋`)
 
   try {
     const url = `https://api-faa.my.id/faa/emojigerak?emoji=${encodeURIComponent(text)}`

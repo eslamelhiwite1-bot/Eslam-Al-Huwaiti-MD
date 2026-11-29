@@ -28,8 +28,8 @@ ${usedPrefix + command} satpam|Jakarta`)
             caption += `✿ Perusahaan : ${v.perusahaan}\n`
             caption += `✿ Lokasi : ${v.lokasi}\n`
             caption += `✿ Gaji : ${v.gaji}\n`
-            caption += `✿ Tanggal : ${v.tanggal}\n`
-            caption += `✿ Link : ${v.link}\n\n`
+            caption += `✿ التاريخ : ${v.tanggal}\n`
+            caption += `✿ الرابط : ${v.link}\n\n`
         }
 
         const logo = list[0].logo

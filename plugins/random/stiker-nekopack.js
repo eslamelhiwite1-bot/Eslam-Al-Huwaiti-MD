@@ -16,22 +16,22 @@ let handler = async (m, { conn, command }) => {
     'meow', 'kiss', 'wallpaper', 'tickle', 'spank', 'waifu', 'lewd', 'ngif'
   ]
 
-  if (!available.includes(command)) return m.reply('Kategori tidak tersedia.')
+  if (!available.includes(command)) return m.reply('التصنيف مش متاح.')
 
   try {
     let res = await fetch(`https://nekos.life/api/v2/img/${command}`)
-    if (!res.ok) throw 'Gagal ambil gambar.'
+    if (!res.ok) throw 'فشل جلب الصورة.'
     let data = await res.json()
     let url = data.url
 
     // sticker(img, url, packname, author)
     let buffer = await sticker(false, url, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
-    if (!buffer) throw 'Gagal membuat stiker.'
+    if (!buffer) throw 'فشل إنشاء الستيكر.'
 
     await conn.sendMessage(m.chat, { sticker: buffer }, { quoted: m })
   } catch (e) {
     console.error(e)
-    m.reply(typeof e === 'string' ? e : 'Terjadi kesalahan saat membuat stiker')
+    m.reply(typeof e === 'string' ? e : 'حصل خطأ وانا بعمل الستيكر')
   }
 }
 

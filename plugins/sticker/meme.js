@@ -201,7 +201,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 	console.time('[smeme] download')
 	const buffer = await q.download()
 	console.timeEnd('[smeme] download')
-	if (!buffer) throw 'Gagal mengunduh media.'
+	if (!buffer) throw 'فشل تنزيل الميديا.'
 
 	const isVideo = mime.startsWith('video/')
 	const isGif = mime === 'image/gif'
@@ -277,7 +277,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 			await sendNativeMemeSticker(conn, m, stickerBuffer, { isAnimated })
 			await m.react('✅')
 		} catch (e) {
-			console.error('Gagal kirim native sticker, fallback ke sendFile:', e)
+			console.error('فشل إرسال الستيكر الأصلي، هرجع لـsendFile:', e)
 			await conn.sendFile(m.chat, stickerBuffer, 'sticker.webp', '', m)
 		}
 		console.timeEnd('[smeme] kirim')

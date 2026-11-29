@@ -2,13 +2,13 @@ import { createCanvas } from '@napi-rs/canvas'
 
 const handler = async (m, { text, conn }) => {
   if (!text || !text.includes(',')) {
-    return m.reply('❗ Format salah!\nContoh: .done barang,harga,pembayaran')
+    return m.reply('❗ الصيغة غلط!\nمثال: .done سلعة,سعر,طريقة_الدفع')
   }
 
   const [barang, harga, metode] = text.split(',').map(v => v.trim())
 
   if (!barang || !harga || !metode) {
-    return m.reply('❗ Pastikan semua data terisi dengan format benar:\n.done barang,harga,pembayaran')
+    return m.reply('❗ اتأكد إن كل البيانات مكتوبة بالصيغة الصح:\n.done سلعة,سعر,طريقة_الدفع')
   }
 
   const waktu = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })
@@ -26,7 +26,7 @@ const handler = async (m, { text, conn }) => {
   ctx.fillText('STRUK PEMBAYARAN', canvasWidth / 2, 40)
 
   ctx.font = '14px monospace'
-  ctx.fillText(`Tanggal/Waktu: ${waktu}`, canvasWidth / 2, 65)
+  ctx.fillText(`التاريخ/الوقت: ${waktu}`, canvasWidth / 2, 65)
 
   ctx.textAlign = 'left'
   ctx.fillText(`Layanan: ${barang}`, 20, 100)
@@ -51,8 +51,8 @@ const handler = async (m, { text, conn }) => {
 
   ctx.font = "bold 14px monospace"
   ctx.textAlign = "center"
-  ctx.fillText("TERIMA KASIH TELAH BERBELANJA", canvasWidth / 2, 280)
-  ctx.fillText("Jangan Lupa Kembali Lagi!", canvasWidth / 2, 300)
+  ctx.fillText("شكراً على التسوق", canvasWidth / 2, 280)
+  ctx.fillText("متنساش ترجع تاني!", canvasWidth / 2, 300)
 
   const buffer = canvas.toBuffer("image/png")
 

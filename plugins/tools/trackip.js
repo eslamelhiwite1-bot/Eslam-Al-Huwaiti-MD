@@ -15,7 +15,7 @@ ${usedPrefix + command} openai.com`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ Gagal melacak IP.')
+      return m.reply('❌ فشل تتبع الـIP.')
     }
 
     const r = data.result

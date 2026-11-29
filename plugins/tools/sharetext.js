@@ -12,7 +12,7 @@ const handler = async (m, {
     conn,
     text
 }) => {
-    if (!text) throw 'Kasih teks yang mau dishare dong...';
+    if (!text) throw 'اكتب النص اللي عايز تشاركه...';
 
     try {
         const link = await bikinLink(text);

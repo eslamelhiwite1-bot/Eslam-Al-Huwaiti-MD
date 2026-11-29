@@ -3,7 +3,7 @@ import pinterest from '../../lib/scrape/pinterest.js'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text?.trim()) {
     return m.reply(
-      `Masukkan kata kunci pencarian.\n\nContoh: *${usedPrefix + command} ryo yamada anime*`
+      `اكتب كلمة البحث.\n\nمثال: *${usedPrefix + command} ryo yamada anime*`
     )
   }
 
@@ -14,14 +14,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!results?.length) {
       await m.react('❌')
-      return m.reply('Hasil Pinterest tidak ditemukan.')
+      return m.reply('مفيش نتايج في بنترست.')
     }
 
     const items = results.slice(0, 5)
 
     const carousel = new Carousel(conn)
       .setBody(`*Pinterest Search*\n\n*Query* : ${text.trim()}`)
-      .setFooter(`${items.length} Hasil`)
+      .setFooter(`${items.length} نتيجة`)
 
     for (const item of items) {
       const imageUrl = item.image || item.thumb
@@ -43,7 +43,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (e) {
     console.error('[Pinterest Search]', e)
     await m.react('❌')
-    await m.reply(`Gagal mencari Pinterest:\n${e.message || 'حصل خطأ.'}`)
+    await m.reply(`فشل البحث في بنترست:\n${e.message || 'حصل خطأ.'}`)
   }
 }
 

@@ -31,7 +31,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!dari || !ke) throw `Ex: ${usedPrefix + command} pekalongan|sukabumi`;
     
     if (dari.toLowerCase() === ke.toLowerCase()) {
-        conn.reply(m.chat, "hey bung, kau dari kota bodoh mana ?!\nAWOKAWOAKOAK", m);
+        conn.reply(m.chat, "اكتب المكان صح يا باشا!", m);
         return;
     }
 

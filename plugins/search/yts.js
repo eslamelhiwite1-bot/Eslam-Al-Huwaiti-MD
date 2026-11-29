@@ -25,7 +25,7 @@ ${usedPrefix + command} dj 30 detik`
     caption += `${i + 1}. *${v.title}*\n`
     caption += `✿ Duration : ${v.timestamp}\n`
     caption += `✿ Views : ${v.views.toLocaleString()}\n`
-    caption += `✿ Link : ${v.url}\n\n`
+    caption += `✿ الرابط : ${v.url}\n\n`
   }
 
   const { prepareWAMessageMedia } = await import('baileys')

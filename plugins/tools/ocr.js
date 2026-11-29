@@ -14,11 +14,11 @@ let handler = async (m, { conn }) => {
   let mime = (q.msg || q).mimetype || ''
 
   if (!mime) {
-    return m.reply('❌ Reply gambar.')
+    return m.reply('❌ رد على صورة.')
   }
 
   if (!/image\/(png|jpe?g)/i.test(mime)) {
-    return m.reply('❌ Hanya png/jpg/jpeg.')
+    return m.reply('❌ png/jpg/jpeg بس.')
   }
 
   try {
@@ -34,7 +34,7 @@ let handler = async (m, { conn }) => {
     let text = result?.ParsedResults?.[0]?.ParsedText
 
     if (!text) {
-      return m.reply('❌ Teks tidak ditemukan.')
+      return m.reply('❌ مفيش نص.')
     }
 
     let teks = `

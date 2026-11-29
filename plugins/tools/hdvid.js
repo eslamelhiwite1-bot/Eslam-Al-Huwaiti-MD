@@ -55,7 +55,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         })
 
         let jobId = create.data.result.job_id
-        if (!jobId) return m.reply('Gagal membuat tugas pemrosesan.')
+        if (!jobId) return m.reply('فشل إنشاء مهمة المعالجة.')
 
         // 4. Polling Job
         let outputUrl = null

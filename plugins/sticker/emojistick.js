@@ -15,7 +15,7 @@ function notoUrl(emoji) {
 const EMOJI_REGEX = /(\p{Emoji_Modifier_Base}\p{Emoji_Modifier}|\p{Emoji_Presentation}\uFE0F?|\p{Emoji}\uFE0F?|[\u{1F1E6}-\u{1F1FF}]{2}|\p{Extended_Pictographic}\uFE0F?)/gu
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-    if (!text) return m.reply(`Kirim emoji:\n*${usedPrefix + command} 😂*`)
+    if (!text) return m.reply(`ابعت إيموجي:\n*${usedPrefix + command} 😂*`)
 
     const matches = [...text.matchAll(EMOJI_REGEX)]
     if (!matches.length) return m.reply('❌ مفيش إيموجي متكتشف!')

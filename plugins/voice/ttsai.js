@@ -49,7 +49,7 @@ ${Object.keys(AvailableVoices).join(", ")}`)
     let res = await fetch(api)
     let json = await res.json()
 
-    if (!json?.result) throw 'Gagal ambil list suara.'
+    if (!json?.result) throw 'فشل جلب قايمة الأصوات.'
 
     // FIX: trim & case-insensitive
     let selected = json.result.find(v => 
@@ -58,7 +58,7 @@ ${Object.keys(AvailableVoices).join(", ")}`)
     )
 
     if (!selected)
-      return m.reply(`❌ Suara *${model}* tidak tersedia.`)
+      return m.reply(`❌ الصوت *${model}* مش متاح.`)
 
     let audioRes = await fetch(selected.url)
     let wav = Buffer.from(await audioRes.arrayBuffer())

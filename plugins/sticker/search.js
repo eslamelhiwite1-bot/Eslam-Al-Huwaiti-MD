@@ -25,7 +25,7 @@ async function searchStickerPack(query) {
 }
 
 let handler = async (m, { text, conn, usedPrefix, command }) => {
-  if (!text) return m.reply(`🔍 Contoh penggunaan:\n${usedPrefix + command} gura`)
+  if (!text) return m.reply(`🔍 طريقة الاستخدام:\n${usedPrefix + command} gura`)
 
   try {
     await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
@@ -44,7 +44,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
 
   } catch (e) {
     console.error(e)
-    m.reply('❌ Terjadi kesalahan saat mencari sticker pack.')
+    m.reply('❌ حصل خطأ وانا بدور على حزمة ستيكرات.')
     await conn.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
   }
 }

@@ -4,7 +4,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return conn.reply(
       m.chat,
-      `Penggunaan: ${usedPrefix}${command} <nama_package>\n\nContoh: ${usedPrefix}${command} express`,
+      `الاستخدام: ${usedPrefix}${command} <اسم_الحزمة>\n\nمثال: ${usedPrefix}${command} express`,
       m
     );
   }
@@ -22,7 +22,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!result.objects || result.objects.length === 0) {
       await m.react('❌');
-      return conn.reply(m.chat, `Tidak ada hasil untuk "${query}"`, m);
+      return conn.reply(m.chat, `مفيش نتايج لـ "${query}"`, m);
     }
 
     let caption = '*`NPMJS Search`*\n\n';

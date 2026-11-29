@@ -31,7 +31,7 @@ let handler = async (m, { conn }) => {
   let klasifikasi = (res.classification || 'unknown').toLowerCase()
   let confidence = res.confidence || 0
 
-  let teks = `✨ *Hasil NSFW Check*\n\n`
+  let teks = `✨ *نتيجة فحص المحتوى*\n\n`
   teks += `• Classification: ${klasifikasi}\n`
   teks += `• Confidence: ${confidence}%`
 

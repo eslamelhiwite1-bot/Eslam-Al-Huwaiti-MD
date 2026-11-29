@@ -8,9 +8,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!email || !link || !email.includes('@') || !link.startsWith('http')) {
     return m.reply(
       `*❮❗┇ الصيغة غلط ❯*\n\n` +
-      `Ketik:\n` +
-      `*${usedPrefix + command} email link_verifikasi*\n\n` +
-      `*Contoh:* ${usedPrefix + command} user@example.com https://alightcreative.com/signin?oobCode=xxxx`
+      `اكتب:\n` +
+      `*${usedPrefix + command} الإيميل رابط_التحقق*\n\n` +
+      `*مثال:* ${usedPrefix + command} user@example.com https://alightcreative.com/signin?oobCode=xxxx`
     )
   }
 
@@ -31,11 +31,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
   } catch (e) {
     await m.react('❌')
     console.error('Error amverify:', e)
-    throw e.response?.data?.message || e.message || 'Gagal memverifikasi akun Alight Motion.'
+    throw e.response?.data?.message || e.message || 'فشل التحقق من حساب Alight Motion.'
   }
 }
 
-handler.help = ['amverify <email> <link>']
+handler.help = ['amverify <الإيميل> <الرابط>']
 handler.tags = ['tools']
 handler.command = /^(amverify)$/i
 handler.limit = true

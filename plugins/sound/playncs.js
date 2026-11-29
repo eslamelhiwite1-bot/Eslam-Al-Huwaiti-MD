@@ -101,25 +101,25 @@ let handler = async (m, { conn, text, command }) => {
   if (command === "playncs") {
     let tracks = []
     if (text) {
-      await m.reply("🍭 Mencari lagu NCS...")
+      await m.reply("🍭 بدور على أغنية NCS...")
       tracks = await ncs.searchTracks(text)
-      if (!tracks.length) return m.reply("🍬 Tidak ada hasil ditemukan di NCS.io.")
+      if (!tracks.length) return m.reply("🍬 مفيش نتايج في NCS.io.")
     } else {
-      await m.reply("🍭 Mengambil lagu acak...")
+      await m.reply("🍭 بجيب أغنية عشوائية...")
       tracks = await ncs.searchTracks("")
-      if (!tracks.length) return m.reply("🍬 Tidak bisa mengambil daftar lagu NCS.")
+      if (!tracks.length) return m.reply("🍬 مقدرتش أجيب قايمة أغاني NCS.")
       tracks = [tracks[Math.floor(Math.random() * tracks.length)]]
     }
 
     const first = tracks[0]
     const info = await ncs.getDownloadInfo(first.tid)
-    if (!info || !info.downloadUrl) return m.reply("🚫 Gagal mengambil link download lagu.")
+    if (!info || !info.downloadUrl) return m.reply("🚫 فشل جلب رابط تحميل الأغنية.")
 
     const caption = `🎧 *NCS Music*\n\n` +
       `✨ Judul: ${first.title}\n` +
       `🍢 Artis: ${first.artist}\n` +
       `🥧 Rilis: ${first.releaseDate}\n` +
-      `🍭 Link: ${info.downloadUrl}\n\n` +
+      `🍭 الرابط: ${info.downloadUrl}\n\n` +
       `💿 Source: ncs.io`
 
     try {
@@ -132,22 +132,22 @@ let handler = async (m, { conn, text, command }) => {
       }, { quoted: m })
     } catch (e) {
       console.error(e)
-      m.reply("🍬 Gagal mengirim file audio.\nLink manual:\n" + info.downloadUrl)
+      m.reply("🍬 فشل إرسال ملف الصوت.\nالرابط اليدوي:\n" + info.downloadUrl)
     }
   }
 
   if (command === "ncssearch") {
-    if (!text) return m.reply("✿ Contoh: *.ncssearch Invincible*")
+    if (!text) return m.reply("✿ مثال: *.ncssearch Invincible*")
 
-    await m.reply("🍭 Sedang mencari lagu di NCS.io...")
+    await m.reply("🍭 بدور على أغنية في NCS.io...")
     const results = await ncs.searchTracks(text)
-    if (!results.length) return m.reply("🍬 Tidak ada hasil ditemukan.")
+    if (!results.length) return m.reply("🍬 مفيش نتايج.")
 
-    let list = `🎶 *Hasil pencarian NCS untuk:* ${text}\n\n`
+    let list = `🎶 *نتايج بحث NCS عن:* ${text}\n\n`
     results.slice(0, 10).forEach((v, i) => {
       list += `*${i + 1}.* ${v.title} - ${v.artist}\n📅 ${v.releaseDate}\n\n`
     })
-    list += `Ketik *.ncsplay [nomor]* untuk memutar lagu dari hasil pencarian.\nContoh: *.ncsplay 1*`
+    list += `اكتب *.ncsplay [رقم]* لتشغيل أغنية من نتايج البحث.\nمثال: *.ncsplay 1*`
 
     conn.ncsResults[m.sender] = results
     await m.reply(list)
@@ -155,23 +155,23 @@ let handler = async (m, { conn, text, command }) => {
 
   if (command === "ncsplay") {
     const num = parseInt(text)
-    if (isNaN(num)) return m.reply("🍬 Ketik nomor hasil pencarian, contoh: *.ncsplay 1*")
+    if (isNaN(num)) return m.reply("🍬 اكتب رقم النتيجة، مثال: *.ncsplay 1*")
 
     const results = conn.ncsResults[m.sender]
-    if (!results) return m.reply("🍬 Kamu belum melakukan pencarian. Gunakan *.ncssearch [judul]* dulu.")
+    if (!results) return m.reply("🍬 لسه معملتش بحث. استخدم *.ncssearch [العنوان]* الأول.")
 
     const track = results[num - 1]
-    if (!track) return m.reply("⚠️ Nomor tidak valid.")
+    if (!track) return m.reply("⚠️ الرقم غلط.")
 
-    await m.reply("🍭 Mengambil lagu...")
+    await m.reply("🍭 بجيب الأغنية...")
     const info = await ncs.getDownloadInfo(track.tid)
-    if (!info || !info.downloadUrl) return m.reply("🍬 Gagal mengambil link download lagu.")
+    if (!info || !info.downloadUrl) return m.reply("🍬 فشل جلب رابط تحميل الأغنية.")
 
     const caption = `🎧 *NCS Music*\n\n` +
       `✨ Judul: ${track.title}\n` +
       `🍭 Artis: ${track.artist}\n` +
       `🍢 Rilis: ${track.releaseDate}\n` +
-      `🥧 Link: ${info.downloadUrl}\n\n` +
+      `🥧 الرابط: ${info.downloadUrl}\n\n` +
       `💿 Source: ncs.io`
 
     try {
@@ -184,7 +184,7 @@ let handler = async (m, { conn, text, command }) => {
       }, { quoted: m })
     } catch (e) {
       console.error(e)
-      m.reply("🍬 Gagal mengirim file audio.\nLink manual: " + info.downloadUrl)
+      m.reply("🍬 فشل إرسال ملف الصوت.\nالرابط اليدوي: " + info.downloadUrl)
     }
   }
 }

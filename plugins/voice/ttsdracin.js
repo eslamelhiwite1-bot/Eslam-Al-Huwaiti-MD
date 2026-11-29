@@ -1,8 +1,8 @@
 const handler = async (m, { conn, text, usedPrefix, command }) => {
 	if (!text) {
 		return m.reply(
-			`Masukkan teks.\n\n` +
-			`Contoh:\n` +
+			`اكتب النص.\n\n` +
+			`مثال:\n` +
 			`${usedPrefix + command} Halo semuanya\n` +
 			`${usedPrefix + command} perempuan|Halo semuanya\n` +
 			`${usedPrefix + command} laki|Halo semuanya\n\n` +
@@ -24,7 +24,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 	}
 
 	if (!pesan) {
-		return m.reply("❌ Masukkan teks yang ingin diubah menjadi suara.");
+		return m.reply("❌ اكتب النص اللي عايز تحوله لصوت.");
 	}
 
 	try {

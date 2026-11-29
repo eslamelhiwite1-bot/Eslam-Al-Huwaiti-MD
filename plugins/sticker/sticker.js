@@ -14,7 +14,7 @@ function toBuffer(value) {
   if (Buffer.isBuffer(value)) return value
   if (value && value.type === 'Buffer' && Array.isArray(value.data)) return Buffer.from(value.data)
   if (typeof value === 'string') return Buffer.from(value, 'base64')
-  throw new Error('Format buffer tidak dikenali')
+  throw new Error('صيغة الـbuffer مش معروفة')
 }
 
 function sha256(buffer) {
@@ -144,17 +144,17 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
   })
 
   const mediaConn = iq.content?.find(v => v.tag === 'media_conn')
-  if (!mediaConn) throw new Error('media_conn tidak ditemukan')
+  if (!mediaConn) throw new Error('media_conn مش موجود')
 
   const auth = mediaConn.attrs?.auth
-  if (!auth) throw new Error('auth media_conn tidak ditemukan')
+  if (!auth) throw new Error('auth الـmedia_conn مش موجود')
 
   const hosts = (mediaConn.content || [])
     .filter(v => v.tag === 'host')
     .map(v => v.attrs?.hostname)
     .filter(Boolean)
 
-  if (!hosts.length) throw new Error('host upload tidak ditemukan')
+  if (!hosts.length) throw new Error('هوست الرفع مش موجود')
 
   const token = encodeURIComponent(
     fileEncSha256.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, ''),
@@ -189,7 +189,7 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
 
             res.on('end', () => {
               if (res.statusCode < 200 || res.statusCode >= 300) {
-                return reject(new Error(`Upload gagal ${res.statusCode}: ${body}`))
+                return reject(new Error(`فشل الرفع ${res.statusCode}: ${body}`))
               }
 
               try {
@@ -207,7 +207,7 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
       })
 
       const directPath = json.direct_path ?? json.directPath ?? json.url ?? json.path
-      if (!directPath) throw new Error('directPath tidak ditemukan')
+      if (!directPath) throw new Error('directPath مش موجود')
 
       return {
         mediaKey,
@@ -222,7 +222,7 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
     }
   }
 
-  throw lastError ?? new Error('Semua host upload gagal')
+  throw lastError ?? new Error('كل هوستات الرفع فشلت')
 }
 
 async function sendCustomStickerPack(conn, jid, pack, options = {}) {

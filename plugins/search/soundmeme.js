@@ -18,7 +18,7 @@ let handler = async (m, {
 
     if (command === 'soundmeme-listnama') {
         if (!text) {
-            return m.reply('Silakan masukkan nama suara untuk DICARI.');
+            return m.reply('اكتب اسم الصوت اللي بتدور عليه.');
         }
 
         const url = `${baseUrl}${encodeURIComponent(text)}`;
@@ -46,7 +46,7 @@ let handler = async (m, {
                 list += `${index + 1}. ${soundName}\n`;
             });
 
-            m.reply(`noh ada:\n\n• ${list || 'Tidak ada sound meme.'}`);
+            m.reply(`اتفضل:\n\n• ${list || 'مفيش ساوند ميم.'}`);
 
         } catch (err) {
             console.error(err);
@@ -165,7 +165,7 @@ let handler = async (m, {
                 });
 
             } else {
-                m.reply('Tidak ada suara yang mendekati nama yang di cari.');
+                m.reply('مفيش صوت قريب من الاسم اللي بتدور عليه.');
             }
 
         } catch (err) {
@@ -176,7 +176,7 @@ let handler = async (m, {
 };
 
 handler.command = /^soundmeme2/i;
-handler.help = ['soundmeme-listnama nama', 'soundmeme-random', 'soundmeme-search nama'];
+handler.help = ['soundmeme-listnama الاسم', 'soundmeme-random', 'soundmeme-search الاسم'];
 handler.tags = ['search', 'fun'];
 handler.limit = false
 export default handler;

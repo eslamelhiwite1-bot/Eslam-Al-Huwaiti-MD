@@ -21,7 +21,7 @@ let handler = async (m) => {
     await m.reply(url)
   } catch (e) {
     console.error(e)
-    m.reply(`Gagal upload\n\n${e.message}`)
+    m.reply(`فشل الرفع\n\n${e.message}`)
   }
 }
 

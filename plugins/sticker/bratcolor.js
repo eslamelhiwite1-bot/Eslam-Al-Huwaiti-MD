@@ -29,7 +29,7 @@ let hilman = async (m, { conn, text }) => {
   }
 
   let [teks, background, color] = text.split('|').map(v => v.trim())
-  if (!teks) return m.reply('⚠️ Masukkan teks!')
+  if (!teks) return m.reply('⚠️ اكتب النص!')
 
   background = colorMap[background?.toLowerCase()] || background || '#ffffff'
   color = colorMap[color?.toLowerCase()] || color || '#000000'
@@ -41,12 +41,12 @@ let hilman = async (m, { conn, text }) => {
     let buffer = Buffer.from(data)
 
     let stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
-    if (!stickerBuffer) throw 'Gagal mengonversi gambar menjadi stiker'
+    if (!stickerBuffer) throw 'فشل تحويل الصورة لستيكر'
 
     await conn.sendFile(m.chat, stickerBuffer, 'brat.webp', '', m)
   } catch (e) {
     console.error(e)
-    m.reply('❌ Gagal generate brat color!')
+    m.reply('❌ فشل إنشاء brat color!')
   }
 }
 

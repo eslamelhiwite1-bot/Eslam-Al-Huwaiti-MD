@@ -2,7 +2,7 @@ import fetch from 'node-fetch';
 
 const handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return conn.reply(m.chat, `Penggunaan: ${usedPrefix}${command} <nama_package>\n\nContoh: ${usedPrefix}${command} express`, m);
+    return conn.reply(m.chat, `الاستخدام: ${usedPrefix}${command} <اسم_الحزمة>\n\nمثال: ${usedPrefix}${command} express`, m);
   }
 
   const query = text.trim();
@@ -13,7 +13,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
     const result = await response.json();
 
     if (!result.objects || result.objects.length === 0) {
-      return conn.edit(msg, `Tidak ada hasil untuk "${query}"`, m);
+      return conn.edit(msg, `مفيش نتايج لـ "${query}"`, m);
     }
 
     let caption = '*`NPMJS Search`*\n\n';

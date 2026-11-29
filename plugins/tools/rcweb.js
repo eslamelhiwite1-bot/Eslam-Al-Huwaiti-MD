@@ -66,7 +66,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   const rows = devices.map(device => ({
     title: device,
-    description: `Gunakan device ${device}`,
+    description: `استخدم جهاز ${device}`,
     id: `${usedPrefix + command} ${device}|${encodeURIComponent(text)}`
   }))
 
@@ -76,7 +76,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     nativeFlow: [{
       text: "✿ Pilih Device",
       sections: [{
-        title: "Daftar Device",
+        title: "قايمة الأجهزة",
         rows
       }]
     }]

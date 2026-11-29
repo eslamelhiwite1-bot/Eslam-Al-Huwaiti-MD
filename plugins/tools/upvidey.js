@@ -2,10 +2,10 @@ import { uploadVidey } from '../../lib/scrape/videy.js'
 import fs from 'fs'
 
 let handler = async (m, { conn }) => {
-  if (!m.quoted) throw 'Reply video atau audio'
+  if (!m.quoted) throw 'رد على فيديو أو صوت'
 
   const mime = m.quoted.mimetype || ''
-  if (!/video|audio/.test(mime)) throw 'Reply file video/audio'
+  if (!/video|audio/.test(mime)) throw 'رد على ملف فيديو/صوت'
 
   await m.react('✨')
 
@@ -20,7 +20,7 @@ let handler = async (m, { conn }) => {
 
   fs.unlinkSync(filePath)
 
-  if (!res?.link) throw 'Upload gagal'
+  if (!res?.link) throw 'فشل الرفع'
 
   await m.react('🌿')
 

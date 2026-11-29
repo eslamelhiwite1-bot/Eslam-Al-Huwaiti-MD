@@ -15,7 +15,7 @@ let handler = async (m, { conn }) => {
 
     } catch (e) {
         console.error(e)
-        m.reply('Gagal mengambil PP couple.')
+        m.reply('فشل جلب صور الكابلز.')
     }
 }
 

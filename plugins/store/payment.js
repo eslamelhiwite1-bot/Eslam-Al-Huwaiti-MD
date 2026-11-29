@@ -17,17 +17,17 @@ const handler = async (m, { conn, text, command, usedPrefix }) => {
   chat.payments = chat.payments || {}
 
   if (command === 'addpay') {
-    if (!text) throw `Format salah!\nContoh:\n${usedPrefix}addpay Dana|085523568687\n${usedPrefix}addpay Dana|085523568687|https://url-gambar.jpg\n\nAtau reply foto lalu ketik:\n${usedPrefix}addpay Dana|085523568687`
+    if (!text) throw `الصيغة غلط!\nمثال:\n${usedPrefix}addpay Dana|0100000000\n${usedPrefix}addpay Dana|0100000000|https://url-gambar.jpg\n\nأو رد على صورة واكتب:\n${usedPrefix}addpay Dana|0100000000`
 
     const parts = text.split('|').map(s => s.trim())
-    if (parts.length < 2) throw `Format salah!\nContoh: ${usedPrefix}addpay Dana|085523568687`
+    if (parts.length < 2) throw `الصيغة غلط!\nمثال: ${usedPrefix}addpay Dana|0100000000`
 
     const name = parts[0]
     const number = parts[1]
     let imageUrl = parts[2] || null
 
     if (Object.keys(chat.payments).length >= 10 && !chat.payments[name.toLowerCase()]) {
-      throw `❌ Maksimal 10 payment per grup!\nHapus salah satu dulu dengan ${usedPrefix}delpay <nama>`
+      throw `❌ أقصى حد ١٠ طرق دفع للجروب!\nامسح واحدة الأول بـ ${usedPrefix}delpay <الاسم>`
     }
 
     if (!imageUrl && m.quoted) {
@@ -46,7 +46,7 @@ const handler = async (m, { conn, text, command, usedPrefix }) => {
           imageUrl = filepath
         }
       } catch (e) {
-        console.error('[addpay] gagal simpan foto:', e)
+        console.error('[addpay] فشل حفظ الصورة:', e)
       }
     }
 
@@ -57,22 +57,22 @@ const handler = async (m, { conn, text, command, usedPrefix }) => {
       image: imageUrl || null
     }
 
-    return m.reply(`✅ Berhasil menambahkan payment *${name}*\nNomor: ${number}${imageUrl ? '\nGambar: ✓' : '\nGambar: ✗ (pakai default)'}`)
+    return m.reply(`✅ تم إضافة طريقة الدفع *${name}*\nالرقم: ${number}${imageUrl ? '\nالصورة: ✓' : '\nالصورة: ✗ (هتتستخدم الافتراضية)'}`)
   }
 
   if (command === 'delpay') {
-    if (!text) throw `Contoh:\n${usedPrefix}delpay Dana`
+    if (!text) throw `مثال:\n${usedPrefix}delpay Dana`
 
     const key = text.trim().toLowerCase()
-    if (!chat.payments[key]) throw `Payment *${text}* tidak ditemukan`
+    if (!chat.payments[key]) throw `طريقة الدفع *${text}* مش موجودة`
 
     delete chat.payments[key]
-    return m.reply(`🗑️ Berhasil menghapus payment *${text}*`)
+    return m.reply(`🗑️ تم مسح طريقة الدفع *${text}*`)
   }
 
   if (command === 'listpay') {
     const entries = Object.values(chat.payments)
-    if (!entries.length) throw `Belum ada payment yang ditambahkan!\nGunakan: ${usedPrefix}addpay Nama|Nomor`
+    if (!entries.length) throw `مفيش طرق دفع متضافة!\nاستخدم: ${usedPrefix}addpay الاسم|الرقم`
 
     let teks = '✿ *LIST PAYMENT*\n\n'
     teks += entries.map((v, i) => `${i + 1}. *${v.title}*\n    └ \`${v.number}\`${v.image ? ' ✿' : ''}`).join('\n')
@@ -83,7 +83,7 @@ const handler = async (m, { conn, text, command, usedPrefix }) => {
 
   if (command === 'pay') {
     const entries = Object.values(chat.payments)
-    if (!entries.length) throw `Belum ada payment yang ditambahkan!\nGunakan: ${usedPrefix}addpay Nama|Nomor`
+    if (!entries.length) throw `مفيش طرق دفع متضافة!\nاستخدم: ${usedPrefix}addpay الاسم|الرقم`
 
     const DEFAULT_IMAGE = 'https://cdn.nekohime.site/file/jg13261q.jpeg'
 
@@ -117,7 +117,7 @@ const handler = async (m, { conn, text, command, usedPrefix }) => {
           },
           interactiveMessage: proto.Message.InteractiveMessage.fromObject({
             body: proto.Message.InteractiveMessage.Body.create({
-              text: `*✿ PAYMENT INFO*\n\n${bodyText}\n\nTap tombol di bawah buat salin nomor.`
+              text: `*✿ معلومات الدفع*\n\n${bodyText}\n\nاضغط الزرار تحت عشان تنسخ الرقم.`
             }),
             footer: proto.Message.InteractiveMessage.Footer.create({
               text: '✿ Payment'

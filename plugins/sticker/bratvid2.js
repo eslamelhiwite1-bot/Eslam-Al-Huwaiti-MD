@@ -468,7 +468,7 @@ let handler = async (m, { conn, text, command }) => {
 
     if (!text) {
       await m.react('❌')
-      return m.reply('Masukkan teks yang ingin dijadikan stiker brat!\n\n*Contoh:* .bratvid2 Halo Guys')
+      return m.reply('اكتب النص اللي عايز تعمله ستيكر brat!\n\n*مثال:* .bratvid2 أهلاً يا شباب')
     }
 
     const format = command === 'bratgif2' ? 'gif' : 'mp4'
@@ -480,7 +480,7 @@ let handler = async (m, { conn, text, command }) => {
       fastProgress: true
     })
 
-    if (!buffer) throw 'Gagal membuat video brat!'
+    if (!buffer) throw 'فشل إنشاء فيديو brat!'
 
     let stiker = await sticker(buffer, false, global.packname || '', global.author || '')
     if (!stiker) {
@@ -492,7 +492,7 @@ let handler = async (m, { conn, text, command }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`Gagal: ${e.message || e}`)
+    m.reply(`فشل: ${e.message || e}`)
   }
 }
 

@@ -113,10 +113,10 @@ let handler = async (m, { conn, text }) => {
 
   hasil.results.slice(0, 10).forEach((r, i) => {
     teks += `${i + 1}. Kode Pos: ${r.kodePos}\n`
-    teks += `Kelurahan: ${r.kelurahan.nama}\n`
-    teks += `Kecamatan: ${r.kecamatan?.nama || '-'}\n`
-    teks += `Kota: ${r.kota?.nama || '-'}\n`
-    teks += `Provinsi: ${r.provinsi?.nama || '-'}\n\n`
+    teks += `الحي: ${r.kelurahan.nama}\n`
+    teks += `القسم: ${r.kecamatan?.nama || '-'}\n`
+    teks += `المدينة: ${r.kota?.nama || '-'}\n`
+    teks += `المحافظة: ${r.provinsi?.nama || '-'}\n\n`
   })
 
   await conn.reply(m.chat, teks.trim(), m, { quoted: global.fkontak })

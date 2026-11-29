@@ -1,12 +1,12 @@
 let handler = async (m, { conn }) => {
   try {
     let url = 'https://api.siputzx.my.id/api/r/cecan/japan'
-    let caption = `🇯🇵 *Random Cecan Jepang*\nManisnya bikin pengen liburan ke Tokyo 😳`
+    let caption = `🇯🇵 *عشوائي - اليابان*\nجمال يخليك عايز تسافر طوكيو 😳`
 
     await conn.sendFile(m.chat, url, 'cecan-japan.jpg', caption, m)
   } catch (e) {
     console.error(e)
-    m.reply(`❌ Gagal ambil gambar cecan Jepang.\n${e}`)
+    m.reply(`❌ فشل جلب الصورة.\n${e}`)
   }
 }
 

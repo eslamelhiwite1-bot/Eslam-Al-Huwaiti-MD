@@ -6,9 +6,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!email || !email.includes('@')) {
     return m.reply(
       `*❮❗┇ الصيغة غلط ❯*\n\n` +
-      `Ketik:\n` +
+      `اكتب:\n` +
       `*${usedPrefix + command} email*\n\n` +
-      `*Contoh:* ${usedPrefix + command} user@example.com`
+      `*مثال:* ${usedPrefix + command} user@example.com`
     )
   }
 
@@ -17,7 +17,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     const res = await sendAmLink(email)
 
-    const textSuccess = `*\`Alight Motion Link Sent\`*
+    const textSuccess = `*\`اتبعت رابط Alight Motion\`*
 
 ✿ Email : ${email}
 ✿ Status : Sukses terkirim
@@ -28,7 +28,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   } catch (e) {
     await m.react('❌')
     console.error('Error amsend:', e)
-    throw e.response?.data?.message || e.message || 'Gagal mengirim link Alight Motion.'
+    throw e.response?.data?.message || e.message || 'فشل إرسال رابط Alight Motion.'
   }
 }
 

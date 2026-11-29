@@ -24,12 +24,12 @@ let handler = async (m, { text, args }) => {
 
   let allowedTypes = ['Visa', 'MasterCard', 'American Express', 'JCB'];
   if (!allowedTypes.includes(type)) {
-    return m.reply(`Tipe kartu tidak valid.\nGunakan salah satu dari:\n${allowedTypes.join('\n')}`);
+    return m.reply(`نوع الكارت غلط.\nاستخدم واحد من:\n${allowedTypes.join('\n')}`);
   }
 
   let jumlahNum = parseInt(jumlah);
   if (isNaN(jumlahNum) || jumlahNum < 5 || jumlahNum > 20) {
-    return m.reply(`Jumlah kartu harus antara 5 sampai 20.`);
+    return m.reply(`عدد الكروت لازم يبقى من ٥ لـ ٢٠.`);
   }
 
   let encodedType = encodeURIComponent(type);
@@ -49,11 +49,11 @@ let handler = async (m, { text, args }) => {
     m.reply(hasil.trim());
   } catch (e) {
     console.error(e);
-    m.reply('Error Cba Lagi Nanti');
+    m.reply('خطأ، جرب تاني بعدين');
   }
 };
 
-handler.help = ['ccgen <type> <jumlah>'];
+handler.help = ['ccgen <النوع> <العدد>'];
 handler.command = ['ccgen'];
 handler.tags = ['tools']
 export default handler;

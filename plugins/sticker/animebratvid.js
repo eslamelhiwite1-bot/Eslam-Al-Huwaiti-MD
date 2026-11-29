@@ -2,7 +2,7 @@ import { sticker } from '../../lib/core/sticker.js'
 
 let handler = async (m, { conn, args, command }) => {
   const text = args.join(' ') || (m.quoted && m.quoted.text)
-  if (!text) return m.reply(`✨ Masukin teks dong!\nContoh: .${command} halo ArdikaOfc`)
+  if (!text) return m.reply(`✨ اكتب النص الأول!\nمثال: .${command} أهلاً`)
 
   try {
     const url = `https://exsalapi.my.id/api/maker/anime-brat/vid?text=${encodeURIComponent(text)}&apikey=freepublic`

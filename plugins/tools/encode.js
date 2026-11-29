@@ -49,21 +49,21 @@ async function decode(text) {
 
 async function handler(m, { text, args, command }) {
     if (command === 'encode') {
-        if (!args[0]) return m.reply('Mana text yang mau diubah ke base64?')
+        if (!args[0]) return m.reply('فين النص اللي عايز تحوله لـbase64؟')
         try {
-            m.reply('Tunggu bentar...')
+            m.reply('استنى شوية...')
             const result = await encode(args.join(' '))
-            m.reply(`*Base64 Encode*\n\n▢ *Original:* ${args.join(' ')}\n\n▢ *Hasil:* ${result.result}`)
+            m.reply(`*تشفير Base64*\n\n▢ *الأصلي:* ${args.join(' ')}\n\n▢ *الناتج:* ${result.result}`)
         } catch (error) {
             console.error(error)
-            m.reply('Waduh error nih, coba lagi ya!')
+            m.reply('حصل خطأ، جرب تاني!')
         }
     } else if (command === 'decode') {
-        if (!args[0]) return m.reply('Mana text base64 yang mau didecode?')
+        if (!args[0]) return m.reply('فين نص الـbase64 اللي عايز تفكه؟')
         try {
-            m.reply('Tunggu bentar...')
+            m.reply('استنى شوية...')
             const result = await decode(args.join(' '))
-            m.reply(`*Base64 Decode*\n\n▢ *Base64:* ${args.join(' ')}\n\n▢ *Hasil:* ${result.result}`)
+            m.reply(`*فك Base64*\n\n▢ *Base64:* ${args.join(' ')}\n\n▢ *الناتج:* ${result.result}`)
         } catch (error) {
             console.error(error)
             m.reply('النص اللي بعته مش base64 على الأرجح، أو فيه خطأ. اتأكد وجرب تاني!')

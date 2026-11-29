@@ -66,7 +66,7 @@ ${langList}`.trim()
     let fromLang = res?.language?.from ? res.language.from : 'Auto'
     let resultText = res?.translation || res?.text
 
-    if (!resultText) throw new Error('Hasil terjemahan kosong')
+    if (!resultText) throw new Error('ناتج الترجمة فاضي')
 
     let replyText = `
 *Terjemahan:*

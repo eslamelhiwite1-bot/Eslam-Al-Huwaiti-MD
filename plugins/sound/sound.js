@@ -1,7 +1,7 @@
 let handler = async (m, { conn, args }) => {
   if (!args[0]) {
     return m.reply(
-      `Contoh penggunaan:\n` +
+      `طريقة الاستخدام:\n` +
       `.sound 1\n` +
       `.sound 119`
     )
@@ -10,7 +10,7 @@ let handler = async (m, { conn, args }) => {
   const num = parseInt(args[0])
 
   if (isNaN(num) || num < 1 || num > 119) {
-    return m.reply('Masukkan nomor dari 1 sampai 119.')
+    return m.reply('اكتب رقم من ١ لـ ١١٩.')
   }
 
   m.reply('✨ Mengirim audio...')

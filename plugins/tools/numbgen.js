@@ -38,7 +38,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const country = res.data?.msg?.find(c => c.name.toLowerCase() === negara.toLowerCase())
 
       if (!country) throw `❌ الدولة ${negara} مش موجودة`
-      if (!country.online) throw `Negara ${negara} sedang offline`
+      if (!country.online) throw `دولة ${negara} مش شغالة دلوقتي`
 
       const result = await axios.get(`https://lubansms.com/v2/api/freeNumbers?countries=${negara}`, { headers })
       const list = result.data?.msg?.filter(n => !n.is_archive) || []
@@ -61,10 +61,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
         nativeFlow: [
           {
-            text: 'Pilih Nomor',
+            text: 'اختار رقم',
             sections: [
               {
-                title: 'Daftar Nomor',
+                title: 'قايمة الأرقام',
                 rows
               }
             ]
@@ -84,13 +84,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const url = `https://lubansms.com/v2/api/freeMessage?countries=${negara}&number=${nomor}`
       const { data } = await axios.get(url, { headers })
 
-      if (data.code !== 0 || !Array.isArray(data.msg)) throw 'Belum ada pesan'
+      if (data.code !== 0 || !Array.isArray(data.msg)) throw 'مفيش رسايل لسه'
 
       const pesan = data.msg
-        .map(m => `Dari: ${m.in_number || '-'}\nTeks: ${m.text}\n${m.data_humans}`)
+        .map(m => `من: ${m.in_number || '-'}\nالنص: ${m.text}\n${m.data_humans}`)
         .join('\n\n')
 
-      m.reply(`Pesan untuk ${nomor} (${negara.toUpperCase()})\n\n${pesan}`)
+      m.reply(`رسايل الرقم ${nomor} (${negara.toUpperCase()})\n\n${pesan}`)
     } catch (e) {
       m.reply(typeof e === 'string' ? e : '❌ فشل فحص الرسايل')
     }

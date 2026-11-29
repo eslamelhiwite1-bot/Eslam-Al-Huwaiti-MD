@@ -12,7 +12,7 @@
 let handler = async (m, { conn, text, usedPrefix, command }) => {
     try {
         if (!text) {
-            return m.reply(`*Contoh:* ${usedPrefix + command} /npm/dw/react`)
+            return m.reply(`*مثال:* ${usedPrefix + command} /npm/dw/react`)
         }
 
         await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
@@ -32,7 +32,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         })
 
         if (!res.ok) {
-            return m.reply(`🍂 *Fetch gagal.*\nStatus: *${res.status}*`)
+            return m.reply(`🍂 *فشل الجلب.*\nالحالة: *${res.status}*`)
         }
 
         const type = res.headers.get('content-type') || ''

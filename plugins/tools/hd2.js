@@ -6,7 +6,7 @@ async function ihancer(buffer) {
 
    const check = await fileTypeFromBuffer(buffer)
    if (!check?.mime || !check.mime.startsWith('image'))
-      throw new TypeError('File harus berupa gambar')
+      throw new TypeError('الملف لازم يبقى صورة')
 
    const form = new FormData()
    const blob = new Blob([buffer], { type: check.mime })

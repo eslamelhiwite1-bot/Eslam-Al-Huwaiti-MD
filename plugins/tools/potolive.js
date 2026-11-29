@@ -22,7 +22,7 @@ const q = m.quoted ? m.quoted : m
 const mime = (q.msg || q).mimetype || ''
 
 if (!mime.startsWith('video/')) {
-    return m.reply('Mana videonya? Reply video dulu yaa~')
+    return m.reply('فين الفيديو؟ رد على فيديو الأول~')
 }
 
 if (!isPrem && !isCreator) {
@@ -133,7 +133,7 @@ try {
 } catch (e) {
     console.error(e)
     await conn.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
-    m.reply('Gagal membuat foto live. Coba lagi nanti.')
+    m.reply('فشل إنشاء الصورة المتحركة. جرب تاني بعدين.')
 }
 
 }

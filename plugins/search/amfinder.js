@@ -4,7 +4,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   const match = input.match(urlRegex)
 
   if (!match) {
-    return m.reply(`*Contoh Penggunaan:*\n${usedPrefix + command} https://vt.tiktok.com/ZSpqmFP7H/`)
+    return m.reply(`*طريقة الاستخدام:*\n${usedPrefix + command} https://vt.tiktok.com/ZSpqmFP7H/`)
   }
 
   const targetUrl = match[0]
@@ -30,7 +30,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!json?.status || !json?.data) {
       await m.react('❌')
-      return m.reply('❌ Gagal memproses data TikTok.')
+      return m.reply('❌ فشل معالجة بيانات تيك توك.')
     }
 
     const { author, avatar, video, scanned, presetLinks } = json.data
@@ -40,14 +40,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       let caption = `*\`ALIGHT MOTION PRESET FINDER\`*\n\n`
       caption += `✿ *Creator* : @${author || '-'}\n`
       caption += `✿ *Scanned* : ${scanned?.comments || 0} Komentar, ${scanned?.replies || 0} Balasan\n\n`
-      caption += `❌ Tidak ditemukan link preset Alight Motion pada video TikTok tersebut.`
+      caption += `❌ مفيش روابط Alight Motion في فيديو تيك توك ده.`
       return m.reply(caption)
     }
 
     let caption = `*\`ALIGHT MOTION PRESET FINDER\`*\n\n`
     caption += `✿ *Creator* : @${author || '-'}\n`
     caption += `✿ *Scanned* : ${scanned?.comments || 0} Komentar, ${scanned?.replies || 0} Balasan\n`
-    caption += `✿ *Total Preset* : ${presetLinks.length} Ditemukan\n\n`
+    caption += `✿ *إجمالي الإعدادات* : ${presetLinks.length} موجودة\n\n`
 
     presetLinks.forEach((p, i) => {
       caption += `┌─⊷ *PRESET ${i + 1}*\n`
@@ -57,7 +57,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       caption += `▢ *Sumber* : ${p.source === 'comment' ? 'Komentar' : p.source || '-'}`
       if (p.detail) caption += ` (${p.detail})`
       caption += `\n`
-      caption += `▢ *Link* : ${p.url}\n`
+      caption += `▢ *الرابط* : ${p.url}\n`
       caption += `└──────────────\n\n`
     })
 

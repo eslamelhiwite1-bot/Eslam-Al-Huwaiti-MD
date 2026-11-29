@@ -11,10 +11,10 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   await m.react('✨')
 
   let media = await q.download()
-  if (!media) throw 'Gagal mengambil gambar'
+  if (!media) throw 'فشل جلب الصورة'
 
   if (media.length > 5 * 1024 * 1024) {
-    throw 'Ukuran gambar terlalu besar (max 5MB)'
+    throw 'حجم الصورة كبير أوي (الحد ٥ ميجا)'
   }
 
   let result
@@ -25,7 +25,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     try {
       result = await removalAi(media)
     } catch {
-      throw 'Gagal remove background, coba lagi nanti'
+      throw 'فشل إزالة الخلفية، جرب تاني بعدين'
     }
   }
 

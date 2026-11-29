@@ -5,7 +5,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   const match = (text || '').match(urlRegex)
 
   if (!match) {
-    return m.reply(`مثال:\n${usedPrefix + command} https://vm.tiktok.com/ZSpgb8sNA/ [jumlah]`)
+    return m.reply(`مثال:\n${usedPrefix + command} https://vm.tiktok.com/ZSpgb8sNA/ [العدد]`)
   }
 
   const targetUrl = match[0]
@@ -34,7 +34,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!data?.status || !data?.data?.stickers?.length) {
       await m.react('❌')
-      return m.reply('❌ Tidak ada stiker yang ditemukan di komentar video TikTok tersebut.')
+      return m.reply('❌ مفيش ستيكرات في تعليقات فيديو تيك توك ده.')
     }
 
     const stickers = data.data.stickers
@@ -101,7 +101,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!finalStickers.length) {
       await m.react('❌')
-      return m.reply('❌ Gagal menyiapkan stiker (mungkin ukuran stiker terlalu besar).')
+      return m.reply('❌ فشل تجهيز الستيكر (غالباً حجمه كبير أوي).')
     }
 
     for (let i = 0; i < finalStickers.length; i++) {
@@ -119,7 +119,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['stickertiktok <link tiktok>', 'ttsticker <link tiktok>']
+handler.help = ['stickertiktok <رابط تيك توك>', 'ttsticker <رابط تيك توك>']
 handler.tags = ['sticker', 'downloader']
 handler.command = /^(stickertiktok|tiktoksticker|ttsticker|stiktiktok)$/i
 handler.limit = true

@@ -34,8 +34,8 @@ let handler = async (m, { conn }) => {
   await conn.sendMessage(
     m.chat,
     isVideo
-      ? { video: { url }, caption: '✨ nih kak' }
-      : { image: { url }, caption: '✨ nih kak' },
+      ? { video: { url }, caption: '✨ اتفضل' }
+      : { image: { url }, caption: '✨ اتفضل' },
     { quoted: m }
   )
 }

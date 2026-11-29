@@ -31,7 +31,7 @@ let handler = async (m, { conn }) => {
 
   await conn.sendMessage(
     m.chat,
-    { image: { url }, caption: '✨ nih kak' },
+    { image: { url }, caption: '✨ اتفضل' },
     { quoted: m }
   )
 }

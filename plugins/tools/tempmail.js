@@ -25,7 +25,7 @@ const tempail = {
         null,
         { headers: tempail.headers }
       )
-      if (res.data.status !== 'success') return { success: false, code: 500, result: { error: 'Gagal bikin email temp nya bree..' } }
+      if (res.data.status !== 'success') return { success: false, code: 500, result: { error: 'فشل إنشاء الإيميل المؤقت يا باشا..' } }
 
       const { email, email_token: emailToken, deleted_in: deletedIn } = res.data.data
       tempail.deletedInTimestamp = new Date(deletedIn).getTime()
@@ -43,7 +43,7 @@ const tempail = {
 
   getMessages: async (emailToken) => {
     if (!emailToken || typeof emailToken !== 'string' || !emailToken.trim())
-      return { success: false, code: 400, result: { error: 'Email token kagak boleh kosong yak bree, harus diisi.. 🗿' } }
+      return { success: false, code: 400, result: { error: 'توكن الإيميل مينفعش يبقى فاضي يا باشا، لازم تكتبه.. 🗿' } }
 
     if (tempail._isTempMailDeleted())
       return { success: false, code: 410, result: { error: 'Email Tempnya udah expired bree..' } }
@@ -52,7 +52,7 @@ const tempail = {
       const url = tempail.api.endpoints.getMessages(emailToken)
       const res = await axios.get(`${tempail.api.base}${url}`, { headers: tempail.headers })
 
-      if (res.data.status !== 'success') return { success: false, code: 500, result: { error: 'Gagal ambil list pesan bree..' } }
+      if (res.data.status !== 'success') return { success: false, code: 500, result: { error: 'فشل جلب قايمة الرسايل يا باشا..' } }
 
       const { mailbox, messages } = res.data.data
       return { success: true, code: 200, mailbox, messages }
@@ -63,7 +63,7 @@ const tempail = {
 
   getMessage: async (messageId) => {
     if (!messageId || typeof messageId !== 'string' || !messageId.trim())
-      return { success: false, code: 400, result: { error: 'Message ID nya harus diisi bree, kagak kosong yak.. 🗿' } }
+      return { success: false, code: 400, result: { error: 'معرّف الرسالة لازم يتكتب يا باشا.. 🗿' } }
 
     if (tempail._isTempMailDeleted())
       return { success: false, code: 410, result: { error: 'Email Tempnya udah expired bree..' } }
@@ -72,7 +72,7 @@ const tempail = {
       const url = tempail.api.endpoints.getMessage(messageId)
       const res = await axios.get(`${tempail.api.base}${url}`, { headers: tempail.headers })
 
-      if (res.data.status !== 'success') return { success: false, code: 500, result: { error: 'Gagal ambil isi pesan bree..' } }
+      if (res.data.status !== 'success') return { success: false, code: 500, result: { error: 'فشل جلب محتوى الرسالة يا باشا..' } }
 
       const [msg] = res.data.data
       return {
@@ -115,16 +115,16 @@ let handler = async (m, { command, args, text, usedPrefix }) => {
     case 'cekmail':
       {
         const token = text.trim()
-        if (!token) return m.reply('Contoh: .cekmail <email_token>')
+        if (!token) return m.reply('مثال: .cekmail <توكن_الإيميل>')
 
         const res = await tempail.getMessages(token)
         if (!res.success) return m.reply(res.result.error)
 
-        if (res.messages.length == 0) return m.reply('📭 Belum ada pesan yang masuk.')
+        if (res.messages.length == 0) return m.reply('📭 مفيش رسايل واردة لسه.')
 
-        let out = `📥 *Daftar Pesan Masuk*\n📫 Email: ${res.mailbox}\n\n`
+        let out = `📥 *قايمة الرسايل الواردة*\n📫 الإيميل: ${res.mailbox}\n\n`
         out += res.messages.map((v, i) => `🔹 *${i + 1}*. ${v.subject || '(Tanpa Subjek)'}\n📩 ID: ${v.id}`).join('\n\n')
-        m.reply(out + `\n\nGunakan *${usedPrefix}pesanmail <id>* untuk baca isi pesannya.`)
+        m.reply(out + `\n\nاستخدم *${usedPrefix}pesanmail <المعرف>* عشان تقرا محتوى الرسالة.`)
       }
       break
 

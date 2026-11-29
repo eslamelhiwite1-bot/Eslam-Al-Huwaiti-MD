@@ -110,7 +110,7 @@ const checkHost = {
 
   results: async (requestId, nodes, tries = 0) => {
     if (!requestId || Object.keys(nodes).length === 0 || tries >= 20) {
-      return { status: false, message: "Waduh, nodenya kosong atau enggak terlalu kebanyakan nyoba bree 🤣" };
+      return { status: false, message: "الـnode فاضي أو محاولات كتير أوي يا باشا 🤣" };
     }
 
     try {
@@ -148,16 +148,16 @@ const checkHost = {
 
   check: async (host, type = 'ping', paramek = {}) => {
     if (!host || host.trim() === '') {
-      return { status: false, message: 'Lah, hostnya mana bree? 🗿' };
+      return { status: false, message: 'فين الهوست يا باشا؟ 🗿' };
     }
 
     if (!checkHost.types.includes(type)) {
-      return { status: false, message: `Yaelah, tipe checknya nggak ada bree. Coba pilih salah satu dari ini dahh: ${checkHost.types.join(', ')}` };
+      return { status: false, message: `نوع الفحص مش موجود يا باشا. اختار واحد من دول: ${checkHost.types.join(', ')}` };
     }
 
     const hostx = checkHost.domain(host);
     if (!checkHost.hostname(hostx)) {
-      return { status: false, message: 'Kalo masukin input tuh yang bener bree 🗿' };
+      return { status: false, message: 'اكتب المدخلات صح يا باشا 🗿' };
     }
 
     const tipes = type === 'info' ? 'ip-info' : `check-${type}`;
@@ -168,7 +168,7 @@ const checkHost = {
       }
     } else if (type === 'dns') {
       if (!paramek.type) {
-        return { status: false, message: 'Record type buat DNS checknya mana nih bree? Jangan bikin emosi mulu napa 🗿'};
+        return { status: false, message: 'نوع سجل الـDNS فين يا باشا؟ 🗿'};
       }
     }
 
@@ -185,7 +185,7 @@ const checkHost = {
 
       const { request_id, nodes } = response;
       if (!request_id || !nodes) {
-        return { status: false, message: "Initial checknya failed bree 😂\nCoba lagi nanti ae yak ..." };
+        return { status: false, message: "الفحص الأولي فشل يا باشا 😂\nجرب تاني بعدين ..." };
       }
 
       await new Promise(resolve => setTimeout(resolve, 5000));
@@ -235,7 +235,7 @@ ${usedPrefix}${command} google.com dns A`)
     let [host, type = 'ping', param] = args
     
     try {
-        m.reply('Sabar ya, lagi ngecek...')
+        m.reply('استنى شوية، بفحص...')
         
         let params = {}
         if (type === 'tcp' || type === 'udp') {
@@ -290,7 +290,7 @@ ${usedPrefix}${command} google.com dns A`)
         
     } catch (error) {
         console.error(error)
-        m.reply('Waduh error nih! Coba lagi nanti ya')
+        m.reply('حصل خطأ! جرب تاني بعدين')
     }
 }
 

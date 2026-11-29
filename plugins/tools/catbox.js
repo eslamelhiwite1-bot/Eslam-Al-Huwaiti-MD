@@ -24,7 +24,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     })
 
     fs.unlinkSync(filePath)
-    m.reply(`✅ *Upload berhasil!*\n${data}`)
+    m.reply(`✅ *تم الرفع!*\n${data}`)
   } catch (err) {
     console.error('❌ Error upload:', err)
     throw '❌ فشل الرفع على catbox.moe'

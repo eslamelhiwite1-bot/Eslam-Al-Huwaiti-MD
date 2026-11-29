@@ -6,7 +6,7 @@ let handler = async (m, { conn, args, command, usedPrefix, text }) => {
   if (command === 'voiceondoku') {
     const res = await axios.get('https://raw.githubusercontent.com/rynn-k/idk/refs/heads/main/json/ondoku-voice.json')
     const voices = res.data
-    if (!Array.isArray(voices)) throw 'Gagal mengambil daftar voice'
+    if (!Array.isArray(voices)) throw 'فشل جلب قايمة الأصوات'
 
     const grouped = voices.reduce((acc, v) => {
       const lang = v.split('-')[0]
@@ -15,7 +15,7 @@ let handler = async (m, { conn, args, command, usedPrefix, text }) => {
       return acc
     }, {})
 
-    let out = '📢 *Daftar Voice Ondoku*\n\n'
+    let out = '📢 *قايمة أصوات Ondoku*\n\n'
     for (const lang in grouped) {
       out += `🌐 *${lang.toUpperCase()}*\n` + grouped[lang].map(v => `• ${v}`).join('\n') + '\n\n'
     }
@@ -43,7 +43,7 @@ let handler = async (m, { conn, args, command, usedPrefix, text }) => {
     pitch: 0
   })
 
-  if (!audio || !audio.url) throw 'Gagal menghasilkan audio'
+  if (!audio || !audio.url) throw 'فشل توليد الصوت'
 
   await conn.sendFile(m.chat, audio.url, 'tts.mp3', null, m, true, {
     type: 'audioMessage',
@@ -58,12 +58,12 @@ handler.limit = true
 export default handler
 
 async function ondoku(text, { voice = 'en-US-AdamMultilingualNeural', speed = 1, pitch = 0 } = {}) {
-  if (!text) throw new Error('Teks tidak boleh kosong')
+  if (!text) throw new Error('النص مينفعش يبقى فاضي')
 
   const { data: voices } = await axios.get('https://raw.githubusercontent.com/rynn-k/idk/refs/heads/main/json/ondoku-voice.json')
-  if (!voices.includes(voice)) throw new Error(`Voice tidak ditemukan.\nGunakan *.voiceondoku* untuk melihat daftar voice.`)
-  if (speed < 0.3 || speed > 4) throw new Error('Speed minimum 0.3 dan maksimum 4')
-  if (pitch < -20 || pitch > 20) throw new Error('Pitch minimum -20 dan maksimum 20')
+  if (!voices.includes(voice)) throw new Error(`الصوت مش موجود.\nاستخدم *.voiceondoku* عشان تشوف قايمة الأصوات.`)
+  if (speed < 0.3 || speed > 4) throw new Error('أقل سرعة ٠.٣ وأقصى ٤')
+  if (pitch < -20 || pitch > 20) throw new Error('أقل نغمة -٢٠ وأقصى ٢٠')
 
   const rynn = await axios.post('https://ondoku3.com/en')
   const $ = cheerio.load(rynn.data)

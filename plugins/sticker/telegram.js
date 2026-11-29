@@ -17,12 +17,12 @@ import path from 'path'
 
 async function telestick(url) {
   const match = url.match(/https:\/\/t\.me\/addstickers\/([^\/\?#]+)/)
-  if (!match) throw 'URL tidak valid!'
+  if (!match) throw 'الرابط غلط!'
 
   const { data } = await axios.get(`https://api.nexray.eu.cc/tools/telegram-sticker?url=${encodeURIComponent(url)}`)
 
   if (!data?.status || !data?.result?.sticker?.length) {
-    throw 'Gagal ambil sticker.'
+    throw 'فشل جلب الستيكر.'
   }
 
   const stickers = data.result.sticker.map(st => {
@@ -229,17 +229,17 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
   })
 
   const mediaConn = iq.content?.find(v => v.tag === 'media_conn')
-  if (!mediaConn) throw new Error('media_conn tidak ditemukan')
+  if (!mediaConn) throw new Error('media_conn مش موجود')
 
   const auth = mediaConn.attrs?.auth
-  if (!auth) throw new Error('auth media_conn tidak ditemukan')
+  if (!auth) throw new Error('auth الـmedia_conn مش موجود')
 
   const hosts = (mediaConn.content || [])
     .filter(v => v.tag === 'host')
     .map(v => v.attrs?.hostname)
     .filter(Boolean)
 
-  if (!hosts.length) throw new Error('host upload tidak ditemukan')
+  if (!hosts.length) throw new Error('هوست الرفع مش موجود')
 
   const token = encodeURIComponent(
     fileEncSha256.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')
@@ -274,7 +274,7 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
 
             res.on('end', () => {
               if (res.statusCode < 200 || res.statusCode >= 300) {
-                return reject(new Error(`Upload gagal ${res.statusCode}: ${body}`))
+                return reject(new Error(`فشل الرفع ${res.statusCode}: ${body}`))
               }
 
               try {
@@ -292,7 +292,7 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
       })
 
       const directPath = json.direct_path ?? json.directPath ?? json.url ?? json.path
-      if (!directPath) throw new Error('directPath tidak ditemukan')
+      if (!directPath) throw new Error('directPath مش موجود')
 
       return {
         mediaKey,
@@ -307,7 +307,7 @@ async function uploadToServer(conn, buffer, { hkdf, mediaPath, mediaKey = crypto
     }
   }
 
-  throw lastError ?? new Error('Semua host upload gagal')
+  throw lastError ?? new Error('كل هوستات الرفع فشلت')
 }
 
 async function sendCustomStickerPack(conn, m, pack, meta) {
@@ -431,14 +431,14 @@ async function sendStickerPack(conn, m, stickers, meta) {
 }
 
 let handler = async (m, { conn, text, command }) => {
-  if (!text) throw `Masukkan URL!\nمثال:\n${command} https://t.me/addstickers/xxxx`
+  if (!text) throw `اكتب الرابط!\nمثال:\n${command} https://t.me/addstickers/xxxx`
 
   try {
     const res = await telestick(text)
 
     await m.reply(`✨ Mengambil pack...\n*${res.title}*`)
 
-    if (!res.stickers.length) throw 'Gagal ambil sticker.'
+    if (!res.stickers.length) throw 'فشل جلب الستيكر.'
 
     await sendStickerPack(conn, m, res.stickers, {
       name: `✨ ${res.title}`,
@@ -448,7 +448,7 @@ let handler = async (m, { conn, text, command }) => {
 
   } catch (e) {
     console.log(e)
-    m.reply(typeof e === 'string' ? e : 'Gagal ambil sticker.')
+    m.reply(typeof e === 'string' ? e : 'فشل جلب الستيكر.')
   }
 }
 

@@ -479,7 +479,7 @@ async function resolveInstagramVideoUrl(url) {
 			const items = (data.media?.items || []).filter(i => i?.url)
 			const videoItem = items.find(i => i.type === 'video')
 			if (videoItem) return videoItem.url
-			if (!isReel && items.length) throw new Error('Postingan Instagram ini bukan video.')
+			if (!isReel && items.length) throw new Error('بوست إنستجرام ده مش فيديو.')
 		}
 	} catch (e) {
 		if (/bukan video/i.test(e?.message || '')) throw e

@@ -27,7 +27,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
       .map((v, i) => `✿ ${i + 1}. ${v}`)
       .join('\n\n')
 
-    m.reply(hasil || 'Tidak ditemukan')
+    m.reply(hasil || 'مش موجود')
 
   } catch {
     throw 'Error'
