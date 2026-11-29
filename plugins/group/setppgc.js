@@ -7,22 +7,22 @@ const handler = async (m, { conn }) => {
 
     if (!mime?.startsWith('image/')) {
       await m.react('❌')
-      return m.reply('Reply gambar yang mau dijadikan PP grup.')
+      return m.reply('رد على الصورة اللي عايز تحطها صورة للجروب.')
     }
 
     const buffer = await q.download()
-    if (!buffer) throw 'Gagal download gambar!'
+    if (!buffer) throw 'مقدرتش أنزّل الصورة!'
 
     const url = await Toolkit.toUrl(conn, buffer, 'image')
 
     await conn.updateProfilePicture(m.chat, { url })
 
     await m.react('✨')
-    m.reply('Foto profil grup berhasil diubah.')
+    m.reply('✅ صورة الجروب اتغيرت.')
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`Gagal: ${e.message || e}`)
+    m.reply(`❌ مقدرتش: ${e.message || e}`)
   }
 }
 

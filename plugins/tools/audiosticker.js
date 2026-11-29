@@ -479,7 +479,7 @@ async function convertToOggOpus(buffer, ext = 'mp3') {
 		])
 		const oggBuffer = await fs.readFile(outPath)
 		if (!oggBuffer || oggBuffer.length < 200) {
-			throw new Error('Jalur audio kosong atau terlalu pendek.')
+			throw new Error('مسار الصوت فاضي أو قصير أوي.')
 		}
 		const realSeconds = parseFfmpegDuration(stderr)
 		return { oggBuffer, realSeconds }
@@ -539,7 +539,7 @@ function startStickerSession({ m, client, send, stickerBuffer, isAnimated, packn
 			sessions.delete(key)
 			if (client?.sendMessage) {
 				client.sendMessage(m.chat, {
-					text: `⏰ *SESI AUDIO STICKER BERAKHIR*\n> _Waktu tunggu ${SESSION_SECONDS} detik telah habis. Silakan kirim ulang foto jika ingin membuat Audio Sticker._`
+					text: `⏰ *جلسة الستيكر بصوت خلصت*\n> _مدة الـ ${SESSION_SECONDS} ثانية عدّت. ابعت الصورة تاني لو عايز تعمل ستيكر بصوت._`
 				}, { quoted: m }).catch(() => {})
 			}
 		}
@@ -556,19 +556,19 @@ function startStickerSession({ m, client, send, stickerBuffer, isAnimated, packn
 	})
 
 	return send(
-		`✦ *SESI AUDIO STICKER AKTIF* ✦\n` +
-		`> _Media stiker berhasil disimpan ke dalam sesi sementara._\n\n` +
-		`╭─「 *DETAIL SESI* 」\n` +
-		`│ ◦ *Pack* : *${packname}*\n` +
-		`│ ◦ *Author* : *${author}*\n` +
-		`│ ◦ *Tipe* : \`${isAnimated ? 'Animated GIF' : 'Static Image'}\`\n` +
-		`│ ◦ *Durasi Audio Maks* : \`${MAX_DURATION} Detik\`\n` +
-		`│ ◦ *Estimasi Waktu* : \`${SESSION_SECONDS} Detik\`\n` +
+		`✦ *جلسة الستيكر بصوت شغالة* ✦\n` +
+		`> _اتحفظت صورة الستيكر في جلسة مؤقتة._\n\n` +
+		`╭─「 *تفاصيل الجلسة* 」\n` +
+		`│ ◦ *الباكدج* : *${packname}*\n` +
+		`│ ◦ *الاسم* : *${author}*\n` +
+		`│ ◦ *النوع* : \`${isAnimated ? 'متحرك' : 'ثابت'}\`\n` +
+		`│ ◦ *أقصى مدة للصوت* : \`${MAX_DURATION} ثانية\`\n` +
+		`│ ◦ *مدة الجلسة* : \`${SESSION_SECONDS} ثانية\`\n` +
 		`╰───────────────\n\n` +
-		`╭─「 *LANGKAH SELANJUTNYA* 」\n` +
-		`│ 1. Kirim *Audio MP3 / Voice Note / Video* langsung ke chat ini\n` +
-		`│ 2. Atau *Reply Audio / Voice Note / Video* dengan \`${usedPrefix}${command}\`\n` +
-		`│ 3. Ketik \`${usedPrefix}${command} batal\` untuk membatalkan\n` +
+		`╭─「 *الخطوة الجاية* 」\n` +
+		`│ 1. ابعت *أغنية MP3 / فويس / فيديو* هنا على طول\n` +
+		`│ 2. أو *رد على صوت / فويس / فيديو* بأمر \`${usedPrefix}${command}\`\n` +
+		`│ 3. اكتب \`${usedPrefix}${command} الغاء\` عشان تلغي\n` +
 		`╰───────────────`
 	)
 }
@@ -580,7 +580,7 @@ async function consumeSessionWithAudio(m, client, send, react, session, audioNod
 
 	try {
 		const audioBuf = await downloadBuffer(audioNode, audioInfo, client)
-		if (!audioBuf || !audioBuf.length) throw new Error('Gagal mengunduh file audio/video.')
+		if (!audioBuf || !audioBuf.length) throw new Error('مقدرتش أنزّل ملف الصوت/الفيديو.')
 
 		const ext =
 			audioInfo.kind === 'video'
@@ -607,7 +607,7 @@ async function consumeSessionWithAudio(m, client, send, react, session, audioNod
 		session.processing = false
 		console.error('[AUDIOSTICKER SESSION ERROR]', err)
 		await react('❌')
-		await send(`❌ Gagal menggabungkan suara ke stiker: ${err?.message || String(err)}`)
+		await send(`❌ مقدرتش أدمج الصوت مع الستيكر: ${err?.message || String(err)}`)
 	}
 }
 
@@ -625,11 +625,11 @@ const handler = async (m, extra = {}) => {
 	const activeSession = sessions.get(key)
 	const rawText = String(text || '').trim()
 
-	if (/^(batal|cancel|stop)$/i.test(rawText)) {
-		if (!activeSession) return send('⚠️ Tidak ada sesi Audio Sticker yang sedang aktif.')
+	if (/^(batal|cancel|stop|الغاء|إلغاء|كنسل)$/i.test(rawText)) {
+		if (!activeSession) return send('⚠️ مفيش جلسة ستيكر بصوت شغالة دلوقتي.')
 		clearUserSession(key)
 		await react('✅')
-		return send('✅ Sesi Audio Sticker berhasil dibatalkan.')
+		return send('✅ اتلغت جلسة الستيكر بصوت.')
 	}
 
 	const ownInfo = detectMediaInfo(m)
@@ -651,32 +651,32 @@ const handler = async (m, extra = {}) => {
 		if (activeSession) {
 			const remSec = Math.max(1, Math.ceil((activeSession.expiresAt - Date.now()) / 1000))
 			return send(
-				`⏳ *SESI MASIH AKTIF (${remSec} DETIK)*\n\n` +
-				`Silakan kirim *Audio MP3 / Voice Note* atau reply sebuah audio dengan \`${usedPrefix}${command}\`.\n` +
-				`Ketik \`${usedPrefix}${command} batal\` untuk membatalkan sesi.`
+				`⏳ *الجلسة لسه شغالة (${remSec} ثانية)*\n\n` +
+				`ابعت *أغنية MP3 / فويس* أو رد على صوت بأمر \`${usedPrefix}${command}\`.\n` +
+				`اكتب \`${usedPrefix}${command} الغاء\` عشان تلغي الجلسة.`
 			)
 		}
 
 		return send(
-			`✦ *AUDIO STICKER GENERATOR* ✦\n` +
-			`> _Buat stiker gambar atau GIF bergerak yang mengeluarkan suara saat diketuk._\n\n` +
-			`╭─「 *CARA PAKAI (VERSI FOTO)* 」\n` +
-			`│ 1. Kirim/Reply *Foto* dengan \`${usedPrefix}${command}\`\n` +
-			`│ 2. Bot akan membuka sesi selama *${SESSION_SECONDS} detik*\n` +
-			`│ 3. Kirim/Reply *Audio MP3 / Voice Note* (maks ${MAX_DURATION}d)!\n` +
+			`✦ *صانع الستيكر بصوت* ✦\n` +
+			`> _اعمل ستيكر صورة أو متحرك يطلع صوت لما تدوس عليه._\n\n` +
+			`╭─「 *الطريقة (بصورة)* 」\n` +
+			`│ 1. ابعت أو رد على *صورة* بأمر \`${usedPrefix}${command}\`\n` +
+			`│ 2. البوت هيفتح جلسة *${SESSION_SECONDS} ثانية*\n` +
+			`│ 3. ابعت أو رد على *أغنية MP3 / فويس* (حد أقصى ${MAX_DURATION} ثانية)!\n` +
 			`╰───────────────\n\n` +
-			`╭─「 *CARA PAKAI (VERSI VIDEO)* 」\n` +
-			`│ ◦ Kirim/Reply *Video (maks ${MAX_DURATION} detik)* dengan \`${usedPrefix}${command}\`\n` +
-			`│   _(Otomatis jadi stiker GIF bergerak + suara video)_\n` +
-			`│ ◦ Custom Pack: \`${usedPrefix}${command} PackName|Author\`\n` +
+			`╭─「 *الطريقة (بفيديو)* 」\n` +
+			`│ ◦ ابعت أو رد على *فيديو (حد أقصى ${MAX_DURATION} ثانية)* بأمر \`${usedPrefix}${command}\`\n` +
+			`│   _(هيطلع ستيكر متحرك + صوت الفيديو على طول)_\n` +
+			`│ ◦ اسم مخصص: \`${usedPrefix}${command} اسم_الباكدج|اسمك\`\n` +
 			`╰───────────────`
 		)
 	}
 
 	if (!hasOwnVisual && !hasQuotedVisual && (hasOwnAudio || hasQuotedAudio)) {
 		return send(
-			`⚠️ *FOTO / STIKER BELUM DIPILIH*\n\n` +
-			`Silakan kirim atau reply *Foto / Stiker* terlebih dahulu dengan perintah \`${usedPrefix}${command}\`, lalu bot akan memberikan waktu *${SESSION_SECONDS} detik* untuk membalas audio ini.`
+			`⚠️ *لسه ماخترتش صورة / ستيكر*\n\n` +
+			`ابعت أو رد على *صورة / ستيكر* الأول بأمر \`${usedPrefix}${command}\`، وبعدها هيكون عندك *${SESSION_SECONDS} ثانية* ترد على الصوت ده.`
 		)
 	}
 
@@ -711,12 +711,12 @@ const handler = async (m, extra = {}) => {
 
 		if (isVideo && videoSeconds > MAX_DURATION) {
 			await react('❌')
-			return send(`⚠️ Durasi video maksimal *${MAX_DURATION} detik* untuk dijadikan Audio Sticker.`)
+			return send(`⚠️ أقصى مدة للفيديو *${MAX_DURATION} ثانية* عشان يتعمل ستيكر بصوت.`)
 		}
 
 		const visualData = await downloadBuffer(visualNode, visualInfo, client)
 		if (!visualData || !visualData.length) {
-			throw new Error('Gagal mengunduh media foto/video.')
+			throw new Error('مقدرتش أنزّل الصورة/الفيديو.')
 		}
 
 		const stickerBuffer = await buildStickerWithExif(visualData, visualInfo.kind, packname, author)
@@ -724,7 +724,7 @@ const handler = async (m, extra = {}) => {
 
 		if (hasOwnVisual && hasQuotedAudio) {
 			const audioBuf = await downloadBuffer(quoted, quotedInfo, client)
-			if (!audioBuf || !audioBuf.length) throw new Error('Gagal mengunduh audio yang di-reply.')
+			if (!audioBuf || !audioBuf.length) throw new Error('مقدرتش أنزّل الصوت اللي رديت عليه.')
 			const ext = /ogg|opus/i.test(quotedInfo.mime) ? 'ogg' : /mp4|m4a|aac/i.test(quotedInfo.mime) ? 'm4a' : 'mp3'
 			const audioMsg = await buildAudioMessageFromBuffer(client, audioBuf, ext, quotedInfo.seconds)
 			await sendCombinedAudioSticker(client, m.chat, stickerBuffer, isAnimated, audioMsg)
@@ -770,7 +770,7 @@ const handler = async (m, extra = {}) => {
 	} catch (e) {
 		console.error('[AUDIOSTICKER ERROR]', e)
 		await react('❌')
-		await send(`❌ Gagal memproses media: ${e?.message || String(e)}`)
+		await send(`❌ مقدرتش أعالج الميديا: ${e?.message || String(e)}`)
 	}
 }
 
@@ -818,7 +818,7 @@ handler.before = async (m, extra = {}) => {
 handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'ss']
 handler.tags = ['sticker']  // listed in .ق٥ الـسـتـيـكـرات
 handler.help = ['audiosticker [pack|author]']
-handler.desc = 'Membuat stiker gambar/GIF bersuara (Audio Sticker) maks 25 detik dengan sistem sesi'
+handler.desc = 'ستيكر بصوت من صورة أو فيديو (حد أقصى ٢٥ ثانية) بنظام الجلسة'
 handler.limit = true
 
 export default handler

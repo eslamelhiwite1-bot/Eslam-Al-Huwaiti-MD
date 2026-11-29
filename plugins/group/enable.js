@@ -171,39 +171,21 @@ let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
       ].filter(Boolean).length
 
       return m.reply(`
-Settings Bot
+إعدادات البوت
 
-[  GROUP  ]
+[  الجروب  ]
 
-❏ Welcome      : ${chat.welcome ? '✅' : '❌'}
-❏ Delete       : ${chat.delete ? '✅' : '❌'}
-❏ AntiDelete   : ${chat.antiDelete ? '✅' : '❌'}
-❏ AntiLink     : ${chat.antiLink ? '✅' : '❌'}
-❏ AntiBadword  : ${chat.antiBadword ? '✅' : '❌'}
-❏ AntiPromosi  : ${chat.antiPromosi ? '✅' : '❌'}
-❏ AntiMedia    : ${chat.antiMedia ? '✅' : '❌'}
-❏ Detect       : ${chat.detect ? '✅' : '❌'}
-❏ AutoGPT      : ${chat.autogpt ? '✅' : '❌'}
-❏ AutoSimi     : ${chat.autosimi ? '✅' : '❌'}
-❏ AutoDL       : ${chat.autodl ? '✅' : '❌'}
-❏ RPG          : ${chat.rpgs ? '✅' : '❌'}
-❏ AutoSholat   : ${chat.autosolat ? '✅' : '❌'}
-❏ AutoLevelUp  : ${chat.autolevelup ? '✅' : '❌'}
+❏ الترحيب      : ${chat.welcome ? '✅' : '❌'}
+❏ حماية المسح   : ${chat.antiDelete ? '✅' : '❌'}
+❏ حماية اللينكات : ${chat.antiLink ? '✅' : '❌'}
+❏ حماية الكلام  : ${chat.antiBadword ? '✅' : '❌'}
+❏ حماية الميديا : ${chat.antiMedia ? '✅' : '❌'}
 
-[  OWNER  ]
+Status : ${totalOn} ميزة شغالة
 
-❏ Public       : ${!global.opts.self ? '✅' : '❌'}
-❏ Self         : ${global.opts.self ? '✅' : '❌'}
-❏ AutoRead     : ${global.opts.autoread ? '✅' : '❌'}
-❏ PC Only      : ${global.opts.pconly ? '✅' : '❌'}
-❏ GC Only      : ${global.opts.gconly ? '✅' : '❌'}
-❏ AutoCorrect  : ${global.autocorrect ? '✅' : '❌'}
-
-Status : ${totalOn} fitur aktif
-
-Example:
-${usedPrefix}enable antilink 
-${usedPrefix}disable antilink 
+مثال:
+${usedPrefix}تفعيل welcome
+${usedPrefix}تعطيل welcome
 `.trim())
     }
   }

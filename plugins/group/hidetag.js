@@ -3,7 +3,7 @@ import { generateWAMessageFromContent } from 'baileys'
 let handler = async (m, { conn, text, participants, usedPrefix, command }) => {
     let q = m.quoted ? m.quoted : m
     let c = m.quoted ? m.quoted : m.msg
-    if (!q.text) return m.reply(`Masukan text atau Reply pesan! \n\nContoh: \n${usedPrefix + command} Selamat Pagi`)
+    if (!q.text) return m.reply(`اكتب نص أو رد على رسالة! \n\nمثال: \n${usedPrefix + command} السلام عليكم`)
     
     let users = participants.map(u => conn.decodeJid(u.id))
     const msg = conn.cMod(

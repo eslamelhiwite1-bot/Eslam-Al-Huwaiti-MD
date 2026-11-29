@@ -4,23 +4,23 @@ let handler = async (m, { conn, text }) => {
 
     if (!text) {
       await m.react('❌')
-      return m.reply('Masukkan nama baru untuk grup ini!')
+      return m.reply('اكتب الاسم الجديد للجروب!')
     }
 
     if (text.length > 25) {
       await m.react('❌')
-      return m.reply('Nama grup terlalu panjang! Maksimal 25 karakter.')
+      return m.reply('اسم الجروب طويل أوي! الحد الأقصى ٢٥ حرف.')
     }
 
     await conn.groupUpdateSubject(m.chat, text)
 
     await m.react('✨')
-    m.reply(`Nama grup berhasil diubah menjadi:\n*${text}*`)
+    m.reply(`✅ اسم الجروب اتغير لـ:\n*${text}*`)
 
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`Gagal: ${e.message || e}`)
+    m.reply(`❌ مقدرتش: ${e.message || e}`)
   }
 }
 

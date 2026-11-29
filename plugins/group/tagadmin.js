@@ -1,17 +1,17 @@
 let handler = async (m, { conn, participants, text }) => {
-  if (!m.isGroup) throw '…ini bukan grup.'
+  if (!m.isGroup) throw '❌ الأمر ده جوه الجروبات بس.'
 
   let admins = participants
     .filter(v => v.admin)
     .map(v => v.id)
 
-  if (!admins.length) throw '…adminnya hilang? aneh.'
+  if (!admins.length) throw '❌ مفيش أدمنز في الجروب؟ غريبة.'
 
-  let alasan = text ? `\n\nalasan: ${text}` : ''
+  let alasan = text ? `\n\nالسبب: ${text}` : ''
 
-  let teks = `🎸 *tag admin dulu deh...*\n\n`
+  let teks = `👮 *منشن للأدمنز...*\n\n`
   teks += admins.map(v => `@${v.split('@')[0]}`).join('\n')
-  teks += `${alasan}\n\n_...cepet respon ya._`
+  teks += `${alasan}\n\n_ردوا بسرعة لو سمحتوا._`
 
   await conn.sendMessage(m.chat, {
     text: teks,

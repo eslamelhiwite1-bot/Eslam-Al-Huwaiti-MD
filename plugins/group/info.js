@@ -18,30 +18,21 @@ let handler = async (m, { conn, participants, groupMetadata }) => {
   const groupAdmins = participants.filter(p => p.admin);
   const listAdmin = groupAdmins.map((v, i) => `${i + 1}. @${v.id.split('@')[0]}`).join('\n');
   const owner = groupMetadata.owner || groupAdmins.find(p => p.admin === 'superadmin')?.id || m.chat.split`-`[0] + '@s.whatsapp.net';
-  let text = `*「 Group Information 」*\n
-  *ID:* 
-  ${groupMetadata.id}
-  *Name:* 
+  let text = `*「 معلومات الجروب 」*\n
+  *الاسم:*
   ${groupMetadata.subject}
-  *Description:* 
-  ${groupMetadata.desc?.toString() || 'unknown'}
-  *Total Members:*
-  ${participants.length} Members
-  *Group Owner:* 
+  *الوصف:*
+  ${groupMetadata.desc?.toString() || 'مفيش'}
+  *عدد الأعضاء:*
+  ${participants.length} عضو
+  *مالك الجروب:*
   @${owner.split('@')[0]}
-  *Group Admins:*
+  *الأدمنز:*
   ${listAdmin}
-  *Group Settings:*
-  ${isBanned ? '✅' : '❌'} Banned
-  ${welcome ? '✅' : '❌'} Welcome
-  ${detect ? '✅' : '❌'} Detect
-  ${del ? '❌' : '✅'} Anti Delete
-  ${antiLink ? '✅' : '❌'} Anti Link
-  *Message Settings:*
-  Welcome: ${sWelcome}
-  Bye: ${sBye}
-  Promote: ${sPromote}
-  Demote: ${sDemote}
+  *إعدادات الجروب:*
+  ${welcome ? '✅' : '❌'} الترحيب
+  ${del ? '❌' : '✅'} حماية المسح
+  ${antiLink ? '✅' : '❌'} حماية اللينكات
   `.trim();
 
   if (ppBuffer) {
