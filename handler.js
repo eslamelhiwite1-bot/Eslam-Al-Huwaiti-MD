@@ -386,12 +386,12 @@ for (let name in global.plugins) {
                 }
 
                 if (best && bestSim >= 45) {
-                    let card = `❐═╊⊰❓⊱╉═❐
+                    let card = `❐═━━═╊⊰❓⊱╉═━━═❐
 *↶┇🤔 أمـر .${__typedCmd} مـش مـوجـود↞*
 اتـوقع إنـك تقـصد [.${best}] 💡
 *الـتـشـابـه: ${bestSim}%*
 > *⇐ لـو عـايـز تـتـأكـد مـن كـل الأوامـر اكـتـب .الاوامر*
-❐═╊⊰⚜️⊱╉═❐
+❐═━━═╊⊰⚜️⊱╉═━━═❐
 > 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★
 > 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
                     await this.reply(m.chat, card, m, { mentions: [m.sender] })
@@ -536,7 +536,7 @@ export async function participantsUpdate({ id, participants, action }) {
         if (action === 'add') {
             text = chat.sWelcome?.trim()
                 ? chat.sWelcome
-                : `❐═╊⊰👑⊱╉═❐\n*↶┇👋 نـورت @user↞*\n*❮🎊↜أهلاً بيك في┇ @subject ❯*\n❐═╊⊰🛡️⊱╉═❐\n*❮👥↜عدد الأعضاء دلوقتي┇ ${arDigits(memberCount)} ❯*\n*❮📌↜قوانين الجروب┇ .قوانين ❯*\n❐═╊⊰⚜️⊱╉═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
+                : `❐═━━═╊⊰👑⊱╉═━━═❐\n*↶┇👋 نـورت @user↞*\n*❮🎊↜أهلاً بيك في┇ @subject ❯*\n❐═━━═╊⊰🛡️⊱╉═━━═❐\n*❮👥↜عدد الأعضاء دلوقتي┇ ${arDigits(memberCount)} ❯*\n*❮📌↜قوانين الجروب┇ .قوانين ❯*\n❐═━━═╊⊰⚜️⊱╉═━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
 
             text = text
                 .replace(/@user/g, `@${pnNumber}`)
@@ -550,7 +550,7 @@ export async function participantsUpdate({ id, participants, action }) {
         else if (action === 'remove') {
             text = chat.sBye?.trim()
                 ? chat.sBye
-                : `❐═╊⊰👑⊱╉═❐\n*↶┇🚪 غـادر الـجـروب↞@user👮*\n❐═╊⊰🛡️⊱╉═❐\n*❮👋↜سكة السلامة انت ❯*\n❐═╊⊰⚜️⊱╉═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
+                : `❐═━━═╊⊰👑⊱╉═━━═❐\n*↶┇🚪 غـادر الـجـروب↞@user👮*\n❐═━━═╊⊰🛡️⊱╉═━━═❐\n*❮👋↜سكة السلامة انت ❯*\n❐═━━═╊⊰⚜️⊱╉═━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
 
             text = text
                 .replace(/@user/g, `@${pnNumber}`)
