@@ -246,6 +246,11 @@ for (let name in global.plugins) {
                 m.plugin = name
                 let chat = global.db.data.chats[m.chat]
                 
+                if (chat?.arDisabled?.length && chat.arDisabled.includes(command) && !isOwner) {
+                    m.reply('⚠️ الأمر ده متعطل في الجروب ده من الإدارة.')
+                    continue
+                }
+                
                 if (plugin.rpg && m.isGroup && !chat?.rpgs) {
                     m.reply('🎮 Mode RPG di grup ini belum aktif\n\nKetik:\n.enable rpg')
                     continue
