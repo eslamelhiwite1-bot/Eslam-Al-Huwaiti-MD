@@ -161,6 +161,7 @@ const DYN = {
 }
 
 const AR_INFO = {
+    'تحميل': ['تحميل فيديو من أي لينك', '🌐'],
     animebrat: ['ستيكر برات أنمي', '🎌'], animebratvid: ['برات أنمي متحرك', '🎞️'], brat: ['ستيكر نص برات', '😼'], bratanime: ['برات بشخصية أنمي', '🌸'],
     bratgojo: ['برات جوجو', '🕶️'], bratgojovid: ['برات جوجو متحرك', '⚡'], brathd: ['برات بجودة عالية', '💎'], bratimg: ['برات على صورة', '🌆'],
     bratspongebob: ['برات سبونج بوب', '🧽'], bratvid: ['ستيكر برات متحرك', '🎬'], bratvid2: ['برات فيديو تاني', '📼'], emojigif: ['إيموجي بيتحرك', '😉'],
@@ -237,7 +238,7 @@ const INPUT_MARK = {
     catbox: '↩️', ocr: '↩️', removebg: '↩️', readqr: '↩️', ssweb: '🔗', hd2: '↩️', hdvideo: '↩️',
     vocalremover: '↩️', upload: '↩️', ghstalk: '📝', ghuser: '📝', cekresi: '📝', cekml: '📝', checkhost: '🔗',
     encode: '📝', jarak: '📝', morse: '📝', readmore: '📝', rvo: '↩️', searchgist: '📝', vgist: '🔗',
-    'بين': '📝', 'تخيل': '📝', 'عدل_صورة': '📝', 'جودة': '↩️', 'تحسين': '↩️', 'وضح': '↩️', 'ستايلات': '↩️', 'فلاتر': '↩️', 'اشقر': '↩️', 'امسح_الخلفية': '↩️', 'اقرا_الصورة': '↩️',
+    'تحميل': '🔗', 'بين': '📝', 'تخيل': '📝', 'عدل_صورة': '📝', 'جودة': '↩️', 'تحسين': '↩️', 'وضح': '↩️', 'ستايلات': '↩️', 'فلاتر': '↩️', 'اشقر': '↩️', 'امسح_الخلفية': '↩️', 'اقرا_الصورة': '↩️',
     webtozip: '🔗', pastebin: '🔗', rcweb: '🔗', sfl: '🔗', audiosticker: '↩️', saudio: '↩️'
 }
 
@@ -296,7 +297,9 @@ function dynamicGroups(key, def) {
         let info = AR_INFO[cmdName]
         let rowEmoji = info ? info[1] : palette[rows.length % palette.length]
         let rowDesc = info ? info[0] : fallbackDesc
-        if (rows.length < 30) rows.push([rowEmoji, cmdName, rowDesc, mark, matchedTag])
+        let row = [rowEmoji, cmdName, rowDesc, mark, matchedTag]
+        if (key === 'downloads' && cmdName === 'تحميل') rows.unshift(row)
+        else if (rows.length < 30) rows.push(row)
     }
     let groups
     if (key === 'downloads') groups = groupDownloads(rows)
