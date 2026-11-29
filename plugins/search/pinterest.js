@@ -25,7 +25,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const slice = results.slice(0, 8)
 
     // خيار الكاروسيل: لو فشل بنرجع للألبوم العادي تحت
-    if (flagged.carousel && slice.length >= 2) {
+    if (!flagged.album && slice.length >= 2) {
       try {
         await sendImageCarousel(conn, m.chat, { query, items: slice.map(v => ({ image: v.image || v.thumb })) }, { quoted: m })
         await m.react('✅')
@@ -63,7 +63,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 }
 
 handler.command = /^((pin(terest)?)|بين)$/i
-handler.help = ['بين <كلمة> [كاروسيل]']
+handler.help = ['بين <كلمة>']
 handler.tags = ['image']
 handler.limit = true
 
