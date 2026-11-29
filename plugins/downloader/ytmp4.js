@@ -1,5 +1,6 @@
 import yts from 'yt-search'
 import { saveTube } from '../../lib/scrape/youtube.js'
+import { ytVideo } from '../../lib/scrape/ytconv.js'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
@@ -32,22 +33,23 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       url = video.url
     }
 
-    const data = await saveTube(url, 'video', resolusi)
-
-    if (!data?.downloadUrl) {
-      throw new Error('فشل الحصول على ملف الفيديو.')
+    let conv = null
+    try { conv = await ytVideo(url) } catch (e) { console.log('[ytmp4] converter route failed:', e?.message) }
+    if (conv) {
+      await conn.sendMessage(m.chat, {
+        video: conv.buffer,
+        caption: 'Title: ' + (conv.title || '-') + '\nDuration: ' + (conv.duration || '-') + '\nQuality: ' + (conv.quality || '-') + 'p',
+        mimetype: 'video/mp4'
+      }, { quoted: m })
+    } else {
+      const data = await saveTube(url, 'video', resolusi)
+      if (!data?.downloadUrl) throw new Error('فشل الحصول على ملف الفيديو.')
+      await conn.sendMessage(m.chat, {
+        video: { url: data.downloadUrl },
+        caption: 'Title: ' + (data.title || '-') + '\nDuration: ' + (data.duration || '-') + '\nQuality: ' + (data.quality || resolusi) + 'p',
+        mimetype: 'video/mp4'
+      }, { quoted: m })
     }
-
-    const caption =
-      'Title: ' + (data.title || '-') + '\n' +
-      'Duration: ' + (data.duration || '-') + '\n' +
-      'Quality: ' + (data.quality || resolusi) + 'p'
-
-    await conn.sendMessage(m.chat, {
-      video: { url: data.downloadUrl },
-      caption: caption,
-      mimetype: 'video/mp4'
-    }, { quoted: m })
 
     await m.react('✅')
 
