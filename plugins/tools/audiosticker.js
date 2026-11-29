@@ -19,6 +19,9 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
 
+import { tikdown } from '../../lib/scrape/tikdown.js'
+import { download as savefromDownload } from '../../lib/scrape/savefrom.js'
+
 const execFileAsync = promisify(execFile)
 const MAX_DURATION = 25
 const SESSION_SECONDS = 60
@@ -347,15 +350,142 @@ function isWebpAnimated(buf) {
 	return buf.includes(Buffer.from('ANIM'))
 }
 
+const STICKER_LINK_RE = /https?:\/\/[^\s<>()]+/i
+
+function isSupportedVideoLink(url) {
+	return /(?:tiktok\.com|instagram\.com|facebook\.com|fb\.watch|fb\.com)/i.test(url)
+}
+
+async function resolveShortLink(url) {
+	try {
+		const res = await fetch(url, {
+			redirect: 'follow',
+			headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' }
+		})
+		return res.url || url
+	} catch {
+		return url
+	}
+}
+
+async function fetchVideoBuffer(url) {
+	const res = await fetch(url, {
+		headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' }
+	})
+	if (!res.ok) throw new Error(`مقدرتش أنزّل الفيديو (HTTP ${res.status}).`)
+	return Buffer.from(await res.arrayBuffer())
+}
+
+async function resolveTikTokVideoUrl(url) {
+	try {
+		const res = await tikdown(url)
+		const direct =
+			res?.videoUrl ||
+			res?.video?.fhd ||
+			res?.video?.hd ||
+			res?.video?.sd ||
+			res?.video?.default
+		if (direct) return direct
+	} catch {}
+	const apiUrl = `https://tiktok-dl-api.dilawargithub.workers.dev/api/download?url=${encodeURIComponent(url)}&type=video&filename=video.mp4`
+	const check = await fetch(apiUrl, { method: 'HEAD', headers: { 'User-Agent': 'Mozilla/5.0' } }).catch(() => null)
+	if (check && check.ok) return apiUrl
+	throw new Error('مقدرتش أجيب الفيديو من تيك توك من كل المصادر.')
+}
+
+async function resolveFacebookVideoUrl(url) {
+	try {
+		const sf = await savefromDownload(url)
+		const chosen = sf?.url?.find(v => v.subname === 'HD' || v.type === 'mp4' || v.ext === 'mp4') || sf?.url?.[0]
+		if (chosen?.url) return chosen.url
+	} catch {}
+	const page = await fetch('https://fbdownloader.to/id', {
+		headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'id-ID,id;q=0.9,en;q=0.8' }
+	})
+	const html = await page.text()
+	const tm = html.match(/k_exp="(.*?)".*?k_token="(.*?)"/s)
+	if (!tm) throw new Error('مقدرتش أجيب الفيديو من فيسبوك.')
+	const form = new URLSearchParams({ k_exp: tm[1], k_token: tm[2], p: 'home', q: url, lang: 'id', v: 'v2', W: '' })
+	const apiRes = await fetch('https://fbdownloader.to/api/ajaxSearch', {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+			'User-Agent': 'Mozilla/5.0',
+			'X-Requested-With': 'XMLHttpRequest',
+			'Origin': 'https://fbdownloader.to',
+			'Referer': 'https://fbdownloader.to/id'
+		},
+		body: form
+	})
+	const data = await apiRes.json().catch(() => null)
+	const rows = [...String(data?.data || '').matchAll(/<td class="video-quality">(.*?)<\/td>[\s\S]*?(?:href="(.*?)"|data-videourl="(.*?)")/g)]
+	const found = rows.map(r => r[2] || r[3]).find(Boolean)
+	if (found) return found.replace(/&amp;/g, '&')
+	throw new Error('مقدرتش أجيب الفيديو من فيسبوك من كل المصادر.')
+}
+
+async function resolveInstagramVideoUrl(url) {
+	try {
+		const isReel = /instagram\.com\/(?:reel|reels|tv)\//i.test(url)
+		const endpoint = isReel
+			? 'https://igexport.com/api/ig-reels/?url='
+			: 'https://igexport.com/api/ig-photo/?url='
+		const res = await fetch(endpoint + encodeURIComponent(url), {
+			headers: {
+				'User-Agent': 'Mozilla/5.0',
+				'Accept': 'application/json',
+				'Referer': 'https://igexport.com/id/video-download/'
+			}
+		})
+		const data = await res.json().catch(() => null)
+		if (res.ok && data?.ok) {
+			if (isReel && data.media?.videoUrl) return data.media.videoUrl
+			const items = (data.media?.items || []).filter(i => i?.url)
+			const videoItem = items.find(i => i.type === 'video')
+			if (videoItem) return videoItem.url
+			if (!isReel && items.length) throw new Error('Postingan Instagram ini bukan video.')
+		}
+	} catch (e) {
+		if (/bukan video/i.test(e?.message || '')) throw e
+	}
+	try {
+		const sf = await savefromDownload(url)
+		const chosen = sf?.url?.find(v => v.subname === 'HD' || v.type === 'mp4' || v.ext === 'mp4') || sf?.url?.[0]
+		if (chosen?.url) return chosen.url
+	} catch {}
+	throw new Error('مقدرتش أجيب الفيديو من إنستجرام من كل المصادر.')
+}
+
+async function normalizeVideoForSticker(srcPath, tmpId) {
+	const fixedPath = path.join(os.tmpdir(), `as_fix_${tmpId}.mp4`)
+	await execFileAsync('ffmpeg', [
+		'-y',
+		'-i', srcPath,
+		'-t', String(MAX_DURATION),
+		'-vf', 'format=yuv420p',
+		'-color_range', 'tv',
+		'-colorspace', 'bt709',
+		'-color_primaries', 'bt709',
+		'-color_trc', 'bt709',
+		'-c:v', 'libx264',
+		'-preset', 'veryfast',
+		'-crf', '20',
+		'-c:a', 'aac',
+		'-b:a', '128k',
+		fixedPath
+	])
+	return fixedPath
+}
+
 async function videoBufferToAnimatedWebp(buffer) {
 	const tmpId = randomBytes(6).toString('hex')
 	const inPath = path.join(os.tmpdir(), `as_vid_${tmpId}.mp4`)
 	const outPath = path.join(os.tmpdir(), `as_out_${tmpId}.webp`)
 
-	const encodeAttempt = async (fps, qv) => {
+	const encodeAttempt = async (srcPath, fps, qv) => {
 		await execFileAsync('ffmpeg', [
 			'-y',
-			'-i', inPath,
+			'-i', srcPath,
 			'-t', String(MAX_DURATION),
 			'-vf', `fps=${fps},scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=#00000000,setsar=1`,
 			'-c:v', 'libwebp',
@@ -371,6 +501,7 @@ async function videoBufferToAnimatedWebp(buffer) {
 		return await fs.readFile(outPath)
 	}
 
+	let fixedPath = null
 	try {
 		await fs.writeFile(inPath, buffer)
 		const profiles = [
@@ -380,14 +511,33 @@ async function videoBufferToAnimatedWebp(buffer) {
 			[5, 16]
 		]
 		let webp = null
-		for (const [fps, qv] of profiles) {
-			webp = await encodeAttempt(fps, qv)
-			if (webp.length <= 880 * 1024) break
+		let lastErr = null
+		let srcPath = inPath
+		for (let pass = 0; pass < 2 && !webp; pass++) {
+			try {
+				for (const [fps, qv] of profiles) {
+					webp = await encodeAttempt(srcPath, fps, qv)
+					if (webp.length <= 880 * 1024) break
+				}
+			} catch (e) {
+				lastErr = e
+				webp = null
+				if (pass === 0) {
+					try {
+						fixedPath = await normalizeVideoForSticker(inPath, tmpId)
+						srcPath = fixedPath
+					} catch {
+						throw lastErr
+					}
+				}
+			}
 		}
+		if (!webp) throw lastErr || new Error('Konversi video ke stiker gagal.')
 		return webp
 	} finally {
 		await fs.unlink(inPath).catch(() => {})
 		await fs.unlink(outPath).catch(() => {})
+		if (fixedPath) await fs.unlink(fixedPath).catch(() => {})
 	}
 }
 
@@ -649,6 +799,61 @@ const handler = async (m, extra = {}) => {
 		return await consumeSessionWithAudio(m, client, send, react, activeSession, targetAudioNode, targetAudioInfo)
 	}
 
+	const linkMatch = rawText.match(STICKER_LINK_RE)
+	if (!hasOwnVisual && !hasQuotedVisual && !hasOwnAudio && !hasQuotedAudio && linkMatch && isSupportedVideoLink(linkMatch[0])) {
+		await react('⏳')
+		await send('*❮⏳┇ لـحـظـات يـا أبـويـا ❯*')
+		try {
+			await ensurePatched()
+
+			let link = linkMatch[0].replace(/[.,!?\])]+$/, '')
+			if (/(?:vt|vm)\.tiktok\.com|fb\.watch/i.test(link)) {
+				link = await resolveShortLink(link)
+			}
+			const videoUrl = /tiktok\.com/i.test(link)
+				? await resolveTikTokVideoUrl(link)
+				: /instagram\.com/i.test(link)
+					? await resolveInstagramVideoUrl(link)
+					: await resolveFacebookVideoUrl(link)
+
+			const packText = rawText.replace(linkMatch[0], '').trim()
+			const [customPack, customAuth] = packText.includes('|')
+				? packText.split('|').map(s => s.trim())
+				: [packText, '']
+			const packname = customPack || global.packname || global.stickpack || global.namaBot || 'Alya AI'
+			const author = customAuth || global.author || global.stickauth || global.namaOwner || m.pushName || 'Sticker'
+
+			const videoBuf = await fetchVideoBuffer(videoUrl)
+			if (!videoBuf || !videoBuf.length) throw new Error('مقدرتش أنزّل الفيديو من اللينك.')
+
+			const stickerBuffer = await buildStickerWithExif(videoBuf, 'video', packname, author)
+			try {
+				const audioMsg = await buildAudioMessageFromBuffer(client, videoBuf, 'mp4', MAX_DURATION)
+				await sendCombinedAudioSticker(client, m.chat, stickerBuffer, true, audioMsg)
+				clearUserSession(key)
+				await react('✅')
+				return
+			} catch {
+				await react('⏳')
+				return await startStickerSession({
+					m,
+					client,
+					send,
+					stickerBuffer,
+					isAnimated: true,
+					packname,
+					author,
+					usedPrefix,
+					command
+				})
+			}
+		} catch (e) {
+			console.error('[AUDIOSTICKER LINK ERROR]', e)
+			await react('❌')
+			return send(`❌ مقدرتش أعمل ستيكر من اللينك ده: ${e?.message || String(e)}`)
+		}
+	}
+
 	if (!hasOwnVisual && !hasQuotedVisual && !hasOwnAudio && !hasQuotedAudio) {
 		if (activeSession) {
 			const remSec = Math.max(1, Math.ceil((activeSession.expiresAt - Date.now()) / 1000))
@@ -671,6 +876,7 @@ const handler = async (m, extra = {}) => {
 			`│ ◦ ابعت أو رد على *فيديو (حد أقصى ${MAX_DURATION} ثانية)* بأمر \`${usedPrefix}${command}\`\n` +
 			`│   _(هيطلع ستيكر متحرك + صوت الفيديو على طول)_\n` +
 			`│ ◦ اسم مخصص: \`${usedPrefix}${command} اسم_الباكدج|اسمك\`\n` +
+			`│ ◦ من لينك: \`${usedPrefix}${command} <لينك تيك توك / إنستا / فيسبوك>\`\n` +
 			`╰───────────────`
 		)
 	}
@@ -822,8 +1028,8 @@ handler.before = async (m, extra = {}) => {
 handler.noWait = true // بيبعت رسالة الانتظار بنفسه في مكانها الدقيق
 handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'ss', 'ملصق_صوتي', 'ملصق']
 handler.tags = ['sticker']  // listed in .ق٥ الـسـتـيـكـرات
-handler.help = ['audiosticker [pack|author]']
-handler.desc = 'ستيكر بصوت من صورة أو فيديو (حد أقصى ٢٥ ثانية) بنظام الجلسة'
+handler.help = ['audiosticker [pack|author|<لينك>]']
+handler.desc = 'ستيكر بصوت من صورة أو فيديو أو لينك تيك توك/إنستا/فيسبوك (حد أقصى ٢٥ ثانية)'
 handler.limit = true
 
 export default handler
