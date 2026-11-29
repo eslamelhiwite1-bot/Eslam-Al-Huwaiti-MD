@@ -115,7 +115,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
       await conn.reply(m.chat, caption, m)
       await m.react('✅')
     } else if (result.code === 404) {
-      await conn.reply(m.chat, `*\`Mobile Legends Stalker\`*\n\n✿ Status : Akun tidak ditemukan\n✿ Catatan : Pastikan User ID dan Server ID sudah benar.`, m)
+      await conn.reply(m.chat, `*\`Mobile Legends Stalker\`*\n\n✿ Status : الحساب مش موجود\n✿ ملاحظة : اتأكد إن الـUser ID والـServer ID صح.`, m)
       await m.react('❌')
     } else {
       await conn.reply(m.chat, '❌ حصل خطأ وانا بجيب البيانات.', m)

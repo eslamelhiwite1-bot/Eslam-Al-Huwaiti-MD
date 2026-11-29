@@ -4,7 +4,7 @@ let handler = async (m, {conn, text, usedPrefix, command }) => {
      if (!text) throw `اكتب اسم النبي\nمثال: ${usedPrefix + command} adam`
      let url = await fetch(`https://raw.githubusercontent.com/ZeroChanBot/Api-Freee/a9da6483809a1fbf164cdf1dfbfc6a17f2814577/data/kisahNabi/${text}.json`)
      let kisah = await url.json().catch(_ => "Error")
-     if (kisah == "Error") throw "*Not Found*\n*📮 ᴛɪᴘs :* coba jangan gunakan huruf capital"
+     if (kisah == "Error") throw "*Not Found*\n*📮 ᴛɪᴘs :* جرب من غير حروف كابيتال"
      
      let hasil = `_*👳 Nabi :*_ ${kisah.name}
 _*📅 Tanggal Lahir :*_ ${kisah.thn_kelahiran}

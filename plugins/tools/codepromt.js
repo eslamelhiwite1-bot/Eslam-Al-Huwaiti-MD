@@ -32,7 +32,7 @@ const codeAI = {
 
     promptToCode: async (prompt, language) => {
         const langId = codeAI.languages[language?.toLowerCase()]
-        if (!prompt || !langId) return { success: false, result: { error: 'Prompt ama bahasanya jangan kosong 🗿' } }
+        if (!prompt || !langId) return { success: false, result: { error: 'الوصف واللغة لازم يتكتبوا 🗿' } }
         try {
             let { data } = await axios.post(
                 codeAI.api.base + codeAI.api.endpoints.promptToCode,
@@ -63,7 +63,7 @@ const codeAI = {
 
     convertCode: async (code, sourceLanguage, targetLanguage) => {
         const targetId = codeAI.languages[targetLanguage?.toLowerCase()]
-        if (!code || !targetId) return { success: false, result: { error: 'Code ama target bahasa jangan kosong 🗿' } }
+        if (!code || !targetId) return { success: false, result: { error: 'الكود واللغة المطلوبة لازم يتكتبوا 🗿' } }
         try {
             let { data } = await axios.post(
                 codeAI.api.base + codeAI.api.endpoints.convertCode,

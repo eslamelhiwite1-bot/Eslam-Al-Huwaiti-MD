@@ -5,7 +5,7 @@ let handler = async (m, { command, text }) => m.reply(`
   mentions: m.mentionedJid
 } : {})
 
-handler.help = ['apakah <teks>?']
+handler.help = ['هل <نص>?']
 handler.tags = ['fun']
 handler.command = /^apakah$/i
 

@@ -23,7 +23,7 @@ export async function before(m, { conn, isBotAdmin, isAdmin, isOwner }) {
   let tag = '@' + who.split('@')[0]
 
   await conn.sendMessage(m.chat, {
-    text: `⚠️ ${tag} jangan toxic!\nWarning: ${chat.warn[m.sender]}/3`,
+    text: `⚠️ ${tag} بلاش سب وشتيمة!\nWarning: ${chat.warn[m.sender]}/3`,
     mentions: [who]
   })
 
