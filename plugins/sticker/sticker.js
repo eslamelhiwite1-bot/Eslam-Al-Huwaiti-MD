@@ -345,7 +345,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   }
 
   if (rawList.length >= 2) {
-    await m.react('🕒')
+    await m.react('⏳')
     await m.reply('*❮⏳┇ لـحـظـات يـا بـويـا ❯*')
 
     try {
@@ -404,7 +404,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   }
 
   try {
-    await m.react('🕒')
+    await m.react('⏳')
 
     let mime = (q.msg || q).mimetype || q.mediaType || ''
 
