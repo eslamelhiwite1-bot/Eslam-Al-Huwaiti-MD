@@ -32,7 +32,7 @@ ${usedPrefix + command} https://music.apple.com/id/song/genit/535063959`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ Gagal mengambil audio.')
+      return m.reply('❌ فشل جلب الصوت.')
     }
 
     const r = data.result

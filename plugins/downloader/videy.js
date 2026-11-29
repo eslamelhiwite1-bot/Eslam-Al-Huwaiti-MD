@@ -12,14 +12,14 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
     const parsed = new URL(text)
     const id = parsed.searchParams.get('id')
 
-    if (!id) throw 'url ga validd harus mengandung parameter id contoh : https://videy.co/v?id=abc123'
+    if (!id) throw 'الرابط غلط، لازم يحتوي على بارامتر id مثال : https://videy.co/v?id=abc123'
 
     const videoUrl = `https://cdn.videy.co/${id}.mp4`
     const filename = `zenzxz_${id}.mp4`
 
     await conn.sendFile(m.chat, videoUrl, filename, `*Videy downloader*`, m)
   } catch (e) {
-    m.reply(`Eror kak : ${e?.message || e}`)
+    m.reply(`خطأ: ${e?.message || e}`)
   }
 }
 

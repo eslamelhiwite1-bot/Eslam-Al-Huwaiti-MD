@@ -11,7 +11,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const data = await download(text.trim())
 
     if (!data.url || !data.url.length) {
-      throw new Error('❌ الميديا مش موجودة atau format tidak didukung.')
+      throw new Error('❌ الميديا مش موجودة أو الصيغة مش مدعومة.')
     }
 
     const title = data.meta?.title || data.id || 'Dailymotion Video'
@@ -19,7 +19,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const chosen = data.url.find(v => v.type === 'mp4' || v.ext === 'mp4' || v.url?.includes('.mp4')) || data.url[0]
 
     if (!chosen || !chosen.url) {
-      throw new Error('URL download tidak ditemukan.')
+      throw new Error('رابط التحميل مش موجود.')
     }
 
     const quality = chosen.subname || chosen.name || '720p'

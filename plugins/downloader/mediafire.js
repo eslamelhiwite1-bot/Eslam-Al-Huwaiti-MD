@@ -26,7 +26,7 @@ let handler = async (m, { conn, text }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    throw 'Gagal mengambil file MediaFire.'
+    throw 'فشل جلب ملف MediaFire.'
   }
 }
 

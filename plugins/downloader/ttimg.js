@@ -21,7 +21,7 @@ const images = Array.isArray(result.images)
   : []
 
 if (!images.length) {
-  return m.reply('Post ini bukan slideshow foto.')
+  return m.reply('البوست ده مش سلايد صور.')
 }
 
 const title = (result.title || 'TikTok Slide')
@@ -54,7 +54,7 @@ await rich.send(m.chat, {
 console.error(e)
 
 return m.reply(
-  'Gagal mengambil slide: ' +
+  'فشل جلب الشريحة: ' +
   (e.message || e)
 )
 

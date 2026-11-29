@@ -7,7 +7,7 @@ const handler = async (m, { conn, text, args, usedPrefix, command }) => {
   } else if (text) {
     nama = text.trim();
   } else {
-    return m.reply(`Gunakan: ${usedPrefix}${command} <nama atau tag orangnya>`);
+    return m.reply(`استخدم: ${usedPrefix}${command} <اسم الشخص أو منشنه>`);
   }
 
   const jomokLevel = Math.floor(Math.random() * 101);
@@ -18,11 +18,11 @@ const handler = async (m, { conn, text, args, usedPrefix, command }) => {
                       jomokLevel < 80 ? 'Kloning Mas Rusdi' : 
                       'Duta Amba Ngawi (RAJA JOMOK)';
   
-  const deskripsi = jomokLevel < 20 ? 'Masih suci, tapi hatinya bergetar kalau denger lagu "Dreambull". Hati-hati tertular virus hitam manis.' : 
-                    jomokLevel < 40 ? 'Agak waras, tapi di galeri hp-nya minimal ada satu video Mas Rusdi lagi senyum misterius.' :
-                    jomokLevel < 60 ? 'Setengah jomok, setengah manusia. Sering ngomong "Ahhhh tuchhh" kalau lagi sendirian di kamar.' :
-                    jomokLevel < 80 ? 'Sudah murtad dari jalan yang lurus. Suka nyari spek mas-mas berkumis tipis pemegang kunci surga Ngawi.' :
-                    'AMBATUKAM!!! Orang ini sudah mencapai maqam tertinggi kejomokan. Kulitnya mulai menggelap, manis, dan siap mendesah bersama Mas Amba di Ngawi!';
+  const deskripsi = jomokLevel < 20 ? 'لسه كويس، بس قلبه بيدق لما يسمع أغنية رومانسية. خد بالك من العدوى.' : 
+                    jomokLevel < 40 ? 'عاقل نوعاً ما، بس في معرض موبايله فيديو ضحك غريب.' :
+                    jomokLevel < 60 ? 'نص نص. بيضحك لوحده لما يكون في أوضته.' :
+                    jomokLevel < 80 ? 'خرج عن الخط المستقيم. بيحب يدور على الأشكال الغريبة.' :
+                    'يا نهار أسود!!! ده وصل لأعلى مستوى من الجنان. جلده بيسمر ومبسوط وجاهز للضحك!';
 
   const pesan = `— DETEKSI KADAR JOMOK NGAWI —
 

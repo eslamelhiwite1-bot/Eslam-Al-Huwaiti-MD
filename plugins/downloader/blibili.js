@@ -44,7 +44,7 @@ async function bilibilidl(url, quality = '480P') {
     }).then(res => res.data)
 
     const selectedVideo = response.data.playurl.video.find(v => v.stream_info.desc_words === quality)
-    if (!selectedVideo) throw new Error('❌ الفيديو مش موجود dengan kualitas itu')
+    if (!selectedVideo) throw new Error('❌ الفيديو مش موجود بالجودة دي')
 
     const videoUrl = selectedVideo.video_resource.url || selectedVideo.video_resource.backup_url[0]
     const audioUrl = response.data.playurl.audio_resource[0].url || response.data.playurl.audio_resource[0].backup_url[0]
@@ -109,7 +109,7 @@ async function bilibilidl(url, quality = '480P') {
 }
 
 let handler = async (m, { conn, args, usedPrefix, command }) => {
-  if (!args[0]) throw `Contoh: ${usedPrefix + command} https://www.bilibili.tv/video/4793817472438784`
+  if (!args[0]) throw `مثال: ${usedPrefix + command} https://www.bilibili.tv/video/4793817472438784`
 
   m.reply('✨ wait...')
   try {

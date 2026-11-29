@@ -42,7 +42,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
 }
 
-handler.help = ['play2 <judul lagu>']
+handler.help = ['play2 <اسم الأغنية>']
 handler.tags = ['downloader']
 handler.command = /^play2$/i
 handler.limit = true

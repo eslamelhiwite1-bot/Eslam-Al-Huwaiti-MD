@@ -14,7 +14,7 @@ ${usedPrefix + command} https://youtu.be/dQw4w9WgXcQ`)
     const res = await yt.download(text, '720')
 
     if (!res.status) {
-      throw res.msg || res.error || 'Gagal mengunduh video.'
+      throw res.msg || res.error || 'فشل تنزيل الفيديو.'
     }
 
     const caption = `*\`YouTube MP4\`*

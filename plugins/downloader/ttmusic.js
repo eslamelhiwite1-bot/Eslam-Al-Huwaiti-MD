@@ -13,7 +13,7 @@ async function searchTikTok(query) {
   )
 
   if (!data || data.code !== 0 || !data.data?.videos?.length) {
-    throw 'Hasil tidak ditemukan'
+    throw 'مفيش نتايج'
   }
 
   const v = data.data.videos[0]

@@ -61,7 +61,7 @@ async function fbDownloader(fbUrl) {
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`*Contoh: ${usedPrefix + command} https://facebook.com/...*`)
+    return m.reply(`*مثال: ${usedPrefix + command} https://facebook.com/...*`)
   }
 
   await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
@@ -84,7 +84,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!videoData) {
       const results = await fbDownloader(text.trim())
-      if (!results.length) throw new Error('Tidak ada video ditemukan.')
+      if (!results.length) throw new Error('مفيش فيديو.')
       videoData = {
         title: 'Facebook Video',
         duration: '-',

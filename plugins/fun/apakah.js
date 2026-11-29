@@ -1,6 +1,6 @@
 let handler = async (m, { command, text }) => m.reply(`
 *\`Pertanyaan & Jawaban\`*\n\n✿ Pertanyaan : ${command} ${text}
-✿ Jawaban : ${['Ya', 'Mungkin iya', 'Mungkin', 'Mungkin tidak', 'Tidak', 'Tidak mungkin'].getRandom()}
+✿ Jawaban : ${['Ya', 'يمكن أيوه', 'Mungkin', 'يمكن لأ', 'Tidak', 'مستحيل'].getRandom()}
   `.trim(), null, m.mentionedJid ? {
   mentions: m.mentionedJid
 } : {})

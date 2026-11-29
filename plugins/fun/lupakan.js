@@ -2,21 +2,21 @@ import fetch from 'node-fetch';
 
 const handler = async (m, { conn, text, usedPrefix, command }) => {
   const quotes = [
-    'Masa lalu adalah pelajaran, bukan penjara. Biarkan dirimu terbang lebih tinggi.',
-    'Setiap hari adalah kesempatan baru untuk menjadi versi terbaik dari dirimu.',
-    'Jangan biarkan kemarin mengambil terlalu banyak dari hari ini.',
-    'Lupakan apa yang tidak bisa diubah, fokus pada apa yang bisa kamu lakukan sekarang.',
-    'Kehidupan terlalu singkat untuk menyimpan dendam dan penyesalan.',
-    'Masa depan menunggu mereka yang berani meninggalkan masa lalu.',
-    'Kesalahan adalah guru terbaik, bukan musuh. Belajar dan lanjutkan.',
-    'Kamu tidak bisa mengubah masa lalu, tapi kamu bisa membentuk masa depan.',
-    'Setiap detik adalah kesempatan untuk memulai ulang.',
-    'Lepaskan beban masa lalu dan rasakan kebebasan sejati.',
-    'Hidup dimulai ketika kamu berhenti memikirkan apa yang seharusnya terjadi.',
-    'Masa lalu tidak mendefinisikan siapa kamu, pilihan hari ini yang melakukannya.',
-    'Jangan terjebak dalam cerita lama, tulis cerita baru yang lebih indah.',
-    'Keberanian bukan tidak takut, tapi melangkah maju meski takut.',
-    'Setiap orang berhak mendapatkan kesempatan kedua, termasuk dirimu sendiri.'
+    'الماضي درس مش سجن. سيب نفسك تطير أعلى.',
+    'كل يوم فرصة جديدة عشان تبقى أحسن نسخة منك.',
+    'متخليش امبارح ياخد أكتر من النهاردة.',
+    'انسى اللي مينفعش يتغير، وركز على اللي تقدر تعمله دلوقتي.',
+    'الحياة أقصر من إنك تشيل زعل وندم.',
+    'المستقبل مستني اللي عنده الشجاعة يسيب الماضي.',
+    'الغلطة أحسن معلم مش عدو. اتعلم وكمّل.',
+    'مش هتقدر تغير الماضي، بس تقدر تصنع المستقبل.',
+    'كل ثانية فرصة تبدأ من جديد.',
+    'سيب حمل الماضي واحس بالحرية الحقيقية.',
+    'الحياة بتبدأ لما توقف تفكر في اللي كان المفروض يحصل.',
+    'الماضي مش هو اللي بيحدد انت مين، اختياراتك النهاردة هي اللي بتحدد.',
+    'متتعلقش بحكاية قديمة، اكتب حكاية جديدة أحلى.',
+    'الشجاعة مش إنك متخافش، لكن إنك تمشي لقدام وانت خايف.',
+    'كل واحد يستحق فرصة تانية، حتى انت.'
   ];
 
   const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];

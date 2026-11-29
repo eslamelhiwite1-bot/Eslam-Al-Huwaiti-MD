@@ -1,6 +1,6 @@
 let handler = async (m, { conn, command, text }) => {
 	
-    if (!text) return conn.reply(m.chat, '• *Contoh :* .cekkhodam Hilman', m)
+    if (!text) return conn.reply(m.chat, '• *مثال :* .cekkhodam إسلام', m)
 	
   conn.reply(m.chat, `
 ╭━━━━°「 *khodamnya ${text}* 」°

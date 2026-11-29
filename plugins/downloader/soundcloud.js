@@ -22,7 +22,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       const searchResults = await searchSoundCloud(text, 1)
       if (!searchResults.length) {
         await m.react('❌')
-        return m.reply(`❌ Lagu *"${text}"* tidak ditemukan di SoundCloud.`)
+        return m.reply(`❌ الأغنية *"${text}"* مش موجودة في SoundCloud.`)
       }
       targetUrl = searchResults[0].url
     }
@@ -115,7 +115,7 @@ _Sedang mengunduh dan merapikan audio..._
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply(`❌ Gagal: ${e.message}`)
+    m.reply(`❌ فشل: ${e.message}`)
   }
 }
 

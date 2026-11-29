@@ -43,7 +43,7 @@ let handler = async (m, { conn, args, __dirname, usedPrefix, command }) => {
                     ptt: true
                 });
             });
-        } else throw `*[❗ɴᴏᴛᴇ ] Reply audio atau vn kamu yang akan dimodifikasi, menggunakan perintah ${usedPrefix + command}*`;
+        } else throw `*[❗ملحوظة] رد على الصوت أو الفويس اللي عايز تعدله باستخدام الأمر ${usedPrefix + command}*`;
     } catch (e) {
         throw e;
     }

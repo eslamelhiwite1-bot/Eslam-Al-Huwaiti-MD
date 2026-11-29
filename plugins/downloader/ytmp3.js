@@ -21,7 +21,7 @@ let handler = async (m, { conn, text }) => {
     const data = await saveTube(url, 'audio', '128')
 
     if (!data?.downloadUrl) {
-      throw new Error('Gagal mendapatkan file audio.')
+      throw new Error('فشل الحصول على ملف الصوت.')
     }
 
     await conn.sendMessage(m.chat, {
@@ -35,7 +35,7 @@ let handler = async (m, { conn, text }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    throw e.message || 'Terjadi kesalahan saat mengunduh audio.'
+    throw e.message || 'حصل خطأ وانا بنزل الصوت.'
   }
 }
 

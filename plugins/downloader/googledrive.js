@@ -23,7 +23,7 @@ const path = require('path')
 
 let handler = async (m, { args, usedPrefix, command, conn }) => {
   const url = args[0]
-  if (!url) throw `Contoh: ${usedPrefix + command} https://drive.google.com/file/d/xxxxxxxxx/view`
+  if (!url) throw `مثال: ${usedPrefix + command} https://drive.google.com/file/d/xxxxxxxxx/view`
 
   const fileId = await extractGDrive(url)
   if (!fileId) throw '❌ لينك Google Drive مش صح!'
@@ -36,12 +36,12 @@ let handler = async (m, { args, usedPrefix, command, conn }) => {
     const metadata = await axios.get(metaUrl)
     const { name, size, mimeType } = metadata.data
 
-    m.reply(`Mendownload file...\n\n• Nama: ${name}\n• Ukuran: ${await formatSize(size)}\n• Tipe: ${mimeType}`)
+    m.reply(`بنزّل الملف...\n\n• الاسم: ${name}\n• الحجم: ${await formatSize(size)}\n• النوع: ${mimeType}`)
 
     const res = await axios.get(downloadUrl, { responseType: 'arraybuffer' })
 
     if (res.status !== 200) {
-      throw `Gagal mengunduh file: ${res.status} ${res.statusText}`
+      throw `فشل تنزيل الملف: ${res.status} ${res.statusText}`
     }
 
     const buffer = Buffer.from(res.data, 'binary')

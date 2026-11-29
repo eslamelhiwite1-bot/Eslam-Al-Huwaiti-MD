@@ -31,7 +31,7 @@ ${usedPrefix + command} https://open.spotify.com/track/3M0lSi5WW79CXQamgSBIjx`)
 
     if (!data?.status) {
       await m.react('❌')
-      return m.reply('❌ Gagal mengunduh lagu.')
+      return m.reply('❌ فشل تحميل الأغنية.')
     }
 
     const search = await fetch(

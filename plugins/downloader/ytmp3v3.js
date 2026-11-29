@@ -14,7 +14,7 @@ ${usedPrefix + command} https://youtu.be/dQw4w9WgXcQ`)
     const res = await yt.download(text, 'mp3')
 
     if (!res.status) {
-      throw res.msg || res.error || 'Gagal mengunduh audio.'
+      throw res.msg || res.error || 'فشل تنزيل الصوت.'
     }
 
     const caption = `*\`YouTube MP3\`*

@@ -4,7 +4,7 @@
 let handler = async (m, { conn, text }) => {
   conn.reply(m.chat, `
 *\`Pertanyaan & Jawaban\`*\n\n✿ Pertanyaan : ${m.text}
-✿ Jawaban : ${pickRandom(['Iya','Sudah pasti','Sudah pasti bisa','Tidak','Tentu tidak','Sudah pasti tidak'])}
+✿ Jawaban : ${pickRandom(['Iya','أكيد','أكيد ممكن','Tidak','طبعاً لأ','أكيد لأ'])}
 `.trim(), m, {quoted:{key : {participant : '0@s.whatsapp.net'},message: {documentMessage: {title: wm,jpegThumbnail: Buffer.alloc(0)}}}})
 }
 handler.help = ['benarkah'].map(v => v + ' <text>')

@@ -6,9 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!url || !/^https?:\/\//i.test(url)) {
     return m.reply(
       `*❮❗┇ الصيغة غلط ❯*\n\n` +
-      `Ketik:\n` +
-      `*${usedPrefix + command} <url video>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} https://www.instagram.com/p/xxxxx/`
+      `اكتب:\n` +
+      `*${usedPrefix + command} <رابط الفيديو>*\n\n` +
+      `*مثال:* ${usedPrefix + command} https://www.instagram.com/p/xxxxx/`
     )
   }
 
@@ -18,11 +18,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const data = await download(url)
 
     if (!data.url || !data.url.length) {
-      throw new Error('❌ الميديا مش موجودة atau format tidak didukung.')
+      throw new Error('❌ الميديا مش موجودة أو الصيغة مش مدعومة.')
     }
 
     const title = data.meta?.title || data.id || 'Media'
-    const duration = data.meta?.duration ? `${data.meta.duration} Detik` : '-'
+    const duration = data.meta?.duration ? `${data.meta.duration} ثانية` : '-'
     const hosting = data.hosting || '-'
 
     const caption = `*\`AIO Downloader\`*\n\n` +
@@ -35,7 +35,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       data.url[0]
 
     const mediaUrl = chosenMedia.url
-    if (!mediaUrl) throw new Error('URL download tidak ditemukan.')
+    if (!mediaUrl) throw new Error('رابط التحميل مش موجود.')
 
     const isAudio = chosenMedia.type === 'audio' || chosenMedia.ext === 'mp3' || chosenMedia.audio
 

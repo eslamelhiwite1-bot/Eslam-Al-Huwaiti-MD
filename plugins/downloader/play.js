@@ -13,7 +13,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     if (!videos.length) {
       await m.react('❌')
-      return m.reply('Tidak ditemukan.')
+      return m.reply('مش موجود.')
     }
 
     const video = videos[0]
@@ -25,7 +25,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       .setFooter('Eslam Al-Huwaiti MD')
       .setThumbnail(video.thumbnail)
       .addButton('🎵 Audio MP3', `.ytmp3 ${video.url}`)
-      .addButton('🎥 Video MP4', `.ytmp4 ${video.url}`)
+      .addButton('🎥 فيديو MP4', `.ytmp4 ${video.url}`)
       .send(m.chat, { quoted: m })
 
     await m.react('✅')

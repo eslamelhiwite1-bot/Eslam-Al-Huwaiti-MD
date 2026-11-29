@@ -6,7 +6,7 @@ let handler = async (m, { conn, command, text }) => {
 ╭━━━━°「 *TT nya ${text}* 」°
 ┃
 ┊• Nama : ${text}
-┃• TT : ${pickRandom(['Putih','Hitam','Putih mulus','Hytam banget','Karatan ☠️'])}
+┃• TT : ${pickRandom(['Putih','Hitam','Putih mulus','أسود أوي','Karatan ☠️'])}
 ┊• Pentil : ${pickRandom(['Hytam','Pink','kecil','Perfect'])}
 ┃• Ukuran : ${pickRandom(['Tepos','Spek Nasi KFC','Tobrut','32','34','36'])}
 ╰═┅═━––––––๑

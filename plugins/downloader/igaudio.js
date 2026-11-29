@@ -32,7 +32,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const $ = cheerio.load(data)
     const mp3Link = $('a.type_audio').attr('href')
 
-    if (!mp3Link) throw 'Audio tidak tersedia di reel ini.'
+    if (!mp3Link) throw 'الصوت مش متاح في الريل ده.'
 
     await conn.sendMessage(m.chat, {
       audio: { url: mp3Link },

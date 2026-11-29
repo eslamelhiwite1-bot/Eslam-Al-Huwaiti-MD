@@ -7,7 +7,7 @@ const handler = async (m, { conn, text, args, usedPrefix, command }) => {
   } else if (text) {
     nama = text.trim();
   } else {
-    return m.reply(`Gunakan: ${usedPrefix}${command} <nama atau tag orangnya>`);
+    return m.reply(`استخدم: ${usedPrefix}${command} <اسم الشخص أو منشنه>`);
   }
 
   const femboyLevel = Math.floor(Math.random() * 101);
@@ -18,11 +18,11 @@ const handler = async (m, { conn, text, args, usedPrefix, command }) => {
                        femboyLevel < 80 ? 'Spek Waifu Berjakun' : 
                        'Kloning Legendaris Astolfo';
   
-  const deskripsi = femboyLevel < 20 ? 'Aman, aura lakinya masih sekuat karakter utama shounen. Gak mempan dikasih baju maid atau rok mini.' : 
-                    femboyLevel < 40 ? 'Mulai ada bakat terpendam. Diam-diam suka merhatiin karakter trap di anime dan mikir "kalau cowok imut gini boleh juga".' :
-                    femboyLevel < 60 ? 'Sudah masuk fase rawan. Suaranya kalau di-voice note bisa mengecoh satu grup chat, hobi pakai hoodie kedodoran biar kelihatan mungil.' :
-                    femboyLevel < 80 ? 'Level Felix Argyle! Punya paha mulus tanpa bulu, jago pose "peace" miring, dan kalau pakai wig langsung bikin cowok tulen meragukan orientasinya.' :
-                    'YAMETEEE!!! Ini adalah puncak kejayaan dunia per-femboyan. Setara Astolfo dan Venti, tingkat keimutannya melampaui waifu asli sampai bisa bikin bapak-bapak khilaf!';
+  const deskripsi = femboyLevel < 20 ? 'آمن، قوة الشخصية لسه زي ما هي.' : 
+                    femboyLevel < 40 ? 'بدأت تظهر موهبة مدفونة. بيتفرج على الأنمي ويقول "بما إنه كيوت كده يبقى حلو".' :
+                    femboyLevel < 60 ? 'دخل مرحلة حساسة. صوته في الفويس بيلخبط الجروب كله، وبيحب الهودي الواسع.' :
+                    femboyLevel < 80 ? 'مستوى فيليكس! جلده ناعم وبيعرف يعمل بوز الـ"بيس" ومع الباروكة بيلخبط الكل!' :
+                    'ياميتييي!!! ده قمة الكيوتنس. أكيوت من أي شخصية أنمي لدرجة إنها تلخبط الكبار!';
 
   const pesan = `— DETEKSI FEMBOY —
 

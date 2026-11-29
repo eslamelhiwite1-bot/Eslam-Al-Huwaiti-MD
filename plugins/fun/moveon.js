@@ -12,8 +12,8 @@ jangan hapus wm ini banggg
 
 let handler = async (m, { conn }) => {
   const alasanGagal = [
-    "*Error: Masih menyimpan fotonya di galeri*",
-    "*Error: Masih suka stalking story-nya tiap malam*",
+    "*خطأ: لسه محتفظ بصورتها في المعرض*",
+    "*خطأ: لسه بيتفرج على الستوري بتاعها كل ليلة*",
     "*Error: File hati sedang digunakan oleh proses lain: 'rindu.exe'*",
     "*Error: Gagal menghapus karena kenangan terlalu dalam*",
     "*Error: Sistem mendeteksi denyut jantung meningkat saat melihat namanya*",

@@ -34,7 +34,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     })
 
     const html = res?.data?.html
-    if (!html || res?.data?.status !== 'success') throw 'Gagal ambil data'
+    if (!html || res?.data?.status !== 'success') throw 'فشل جلب البيانات'
 
     const $ = cheerio.load(html)
     const links = []
@@ -44,7 +44,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       if (link && !links.includes(link)) links.push(link)
     })
 
-    if (links.length === 0) throw 'Link download tidak ditemukan'
+    if (links.length === 0) throw 'رابط التحميل مش موجود'
 
     let download
     if (platform === 'instagram') {
@@ -57,14 +57,14 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
     if (Array.isArray(download)) {
       for (let link of download) {
-        await conn.sendFile(m.chat, link, 'media.mp4', `✅ Hasil download dari ${platform}`, m)
+        await conn.sendFile(m.chat, link, 'media.mp4', `✅ نتيجة التحميل من ${platform}`, m)
       }
     } else {
-      await conn.sendFile(m.chat, download, 'media.mp4', `✅ Berhasil download dari ${platform}`, m)
+      await conn.sendFile(m.chat, download, 'media.mp4', `✅ تم التحميل من ${platform}`, m)
     }
 
   } catch (e) {
-    m.reply(`❌ Gagal: ${e.message || e}`)
+    m.reply(`❌ فشل: ${e.message || e}`)
   }
 }
 

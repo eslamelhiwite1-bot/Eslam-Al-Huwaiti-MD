@@ -50,10 +50,10 @@ async function tomp3(url) {
  if (statsres.data.status === 'completed') {
  const taskex = statsres.data.tasks.find(task => task.name === 'export-url')
  if (taskex?.result?.url) return taskex.result.url
- throw new Error('URL MP3 tidak ditemukan')
+ throw new Error('رابط الـMP3 مش موجود')
  }
  
- if (statsres.data.status === 'failed') throw new Error('Konversi gagal')
+ if (statsres.data.status === 'failed') throw new Error('فشل التحويل')
  
  await new Promise(resolve => setTimeout(resolve, 2000))
  return checkjobs()
@@ -77,7 +77,7 @@ async function Uguu(buffer, filename) {
  size: data.files[0].size
  }
  }
- throw new Error('Upload gagal')
+ throw new Error('فشل الرفع')
 }
 
 let handler = async (m, { conn }) => {

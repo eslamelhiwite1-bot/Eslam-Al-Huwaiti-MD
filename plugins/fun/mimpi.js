@@ -68,26 +68,26 @@ function generateDreamWorld(seed) {
         '🌊 Lautan Kristal Bercahaya',
         '🌈 Pelangi Mengambang',
         '🌺 Taman Melayang',
-        '⭐ Konstelasi Hidup',
-        '🌙 Bulan Kembar',
+        '⭐ كوكبة الحياة',
+        '🌙 القمرين',
         '🎪 Sirkus Dimensi',
         '🏰 Kastil Awan',
         '🌋 Gunung Prisma',
         '🎭 Theater Bayangan',
-        '🎪 Portal Waktu'
+        '🎪 بوابة الزمن'
     ];
 
     const eventsList = [
-        '🦋 Kupu-kupu membawa pesan rahasia',
+        '🦋 فراشة بتحمل رسالة سرية',
         '🎭 Topeng menari sendiri',
-        '🌊 Hujan bintang jatuh ke laut',
+        '🌊 مطر نجوم بيقع في البحر',
         '🎪 Parade makhluk ajaib',
-        '🌺 Bunga bernyanyi lagu kuno',
-        '🎨 Lukisan menjadi hidup',
-        '🎵 Musik terlihat sebagai warna',
-        '⚡ Petir membentuk tangga ke langit',
+        '🌺 ورد بيغني أغنية قديمة',
+        '🎨 لوحة بتحيا',
+        '🎵 موسيقى بتتشاف ألوان',
+        '⚡ برق بيعمل سلم للسما',
         '🌈 Pelangi berubah menjadi jembatan',
-        '🕰️ Waktu berputar mundur'
+        '🕰️ الزمن بيرجع لورا'
     ];
 
     const encountersList = [
@@ -97,15 +97,15 @@ function generateDreamWorld(seed) {
         '🧝‍♀️ Peri Pembawa Mimpi',
         '🦁 Singa Kristal',
         '🐋 Paus Terbang Mistis',
-        '🦅 Burung Phoenix Waktu',
+        '🦅 طائر العنقاء الزمني',
         '🐢 Kura-kura Pembawa Dunia',
         '🦄 Unicorn Dimensi',
         '👻 Spirit Pelindung'
     ];
 
     const powersList = [
-        '✨ Mengendalikan Waktu',
-        '🌊 Berbicara dengan Elemen',
+        '✨ التحكم في الزمن',
+        '🌊 الكلام مع العناصر',
         '🎭 Shapeshifting',
         '🌈 Manipulasi Realitas',
         '👁️ Penglihatan Masa Depan',
@@ -117,16 +117,16 @@ function generateDreamWorld(seed) {
     ];
 
     const messagesList = [
-        'Perjalananmu akan membawa perubahan besar',
-        'Rahasia kuno akan terungkap dalam waktu dekat',
-        'Kekuatan tersembunyi akan segera bangkit',
-        'Takdir baru menanti di horizon',
-        'Koneksi spiritual akan menguat',
-        'Transformasi besar akan terjadi',
-        'Pencerahan akan datang dari arah tak terduga',
-        'Misi penting akan segera dimulai',
+        'رحلتك هتجيب تغيير كبير',
+        'أسرار قديمة هتنكشف قريب',
+        'قوة مخفية هتصحى قريب',
+        'مصير جديد مستنيك في الأفق',
+        'الروابط الروحية هتقوى',
+        'تحول كبير هيحصل',
+        'نور هييجي من مكان مش متوقع',
+        'مهمة مهمة هتبدأ قريب',
         'Pertanda baik dalam perjalanan hidupmu',
-        'Kebijaksanaan baru akan ditemukan'
+        'حكمة جديدة هتتكشف'
     ];
 
     // Generate random but consistent results based on seed
@@ -158,7 +158,7 @@ function generateDreamCore(seed) {
         '✨ Negeri Kristal Mengambang',
         '🌈 Alam Pelangi Abadi',
         '🎭 Theater Realitas Mimpi',
-        '⚡ Zona Waktu Misteri',
+        '⚡ منطقة الزمن الغامضة',
         '🌺 Taman Eden Ajaib',
         '🌊 Samudra Bintang Mistis',
         '🏰 Istana Awan Berkilau'
@@ -169,16 +169,16 @@ function generateDreamCore(seed) {
 
 function interpretDream(dreamData) {
     const interpretations = [
-        'Mimpi ini menunjukkan potensi kreatif yang luar biasa dalam dirimu',
-        'Perjalanan spiritual yang berarti akan segera dimulai',
-        'Kekuatan tersembunyi dalam dirimu akan terungkap',
-        'Waktu transformasi besar sedang mendekat',
-        'Hubungan spesial akan terbentuk dalam waktu dekat',
-        'Petualangan baru yang menakjubkan menanti',
-        'Kebijaksanaan kuno akan membuka jalan barumu',
-        'Takdir istimewa sedang menuju ke arahmu',
-        'Misi kehidupan yang penting akan segera terungkap',
-        'Pencerahan spiritual akan datang dalam bentuk tak terduga'
+        'الحلم ده بيدل على قدرة إبداعية كبيرة جواك',
+        'رحلة روحية مهمة هتبدأ قريب',
+        'القوة المخفية جواك هتظهر',
+        'وقت التحول الكبير قرب',
+        'علاقة مميزة هتتكون قريب',
+        'مغامرة جديدة مدهشة مستنياك',
+        'حكمة قديمة هتفتحلك طريق جديد',
+        'مصير مميز جاي في طريقك',
+        'مهمة حياة مهمة هتتكشف قريب',
+        'نور روحي هييجي بشكل مش متوقع'
     ];
 
     const seedValue = dreamData.level + dreamData.core;

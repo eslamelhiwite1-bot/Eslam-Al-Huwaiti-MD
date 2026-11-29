@@ -11,13 +11,13 @@ let handler = async (m, { text }) => {
   const sebab = [
     'keracunan cilok expired 😵',
     'ditabrak mobil odading 😩',
-    'terpeleset di kamar mandi pas nyanyi dangdut 🚿🎤',
-    'kecanduan scrolling TikTok 48 jam nonstop 📱💀',
-    'ngambek sama bot sendiri terus putus asa 😭',
+    'اتزحلق في الحمام وهو بيغني مهرجانات 🚿🎤',
+    'اتعلق بتيك توك ٤٨ ساعة متواصلة 📱💀',
+    'زعل من البوت بتاعه وبعدين استسلم 😭',
     'kelamaan jomblo sampe badan menghilang 🫥',
-    'makan mie pakai kopi dan susu 🤢',
+    'أكل مكرونة بالقهوة واللبن 🤢',
     'diculik alien terus dikira bahan eksperimen 👽🔬',
-    'dipukul karma karena suka nyolong meme 🙃',
+    'أخد جزاءه عشان بيسرق الميمز 🙃',
     'ketawa ngakak sampai lupa napas 😂'
   ]
 
@@ -27,7 +27,7 @@ let handler = async (m, { text }) => {
   m.reply(`*\`Ramalan Kematian\`*\n\n✿ Nama : ${nama}\n✿ Tanggal : ${tanggal}\n✿ Penyebab : ${penyebab}`)
 }
 
-handler.help = ['kematian <nama opsional>']
+handler.help = ['kematian <اسم اختياري>']
 handler.tags = ['fun']
 handler.command = /^kematian$/i
 handler.limit = false

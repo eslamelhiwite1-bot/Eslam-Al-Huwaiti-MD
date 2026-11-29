@@ -27,7 +27,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
     if (!quoted) {
         return m.reply(
-            `Balas video atau audio dengan perintah *${usedPrefix + command}*`
+            `رد على فيديو أو صوت بالأمر *${usedPrefix + command}*`
         )
     }
 
@@ -37,8 +37,8 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
     if (!isVideo && !isAudio) {
         return m.reply(
-            '❗ Format tidak didukung!\n' +
-            'Hanya bisa mengubah video atau audio menjadi Voice Note (PTT).'
+            '❗ الصيغة مش مدعومة!\n' +
+            'أقدر بس أحول الفيديو أو الصوت لفويس نوت.'
         )
     }
 
@@ -97,7 +97,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     } catch (e) {
         console.error('[tovn]', e)
         await m.react('❌')
-        await m.reply(`❌ Terjadi kesalahan: ${e.message}`)
+        await m.reply(`❌ حصل خطأ: ${e.message}`)
     }
 }
 

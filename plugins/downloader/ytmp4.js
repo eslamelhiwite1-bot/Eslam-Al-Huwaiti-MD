@@ -35,7 +35,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const data = await saveTube(url, 'video', resolusi)
 
     if (!data?.downloadUrl) {
-      throw new Error('Gagal mendapatkan file video.')
+      throw new Error('فشل الحصول على ملف الفيديو.')
     }
 
     const caption =

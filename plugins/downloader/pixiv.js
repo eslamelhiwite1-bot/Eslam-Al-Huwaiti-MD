@@ -106,7 +106,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
     // 3. Mode Pencarian Kata Kunci di Pixiv
-    await m.reply(`Sedang mencari gambar "${input}" di Pixiv...`)
+    await m.reply(`بدور على صور "${input}" في Pixiv...`)
 
     const results = await pixiv.search(input)
     if (!results?.length) {

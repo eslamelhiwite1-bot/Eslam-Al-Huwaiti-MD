@@ -2,7 +2,7 @@ import { download } from '../../lib/scrape/savefrom.js'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`*Contoh: ${usedPrefix + command} https://www.reddit.com/r/...*`)
+    return m.reply(`*مثال: ${usedPrefix + command} https://www.reddit.com/r/...*`)
   }
 
   await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
@@ -11,7 +11,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const data = await download(text.trim())
 
     if (!data.url || !data.url.length) {
-      throw new Error('❌ الميديا مش موجودة atau format tidak didukung.')
+      throw new Error('❌ الميديا مش موجودة أو الصيغة مش مدعومة.')
     }
 
     const title = data.meta?.title || data.id || 'Reddit Post'
@@ -19,7 +19,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     const chosen = data.url.find(v => v.type === 'mp4' || v.ext === 'mp4' || v.url?.includes('.mp4')) || data.url[0]
 
     if (!chosen || !chosen.url) {
-      throw new Error('URL download tidak ditemukan.')
+      throw new Error('رابط التحميل مش موجود.')
     }
 
     const isVideo = chosen.type === 'mp4' || chosen.ext === 'mp4' || chosen.url?.includes('.mp4')
@@ -44,7 +44,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendMessage(m.chat, { react: { text: '✅', key: m.key } })
   } catch (e) {
     await conn.sendMessage(m.chat, { react: { text: '❌', key: m.key } })
-    await m.reply(`*Gagal mengunduh konten Reddit 🍂*\n\n${e.message || e}`)
+    await m.reply(`*فشل تحميل محتوى ريديت 🍂*\n\n${e.message || e}`)
   }
 }
 

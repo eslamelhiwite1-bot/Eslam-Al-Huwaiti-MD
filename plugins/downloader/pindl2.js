@@ -3,7 +3,7 @@ import cheerio from 'cheerio'
 
 let handler = async (m, { conn, args }) => {
   try {
-    if (!args[0]) return m.reply('Mana link Pinnya?')
+    if (!args[0]) return m.reply('فين لينك البن؟')
     let pinterestUrl = args[0]
     
     let { csrfToken, cookies } = await getSnappinToken()

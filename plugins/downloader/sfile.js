@@ -6,9 +6,9 @@ let handler = async (m, { conn, text, command }) => {
   if (command === 'sfile') {
     const results = await sfileSearch(text)
 
-    if (!results.length) throw 'File tidak ditemukan'
+    if (!results.length) throw 'الملف مش موجود'
 
-    let msg = '🔎 Hasil pencarian:\n\n'
+    let msg = '🔎 نتايج البحث:\n\n'
 
     results.slice(0, 10).forEach((v, i) => {
       msg += `${i + 1}. ${v.title}\n`
@@ -35,7 +35,7 @@ let handler = async (m, { conn, text, command }) => {
   }
 }
 
-handler.help = ['sfile <query>', 'sfiledl <link>']
+handler.help = ['sfile <query>', 'sfiledl <رابط>']
 handler.tags = ['downloader']
 handler.command = /^(sfile|sfiledl)$/i
 handler.limit = true

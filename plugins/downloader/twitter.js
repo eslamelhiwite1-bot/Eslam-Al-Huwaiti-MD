@@ -46,7 +46,7 @@ async function scrapeSaveTwitter(url) {
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`*Contoh: ${usedPrefix + command} https://x.com/...*`)
+    return m.reply(`*مثال: ${usedPrefix + command} https://x.com/...*`)
   }
 
   await conn.sendMessage(m.chat, { react: { text: '⏳', key: m.key } })
