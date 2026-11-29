@@ -7,7 +7,7 @@ let handler = async (m, { conn, command }) => {
       return m.reply('رد على الرسالة اللي عايز تثبتها!')
     }
 
-    const type = (command === 'unpinpesan' || command === 'شيل_التثبيت') ? 2 : 1
+    const type = (command === 'unpinpesan' || command === 'شيل_التثبيت' || command === 'فك_ثبت' || command === 'فك') ? 2 : 1
 
     await conn.sendMessage(m.chat, {
       pin: {
@@ -31,7 +31,7 @@ let handler = async (m, { conn, command }) => {
 
 handler.help = ['pinpesan', 'unpinpesan']
 handler.tags = ['group']
-handler.command = /^(pinpesan|unpinpesan|ثبت|تثبيت|شيل_التثبيت)$/i
+handler.command = /^(pinpesan|unpinpesan|ثبت|تثبيت|فك_ثبت|فك|شيل_التثبيت)$/i
 
 handler.group = true
 handler.admin = true
