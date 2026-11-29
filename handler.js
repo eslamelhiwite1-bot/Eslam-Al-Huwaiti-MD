@@ -178,6 +178,7 @@ if (user && user.name && !user.registered) {
 }
 */
 
+let __typedCmd = null
 for (let name in global.plugins) {
     let plugin = global.plugins[name]
     if (!plugin || plugin.disabled) continue
@@ -235,6 +236,7 @@ for (let name in global.plugins) {
             }
         
             command = (command || '').toLowerCase()
+            if (command && !__typedCmd) __typedCmd = command
 
             // Space form for underscore commands: ".اسم الجروب" -> command "اسم_الجروب"
             if (command && args.length && !command.includes('_')) {
@@ -270,7 +272,8 @@ for (let name in global.plugins) {
                     typeof plugin.command === 'string' ? plugin.command === command : false
 
                 if (!isAccept) continue
-                
+
+                m.__cmdMatched = true
                 m.plugin = name
                 let chat = global.db.data.chats[m.chat]
                 
@@ -341,6 +344,61 @@ for (let name in global.plugins) {
                     if (m.limit) m.reply(+m.limit + ' Limit terpakai')
                 }
                 break
+            }
+        }
+
+        // أمر مش موجود: اقترح أقرب أمر بنسبة تشابه
+        if (__typedCmd && !m.__cmdMatched) {
+            try {
+                let allCmds = []
+                for (let n in global.plugins) {
+                    let pl = global.plugins[n]
+                    if (!pl || pl.disabled) continue
+                    for (let c of Array.isArray(pl.command) ? pl.command : [pl.command]) {
+                        if (typeof c === 'string') allCmds.push(c)
+                        else if (c instanceof RegExp) {
+                            for (let tok of c.source.split('|')) {
+                                let t = tok.replace(/[\\^$()]/g, '').trim()
+                                if (/^[0-9A-Za-z\u0600-\u06FF_]+$/u.test(t)) allCmds.push(t)
+                            }
+                        }
+                    }
+                }
+                allCmds = [...new Set(allCmds.map(c => String(c).toLowerCase()).filter(Boolean))]
+
+                const lev = (a, b) => {
+                    let dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)])
+                    for (let j = 1; j <= b.length; j++) dp[0][j] = j
+                    for (let i = 1; i <= a.length; i++)
+                        for (let j = 1; j <= b.length; j++)
+                            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+                    return dp[a.length][b.length]
+                }
+                const arD = v => String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d])
+
+                let best = null, bestSim = 0
+                for (let c of allCmds) {
+                    if (c.length > 25) continue
+                    let sim = Math.round((1 - lev(__typedCmd, c) / Math.max(__typedCmd.length, c.length)) * 100)
+                    if (sim > bestSim) { bestSim = sim; best = c }
+                }
+
+                if (best && bestSim >= 45) {
+                    let card = `❐═━━━═╊⊰👑⊱╉═━━━═❐
+*↶┇🤔 أمـر مـش مـوجـود↞👑*
+*❮❌↜الأمر┇ .${__typedCmd} ❯*
+*❮💡↜قصدك┇ .${best} ❯*
+*❮🎯↜التشابه┇ ${arD(bestSim)}٪ ❯*
+❐═━━━═╊⊰🛡️⊱╉═━━━═❐
+*❮📜↜كل الأوامر┇ .الاوامر ❯*
+*❮👤↜تنبيه لـ┇ @${m.sender.split('@')[0]} ❯*
+❐═━━━═╊⊰⚜️⊱╉═━━━═❐
+> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★
+> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
+                    await this.reply(m.chat, card, m, { mentions: [m.sender] })
+                }
+            } catch (e) {
+                console.log('CMD SUGGEST ERROR:', e)
             }
         }
     } catch (e) {
