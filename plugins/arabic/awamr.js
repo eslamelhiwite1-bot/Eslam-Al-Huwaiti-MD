@@ -1,47 +1,38 @@
 // القائمة الرئيسية بالعربي: .الاوامر / .اوامر / .قائمة / .القائمة
-// Main card + numbered section list. .ق1 ... .ق14 open one section block each.
-// Section block format:
-//   ❐═━━━═╊⊰👑⊱╉═━━━═❐
-//   *↶┇emoji الـعـنـوان↞👑*
-//   *❮emoji↜الوصف┇ .الأمر ❯*
-//   ❐═━━━═╊⊰👑⊱╉═━━━═❐
+// Main card: header rows + 14 sections in 3 groups separated by ONE border line,
+// border symbols rotating 👑 💎 🔥 🏆 in order.
+// .ق1 ... .ق14 open one section block each: title + command groups of 4-5,
+// one rotating-symbol border between groups.
 
-const FRAME = '❐═━━━═╊⊰👑⊱╉═━━━═❐'
+const SYMBOLS = ['🛡️', '🛠️', '🎥', '🎨']
+const border = i => '❐═━━━═╊⊰' + SYMBOLS[i % SYMBOLS.length] + '⊱╉═━━━═❐'
 
-function block(title, emoji, rows) {
-    let body = rows.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + ' ❯*').join('\n')
-    return FRAME + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n' + body + '\n' + FRAME
+// split rows into groups of 5, last group of 1 merges into groups of 4+... => 3+3 style
+function chunk(rows) {
+    if (rows.length <= 5) return [rows]
+    let groups = []
+    for (let i = 0; i < rows.length; i += 5) groups.push(rows.slice(i, i + 5))
+    let last = groups[groups.length - 1]
+    if (last.length === 1 && groups.length > 1) {
+        let prev = groups[groups.length - 2]
+        last.unshift(prev.pop(), prev.pop()) // 5+1 -> 3+3
+    }
+    return groups
 }
 
-// Sections 1-8: our Arabic plugins, static rows.
-const STATIC_SECTIONS = [
-    ['الـردود والـمـلاحـظـات', '🤖', [
-        ['➕', 'اضف_رد', 'رد تلقائي على كلمة'],
-        ['📋', 'الردود', 'كل الردود المتسجلة'],
-        ['🗑️', 'مسح_رد', 'امسح رد تلقائي'],
-        ['📝', 'ملاحظة', 'سجل ملاحظة لنفسك'],
-        ['📓', 'الملاحظات', 'شوف ملاحظاتك'],
-        ['🗑️', 'مسح_ملاحظة', 'امسح ملاحظة']
-    ]],
-    ['الألـقـاب', '🏷️', [
-        ['🏷️', 'لقبي', 'سجل أو شوف لقبك'],
-        ['📋', 'الالقاب', 'ألقاب أعضاء الجروب'],
-        ['🗑️', 'مسح_لقب', 'امسح لقب']
-    ]],
-    ['الـحـيـوانـات', '🐾', [
-        ['🐱', 'قطة', 'صورة قطة عشوائية'],
-        ['🐶', 'كلب', 'صورة كلب عشوائي'],
-        ['🦊', 'ثعلب', 'صورة ثعلب عشوائي'],
-        ['🦆', 'بطة', 'صورة بطة عشوائية']
-    ]],
-    ['الأنـمـي', '🎌', [
-        ['🎌', 'شخصية', 'شخصية أنمي عشوائية']
-    ]],
-    ['الـبـروفـايـل', '👤', [
-        ['🖼️', 'صورتي', 'صورة بروفايلك'],
-        ['🖼️', 'صورته', 'صورة بروفايل عضو']
-    ]],
-    ['الإدارة', '🛡️', [
+function block(title, emoji, rows) {
+    let groups = chunk(rows)
+    let out = border(0) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
+    groups.forEach((g, gi) => {
+        out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + ' ❯*').join('\n')
+        out += '\n' + border(gi + 1)
+        if (gi < groups.length - 1) out += '\n'
+    })
+    return out
+}
+
+const S = {
+    idara: ['الإدارة', '🛡️', [
         ['🔇', 'كتم', 'امسح رسايل عضو على طول'],
         ['🔊', 'فك_الكتم', 'ارجع عضو مكتوم'],
         ['⛔', 'بلوك', 'بلوك من البوت كله'],
@@ -50,7 +41,7 @@ const STATIC_SECTIONS = [
         ['✅', 'تفعيل_امر', 'رجّع أمر معطل'],
         ['📋', 'الاوامر_المعطلة', 'شوف الأوامر المعطلة']
     ]],
-    ['الـجـروب', '⚙️', [
+    group: ['الـجـروب', '⚙️', [
         ['👢', 'طرد', 'طرد عضو من الجروب'],
         ['⬆️', 'ترقية', 'خلي عضو أدمن'],
         ['⬇️', 'تنزيل', 'شيل الأدمنية من عضو'],
@@ -67,23 +58,48 @@ const STATIC_SECTIONS = [
         ['👋', 'ترحيب', 'شغل/اقفل الترحيب'],
         ['⚙️', 'انفو', 'معلومات الجروب']
     ]],
-    ['الـبـوت', '🤖', [
+    laqab: ['الألـقـاب', '🏷️', [
+        ['🏷️', 'لقبي', 'سجل أو شوف لقبك'],
+        ['📋', 'الالقاب', 'ألقاب أعضاء الجروب'],
+        ['🗑️', 'مسح_لقب', 'امسح لقب']
+    ]],
+    radd: ['الـردود والـمـلاحـظـات', '🤖', [
+        ['➕', 'اضف_رد', 'رد تلقائي على كلمة'],
+        ['📋', 'الردود', 'كل الردود المتسجلة'],
+        ['🗑️', 'مسح_رد', 'امسح رد تلقائي'],
+        ['📝', 'ملاحظة', 'سجل ملاحظة لنفسك'],
+        ['📓', 'الملاحظات', 'شوف ملاحظاتك'],
+        ['🗑️', 'مسح_ملاحظة', 'امسح ملاحظة']
+    ]],
+    animals: ['الـحـيـوانـات', '🐾', [
+        ['🐱', 'قطة', 'صورة قطة عشوائية'],
+        ['🐶', 'كلب', 'صورة كلب عشوائي'],
+        ['🦊', 'ثعلب', 'صورة ثعلب عشوائي'],
+        ['🦆', 'بطة', 'صورة بطة عشوائية']
+    ]],
+    anime: ['الأنـمـي', '🎌', [
+        ['🎌', 'شخصية', 'شخصية أنمي عشوائية']
+    ]],
+    profile: ['الـبـروفـايـل', '👤', [
+        ['🖼️', 'صورتي', 'صورة بروفايلك'],
+        ['🖼️', 'صورته', 'صورة بروفايل عضو']
+    ]],
+    bot: ['الـبـوت', '🤖', [
         ['📜', 'menu', 'القائمة الكاملة بكل الأوامر'],
         ['👑', 'المطور', 'كارت مطور البوت']
     ]]
-]
+}
 
-// Sections 9-14: the bot's existing plugins, rows generated from global.plugins.
-const DYNAMIC_SECTIONS = [
-    ['الـسـتـيـكـرات', '🎭', ['sticker']],
-    ['الـتـحـمـيـلات', '📥', ['downloader']],
-    ['الـصـوتـيـات', '🎵', ['sound', 'audio', 'voice']],
-    ['الـذكـاء الاصـطـنـاعـي', '🧠', ['ai']],
-    ['الأدوات', '🛠️', ['tools']],
-    ['الإسـلامـي', '🕌', ['quran']]
-]
+// Dynamic sections: rows generated from the bot's existing plugins.
+const DYN = {
+    stickers: ['الـسـتـيـكـرات', '🎭', ['sticker']],
+    downloads: ['الـتـحـمـيـلات', '📥', ['downloader']],
+    sounds: ['الـصـوتـيـات', '🎵', ['sound', 'audio', 'voice']],
+    ai: ['الـذكـاء الاصـطـنـاعـي', '🧠', ['ai']],
+    tools: ['الأدوات', '🛠️', ['tools']],
+    islamic: ['الإسـلامـي', '🕌', ['quran']]
+}
 
-// Short Arabic descriptions for the most common existing commands.
 const AR_DESC = {
     sticker: 'ستيكر من صورة أو فيديو', smeme: 'ستيكر ميم', toimg: 'حوّل الستيكر لصورة',
     attp: 'نص متحرك', ttp: 'ستيكر نص', brat: 'ستيكر نص برات', qc: 'ستيكر من رسالة',
@@ -110,36 +126,45 @@ function dynamicRows(tags, emoji) {
     return { rows, total }
 }
 
+// Order = his grouping: [ادارة، جروب، القاب، ردود] [ستيكرات، تحميلات، صوتيات، حيوانات، انمي] [ذكاء، ادوات، اسلامي، بروفايل، بوت]
+const ORDER = ['idara', 'group', 'laqab', 'radd', 'stickers', 'downloads', 'sounds', 'animals', 'anime', 'ai', 'tools', 'islamic', 'profile', 'bot']
+const GROUP_SIZES = [4, 5, 5]
+
 function allSections() {
-    let sections = STATIC_SECTIONS.map(s => ({ title: s[0], emoji: s[1], rows: s[2], total: s[2].length }))
-    for (let d of DYNAMIC_SECTIONS) {
-        let { rows, total } = dynamicRows(d[2], d[1])
-        sections.push({ title: d[0], emoji: d[1], rows, total })
-    }
-    return sections
+    return ORDER.map(key => {
+        let def = S[key] || DYN[key]
+        if (S[key]) return { title: def[0], emoji: def[1], rows: def[2], total: def[2].length }
+        let { rows, total } = dynamicRows(def[2], def[1])
+        return { title: def[0], emoji: def[1], rows, total }
+    })
 }
 
 let handler = async (m, { conn, command }) => {
     let sections = allSections()
 
-    // .قN -> open one section block
     if (/^ق\d{1,2}$/.test(command)) {
         let n = parseInt(command.slice(1))
         let s = sections[n - 1]
         if (!s) return m.reply('❌ مفيش قسم بالرقم ده. الأقسام من .ق1 لـ .ق' + sections.length)
-        let out = block(s.title, s.emoji, s.rows)
-        if (s.total > s.rows.length) out += '\n*❮🔹↜وفيه ' + (s.total - s.rows.length) + ' أمر تاني┇ .menu ❯*'
-        return m.reply(out)
+        let rows = s.rows
+        if (s.total > rows.length) rows = rows.concat([['🔹', 'menu', 'وفيه ' + (s.total - rows.length) + ' أمر تاني في']])
+        return m.reply(block(s.title, s.emoji, rows))
     }
 
-    // main card + section list
-    let card = FRAME + '\n' +
+    // main card: header, then section groups with one border between groups
+    let out = border(0) + '\n' +
         '*❮👋↜اهـلا┇ @' + m.sender.split('@')[0] + ' ❯*\n' +
         '*❮🏷️↜الـنـسـخـه┇1.0 ❯*\n' +
-        '*❮👑↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n' +
-        FRAME
-    let list = sections.map((s, i) => '*❮' + s.emoji + '↜' + s.title + '┇ .ق' + (i + 1) + ' ❯*').join('\n')
-    m.reply(card + '\n\n' + list, null, { mentions: [m.sender] })
+        '*❮👑↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n'
+    let idx = 0
+    GROUP_SIZES.forEach((size, gi) => {
+        out += border(gi + 1) + '\n'
+        out += sections.slice(idx, idx + size).map((s, i) => '*❮' + s.emoji + '↜' + s.title + '┇ .ق' + (idx + i + 1) + ' ❯*').join('\n')
+        out += '\n'
+        idx += size
+    })
+    out += border(GROUP_SIZES.length + 1)
+    m.reply(out, null, { mentions: [m.sender] })
 }
 
 handler.help = ['الاوامر']
