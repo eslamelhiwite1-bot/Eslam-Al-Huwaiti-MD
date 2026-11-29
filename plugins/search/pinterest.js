@@ -1,4 +1,5 @@
 import pinterest from '../../lib/scrape/pinterest.js'
+import { takeCarouselFlag, sendImageCarousel } from '../../lib/carousel-images.js'
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const arNum = v => String(v).replace(/[0-9]/g, d => AR_DIGITS[+d])
@@ -6,7 +7,8 @@ const FOOTER = '> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚�
 const border = sym => '❐═━━━═╊⊰' + sym + '⊱╉═━━━═❐'
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  const query = (m.quoted ? m.quoted.text : text)?.trim()
+  const flagged = takeCarouselFlag(m.quoted ? m.quoted.text : text)
+  const query = flagged.query
   if (!query) {
     return m.reply(`بتدور على إيه في Pinterest؟\n\n*مثال:* ${usedPrefix + command} غوجو`)
   }
@@ -21,6 +23,17 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
     const slice = results.slice(0, 8)
+
+    // خيار الكاروسيل: لو فشل بنرجع للألبوم العادي تحت
+    if (flagged.carousel && slice.length >= 2) {
+      try {
+        await sendImageCarousel(conn, m.chat, { query, items: slice.map(v => ({ image: v.image || v.thumb })) }, { quoted: m })
+        await m.react('✅')
+        return
+      } catch (e) {
+        console.error('[carousel] failed, falling back to album:', e?.message)
+      }
+    }
     const downloaded = (await Promise.all(slice.map(async (v, i) => {
       try {
         const buf = await pinterest.download(v.image || v.thumb)
@@ -50,7 +63,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 }
 
 handler.command = /^((pin(terest)?)|بين)$/i
-handler.help = ['بين <كلمة>']
+handler.help = ['بين <كلمة> [كاروسيل]']
 handler.tags = ['image']
 handler.limit = true
 
