@@ -28,6 +28,7 @@ async function fetchBuf(u, referer) {
     const len = Number(res.headers.get('content-length') || 0)
     if (len > MAX_BYTES) throw new Error('الملف كبير أوي')
     const buf = Buffer.from(await res.arrayBuffer())
+    if (/text\/html|json/i.test(res.headers.get('content-type') || '') && /\.(mp4|webm)|download|convert/i.test(u) && buf.length < 5000) throw new Error('not media')
     if (buf.length > MAX_BYTES) throw new Error('الملف كبير أوي')
     return { buf, mime: res.headers.get('content-type') || '' }
 }
@@ -39,7 +40,10 @@ async function universalSend(m, conn, url) {
     const caption = `*❮✅┇ تـم الـتـحـمـيـل ❯*\n${r.title && r.title !== '-' ? '\n' + String(r.title).slice(0, 200) : ''}`
     try {
         if (r.videos?.length) {
-            const { buf, mime } = await fetchBuf(r.videos[0])
+            let got = null, lastE = null
+            for (const vu of r.videos) { try { got = await fetchBuf(vu); break } catch (e) { lastE = e } }
+            if (!got) throw lastE || new Error('no video')
+            const { buf, mime } = got
             if (buf.length > 60 * 1024 * 1024) await conn.sendMessage(m.chat, { document: buf, mimetype: 'video/mp4', fileName: 'video.mp4', caption }, { quoted: m })
             else await conn.sendMessage(m.chat, { video: buf, mimetype: /video/i.test(mime) ? mime : 'video/mp4', caption }, { quoted: m })
             return true

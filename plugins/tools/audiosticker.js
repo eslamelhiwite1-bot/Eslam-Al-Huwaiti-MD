@@ -365,8 +365,8 @@ async function resolveLinkToVideoBuffer(link) {
 	let lastErr = null
 	try {
 		const r = await resolveAny(url)
-		if (r && r.videos && r.videos.length) {
-			return await fetchVideoBuffer(r.videos[0])
+		for (const vu of (r?.videos || [])) {
+			try { return await fetchVideoBuffer(vu) } catch (e) { lastErr = e }
 		}
 	} catch (e) { lastErr = e }
 	try {
@@ -456,10 +456,13 @@ function extractRange(text) {
 
 async function fetchVideoBuffer(url) {
 	const res = await fetch(url, {
-		headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' }
+		headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' },
+		signal: AbortSignal.timeout(150000)
 	})
 	if (!res.ok) throw new Error(`مقدرتش أنزّل الفيديو (HTTP ${res.status}).`)
-	return Buffer.from(await res.arrayBuffer())
+	const fb = Buffer.from(await res.arrayBuffer())
+	if (/text\/html|json/i.test(res.headers.get('content-type') || '') || fb.length < 3000) throw new Error('اللينك مرجعش فيديو.')
+	return fb
 }
 
 async function resolveTikTokVideoUrl(url) {
