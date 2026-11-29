@@ -623,7 +623,8 @@ const handler = async (m, extra = {}) => {
 
 	const key = getSessionKey(m)
 	const activeSession = sessions.get(key)
-	const rawText = String(text || '').trim()
+	let rawText = String(text || '').trim()
+	if (command === 'ملصق' && rawText.startsWith('صوتي')) rawText = rawText.slice('صوتي'.length).trim()
 
 	if (/^(batal|cancel|stop|الغاء|إلغاء|كنسل)$/i.test(rawText)) {
 		if (!activeSession) return send('⚠️ مفيش جلسة ستيكر بصوت شغالة دلوقتي.')
@@ -786,7 +787,7 @@ handler.before = async (m, extra = {}) => {
 	}
 
 	const bodyText = String(m.text || m.body || '').trim()
-	if (/^[./!#]?(audiosticker|stikeraudio|stickeraudio|figurinhasom|saudio)\b/i.test(bodyText)) {
+	if (/^[./!#]?(audiosticker|stikeraudio|stickeraudio|figurinhasom|saudio|ss|ملصق_صوتي|ملصق)\b/i.test(bodyText)) {
 		return false
 	}
 
@@ -815,7 +816,7 @@ handler.before = async (m, extra = {}) => {
 	return true
 }
 
-handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'ss']
+handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'ss', 'ملصق_صوتي', 'ملصق']
 handler.tags = ['sticker']  // listed in .ق٥ الـسـتـيـكـرات
 handler.help = ['audiosticker [pack|author]']
 handler.desc = 'ستيكر بصوت من صورة أو فيديو (حد أقصى ٢٥ ثانية) بنظام الجلسة'
