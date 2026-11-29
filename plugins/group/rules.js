@@ -29,6 +29,12 @@ ${FOOTER}
 ${FOOTER}`
 }
 
+export function buildRulesCard(chat) {
+    let custom = (chat.sRules || '').trim()
+    let rules = custom ? custom.split('\n').map(s => s.trim()).filter(Boolean) : DEFAULT_RULES
+    return rulesCard(rules, !!custom)
+}
+
 let handler = async (m, { conn, text, isAdmin, usedPrefix, command }) => {
     let chat = global.db.data.chats[m.chat]
     if (text) {
@@ -40,9 +46,7 @@ let handler = async (m, { conn, text, isAdmin, usedPrefix, command }) => {
         chat.sRules = text
         return m.reply('✅ القوانين اتحفظت، أي حد يكتب .قوانين يشوفها')
     }
-    let custom = (chat.sRules || '').trim()
-    let rules = custom ? custom.split('\n').map(s => s.trim()).filter(Boolean) : DEFAULT_RULES
-    m.reply(rulesCard(rules, !!custom))
+    m.reply(buildRulesCard(chat))
 }
 handler.help = ['rules']
 handler.tags = ['group']

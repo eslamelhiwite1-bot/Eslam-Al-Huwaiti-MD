@@ -541,7 +541,20 @@ export async function participantsUpdate({ id, participants, action }) {
             }
         }
 
-        if (sentWithPhoto) continue
+        // بعد الترحيب: ابعت قوانين الجروب تلقائي
+        const sendRules = async () => {
+            try {
+                const { buildRulesCard } = await import('./plugins/group/rules.js')
+                await this.sendMessage(id, { text: buildRulesCard(chat) })
+            } catch (e) {
+                console.log('RULES SEND ERROR:', e)
+            }
+        }
+
+        if (sentWithPhoto) {
+            await sendRules()
+            continue
+        }
 
         try {
             const {
@@ -580,6 +593,8 @@ export async function participantsUpdate({ id, participants, action }) {
             if (mentions.length) fallbackOptions.mentions = mentions
             await this.sendMessage(id, fallbackOptions)
         }
+
+        if (action === 'add') await sendRules()
     }
 }
 export async function groupsUpdate(groupsUpdate) {
