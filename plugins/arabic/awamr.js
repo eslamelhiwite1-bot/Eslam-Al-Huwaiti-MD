@@ -36,7 +36,7 @@ function block(title, emoji, rows, sym, palette = []) {
     let borders = borderSeq(sym, groups.length + 1, palette)
     let out = border(borders[0]) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
     groups.forEach((g, gi) => {
-        out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + ' ❯*').join('\n')
+        out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + (r[3] ? ' +' : '') + ' ❯*').join('\n')
         out += '\n' + border(borders[gi + 1])
         if (gi < groups.length - 1) out += '\n'
     })
@@ -62,7 +62,7 @@ const S = {
         ['🔒', 'قفل', 'اقفل الجروب'],
         ['✏️', 'اسم_الجروب', 'غير اسم الجروب'],
         ['🖼️', 'صورة_الجروب', 'غير صورة الجروب'],
-        ['📌', 'تثبيت', 'ثبت رسالة'],
+        ['📌', 'ثبت', 'ثبت رسالة'],
         ['📍', 'شيل_التثبيت', 'شيل التثبيت'],
         ['📢', 'منشن_للكل', 'منشن لكل الأعضاء'],
         ['🤫', 'منشن_خفي', 'منشن خفي للكل'],
@@ -123,6 +123,16 @@ const AR_DESC = {
     ayah: 'آية من القرآن', quran: 'القرآن الكريم', hadits: 'حديث شريف'
 }
 
+// commands that need an input after them (mention, text, number, or a replied message)
+const NEEDS_INPUT = {
+    idara: ['كتم', 'فك_الكتم', 'بلوك', 'فك_البلوك', 'تعطيل_امر', 'تفعيل_امر'],
+    group: ['طرد', 'ترقية', 'تنزيل', 'اسم_الجروب', 'صورة_الجروب', 'ثبت', 'شيل_التثبيت', 'منشن_للكل', 'منشن_خفي', 'منشن_الادمن', 'ترحيب'],
+    radd: ['اضف_رد', 'مسح_رد', 'ملاحظة', 'مسح_ملاحظة'],
+    profile: ['صورته']
+}
+// existing plugins that need a replied message even though help shows no argument
+const REPLY_INPUT = ['sticker', 'smeme', 'toimg', 'tourl', 'qc', 'hd', 'attp', 'ttp', 'brat']
+
 function dynamicRows(tags, palette) {
     let seen = new Set(), rows = [], total = 0
     for (let name in (global.plugins || {})) {
@@ -133,7 +143,8 @@ function dynamicRows(tags, palette) {
         if (!cmdName || seen.has(cmdName)) continue
         seen.add(cmdName)
         total++
-        if (rows.length < 30) rows.push([palette[rows.length % palette.length], cmdName, AR_DESC[cmdName] || String(p.help[0])])
+        let needs = String(p.help[0]).trim().includes(' ') || REPLY_INPUT.includes(cmdName)
+        if (rows.length < 30) rows.push([palette[rows.length % palette.length], cmdName, AR_DESC[cmdName] || String(p.help[0]), needs ? '+' : null])
     }
     return { rows, total }
 }
@@ -146,7 +157,8 @@ function allSections() {
     return ORDER.map(key => {
         if (S[key]) {
             let d = S[key]
-            return { key, title: d[0], emoji: d[1], sym: d[2], rows: d[3], total: d[3].length, palette: [] }
+            let rows = d[3].map(r => NEEDS_INPUT[key]?.includes(r[1]) ? [...r, '+'] : r)
+            return { key, title: d[0], emoji: d[1], sym: d[2], rows, total: rows.length, palette: [] }
         }
         let d = DYN[key]
         let { rows, total } = dynamicRows(d[3], d[4])

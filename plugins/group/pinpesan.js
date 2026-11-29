@@ -31,7 +31,7 @@ let handler = async (m, { conn, command }) => {
 
 handler.help = ['pinpesan', 'unpinpesan']
 handler.tags = ['group']
-handler.command = /^(pinpesan|unpinpesan|تثبيت|شيل_التثبيت)$/i
+handler.command = /^(pinpesan|unpinpesan|ثبت|تثبيت|شيل_التثبيت)$/i
 
 handler.group = true
 handler.admin = true
