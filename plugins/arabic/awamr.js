@@ -80,6 +80,6 @@ let handler = async (m, { conn }) => {
 
 handler.help = ['الاوامر']
 handler.tags = ['arabic-main']
-handler.command = ['الاوامر', 'اوامر', 'الأوامر']
+handler.command = ['الاوامر', 'اوامر', 'الأوامر', 'قائمة', 'القائمة']
 
 export default handler
