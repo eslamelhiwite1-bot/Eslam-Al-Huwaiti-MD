@@ -819,6 +819,7 @@ handler.before = async (m, extra = {}) => {
 	return true
 }
 
+handler.noWait = true // بيبعت رسالة الانتظار بنفسه في مكانها الدقيق
 handler.command = ['audiosticker', 'stikeraudio', 'stickeraudio', 'figurinhasom', 'saudio', 'ss', 'ملصق_صوتي', 'ملصق']
 handler.tags = ['sticker']  // listed in .ق٥ الـسـتـيـكـرات
 handler.help = ['audiosticker [pack|author]']

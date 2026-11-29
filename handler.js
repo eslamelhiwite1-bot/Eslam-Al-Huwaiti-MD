@@ -179,6 +179,8 @@ if (user && user.name && !user.registered) {
 */
 
 let __typedCmd = null
+        // الأوامر البطيئة اللي تستاهل رسالة انتظار (تحميلات، ذكاء، بحث، صور، ستيكر، تحويلات...)
+        const SLOW_TAGS = ['downloader', 'ai', 'maker', 'sticker', 'internet', 'search', 'image', 'tools', 'voice', 'sound', 'audio']
 for (let name in global.plugins) {
     let plugin = global.plugins[name]
     if (!plugin || plugin.disabled) continue
@@ -321,6 +323,13 @@ for (let name in global.plugins) {
     isBotAdmin, isPrems,
     senderPN: m.senderPN,
     chatUpdate, __dirname: ___dirname, __filename
+                }
+
+                // رسالة الانتظار: مرة واحدة لكل أمر بطيء، والبلجن اللي بيبعتها بنفسه يعلّم noWait
+                let pTags = Array.isArray(plugin.tags) ? plugin.tags : [plugin.tags]
+                if (!plugin.noWait && (plugin.slow === true || pTags.some(t => SLOW_TAGS.includes(t)))) {
+                    try { await m.react('⏳') } catch {}
+                    try { await m.reply('*❮⏳┇ لـحـظـات يـا أبـويـا ❯*') } catch {}
                 }
 
                 try {

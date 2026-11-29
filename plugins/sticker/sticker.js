@@ -452,6 +452,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
 handler.help = ['sticker']
 handler.tags = ['sticker']
+handler.noWait = true // بيبعت رسالة الانتظار بنفسه في مكانها الدقيق
 handler.command = /^s(tic?ker)?(gif)?$/i
 handler.register = false
 
