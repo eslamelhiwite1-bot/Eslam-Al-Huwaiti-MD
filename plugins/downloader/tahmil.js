@@ -17,6 +17,52 @@ const ROUTES = [
     [/drive\.google\.com/i, 'gdrive']
 ]
 
+import { resolveAny } from '../../lib/scrape/universal.js'
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+const MAX_BYTES = 95 * 1024 * 1024
+
+async function fetchBuf(u, referer) {
+    const res = await fetch(u, { headers: { 'User-Agent': UA, ...(referer ? { Referer: referer } : {}) }, signal: AbortSignal.timeout(120000) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const len = Number(res.headers.get('content-length') || 0)
+    if (len > MAX_BYTES) throw new Error('الملف كبير أوي')
+    const buf = Buffer.from(await res.arrayBuffer())
+    if (buf.length > MAX_BYTES) throw new Error('الملف كبير أوي')
+    return { buf, mime: res.headers.get('content-type') || '' }
+}
+
+// بيحاول يحمل ويبعت بنفسه. بيرجع true لو نجح
+async function universalSend(m, conn, url) {
+    const r = await resolveAny(url)
+    if (r.none) { console.log('[TAHMIL] none', url, r.tried); return false }
+    const caption = `*❮✅┇ تـم الـتـحـمـيـل ❯*\n${r.title && r.title !== '-' ? '\n' + String(r.title).slice(0, 200) : ''}`
+    try {
+        if (r.videos?.length) {
+            const { buf, mime } = await fetchBuf(r.videos[0])
+            if (buf.length > 60 * 1024 * 1024) await conn.sendMessage(m.chat, { document: buf, mimetype: 'video/mp4', fileName: 'video.mp4', caption }, { quoted: m })
+            else await conn.sendMessage(m.chat, { video: buf, mimetype: /video/i.test(mime) ? mime : 'video/mp4', caption }, { quoted: m })
+            return true
+        }
+        if (r.images?.length) {
+            const imgs = r.images.slice(0, 10)
+            for (let i = 0; i < imgs.length; i++) {
+                const { buf } = await fetchBuf(imgs[i])
+                await conn.sendMessage(m.chat, { image: buf, ...(i === 0 ? { caption } : {}) }, { quoted: m })
+            }
+            return true
+        }
+        if (r.audio) {
+            const { buf } = await fetchBuf(r.audio)
+            await conn.sendMessage(m.chat, { audio: buf, mimetype: 'audio/mpeg' }, { quoted: m })
+            return true
+        }
+    } catch (e) {
+        console.log('[TAHMIL] send failed', url, r.source, e?.message)
+    }
+    return false
+}
+
 let handler = async (m, { conn, text, usedPrefix, command, ...rest }) => {
     const raw = (text || m.quoted?.text || '').trim()
     const url = raw.match(/https?:\/\/\S+/i)?.[0]
@@ -24,9 +70,13 @@ let handler = async (m, { conn, text, usedPrefix, command, ...rest }) => {
         return m.reply(`ابعت اللينك بعد الأمر.\n\n*مثال:* ${usedPrefix + command} https://vt.tiktok.com/xxxx`)
     }
 
+    try { await m.react('⏳') } catch {}
+    if (await universalSend(m, conn, url)) { try { await m.react('✅') } catch {}; return }
+
     const route = ROUTES.find(([re]) => re.test(url))
     if (!route) {
-        return m.reply('اللينك ده مش مدعوم حالياً.\nالمدعوم: يوتيوب، تيك توك، انستجرام، فيسبوك، تويتر/X، بنترست، ثريدز، فيميو، ديلي موشن، ريديت، كاب كات، بيلي بيلي، دوين، ميديا فاير، جوجل درايف.')
+        try { await m.react('❌') } catch {}
+        return m.reply('❌ مقدرتش أحمل من اللينك ده. اتأكد إنه لينك فيديو أو صورة عام (مش خاص) وجرب تاني.')
     }
     const target = route[1]
 
