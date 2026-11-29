@@ -21,8 +21,8 @@ const border = sym => `❐═━━━═╊⊰${sym}⊱╉═━━━═❐`
 
 function rulesCard(rules, custom) {
     let rows = rules.map((r, i) => `*❮${arDigits(i + 1)}↜${r} ❯*`).join('\n')
-    return `${border('👑')}
-*↶┇📜 قـوانـين الـجـروب↞👑*
+    return `${border('⚖️')}
+*↶┇📜 قـوانـين الـجـروب↞⚖️*
 ${rows}${custom ? '\n*❮🖊️↜قوانين مخصصة من الأدمن ❯*' : ''}
 ${border('⚜️')}
 ${FOOTER}
