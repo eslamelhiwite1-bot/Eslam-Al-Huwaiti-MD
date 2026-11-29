@@ -235,6 +235,34 @@ for (let name in global.plugins) {
             }
         
             command = (command || '').toLowerCase()
+
+            // Space form for underscore commands: ".اسم الجروب" -> command "اسم_الجروب"
+            if (command && args.length && !command.includes('_')) {
+                let cmdSet = globalThis.__underscoredCmds
+                if (!cmdSet) {
+                    cmdSet = globalThis.__underscoredCmds = new Set()
+                    for (let n in global.plugins) {
+                        let pc = global.plugins[n]?.command
+                        for (let c of Array.isArray(pc) ? pc : [pc]) {
+                            if (typeof c === 'string' && c.includes('_')) cmdSet.add(c.toLowerCase())
+                            else if (c instanceof RegExp) {
+                                for (let tok of c.source.split('|')) {
+                                    let t = tok.replace(/[\\^$()]/g, '')
+                                    if (/^[0-9A-Za-z؀-ۿ]+(?:_[0-9A-Za-z؀-ۿ]+)+$/u.test(t)) cmdSet.add(t.toLowerCase())
+                                }
+                            }
+                        }
+                    }
+                }
+                let candidate = command + '_' + (args[0] || '').toLowerCase()
+                if (cmdSet.has(candidate)) {
+                    command = candidate
+                    args = args.slice(1)
+                    _args = _args.slice(1)
+                    text = _args.join` `
+                }
+            }
+
                 let fail = plugin.fail || global.dfail
 
                 let isAccept = plugin.command instanceof RegExp ? plugin.command.test(command) :
