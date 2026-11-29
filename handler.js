@@ -477,7 +477,7 @@ export async function participantsUpdate({ id, participants, action }) {
         if (action === 'add') {
             text = chat.sWelcome?.trim()
                 ? chat.sWelcome
-                : `❐═━━━═╊⊰👑⊱╉═━━━═❐\n*↶┇👋 نـورت↞👑*\n*❮🎊↜أهلاً بيك في┇ @subject ❯*\n*❮👤↜العضو الجديد┇ @user ❯*\n❐═━━━═╊⊰🛡️⊱╉═━━━═❐\n*❮👥↜عدد الأعضاء دلوقتي┇ ${arDigits(memberCount)} ❯*\n*❮📌↜متنساش┇ تقرا قوانين الجروب ❯*\n❐═━━━═╊⊰⚜️⊱╉═━━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
+                : `❐═━━━═╊⊰👑⊱╉═━━━═❐\n*↶┇👋 نـورت @user↞*\n*❮🎊↜أهلاً بيك في┇ @subject ❯*\n❐═━━━═╊⊰🛡️⊱╉═━━━═❐\n*❮👥↜عدد الأعضاء دلوقتي┇ ${arDigits(memberCount)} ❯*\n*❮📌↜قوانين الجروب┇ .قوانين ❯*\n❐═━━━═╊⊰⚜️⊱╉═━━━═❐\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★\n> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
 
             text = text
                 .replace(/@user/g, `@${pnNumber}`)
