@@ -4,8 +4,9 @@
 // .ق1 ... .ق14 open one section block each: title + command groups of 4-5,
 // one rotating-symbol border between groups.
 
-const SYMBOLS = ['🛡️', '🛠️', '🎥', '🎨']
-const border = i => '❐═━━━═╊⊰' + SYMBOLS[i % SYMBOLS.length] + '⊱╉═━━━═❐'
+// Symbol per group, by content: 🛡️ admin/group/titles/replies - 🛠️ tools/AI/utility -
+// 🎥 media (downloads/audio) - 🎨 stickers/animals/anime/profile/fun
+const border = sym => '❐═━━━═╊⊰' + sym + '⊱╉═━━━═❐'
 
 // split rows into groups of 5, last group of 1 merges into groups of 4+... => 3+3 style
 function chunk(rows) {
@@ -20,12 +21,12 @@ function chunk(rows) {
     return groups
 }
 
-function block(title, emoji, rows) {
+function block(title, emoji, rows, sym) {
     let groups = chunk(rows)
-    let out = border(0) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
+    let out = border(sym) + '\n*↶┇' + emoji + ' ' + title + '↞👑*\n'
     groups.forEach((g, gi) => {
         out += g.map(r => '*❮' + r[0] + '↜' + r[2] + '┇ .' + r[1] + ' ❯*').join('\n')
-        out += '\n' + border(gi + 1)
+        out += '\n' + border(sym)
         if (gi < groups.length - 1) out += '\n'
     })
     return out
@@ -130,12 +131,22 @@ function dynamicRows(tags, emoji) {
 const ORDER = ['idara', 'group', 'laqab', 'radd', 'stickers', 'downloads', 'sounds', 'animals', 'anime', 'ai', 'tools', 'islamic', 'profile', 'bot']
 const GROUP_SIZES = [4, 5, 5]
 
+// Border symbol per section, by content type
+const SYM = {
+    idara: '🛡️', group: '🛡️', laqab: '🛡️', radd: '🛡️',
+    stickers: '🎨', animals: '🎨', anime: '🎨', profile: '🎨',
+    downloads: '🎥', sounds: '🎥',
+    ai: '🛠️', tools: '🛠️', islamic: '🛠️', bot: '🛠️'
+}
+const HEADER_SYM = '🛡️' // card header: bot identity
+const GROUP_SYM = ['🛡️', '🎨', '🛠️'] // main-card group separators, by each group's content
+
 function allSections() {
     return ORDER.map(key => {
         let def = S[key] || DYN[key]
-        if (S[key]) return { title: def[0], emoji: def[1], rows: def[2], total: def[2].length }
+        if (S[key]) return { key, title: def[0], emoji: def[1], rows: def[2], total: def[2].length }
         let { rows, total } = dynamicRows(def[2], def[1])
-        return { title: def[0], emoji: def[1], rows, total }
+        return { key, title: def[0], emoji: def[1], rows, total }
     })
 }
 
@@ -148,22 +159,22 @@ let handler = async (m, { conn, command }) => {
         if (!s) return m.reply('❌ مفيش قسم بالرقم ده. الأقسام من .ق1 لـ .ق' + sections.length)
         let rows = s.rows
         if (s.total > rows.length) rows = rows.concat([['🔹', 'menu', 'وفيه ' + (s.total - rows.length) + ' أمر تاني في']])
-        return m.reply(block(s.title, s.emoji, rows))
+        return m.reply(block(s.title, s.emoji, rows, SYM[s.key]))
     }
 
-    // main card: header, then section groups with one border between groups
-    let out = border(0) + '\n' +
+    // main card: header, then section groups; each border carries the symbol of the group it opens
+    let out = border(HEADER_SYM) + '\n' +
         '*❮👋↜اهـلا┇ @' + m.sender.split('@')[0] + ' ❯*\n' +
         '*❮🏷️↜الـنـسـخـه┇1.0 ❯*\n' +
         '*❮👑↜الـمـطـور┇Eslam Al-Huwaiti 🦅 ❯*\n'
     let idx = 0
     GROUP_SIZES.forEach((size, gi) => {
-        out += border(gi + 1) + '\n'
+        out += border(GROUP_SYM[gi]) + '\n'
         out += sections.slice(idx, idx + size).map((s, i) => '*❮' + s.emoji + '↜' + s.title + '┇ .ق' + (idx + i + 1) + ' ❯*').join('\n')
         out += '\n'
         idx += size
     })
-    out += border(GROUP_SIZES.length + 1)
+    out += border(GROUP_SYM[GROUP_SIZES.length - 1])
     m.reply(out, null, { mentions: [m.sender] })
 }
 
