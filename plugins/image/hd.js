@@ -118,7 +118,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
     if (!/image/.test(mime)) {
       return m.reply(
-        `Reply atau kirim gambar dengan caption:\n\n` +
+        `رد على صورة أو ابعتها مع caption:\n\n` +
         `${usedPrefix + command} 2\n` +
         `${usedPrefix + command} 4`
       )
@@ -127,15 +127,15 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     const scale = Number(args[0] || 2)
 
     if (![2, 4].includes(scale)) {
-      return m.reply('Scale hanya tersedia 2x atau 4x!')
+      return m.reply('الجودة المتاحة 2x أو 4x بس!')
     }
 
-    await m.reply('Sedang meningkatkan kualitas gambar...')
+    await m.reply('جاري رفع جودة الصورة...')
 
     const media = await quoted.download()
 
     if (!media?.length) {
-      return m.reply('Gagal mengunduh gambar!')
+      return m.reply('مقدرتش أحمل الصورة!')
     }
 
     const result = await upscaleImage(media, scale)
@@ -149,14 +149,14 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       {
         image: result.buffer,
         mimetype: result.contentType,
-        caption: `HD berhasil!\nResolusi ditingkatkan ${scale}x.`
+        caption: `✅ تم! الجودة اترفعت ${scale}x.`
       },
       { quoted: m }
     )
 
   } catch (e) {
     console.error(e)
-    await m.reply(`Gagal HD: ${e.message}`)
+    await m.reply(`❌ فشل رفع الجودة: ${e.message}`)
   }
 }
 

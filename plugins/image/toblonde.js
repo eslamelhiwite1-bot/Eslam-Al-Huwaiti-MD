@@ -20,7 +20,7 @@ let handler = async (m, { conn }) => {
   if (!q) {
     return conn.sendMessage(
       m.chat,
-      { text: 'ℹ️ Cara pakai:\nReply gambar lalu ketik *.toblonde*' },
+      { text: 'ℹ️ الاستخدام:\nرد على صورة واكتب *.toblonde*' },
       { quoted: global.fkontak }
     )
   }
@@ -29,7 +29,7 @@ let handler = async (m, { conn }) => {
   if (!mime.startsWith('image/')) {
     return conn.sendMessage(
       m.chat,
-      { text: 'ℹ️ Cara pakai:\nReply gambar lalu ketik *.toblonde*' },
+      { text: 'ℹ️ الاستخدام:\nرد على صورة واكتب *.toblonde*' },
       { quoted: global.fkontak }
     )
   }
@@ -56,7 +56,7 @@ let handler = async (m, { conn }) => {
       m.chat,
       {
         image: resultBuffer,
-        caption: '✨ To Blonde'
+        caption: '✨ شعر أشقر'
       },
       { quoted: global.fkontak }
     )
@@ -64,7 +64,7 @@ let handler = async (m, { conn }) => {
     console.error(e)
     await conn.sendMessage(
       m.chat,
-      { text: '❌ Gagal memproses gambar' },
+      { text: '❌ مقدرتش أعالج الصورة' },
       { quoted: global.fkontak }
     )
   } finally {

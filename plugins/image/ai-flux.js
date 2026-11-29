@@ -3,9 +3,9 @@ import fetch from 'node-fetch'
 let handler = async (m, { conn, text, args, usedPrefix, command }) => {
   try {
     let prompt = (text || args?.join(" ") || (m.quoted && (m.quoted.text || m.quoted?.message?.conversation)))?.trim()
-    if (!prompt) return conn.sendMessage(m.chat, { text: `Masukkan prompt.\nContoh:\n${usedPrefix + (command || 'flux')} langit malam penuh bintang gaya anime` }, { quoted: m })
+    if (!prompt) return conn.sendMessage(m.chat, { text: `اكتب وصف الصورة.\nمثال:\n${usedPrefix + (command || 'flux')} سماء الليل مليانة نجوم ستايل أنمي` }, { quoted: m })
 
-    await conn.sendMessage(m.chat, { text: `🔎 Menghasilkan gambar untuk prompt:\n"${prompt}"\nTunggu sebentar...` }, { quoted: m })
+    await conn.sendMessage(m.chat, { text: `🎨 بتولد الصورة:\n"${prompt}"\nاستنى ثانية...` }, { quoted: m })
 
     const endpoint = `https://fast-flux-demo.replicate.workers.dev/api/generate-image?text=${encodeURIComponent(prompt)}`
     const res = await fetch(endpoint, { method: 'GET', headers: { 'Accept': 'application/json' } })
@@ -50,12 +50,12 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
     throw new Error(`Gagal memproses response API. Response: ${textRes || 'empty'}`)
   } catch (err) {
     const em = err?.message || String(err)
-    return conn.sendMessage(m.chat, { text: `❌ Gagal menghasilkan gambar:\n${em}` }, { quoted: m })
+    return conn.sendMessage(m.chat, { text: `❌ الصورة متولدتش:\n${em}` }, { quoted: m })
   }
 }
 
 handler.help = ['flux <prompt>']
-handler.tags = ['image', 'ai']
+handler.tags = ['image']
 handler.command = /^((flux|fluximg|flux-image))$/i
 handler.limit = true
 

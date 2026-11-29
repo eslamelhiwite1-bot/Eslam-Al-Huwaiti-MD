@@ -146,7 +146,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     let mime = (q.msg || q).mimetype || ''
 
     if (!mime.includes('image')) {
-        return m.reply(`┌˚₊ ๑│ ᴜ ᴘ ꜱ ᴄ ᴀ ʟ ᴇ  ᴀ ɪ │๑˚₊ 🪄\n┇ \n│ ❌ *Gambarnya mana cuy?*\n│ \n│ 📌 *Cara pakai:*\n│ Kirim gambar dengan caption *${usedPrefix + command}*\n│ atau balas gambar yang udah ada.\n┇ \n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
+        return m.reply(`❌ *فين الصورة؟*\n\n📌 *الاستخدام:*\nابعت صورة مع caption *${usedPrefix + command}*\nأو رد على صورة موجودة.`)
     }
 
     await m.react('⏳')
@@ -157,7 +157,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         const pica = new PicsartEnhancer()
         const resultBuffer = await pica.run(media, 2, false, 0.5)
 
-        let caption = `┌˚₊ ๑│ ᴜ ᴘ ꜱ ᴄ ᴀ ʟ ᴇ  ᴀ ɪ │๑˚₊ 🪄\n┇ \n│ ✅ *Berhasil memperjernih gambar!*\n│ ⚙️ *Engine:* PicsArt AI (ESRGAN)\n┇ \n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`
+        let caption = `✅ *الصورة اتوضحت!*\n⚙️ Engine: PicsArt AI (ESRGAN)`
 
         await conn.sendMessage(m.chat, { 
             image: resultBuffer, 
@@ -168,7 +168,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     } catch (error) {
         console.error('[UPSCALE ERROR]', error)
         await m.react('❌')
-        m.reply(`┌˚₊ ๑│ ꜱ ʏ ꜱ ᴛ ᴇ ᴍ  ᴇ ʀ ʀ ᴏ ʀ │๑˚₊ ❌\n┇ Gagal memproses gambar.\n┇ \n┇ *Detail:*\n┇ ${error.message || String(error)}\n└˚₊ ๑ ────────────── ๑˚₊\n> © ERINE-AI`)
+        m.reply(`❌ مقدرتش أعالج الصورة.\n*التفاصيل:* ${error.message || String(error)}`)
     }
 }
 

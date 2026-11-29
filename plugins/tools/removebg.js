@@ -41,7 +41,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 }
 
 handler.help = ['removebg']
-handler.tags = ['tools']
+handler.tags = ['image']
 handler.command = /^remove(bg)?$/i
 handler.limit = true
 

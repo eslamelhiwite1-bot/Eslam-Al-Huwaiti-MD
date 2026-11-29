@@ -55,7 +55,7 @@ ${text.trim()}
 }
 
 handler.help = ['ocr']
-handler.tags = ['tools']
+handler.tags = ['image']
 handler.command = /^ocr$/i
 handler.limit = true
 handler.register = true

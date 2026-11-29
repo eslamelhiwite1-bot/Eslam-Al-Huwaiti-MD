@@ -37,30 +37,30 @@ let handler = async (m, { conn, command }) => {
     if (!mime.startsWith("image/")) {
       let list = handler.help.map(v => `.${v}`).join("\n")
       return m.reply(
-`✨ *AI IMAGE CONVERTER*
+`✨ *فلاتر الصور بالذكاء الاصطناعي*
 
-Reply gambar dengan caption salah satu command berikut:
+رد على صورة بأحد الأوامر دي:
 
 ${list}`
       )
     }
 
     let buffer = await q.download()
-    if (!buffer) return m.reply("❌ Gagal mengambil gambar")
+    if (!buffer) return m.reply("❌ مقدرتش أحمل الصورة")
 
     let imageUrl = await uguu(buffer)
-    if (!imageUrl) return m.reply("❌ Upload gambar gagal")
+    if (!imageUrl) return m.reply("❌ فشل رفع الصورة")
 
     let apiUrl = `https://api-faa.my.id/faa/${command}?url=${encodeURIComponent(imageUrl)}`
     let res = await fetch(apiUrl)
 
-    if (!res.ok) return m.reply("❌ API error")
+    if (!res.ok) return m.reply("❌ السيرفر مش راضي، جرب تاني")
 
     let result = Buffer.from(await res.arrayBuffer())
     await conn.sendFile(m.chat, result, `${command}.jpg`, "", m)
 
   } catch {
-    m.reply("❌ Terjadi kesalahan!")
+    m.reply("❌ حصلت مشكلة!")
   }
 }
 

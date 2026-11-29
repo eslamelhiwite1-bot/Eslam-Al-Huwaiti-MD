@@ -51,7 +51,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['hd2']
-handler.tags = ['tools']
+handler.tags = ['image']
 handler.command = /^hd2$/i
 handler.limit = true
 

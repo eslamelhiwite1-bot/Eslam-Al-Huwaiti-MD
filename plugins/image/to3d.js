@@ -17,7 +17,7 @@ const handler = async (m, { conn, command }) => {
 	const mime = (q.msg || q).mimetype || "";
 
 	if (!/image/.test(mime)) {
-		return m.reply("Reply gambar.");
+		return m.reply("رد على صورة.");
 	}
 
 	try {
@@ -73,7 +73,7 @@ const handler = async (m, { conn, command }) => {
 			{ quoted: m }
 		);
 	} catch (e) {
-		m.reply(`❌ Error: ${e.message}`);
+		m.reply(`❌ حصلت مشكلة: ${e.message}`);
 	}
 };
 

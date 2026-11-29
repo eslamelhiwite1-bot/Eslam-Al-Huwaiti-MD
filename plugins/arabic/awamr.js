@@ -1,6 +1,6 @@
 // القائمة الرئيسية بالعربي: .الاوامر / .اوامر / .قائمة / .القائمة
-// Main card: header rows + 14 sections in 3 groups, ONE border line between groups.
-// .ق1 ... .ق14 open one section block each: title + LOGICAL command groups (4-5 each),
+// Main card: header rows + 15 sections in 3 groups, ONE border line between groups.
+// .ق1 ... .ق15 open one section block each: title + LOGICAL command groups (4-5 each),
 // one border between groups. Borders: first 👑, last ⚜️, middle lines distinct -
 // content-matched from his 🛡️ 🛠️ 🎥 🎨 first, extras after.
 // Rows needing an input after the command carry a typed symbol after the command name:
@@ -121,6 +121,27 @@ const S = {
             ['📸', 'صورته', 'صورة بروفايل عضو']
         ]
     ]],
+    images: ['الـصـور', '🎴', '🎨', [
+        [
+            ['🔎', 'بين', 'بحث صور Pinterest'],
+            ['⚡', 'flux', 'توليد صورة بالذكاء الاصطناعي'],
+            ['🪄', 'editimg', 'تعديل صورة بالذكاء الاصطناعي']
+        ],
+        [
+            ['💎', 'hd', 'رفع جودة الصورة x2/x4'],
+            ['✨', 'hd2', 'تحسين الصورة'],
+            ['🖼️', 'picsart', 'توضيح الصورة']
+        ],
+        [
+            ['🧊', 'to3d', 'ستايلات 3D وكرتون'],
+            ['🎭', 'tohitam', '٢٨ فلتر للصورة'],
+            ['💇', 'toblonde', 'شعر أشقر']
+        ],
+        [
+            ['✂️', 'removebg', 'إزالة خلفية الصورة'],
+            ['📄', 'ocr', 'استخراج نص من صورة']
+        ]
+    ]],
     bot: ['الـبـوت', '🤖', '🛠️', [
         [
             ['📜', 'menu', 'القائمة الكاملة'],
@@ -216,6 +237,7 @@ const INPUT_MARK = {
     catbox: '↩️', ocr: '↩️', removebg: '↩️', readqr: '↩️', ssweb: '🔗', hd2: '↩️', hdvideo: '↩️',
     vocalremover: '↩️', upload: '↩️', ghstalk: '📝', ghuser: '📝', cekresi: '📝', cekml: '📝', checkhost: '🔗',
     encode: '📝', jarak: '📝', morse: '📝', readmore: '📝', rvo: '↩️', searchgist: '📝', vgist: '🔗',
+    'بين': '📝', editimg: '📝', picsart: '↩️', to3d: '↩️', toblonde: '↩️', tohitam: '↩️', hd: '↩️',
     webtozip: '🔗', pastebin: '🔗', rcweb: '🔗', sfl: '🔗', audiosticker: '↩️', saudio: '↩️'
 }
 
@@ -284,8 +306,8 @@ function dynamicGroups(key, def) {
 }
 
 // Order = his grouping: [ادارة، جروب، القاب، ردود] [ستيكرات، تحميلات، صوتيات، حيوانات، انمي] [ذكاء، ادوات، اسلامي، بروفايل، بوت]
-const ORDER = ['idara', 'group', 'laqab', 'radd', 'stickers', 'downloads', 'sounds', 'animals', 'anime', 'ai', 'tools', 'islamic', 'profile', 'bot']
-const GROUP_SIZES = [4, 5, 5]
+const ORDER = ['idara', 'group', 'laqab', 'radd', 'stickers', 'images', 'downloads', 'sounds', 'animals', 'anime', 'ai', 'tools', 'islamic', 'profile', 'bot']
+const GROUP_SIZES = [4, 6, 5]
 
 function allSections() {
     return ORDER.map(key => {

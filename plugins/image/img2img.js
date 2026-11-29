@@ -45,17 +45,17 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!/image\/(jpe?g|png|webp)/.test(mime) && mtype !== 'imageMessage') {
     return m.reply(
-      `*Format salah!*\n\n` +
-      `Kirim atau reply gambar dengan caption:\n` +
-      `*${usedPrefix + command} <prompt edit>*\n\n` +
-      `*Contoh:* ${usedPrefix + command} ubah jadi anime style`
+      `*الصيغة غلط!*\n\n` +
+      `ابعت أو رد على صورة مع caption:\n` +
+      `*${usedPrefix + command} <وصف التعديل>*\n\n` +
+      `*مثال:* ${usedPrefix + command} حولها لستايل أنمي`
     )
   }
 
   if (!text) {
     return m.reply(
-      `*Prompt belum diisi!*\n\n` +
-      `*Contoh:* ${usedPrefix + command} ubah jadi anime style`
+      `*مكتبتش وصف التعديل!*\n\n` +
+      `*مثال:* ${usedPrefix + command} حولها لستايل أنمي`
     )
   }
 
