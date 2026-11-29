@@ -350,10 +350,36 @@ function isWebpAnimated(buf) {
 	return buf.includes(Buffer.from('ANIM'))
 }
 
+import { resolveAny } from '../../lib/scrape/universal.js'
+
 const STICKER_LINK_RE = /https?:\/\/[^\s<>()]+/i
 
 function isSupportedVideoLink(url) {
-	return /(?:tiktok\.com|instagram\.com|facebook\.com|fb\.watch|fb\.com)/i.test(url)
+	return /^https?:\/\/[^\s]+\.[a-z]{2,}/i.test(url)
+}
+
+// يجيب الفيديو من أي لينك مدعوم (تيك توك / إنستا / فيسبوك / يوتيوب / X / بنترست / سناب / ريديت / ثريدز وغيرهم)
+async function resolveLinkToVideoBuffer(link) {
+	let url = link
+	if (/(?:vt|vm)\.tiktok\.com|fb\.watch/i.test(url)) url = await resolveShortLink(url)
+	let lastErr = null
+	try {
+		const r = await resolveAny(url)
+		if (r && r.videos && r.videos.length) {
+			return await fetchVideoBuffer(r.videos[0])
+		}
+	} catch (e) { lastErr = e }
+	try {
+		const videoUrl = /tiktok\.com/i.test(url)
+			? await resolveTikTokVideoUrl(url)
+			: /instagram\.com/i.test(url)
+				? await resolveInstagramVideoUrl(url)
+				: /facebook\.com|fb\.com|fb\.watch/i.test(url)
+					? await resolveFacebookVideoUrl(url)
+					: null
+		if (videoUrl) return await fetchVideoBuffer(videoUrl)
+	} catch (e) { lastErr = e }
+	throw new Error(lastErr?.message || 'مقدرتش ألاقي فيديو في اللينك ده.')
 }
 
 async function resolveShortLink(url) {
@@ -867,15 +893,6 @@ const handler = async (m, extra = {}) => {
 			await ensurePatched()
 
 			let link = linkMatch[0].replace(/[.,!?\])]+$/, '')
-			if (/(?:vt|vm)\.tiktok\.com|fb\.watch/i.test(link)) {
-				link = await resolveShortLink(link)
-			}
-			const videoUrl = /tiktok\.com/i.test(link)
-				? await resolveTikTokVideoUrl(link)
-				: /instagram\.com/i.test(link)
-					? await resolveInstagramVideoUrl(link)
-					: await resolveFacebookVideoUrl(link)
-
 			let packText = rawText.replace(linkMatch[0], '').trim()
 			const lr = extractRange(packText)
 			packText = lr.rest
@@ -888,7 +905,7 @@ const handler = async (m, extra = {}) => {
 			const packname = customPack || global.packname || global.stickpack || global.namaBot || 'Eslam Al-Huwaiti MD'
 			const author = customAuth || global.author || global.stickauth || global.namaOwner || m.pushName || 'Sticker'
 
-			let videoBuf = await fetchVideoBuffer(videoUrl)
+			let videoBuf = await resolveLinkToVideoBuffer(link)
 			if (!videoBuf || !videoBuf.length) throw new Error('مقدرتش أنزّل الفيديو من اللينك.')
 			if (startOffset > 0 || hasRange) videoBuf = await trimVideoFrom(videoBuf, startOffset, rangeLen)
 
@@ -1113,3 +1130,5 @@ handler.desc = 'ستيكر بصوت من صورة أو فيديو أو لينك 
 handler.limit = true
 
 export default handler
+
+export const stickerTools = { extractRange, trimVideoFrom, resolveLinkToVideoBuffer, buildStickerWithExif, detectMediaInfo, downloadBuffer, ensurePatched, STICKER_LINK_RE, isSupportedVideoLink, MAX_DURATION }

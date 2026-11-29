@@ -323,7 +323,21 @@ function getMediaContent(obj) {
   return { mtype, content }
 }
 
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+let handler = async (m, { conn, args, usedPrefix, command, ...restExtra }) => {
+  // .s 10 30 على فيديو متردّ عليه، أو .s <لينك> [من إلى]: بيتحول لستيكر الفيديو بالقص
+  {
+    const joined = args.join(' ').trim()
+    const hasLink = /https?:\/\/\S+/i.test(joined)
+    const hasRange = /^\d{1,5}(?::\d{1,2}){0,2}(\s+\d{1,5}(?::\d{1,2}){0,2})?(\s|$)/.test(joined)
+    const qq = m.quoted ? m.quoted : m
+    const qMime = (qq.msg || qq).mimetype || qq.mediaType || ''
+    const qIsVideo = /video/.test(qMime) || Object.keys(qq.message || {})[0] === 'videoMessage'
+    const ownMedia = /image|video/.test(((m.msg || m).mimetype || m.mediaType || ''))
+    if ((hasRange && qIsVideo) || (hasLink && !ownMedia && !/image/.test(qMime) && !qIsVideo)) {
+      const { default: silent } = await import('./silentsticker.js')
+      return silent(m, { ...restExtra, conn, text: joined, usedPrefix, command })
+    }
+  }
   let [packname, ...authorArr] = args.join(' ').split('|')
 
   packname = packname || global.stickpack || 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
