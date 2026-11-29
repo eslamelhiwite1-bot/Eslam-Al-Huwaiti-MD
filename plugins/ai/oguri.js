@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`🐎 *Oguri Cap AI*\n\nمثال:\n${usedPrefix + command} kamu mau makan apa hari ini?`)
+    return m.reply(`🐎 *Oguri Cap AI*\n\nمثال:\n${usedPrefix + command} عايزة تاكلي إيه النهاردة؟`)
   }
 
   await m.react('✨')
@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (text.toLowerCase() === 'reset') {
     delete sessions[user]
-    return m.reply('Latihan dimulai dari awal. Aku siap berlari lagi... 🐎')
+    return m.reply('التدريب بدأ من الأول. أنا جاهزة أجري تاني... 🐎')
   }
 
   let system = `
@@ -95,7 +95,7 @@ Selalu balas sebagai Oguri Cap. Jangan keluar karakter.
 
   } catch (err) {
     console.error(err)
-    await conn.reply(m.chat, `❌ Terjadi gangguan pada lintasan balap.\n${err.message}`, m)
+    await conn.reply(m.chat, `❌ حصل خلل في مضمار السباق.\n${err.message}`, m)
   }
 }
 

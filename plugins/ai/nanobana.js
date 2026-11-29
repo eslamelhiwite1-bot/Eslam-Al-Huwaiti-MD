@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (q.mtype !== 'imageMessage') {
     return conn.reply(
       m.chat,
-      `*Example :* reply gambar + ${usedPrefix + command} Ubah jadi tersenyum`,
+      `*مثال :* رد على صورة + ${usedPrefix + command} خليه يبتسم`,
       m
     )
   }
@@ -28,7 +28,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return conn.reply(
       m.chat,
-      `*Example :* reply gambar + ${usedPrefix + command} Ubah jadi tersenyum`,
+      `*مثال :* رد على صورة + ${usedPrefix + command} خليه يبتسم`,
       m
     )
   }

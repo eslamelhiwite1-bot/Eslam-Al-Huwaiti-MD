@@ -65,7 +65,7 @@ handler.before = async (m, { conn }) => {
           try {
             await conn.sendAlbum(m.chat, albumMedias, { quoted: m, delay: 500 })
           } catch (e) {
-            console.error('sendAlbum gagal, kirim foto pertama:', e)
+            console.error('فشل إرسال الألبوم، هبعت أول صورة:', e)
             await conn.sendMessage(m.chat, {
               image: { url: tt.images[0] },
               caption
@@ -80,11 +80,11 @@ handler.before = async (m, { conn }) => {
     const data = await download(url)
 
     if (!data.url || !data.url.length) {
-      throw new Error('Media tidak ditemukan.')
+      throw new Error('مفيش ميديا.')
     }
 
     const title = data.meta?.title || data.id || 'Media'
-    const duration = data.meta?.duration ? `${data.meta.duration} Detik` : '-'
+    const duration = data.meta?.duration ? `${data.meta.duration} ثانية` : '-'
     const hosting = data.hosting || '-'
 
     const caption = makeCaption({
@@ -98,7 +98,7 @@ handler.before = async (m, { conn }) => {
       data.url[0]
 
     const mediaUrl = chosenMedia.url
-    if (!mediaUrl) throw new Error('URL media tidak ditemukan.')
+    if (!mediaUrl) throw new Error('رابط الميديا مش موجود.')
 
     const isAudio = chosenMedia.type === 'audio' || chosenMedia.ext === 'mp3' || chosenMedia.audio
 

@@ -12,7 +12,7 @@ let sessions = {}
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
     return m.reply(
-      `😴 *Hoshino (Blue Archive) AI*\n\nمثال:\n${usedPrefix + command} lagi ngapain?`
+      `😴 *Hoshino (Blue Archive) AI*\n\nمثال:\n${usedPrefix + command} بتعملي إيه؟`
     )
   }
 
@@ -90,7 +90,7 @@ User adalah cowok yang bikin Hoshino nyaman ngobrol.
 
   } catch (e) {
     console.error('[HOSHINO ERROR]', e)
-    m.reply('Uhe~ Hoshino lagi ngantuk banget… coba panggil lagi nanti ya~ (Scrape Error)')
+    m.reply('أوه~ هوشينو نعسانة أوي… ناديها تاني بعدين~ (خطأ في المصدر)')
   }
 }
 

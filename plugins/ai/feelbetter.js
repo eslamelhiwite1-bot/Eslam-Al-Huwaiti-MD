@@ -5,7 +5,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `Hai! Lagi merasa kurang baik atau ingin curhat?\n\n` +
+      `أهلاً! حاسس إنك مش كويس أو عايز تفضفض؟\n\n` +
       `*مثال:* ${usedPrefix + command} أهلاً، النهارده تعبان ومضغوط جداً`
     )
   }
@@ -30,11 +30,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
   } catch (e) {
     console.error('[AI FeelBetter Error]:', e)
     await m.react('❌')
-    throw e.response?.data?.message || e.message || 'Terjadi kesalahan saat mengobrol dengan FeelBetter AI.'
+    throw e.response?.data?.message || e.message || 'حصل خطأ وانا بتكلم مع FeelBetter AI.'
   }
 }
 
-handler.help = ['feelbetter <curhat/pesan>']
+handler.help = ['feelbetter <فضفضة/رسالة>']
 handler.tags = ['ai']
 handler.command = /^(feelbetter|curhat|mentalhealth)$/i
 handler.limit = true

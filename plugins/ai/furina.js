@@ -10,7 +10,7 @@ import { chatgpt } from "../../lib/scrape/chatgpt.js"
 let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) return m.reply(` *Furina AI*\n\nمثال:\n${usedPrefix + command} beri aku pertunjukan!`)
+  if (!text) return m.reply(`*Furina AI*\n\nمثال:\n${usedPrefix + command} وريني عرض!`)
 
   await m.react('✨')
   let user = m.sender

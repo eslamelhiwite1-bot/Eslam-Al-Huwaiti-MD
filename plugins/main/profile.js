@@ -10,7 +10,7 @@ let handler = async (m, { conn, isOwner, isPrems }) => {
   let who = m.mentionedJid?.[0] || m.quoted?.sender || m.sender
 
   let user = global.db.data.users[who]
-  if (!user) return m.reply('User tidak ditemukan.')
+  if (!user) return m.reply('المستخدم مش موجود.')
 
   let {
     level = 0,
@@ -30,9 +30,9 @@ let handler = async (m, { conn, isOwner, isPrems }) => {
 
   let username = registered ? name : await conn.getName(who)
 
-  let bio = 'Tidak ada bio'
+  let bio = 'مفيش نبذة'
   try {
-    bio = (await conn.fetchStatus(who))?.status || 'Tidak ada bio'
+    bio = (await conn.fetchStatus(who))?.status || 'مفيش نبذة'
   } catch {}
 
   let ppUrl
@@ -45,7 +45,7 @@ let handler = async (m, { conn, isOwner, isPrems }) => {
   let status = isOwner ? 'Owner' : isPrems ? 'Premium' : 'Free User'
   let limitText = isPrems ? 'Unlimited' : limit.toLocaleString('id-ID')
 
-  let pasanganText = 'Tidak Ada'
+  let pasanganText = 'مفيش'
   let lamaJadian = '-'
   let tanggalJadian = '-'
 
@@ -55,7 +55,7 @@ let handler = async (m, { conn, isOwner, isPrems }) => {
     let jam = Math.floor(waktuJadian / 3600000) % 24
 
     pasanganText = `@${pasangan.split('@')[0]}`
-    lamaJadian = `${hari} Hari ${jam} Jam`
+    lamaJadian = `${hari} يوم ${jam} ساعة`
     tanggalJadian = new Date(jadianTime).toLocaleDateString('id-ID', {
       day: 'numeric',
       month: 'long',

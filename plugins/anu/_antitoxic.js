@@ -36,7 +36,7 @@ export async function before(m, { conn, isBotAdmin, isAdmin, isOwner }) {
       }
     } else {
       await conn.sendMessage(m.chat, {
-        text: `⚠️ ${tag} warning sudah 3x tapi kamu admin/owner jadi tidak di kick.`,
+        text: `⚠️ ${tag} اتحذر ٣ مرات بس انت أدمن/أونر فمش هيتطرد.`,
         mentions: [who]
       })
     }

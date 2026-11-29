@@ -76,7 +76,7 @@ let handler = async (m, { args }) => {
 
   let query = args.join(' ')
 
-  if (!query) return m.reply('Mau Tanya Apa')
+  if (!query) return m.reply('عايز تسأل عن إيه')
 
   try {
 

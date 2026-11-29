@@ -9,7 +9,7 @@ import fetch from "node-fetch"
 let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) return m.reply(`🎧 *Miku Nakano AI*\n\nمثال:\n${usedPrefix + command} halo miku, lagi apa?`)
+  if (!text) return m.reply(`🎧 *Miku Nakano AI*\n\nمثال:\n${usedPrefix + command} أهلاً ميكو، بتعملي إيه؟`)
 
   await m.react('✨')
   let user = m.sender

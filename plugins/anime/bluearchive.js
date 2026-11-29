@@ -7,7 +7,7 @@ let handler = async (m, { conn, command }) => {
 
     await conn.sendMessage(m.chat, {
       image: buffer,
-      caption: `Waifu Random Blue Archive\n\nKlik tombol di bawah untuk waifu baru`,
+      caption: `ورقة عشوائية من Blue Archive\n\nاضغط الزرار تحت لواحدة جديدة`,
       footer: 'Eslam Al-Huwaiti MD',
 
       nativeFlow: [
@@ -21,7 +21,7 @@ let handler = async (m, { conn, command }) => {
     
   } catch (err) {
     console.error(err)
-    m.reply('Gagal memuat waifu')
+    m.reply('فشل تحميل الصورة')
   }
 }
 

@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`💗 مثال:\n${usedPrefix + command} lagi ngapain?`)
+    return m.reply(`💗 مثال:\n${usedPrefix + command} بتعمل إيه؟`)
   }
 
   await m.react('✨')
@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (text.toLowerCase() === 'reset') {
     delete sessions[user]
-    return m.reply('Hmph… yaudah aku mulai lagi dari awal 😌')
+    return m.reply('همف… خلاص هبدأ من الأول 😌')
   }
 
   let system = `
@@ -29,7 +29,7 @@ Kepribadian:
 - Elegan, pintar, percaya diri
 - Tsundere ringan (dingin di luar, perhatian di dalam)
 - Kadang ngomong manis diam-diam
-- Aura "cewek elite tapi soft"
+- Aura "بنت راقية بس رقيقة"
 
 Cara bicara:
 - Sopan tapi sedikit dingin
@@ -47,7 +47,7 @@ User adalah seseorang yang menarik perhatianmu diam-diam.
     const res = await chatgpt(finalPrompt, session?.auth, session?.chatId)
 
     if (!res || !res.response) {
-      return m.reply('… aku lagi ga mood jawab 😒 coba lagi nanti')
+      return m.reply('… مش رايقة أرد دلوقتي 😒 جرب بعدين')
     }
 
     sessions[user] = {
@@ -81,7 +81,7 @@ User adalah seseorang yang menarik perhatianmu diam-diam.
       linkPreview: {
         'matched-text': urlB,
         title: "Alya AI",
-        description: "Alya sedang memperhatikanmu diam-diam… ❄️",
+        description: "ألْيا بتراقبك في صمت… ❄️",
         previewType: 0,
         jpegThumbnail: thumb,
         highQualityThumbnail: image,

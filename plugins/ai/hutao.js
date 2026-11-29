@@ -89,7 +89,7 @@ let handler = async (m, { text, usedPrefix, command, conn }) => {
 
   } catch (e) {
     console.error('[HUTAO ERROR]', e)
-    m.reply('Aiyaa... Hu Tao lagi sibuk ngurusin klien… coba panggil lagi bentar ya (Scrape Error)')
+    m.reply('أيايا... هو تاو مشغولة بالزباين… ناديها كمان شوية (خطأ في المصدر)')
   }
 }
 

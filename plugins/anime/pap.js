@@ -15,7 +15,7 @@ const handler = async (m, { conn }) => {
         file.download_url
     )
 
-    if (!images.length) throw 'Tidak ada gambar ditemukan'
+    if (!images.length) throw 'مفيش صور'
 
     const result =
       images[Math.floor(Math.random() * images.length)]

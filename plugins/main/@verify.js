@@ -1,10 +1,10 @@
 import { createHash } from 'crypto'
 let handler = async (m, { text, usedPrefix }) => {
 let user = global.db.data.users[m.sender]
-if(user.registered !== false) throw 'Kamu Sudah mendaftar!!\nIngin daftar ulang? ketik unreg'
+if(user.registered !== false) throw 'انت مسجل قبل كده!!\nعايز تسجل تاني؟ اكتب unreg'
     user.registered = true
     let sn = createHash('md5').update(m.sender).digest('hex')
-    let p = `*Selamat Kamu sudah Mendaftar ✅*\n•Ketik Menu Untuk Melanjutkan\n\n•Sn Kamu: *${sn}*`
+    let p = `*مبروك، اتسجلت ✅*\n•اكتب القايمة عشان تكمل\n\n•الرقم التسلسلي بتاعك: *${sn}*`
     const arr = [
         { text: `*[ V ]*\n\n${p}`, timeout: 100 },
         { text:  `*[ V E ]*\n\n${p}`, timeout: 100 },
@@ -21,7 +21,7 @@ if(user.registered !== false) throw 'Kamu Sudah mendaftar!!\nIngin daftar ulang?
         { text:  `*[ V E R I F Y   S U C C E S S ]*\n\n${p}`, timeout: 100 },
     ];
 
-    const lll = await conn.sendMessage(m.chat, { text: 'Sedang menverifikasi....' }, { quoted: m });
+    const lll = await conn.sendMessage(m.chat, { text: 'بتحقق...' }, { quoted: m });
 
     for (let i = 0; i < arr.length; i++) {
         await new Promise(resolve => setTimeout(resolve, arr[i].timeout));

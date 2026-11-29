@@ -44,7 +44,7 @@ async function imagesToPDF(imageUrls) {
           doc.addPage({ size: [width, height] })
           doc.image(buffer, 0, 0, { width, height })
         } catch (e) {
-          console.log('Gagal proses gambar:', url, e.message)
+          console.log('فشل معالجة الصورة:', url, e.message)
         }
       }
 
@@ -56,19 +56,19 @@ async function imagesToPDF(imageUrls) {
 }
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} solo leveling`
+  if (!text) throw `مثال:\n${usedPrefix + command} solo leveling`
 
   if (text.includes('|')) {
     const [, chapterUrl] = text.split('|')
 
-    await m.reply('Sedang mengambil gambar & membuat PDF, mohon tunggu...')
+    await m.reply('بجيب الصور وبعمل PDF، استنى شوية...')
 
     const { data } = await axios.get(`${API}/chapter`, {
       params: { url: chapterUrl.trim() },
       timeout: 30000
     })
 
-    if (!data?.status || !data?.result?.images?.length) throw 'Gagal mengambil gambar chapter'
+    if (!data?.status || !data?.result?.images?.length) throw 'فشل جلب صور الفصل'
 
     const images = data.result.images.map(v => v.url)
     const title = data.result.title || 'Komik'
@@ -91,7 +91,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       timeout: 30000
     })
 
-    if (!data?.status || !data?.result?.chapters?.length) throw 'Chapter tidak ditemukan'
+    if (!data?.status || !data?.result?.chapters?.length) throw 'الفصل مش موجود'
 
     const detail = data.result
 
@@ -107,13 +107,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (detail.thumbnail) btn.setImage(detail.thumbnail)
 
     btn.addSelection('✿ Pilih Chapter')
-    btn.makeSection('Daftar Chapter')
+    btn.makeSection('قايمة الفصول')
 
     detail.chapters.slice(0, 30).forEach(c => {
       btn.makeRow(
         '📖',
         c.title,
-        c.date ? `✿ ${c.date}` : 'Tap untuk download PDF',
+        c.date ? `✿ ${c.date}` : 'اضغط لتحميل الـPDF',
         `${usedPrefix + command} chapter|${c.link}`
       )
     })
@@ -126,10 +126,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     timeout: 30000
   })
 
-  if (!data?.status || !data?.result?.length) throw 'Komik tidak ditemukan'
+  if (!data?.status || !data?.result?.length) throw 'المانجا مش موجودة'
 
   const hasil = data.result
-  const caption = `✿ Hasil pencarian: ${text}\nTotal: ${hasil.length} komik`
+  const caption = `✿ نتايج البحث: ${text}\nالإجمالي: ${hasil.length} مانجا`
 
   const btn = new Button(conn)
     .setBody(caption)
@@ -138,7 +138,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (hasil[0]?.thumbnail) btn.setImage(hasil[0].thumbnail)
 
   btn.addSelection('✿ Pilih Komik')
-  btn.makeSection('Daftar Komik')
+  btn.makeSection('قايمة المانجا')
 
   hasil.slice(0, 20).forEach(v => {
     btn.makeRow(

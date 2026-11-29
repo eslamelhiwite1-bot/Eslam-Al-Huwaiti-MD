@@ -37,12 +37,12 @@ async function mangaSearch(query) {
 }
 
 let handler = async (m, { text }) => {
-  if (!text) throw `Contoh:\n.manga one piece`
+  if (!text) throw `مثال:\n.manga one piece`
 
   await m.react("📚")
 
   const data = await mangaSearch(text)
-  if (!data.length) return m.reply("Manga tidak ditemukan")
+  if (!data.length) return m.reply("المانجا مش موجودة")
 
   const manga = data[0]
 

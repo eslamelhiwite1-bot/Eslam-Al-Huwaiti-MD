@@ -6,7 +6,7 @@ let handler = async (m, { conn, text }) => {
   if (!text) {
     return conn.reply(
       m.chat,
-      '*Example :* .gptprompt Seolah kamu Eslam Al-Huwaiti | Halo',
+      '*مثال :* .gptprompt تخيل إنك إسلام الحويطي | أهلاً',
       m
     )
   }
@@ -15,7 +15,7 @@ let handler = async (m, { conn, text }) => {
   if (!prompt || !isi) {
     return conn.reply(
       m.chat,
-      '*Example :* .gptprompt Seolah kamu Eslam Al-Huwaiti | Halo',
+      '*مثال :* .gptprompt تخيل إنك إسلام الحويطي | أهلاً',
       m
     )
   }

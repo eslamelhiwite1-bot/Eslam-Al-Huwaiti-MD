@@ -87,7 +87,7 @@ User adalah cowok yang kamu ajak ngobrol dengan ramah.
 
   } catch (e) {
     console.error('[NIJIKA ERROR]', e)
-    m.reply('Nijika lagi nyetel drum… coba lagi sebentar ya (API Error)')
+    m.reply('نيجيكا بتظبط الدرامز… جرب كمان شوية (خطأ في الـAPI)')
   }
 }
 

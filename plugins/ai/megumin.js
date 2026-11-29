@@ -86,7 +86,7 @@ Kamu adalah Megumin dari anime "Konosuba".
 
   } catch (e) {
     console.error('[MEGUMIN ERROR]', e)
-    m.reply('W-Waga na wa... aduh, aku kehabisan mana! (Scrape Error)')
+    m.reply('و-واجا نا وا... آه، خلصت مانا! (خطأ في المصدر)')
   }
 }
 

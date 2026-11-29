@@ -129,7 +129,7 @@ async function imagesToPDF(imageUrls) {
           doc.addPage({ size: [width, height] })
           doc.image(buffer, 0, 0, { width, height })
         } catch (e) {
-          console.log('Gagal proses gambar:', url, e.message)
+          console.log('فشل معالجة الصورة:', url, e.message)
         }
       }
 
@@ -141,17 +141,17 @@ async function imagesToPDF(imageUrls) {
 }
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-  if (!text) throw `Contoh:\n${usedPrefix + command} solo leveling`
+  if (!text) throw `مثال:\n${usedPrefix + command} solo leveling`
 
   if (text.includes('|')) {
     const [action, param] = text.split('|').map(v => v.trim())
 
     if (action === 'baca') {
-      await m.reply('Sedang mengambil gambar & membuat PDF, mohon tunggu...')
+      await m.reply('بجيب الصور وبعمل PDF، استنى شوية...')
 
       const data = await bacaChapter(param)
 
-      if (!data || !data.images.length) throw 'Gagal mengambil gambar chapter'
+      if (!data || !data.images.length) throw 'فشل جلب صور الفصل'
 
       const pdfBuffer = await imagesToPDF(data.images)
       const title = param.split('/').filter(Boolean).pop() || 'chapter'
@@ -165,12 +165,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       }, { quoted: m })
     }
 
-    throw 'Aksi tidak dikenali'
+    throw 'إجراء غير معروف'
   }
 
   const manga = await cariManga(text)
 
-  if (!manga || !manga.chapters.length) throw 'Komik tidak ditemukan'
+  if (!manga || !manga.chapters.length) throw 'المانجا مش موجودة'
 
   const caption = `✿ ${manga.title}\n` +
     `Status: ${manga.status}\n` +
@@ -187,13 +187,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (manga.cover) btn.setImage(manga.cover)
 
   btn.addSelection('✿ Pilih Chapter')
-  btn.makeSection('Daftar Chapter')
+  btn.makeSection('قايمة الفصول')
 
   manga.chapters.slice(0, 40).forEach(ch => {
     btn.makeRow(
       '📖',
       `Chapter ${ch.number}`,
-      ch.date ? `✿ ${ch.date}` : 'Tap untuk download PDF',
+      ch.date ? `✿ ${ch.date}` : 'اضغط لتحميل الـPDF',
       `${usedPrefix + command} baca|${ch.url}`
     )
   })

@@ -183,7 +183,7 @@ let handler = async (m, { conn }) => {
 
     const image = canvas.toBuffer('image/png')
 
-    const caption = `*\`Bot Status\`*
+    const caption = `*\`حالة البوت\`*
 
 ✿ Speed : ${speed} ms
 ✿ Runtime : ${format(uptime)}

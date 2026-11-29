@@ -16,7 +16,7 @@ handler.before = async function (m, { conn }) {
     global.db.data.users[m.sender] = user
 
     await conn.sendMessage(m.chat, {
-        text: `Hai ownerku. Ryo di sini.\n@${ownerNumber.split('@')[0]}`,
+        text: `أهلاً يا أونر. أنا هنا.\n@${ownerNumber.split('@')[0]}`,
         mentions: [ownerNumber]
     })
 }

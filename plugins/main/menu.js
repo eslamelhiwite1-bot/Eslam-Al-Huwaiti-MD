@@ -134,12 +134,12 @@ ${global.dmenuf || '┗––––––––––✦'}
           .setImage(mainBuffer)
           .setFooter('ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
           .addSelection('Pilih Kategori', { icon: 'DEFAULT' })
-          .makeSection('Semua Kategori')
+          .makeSection('كل الأقسام')
 
         btn.makeRow(
           '',
           'All Menu',
-          'Tampilkan semua menu',
+          'عرض كل القوايم',
           `${usedPrefix}${command} all`
         )
 

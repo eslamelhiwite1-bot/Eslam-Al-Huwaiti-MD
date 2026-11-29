@@ -9,7 +9,7 @@ let handler = async (m) => {
 
     if (!data?.status || !data.result?.length) {
       await m.react('❌')
-      return m.reply('❌ Jadwal bola tidak ditemukan.')
+      return m.reply('❌ مفيش جدول مباريات.')
     }
 
     const caption = `*\`Jadwal Bola\`*

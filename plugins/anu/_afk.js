@@ -18,7 +18,7 @@ Selama ${(new Date - user.afk).toTimeString()}
     let reason = user.afkReason || ''
     m.reply(`
 Jangan tag dia!
-Dia sedang AFK ${reason ? 'dengan alasan ' + reason : 'tanpa alasan'}
+Dia sedang AFK ${reason ? 'بسبب ' + reason : 'tanpa alasan'}
 Selama ${(new Date - afkTime).toTimeString()}
 `.trim())
   }

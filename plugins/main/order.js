@@ -14,10 +14,10 @@ const orders = {
 let handler = async (m, { conn, text }) => {
   if (!text) {
     const rich = new AIRich(conn)
-      .setTitle('PREMIUM & SEWA BOT')
+      .setTitle('بريميوم وإيجار البوت')
 
       .addText(
-        'Daftar paket Premium dan Sewa Bot.',
+        'قايمة باقات البريميوم وإيجار البوت.',
         { id: 'intro' }
       )
 
@@ -40,7 +40,7 @@ let handler = async (m, { conn, text }) => {
       )
 
       .addText(
-        '*Sewa Bot*',
+        '*إيجار البوت*',
         { id: 'groupTitle' }
       )
 
@@ -67,7 +67,7 @@ Contoh:
 
       .addFooterAction(
         {
-          text: 'Hubungi Owner',
+          text: 'كلّم الأونر',
           url: 'https://wa.me/' + String(global.owner[0]).replace(/[^0-9]/g, '')
         },
         { id: 'ownerButton' }
@@ -82,17 +82,17 @@ Contoh:
 
   if (!orders[code]) {
     return m.reply(
-      'Kode paket tidak ditemukan.\n\nKetik *.sewa* untuk melihat daftar paket.'
+      'كود الباقة مش موجود.\n\nاكتب *.sewa* عشان تشوف الباقات.'
     )
   }
 
   const paket = orders[code]
 
   const rich = new AIRich(conn)
-    .setTitle('PESANAN BERHASIL')
+    .setTitle('تم الطلب')
 
     .addText(
-      `Pesanan kamu berhasil dikirim ke Owner.`,
+      `طلبك اتبعت للأونر.`,
       { id: 'intro' }
     )
 
@@ -106,7 +106,7 @@ Contoh:
     )
 
     .addTip(
-      'Mohon tunggu konfirmasi dari Owner ya.',
+      'استنى تأكيد الأونر.',
       { id: 'tip' }
     )
 

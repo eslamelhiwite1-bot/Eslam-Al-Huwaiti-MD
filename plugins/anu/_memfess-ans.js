@@ -5,11 +5,11 @@ export async function before(m) {
 	let mf = Object.values(this.menfess).find(v => v.status === false && v.penerima == m.sender)
 	if (!mf) return !0
 	console.log({ text: m.text, type: m.quoted?.mtype })
-	if ((m.text === 'BALAS PESAN' || m.text === '') && m.quoted.mtype == 'extendedTextMessage') return m.reply("Silahkan kirim pesan balasan kamu.\nKetik pesan sesuatu lalu kirim, maka pesan otomatis masuk ke target balas pesan.");
+	if ((m.text === 'رد على الرسالة' || m.text === '') && m.quoted.mtype == 'extendedTextMessage') return m.reply("ابعت رسالة الرد بتاعتك.\nاكتب أي رسالة وابعتها وهتروح تلقائي للشخص اللي بتردله.");
 	else {
-		let txt = `Hai kak @${mf.dari.split('@')[0]}, kamu menerima balasan nih.\n\nPesan yang kamu kirim sebelumnya:\n${mf.pesan}\n\nPesan balasannya:\n${m.text}\n`.trim();
+		let txt = `أهلاً @${mf.dari.split('@')[0]}، وصلك رد.\n\nرسالتك اللي بعتها قبل كده:\n${mf.pesan}\n\nالرد:\n${m.text}\n`.trim();
 		await this.reply(mf.dari, txt, null).then(() => {
-			m.reply('Berhasil Mengirim balasan.')
+			m.reply('تم إرسال الرد.')
 			delay(1500)
 			delete this.menfess[mf.id]
 			return !0

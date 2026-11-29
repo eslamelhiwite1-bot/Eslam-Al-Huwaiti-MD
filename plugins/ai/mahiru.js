@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`💗 مثال:\n${usedPrefix + command} lagi ngapain?`)
+    return m.reply(`💗 مثال:\n${usedPrefix + command} بتعمل إيه؟`)
   }
 
   await m.react('✨')
@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (text.toLowerCase() === 'reset') {
     delete sessions[user]
-    return m.reply('Aku akan mulai dari awal ya… 😊')
+    return m.reply('هبدأ من الأول… 😊')
   }
 
   let system = `

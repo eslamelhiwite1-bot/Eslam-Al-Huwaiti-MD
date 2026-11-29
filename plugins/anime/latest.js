@@ -5,7 +5,7 @@ let handler = async (m, { conn }) => {
     const res = await fetch('https://api.sansekai.my.id/api/anime/latest')
     const data = await res.json()
 
-    if (!data.length) throw 'Anime tidak ditemukan.'
+    if (!data.length) throw 'الأنمي مش موجود.'
 
     let teks = `🎌 *ANIME TERBARU*\n\n`
 
@@ -13,7 +13,7 @@ let handler = async (m, { conn }) => {
       teks += `*${i + 1}. ${anime.judul}*\n`
       teks += `📺 Episode : ${anime.lastch}\n`
       teks += `🕒 Update  : ${anime.lastup}\n`
-      teks += `🔗 Link    : https://sansekai.my.id/anime/${anime.url}\n\n`
+      teks += `🔗 الرابط    : https://sansekai.my.id/anime/${anime.url}\n\n`
     })
 
     await conn.sendFile(
@@ -25,7 +25,7 @@ let handler = async (m, { conn }) => {
     )
 
   } catch (e) {
-    m.reply('❌ Gagal mengambil data anime terbaru')
+    m.reply('❌ فشل جلب أحدث بيانات الأنمي')
   }
 }
 

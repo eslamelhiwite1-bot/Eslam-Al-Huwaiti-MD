@@ -18,7 +18,7 @@ let handler = async (m, { conn }) => {
 ✨ Eslam Al-Huwaiti MD`
 
     await new Button(conn)
-      .setTitle('Runtime Bot')
+      .setTitle('مدة تشغيل البوت')
       .setBody(text)
       .addButton('inapp_signup', {})
       .send(m.chat, { quoted: m })

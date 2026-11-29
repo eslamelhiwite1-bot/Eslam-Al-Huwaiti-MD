@@ -1,16 +1,16 @@
 import fetch from 'node-fetch'
 
 var handler = async (m, { conn, text }) => {
-    if (!text) throw `*Masukan Judul Anime Yang Ingin Kamu Cari !*`;
+    if (!text) throw `*اكتب اسم الأنمي اللي عايز تدور عليه !*`;
 
     let res = await fetch('https://api.jikan.moe/v4/anime?q=' + text);
 
-    if (!res.ok) throw 'Tidak Ditemukan';
+    if (!res.ok) throw 'مش موجود';
 
     let json = await res.json();
     let animeData = json.data[0];
 
-    if (!animeData) throw 'Anime tidak ditemukan.';
+    if (!animeData) throw 'الأنمي مش موجود.';
 
     let {
         title_japanese,

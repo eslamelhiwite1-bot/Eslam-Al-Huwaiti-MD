@@ -46,7 +46,7 @@ let handler = async (m, { conn }) => {
 
     await conn.reply(m.chat, txt, m)
   } catch (e) {
-    await conn.reply(m.chat, '⚠️ Gagal mengambil quote anime, coba lagi ya~', m)
+    await conn.reply(m.chat, '⚠️ فشل جلب اقتباس الأنمي، جرب تاني~', m)
   }
 }
 

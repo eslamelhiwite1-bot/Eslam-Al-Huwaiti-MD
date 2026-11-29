@@ -21,7 +21,7 @@ handler.before = async function (m, { isBotAdmin, isAdmin }) {
     delete: m.key
   })
 
-  await m.reply('❏ Media tidak diperbolehkan di grup ini')
+  await m.reply('❏ ممنوع الميديا في الجروب ده')
 }
 
 export default handler

@@ -87,7 +87,7 @@ Jaga bicaramu agar tetap tenang dan penuh dedikasi.
 
   } catch (err) {
     console.error(err)
-    await conn.reply(m.chat, `❌ Terjadi gangguan pada koordinat:\n${err.message}`, m)
+    await conn.reply(m.chat, `❌ حصل خلل في الإحداثيات:\n${err.message}`, m)
   }
 }
 

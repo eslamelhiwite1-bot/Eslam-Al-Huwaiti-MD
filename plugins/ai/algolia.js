@@ -38,7 +38,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   } catch (e) {
     console.error('[AI Algolia Error]:', e)
     await m.react('❌')
-    throw e.response?.data?.message || e.message || 'Terjadi kesalahan saat menghubungi Algolia AI.'
+    throw e.response?.data?.message || e.message || 'حصل خطأ وانا بتواصل مع Algolia AI.'
   }
 }
 

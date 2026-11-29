@@ -14,7 +14,7 @@ Jangan ganggu aku lagi latihan bass...`
       .send(m.chat, { quoted: m })
 
   } catch (e) {
-    m.reply('Terjadi kesalahan saat mengirim pesan.')
+    m.reply('حصل خطأ وانا ببعت الرسالة.')
   }
 }
 

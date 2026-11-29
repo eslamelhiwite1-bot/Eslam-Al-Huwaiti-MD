@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return conn.reply(
       m.chat,
-      `Example : ${usedPrefix + command} Siapa bahlil`,
+      `مثال : ${usedPrefix + command} مين رئيس مصر`,
       m
     )
   }

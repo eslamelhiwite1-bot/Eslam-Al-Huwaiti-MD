@@ -16,7 +16,7 @@ handler.before = async function (m, { isBotAdmin, isAdmin }) {
       delete: m.key
     })
 
-    await m.reply('🚫 Promosi tidak diperbolehkan di grup ini')
+    await m.reply('🚫 ممنوع الإعلانات في الجروب ده')
   }
 }
 

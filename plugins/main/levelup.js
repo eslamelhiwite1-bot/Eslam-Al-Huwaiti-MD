@@ -15,7 +15,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     let { min, xp, max } = xpRange(user.level, global.multiplier);
 
     if (!canLevelUp(user.level, user.exp, global.multiplier)) {
-      await conn.reply(m.chat, `Level ${name} ${user.level} (${user.exp - min}/${xp})\nKurang ${max - user.exp} EXP lagi!`.trim(), m);
+      await conn.reply(m.chat, `مستوى ${name} ${user.level} (${user.exp - min}/${xp})\nفاضل ${max - user.exp} نقطة خبرة!`.trim(), m);
     }
 
     let before = user.level * 1;
@@ -28,7 +28,7 @@ let handler = async (m, { conn, usedPrefix }) => {
       await conn.reply(m.chat, `${name} Level Up!\n_${before}_ -> ${user.level}`.trim(), m);
     }
     // Mengirim gambar profil
-    await conn.sendFile(m.chat, pp, 'profile.jpg', 'Ini foto profil kamu!', m);
+    await conn.sendFile(m.chat, pp, 'profile.jpg', 'دي صورة بروفايلك!', m);
 
     // Jeda agar pesan terlihat berurutan
     await new Promise(resolve => setTimeout(resolve, 2000));

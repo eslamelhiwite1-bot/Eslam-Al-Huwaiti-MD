@@ -5,7 +5,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   if (!input) {
     return m.reply(
-      `Halo! Aku Clara 🥰\n\n` +
+      `أهلاً! أنا كلارا 🥰\n\n` +
       `*مثال:* ${usedPrefix + command} أهلا Clara، النهارده تعبان جداً`
     )
   }
@@ -30,7 +30,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   } catch (e) {
     console.error('[AI Clara Error]:', e)
     await m.react('❌')
-    throw e.response?.data?.message || e.message || 'Terjadi kesalahan saat mengobrol dengan Clara.'
+    throw e.response?.data?.message || e.message || 'حصل خطأ وانا بتكلم مع كلارا.'
   }
 }
 

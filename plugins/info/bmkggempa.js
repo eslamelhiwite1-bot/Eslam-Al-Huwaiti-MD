@@ -20,8 +20,8 @@ let handler = async (m, { conn }) => {
     const shakemap = gempa.find('Shakemap').text()
 
     let teks = `🌐 *Info Gempa Terkini - BMKG*\n\n`
-    teks += `📅 *Tanggal:* ${tanggal}\n`
-    teks += `🕒 *Jam:* ${jam} WIB\n`
+    teks += `📅 *التاريخ:* ${tanggal}\n`
+    teks += `🕒 *الساعة:* ${jam} بتوقيت إندونيسيا\n`
     teks += `📍 *Lokasi:* ${lintang} - ${bujur} (${wilayah})\n`
     teks += `📏 *Magnitudo:* ${magnitude}\n`
     teks += `📉 *Kedalaman:* ${kedalaman}\n`

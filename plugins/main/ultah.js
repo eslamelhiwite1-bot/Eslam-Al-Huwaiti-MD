@@ -4,11 +4,11 @@ export const MONTH_NAMES = [
 ]
 
 export const WISHES = [
-  'Selamat ulang tahun! Semoga di usiamu yang baru ini, setiap langkahmu dipenuhi keberkahan, kebahagiaan, kesehatan, dan semua impianmu terwujud nyata! 🎉🎂✨',
-  'Happy Birthday! Semoga panjang umur, murah rezeki, senantiasa dilindungi Tuhan, dan hari-harimu selalu dikelilingi orang-orang tersayang! 🥳🎈🎁',
-  'Selamat bertambah usia! Semoga semakin dewasa, semakin sukses dalam segala hal yang kamu usahakan, dan selalu diberi kebahagiaan lahir batin! 🎂🌟💖',
-  'Barakallah fii umrik! Semoga berkah sisa usianya, selalu dalam lindungan dan rahmat-Nya, serta dipermudah segala urusannya di dunia dan akhirat! 🤲🎂✨',
-  'Happy Level Up Day! 🎮 Semoga tahun ini menjadi tahun terbaikmu dengan banyak petualangan seru dan pencapaian baru yang membanggakan! 🚀🎉🍰'
+  'كل سنة وانت طيب! عقبال سنين كتير مليانة بركة وسعادة وصحة وكل أحلامك تتحقق! 🎉🎂✨',
+  'هابي بيرثداي! عمر طويل ورزق واسع ودايماً ربنا يحميك وتكون وسط ناس بتحبك! 🥳🎈🎁',
+  'كل سنة وانت طيب! تكبر وتنجح في كل اللي بتعمله وتفضل سعيد في الدنيا والآخرة! 🎂🌟💖',
+  'بارك الله في عمرك! ربنا يبارك في باقي عمرك ويحميك ويسهلك أمورك في الدنيا والآخرة! 🤲🎂✨',
+  'كل سنة وانت طيب! 🎮 تكون دي أحسن سنة ليك مليانة مغامرات حلوة وإنجازات جديدة تفرحك! 🚀🎉🍰'
 ]
 
 export function getZodiac(day, month) {
@@ -181,32 +181,32 @@ setInterval(async () => {
       }
 
       if (todayBirthdays.length > 0 || tomorrowBirthdays.length > 0) {
-        let caption = `*\`PENGINGAT ULANG TAHUN\`* 🎂\n\n`
+        let caption = `*\`تذكير أعياد الميلاد\`* 🎂\n\n`
         const mentions = []
 
         if (todayBirthdays.length > 0) {
-          caption += `🎉 *HARI INI ADA YANG ULANG TAHUN!* 🎉\n`
-          caption += `Yuk berikan ucapan dan doa terbaik untuk member kita:\n\n`
+          caption += `🎉 *النهاردة عيد ميلاد حد!* 🎉\n`
+          caption += `يلا نبعتله أحلى تهنئة ودعاء لعضونا:\n\n`
 
           for (const b of todayBirthdays) {
             mentions.push(b.jid)
-            const ageStr = b.age !== null ? ` (${b.age} Tahun)` : ''
+            const ageStr = b.age !== null ? ` (${b.age} سنة)` : ''
             caption += `✿ Member : @${b.jid.split('@')[0]}${ageStr}\n`
             caption += `✿ Zodiak : ${b.zodiac}\n`
-            caption += `✿ Doa    : Semoga panjang umur, sehat selalu, banyak rezeki, dan segala impian tercapai! 🥳🎈\n\n`
+            caption += `✿ دعاء  : عمر طويل وصحة دايماً ورزق كتير وكل أحلامك تتحقق! 🥳`
           }
 
-          caption += `Ketik: *.wishultah @user [pesan]* untuk mengirim ucapan spesial!\n\n`
+          caption += `اكتب: *.wishultah @user [رسالة]* عشان تبعت تهنئة مخصوصة!\n\n`
         }
 
         if (tomorrowBirthdays.length > 0) {
-          caption += `📅 *Besok Ada yang Mau Ultah (H-1):*\n`
+          caption += `📅 *بكره عيد ميلاد حد (قبلها بيوم):*\n`
           for (const b of tomorrowBirthdays) {
             mentions.push(b.jid)
             const ageStr = b.age !== null ? ` (ke-${b.age + 1})` : ''
             caption += `• @${b.jid.split('@')[0]}${ageStr} — Besok!\n`
           }
-          caption += `\nSiap-siap beri ucapan ya teman-teman! ✨\n`
+          caption += `\nجهزوا التهنئة يا شباب! ✨\n`
         }
 
         try {
@@ -216,7 +216,7 @@ setInterval(async () => {
           })
           await new Promise(resolve => setTimeout(resolve, 2000))
         } catch (e) {
-          console.error(`Gagal kirim notif ultah ke ${jid}:`, e)
+          console.error(`فشل إرسال تنبيه عيد الميلاد لـ ${jid}:`, e)
         }
       }
     }
@@ -254,15 +254,15 @@ export async function before(m) {
 
   const senderTag = (m.senderPN || m.sender).split('@')[0]
   let caption = `*\`HAPPY BIRTHDAY!\`* 🎂🎉\n\n`
-  caption += `Selamat ulang tahun @${senderTag}! 🥳✨\n`
+  caption += `كل سنة وانت طيب @${senderTag}! 🥳✨\n`
   if (details.age !== null) {
-    caption += `Selamat bertambah usia yang ke-${details.age} tahun!\n`
+    caption += `كمّلت ${details.age} سنة!\n`
   }
-  caption += `Semoga di usiamu yang baru ini selalu dilimpahi kesehatan, kebahagiaan, dan kemudahan dalam segala urusan! 💖\n\n`
-  caption += `🎁 *Kado Ulang Tahun dari Bot:*\n`
+  caption += `ربنا يديك الصحة والسعادة والتيسير في كل أمورك! 💖\n\n`
+  caption += `🎁 *هدية عيد الميلاد من البوت:*\n`
   caption += `✿ +100 Limit\n`
   caption += `✿ +5.000 EXP\n\n`
-  caption += `_(Kado sudah otomatis masuk ke akunmu!)_`
+  caption += `_(الهدية اتضافت لحسابك تلقائي!)_`
 
   try {
     await this.reply(m.chat, caption, m, {
@@ -285,10 +285,10 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
 
     if (!parsed) {
       return m.reply(
-        `*\`Pengaturan Ulang Tahun\`*\n\n` +
+        `*\`إعدادات عيد الميلاد\`*\n\n` +
         `✿ Format : *${usedPrefix + command} DD-MM-YYYY*\n` +
-        `✿ Contoh : *${usedPrefix + command} 15-05-2005*\n` +
-        `✿ Catatan : Bisa juga tanpa tahun, contoh: *${usedPrefix + command} 15-05*`
+        `✿ مثال : *${usedPrefix + command} 15-05-2005*\n` +
+        `✿ ملحوظة : ممكن من غير سنة، مثال: *${usedPrefix + command} 15-05*`
       )
     }
 
@@ -325,10 +325,10 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
       if (global.db.data.users[senderPN]) global.db.data.users[senderPN].age = details.age
     }
 
-    let caption = `*\`Ulang Tahun Berhasil Disimpan\`*\n\n`
-    caption += `✿ Tanggal Lahir : ${details.dateStr}\n`
+    let caption = `*\`تم حفظ عيد الميلاد\`*\n\n`
+    caption += `✿ تاريخ الميلاد : ${details.dateStr}\n`
     if (details.age !== null) {
-      caption += `✿ Usia Sekarang : ${details.age} Tahun\n`
+      caption += `✿ السن دلوقتي : ${details.age} سنة\n`
     }
     caption += `✿ Zodiak        : ${details.zodiac}\n`
     caption += `✿ Ultah Berikut : ${details.nextDateStr}\n`
@@ -339,13 +339,13 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
         user.lastBirthdayWished = currentYear
         user.limit = (user.limit || 0) + 100
         user.exp = (user.exp || 0) + 5000
-        caption += `✿ Hitung Mundur : 🎉 *HARI INI! Selamat Ulang Tahun!*\n\n`
-        caption += `🎁 *Kado Spesial Bot:* +100 Limit & +5.000 EXP ditambahkan ke akunmu!`
+        caption += `✿ العد التنازلي : 🎉 *النهاردة! كل سنة وانت طيب!*\n\n`
+        caption += `🎁 *هدية البوت:* +٥٠٠٠ نقطة خبرة اتضافت لحسابك!`
       } else {
-        caption += `✿ Hitung Mundur : 🎉 *HARI INI! Selamat Ulang Tahun!*`
+        caption += `✿ العد التنازلي : 🎉 *النهاردة! كل سنة وانت طيب!*`
       }
     } else {
-      caption += `✿ Hitung Mundur : ${details.diffDays} Hari Lagi`
+      caption += `✿ العد التنازلي : فاضل ${details.diffDays} يوم`
     }
 
     await m.react('🎂')
@@ -356,7 +356,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
     const senderPN = m.senderPN || m.sender
     const { user } = await resolveUserData(conn, m.sender)
     if (!user?.birthday) {
-      return m.reply('Kamu belum mengatur tanggal ulang tahun.')
+      return m.reply('انت لسه محددتش تاريخ ميلادك.')
     }
 
     delete user.birthday
@@ -372,9 +372,9 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
 
     await m.react('🗑️')
     return m.reply(
-      `*\`Ulang Tahun Dihapus\`*\n\n` +
-      `✿ Status : Data ulang tahunmu berhasil dihapus.\n` +
-      `✿ Info   : Ketik *${usedPrefix}setultah DD-MM-YYYY* untuk mengatur ulang.`
+      `*\`تم مسح عيد الميلاد\`*\n\n` +
+      `✿ الحالة : بيانات عيد ميلادك اتمسحت.\n` +
+      `✿ معلومة   : اكتب *${usedPrefix}setultah DD-MM-YYYY* عشان تحدده تاني.`
     )
   }
 
@@ -453,9 +453,9 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
 
     if (!bdayList.length) {
       return m.reply(
-        `*\`Daftar Ulang Tahun\`*\n\n` +
-        `Belum ada member yang menyetel tanggal ulang tahun.\n` +
-        `Ketik *${usedPrefix}setultah DD-MM-YYYY* untuk mendaftarkan ulang tahunmu!`
+        `*\`قايمة أعياد الميلاد\`*\n\n` +
+        `محدش من الأعضاء حدد تاريخ عيد ميلاده.\n` +
+        `اكتب *${usedPrefix}setultah DD-MM-YYYY* عشان تسجل عيد ميلادك!`
       )
     }
 
@@ -464,11 +464,11 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
     const todayList = bdayList.filter(b => b.isToday)
     const upcomingList = bdayList.filter(b => !b.isToday).slice(0, 15)
 
-    let caption = `*\`Daftar Ulang Tahun Member\`*\n\n`
+    let caption = `*\`قايمة أعياد ميلاد الأعضاء\`*\n\n`
     const mentions = []
 
     if (todayList.length > 0) {
-      caption += `🎂 *SEDANG ULANG TAHUN HARI INI:*\n`
+      caption += `🎂 *عيد ميلادهم النهاردة:*\n`
       for (const b of todayList) {
         mentions.push(b.jid)
         const ageStr = b.age !== null ? ` (${b.age} th)` : ''
@@ -478,11 +478,11 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
     }
 
     if (upcomingList.length > 0) {
-      caption += `📅 *AKAN DATANG:*\n`
+      caption += `📅 *الجاي:*\n`
       upcomingList.forEach((b, idx) => {
         mentions.push(b.jid)
         const ageStr = b.age !== null ? ` (ke-${b.age + 1})` : ''
-        caption += `${idx + 1}. @${b.jid.split('@')[0]} : ${b.day} ${MONTH_NAMES[b.month]} (${b.diffDays} hari lagi)${ageStr}\n`
+        caption += `${idx + 1}. @${b.jid.split('@')[0]} : ${b.day} ${MONTH_NAMES[b.month]} (فاضل ${b.diffDays} يوم)${ageStr}\n`
       })
     }
 
@@ -498,9 +498,9 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
     let whoRaw = m.mentionedJidPN?.[0] || m.mentionedJid?.[0] || m.quotedSenderPN || m.quoted?.sender
     if (!whoRaw) {
       return m.reply(
-        `*\`Ucapan Ulang Tahun\`*\n\n` +
-        `✿ Format : *${usedPrefix + command} @user [pesan custom]*\n` +
-        `✿ Contoh : *${usedPrefix + command} @628123456789 Selamat ulang tahun kawan!*`
+        `*\`تهنئة عيد الميلاد\`*\n\n` +
+        `✿ الصيغة : *${usedPrefix + command} @user [رسالة مخصوصة]*\n` +
+        `✿ مثال : *${usedPrefix + command} @201234567890 كل سنة وانت طيب يا صاحبي!*`
       )
     }
 
@@ -509,10 +509,10 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
     const wishText = customMessage || WISHES[Math.floor(Math.random() * WISHES.length)]
     const senderWho = m.senderPN || m.sender
 
-    let textOut = `🎂 *SELAMAT ULANG TAHUN!* 🎂\n\n`
+    let textOut = `🎂 *كل سنة وانت طيب!* 🎂\n\n`
     textOut += `*To : @${who.split('@')[0]}*\n\n`
     textOut += `"${wishText}"\n\n`
-    textOut += `✿ Dari : @${senderWho.split('@')[0]}`
+    textOut += `✿ من : @${senderWho.split('@')[0]}`
 
     await m.react('🎉')
     return conn.sendMessage(m.chat, {
@@ -529,14 +529,14 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
   if (!user?.birthday) {
     if (isSelf) {
       return m.reply(
-        `*\`Informasi Ulang Tahun\`*\n\n` +
-        `✿ Status : Belum Disetel\n` +
-        `✿ Info   : Kamu belum menyetel tanggal ulang tahun.\n` +
-        `✿ Cara   : Ketik *${usedPrefix}setultah DD-MM-YYYY*\n` +
-        `✿ Contoh : *${usedPrefix}setultah 15-05-2005*`
+        `*\`معلومات عيد الميلاد\`*\n\n` +
+        `✿ الحالة : مش متحدد\n` +
+        `✿ معلومة   : انت لسه محددتش تاريخ ميلادك.\n` +
+        `✿ الطريقة   : اكتب *${usedPrefix}setultah DD-MM-YYYY*\n` +
+        `✿ مثال : *${usedPrefix}setultah 15-05-2005*`
       )
     } else {
-      return m.reply(`@${who.split('@')[0]} belum menyetel tanggal ulang tahunnya.`, { mentions: [who] })
+      return m.reply(`@${who.split('@')[0]} لسه محددش تاريخ ميلاده.`, { mentions: [who] })
     }
   }
 
@@ -545,14 +545,14 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
   const displayName = user.name || who.split('@')[0]
 
   if (details.isToday) {
-    let caption = `🎉 *HARI INI ULANG TAHUN!* 🎉\n\n`
+    let caption = `🎉 *النهاردة عيد ميلاد!* 🎉\n\n`
     caption += `*\`Happy Birthday, ${displayName}!\`*\n\n`
-    caption += `✿ Nama   : @${who.split('@')[0]}\n`
+    caption += `✿ الاسم   : @${who.split('@')[0]}\n`
     if (details.age !== null) {
-      caption += `✿ Usia   : ${details.age} Tahun 🎂\n`
+      caption += `✿ السن   : ${details.age} سنة 🎂\n`
     }
     caption += `✿ Zodiak : ${details.zodiac}\n\n`
-    caption += `Selamat ulang tahun @${who.split('@')[0]}! Semoga panjang umur, sehat selalu, rezeki melimpah, dan sukses dalam segala impianmu! 🎂🎈🎁✨`
+    caption += `كل سنة وانت طيب @${who.split('@')[0]}! عمر طويل وصحة ورزق واسع ونجاح في كل أحلامك! 🎂🎈🎁✨`
 
     await m.react('🥳')
     return conn.sendMessage(m.chat, {
@@ -561,15 +561,15 @@ let handler = async (m, { conn, text, args, usedPrefix, command, groupMetadata }
     }, { quoted: m })
   }
 
-  let caption = `*\`Informasi Ulang Tahun\`*\n\n`
-  caption += `✿ Nama          : @${who.split('@')[0]}\n`
-  caption += `✿ Tanggal Lahir : ${details.dateStr}\n`
+  let caption = `*\`معلومات عيد الميلاد\`*\n\n`
+  caption += `✿ الاسم          : @${who.split('@')[0]}\n`
+  caption += `✿ تاريخ الميلاد : ${details.dateStr}\n`
   if (details.age !== null) {
-    caption += `✿ Usia Sekarang : ${details.age} Tahun\n`
+    caption += `✿ السن دلوقتي : ${details.age} سنة\n`
   }
   caption += `✿ Zodiak        : ${details.zodiac}\n`
   caption += `✿ Ultah Berikut : ${details.nextDateStr}\n`
-  caption += `✿ Sisa Waktu    : ${details.diffDays} Hari Lagi`
+  caption += `✿ الوقت المتبقي    : فاضل ${details.diffDays} يوم`
 
   await m.react('🎂')
   return conn.sendMessage(m.chat, {

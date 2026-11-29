@@ -8,7 +8,7 @@ let handler = async (m, { conn, command }) => {
     let res = await fetch(`${base}${command}.json`)
     let json = await res.json()
 
-    if (!json.length) throw 'Tidak ditemukan'
+    if (!json.length) throw 'مش موجود'
 
     let img = json[Math.floor(Math.random() * json.length)]
 
@@ -22,7 +22,7 @@ let handler = async (m, { conn, command }) => {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    m.reply('Gagal mengambil anime')
+    m.reply('فشل جلب الأنمي')
   }
 }
 

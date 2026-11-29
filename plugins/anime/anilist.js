@@ -165,7 +165,7 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
   try {
     if (command === 'anilist') {
       if (!args[0]) {
-        return m.reply(`Contoh penggunaan: ${usedPrefix}anilist search <query>`);
+        return m.reply(`طريقة الاستخدام: ${usedPrefix}anilist search <كلمة>`);
       }
 
       const subCommand = args[0].toLowerCase();
@@ -173,29 +173,29 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
 
       switch (subCommand) {
         case 'search':
-          if (!query) return m.reply('Masukkan query pencarian!');
+          if (!query) return m.reply('اكتب كلمة البحث!');
           const searchResults = await search(query);
           if (!searchResults || searchResults.length === 0) {
-            return m.reply('Tidak ada hasil ditemukan.');
+            return m.reply('مفيش نتايج.');
           }
           const searchMessage = searchResults
-            .map((result, index) => `${index + 1}. ${result.title}\nLink: ${result.link}`)
+            .map((result, index) => `${index + 1}. ${result.title}\nالرابط: ${result.link}`)
             .join('\n\n');
           await conn.sendMessage(
             m.chat,
             {
               image: { url: searchResults[0].imageUrl }, // Menggunakan gambar pertama dari hasil pencarian
-              caption: `Hasil pencarian:\n\n${searchMessage}`,
+              caption: `نتايج البحث:\n\n${searchMessage}`,
             },
             { quoted: m }
           );
           break;
 
         case 'detail':
-          if (!query) return m.reply('Masukkan URL anime!');
+          if (!query) return m.reply('ابعت رابط الأنمي!');
           const detailResults = await detail(query);
           if (detailResults.error) {
-            return m.reply('Gagal mengambil detail anime.');
+            return m.reply('فشل جلب تفاصيل الأنمي.');
           }
           const detailMessage = `
 📌 *Judul:*
@@ -233,7 +233,7 @@ ${detailResults.studios.translated.join(', ')}
         case 'populer':
           const populerResults = await populer();
           if (!populerResults) {
-            return m.reply('Gagal mengambil data anime populer.');
+            return m.reply('فشل جلب بيانات الأنمي المشهور.');
           }
           const populerMessage = `
 🎉 *Trending Anime:*
@@ -259,12 +259,12 @@ ${populerResults.top.map((anime, index) => `${index + 1}. ${anime.title} (Rank: 
           break;
 
         default:
-          return m.reply(`Subcommand tidak valid. Gunakan ${usedPrefix}anilist search, detail, atau populer.`);
+          return m.reply(`أمر فرعي غلط. استخدم ${usedPrefix}anilist search أو detail أو populer.`);
       }
     }
   } catch (error) {
     console.error('Error:', error);
-    m.reply('Terjadi kesalahan saat memproses permintaan.');
+    m.reply('حصل خطأ وانا بعالج الطلب.');
   }
 };
 

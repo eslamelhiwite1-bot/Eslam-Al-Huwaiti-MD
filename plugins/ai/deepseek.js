@@ -32,7 +32,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   } catch (e) {
     console.error('[AI DeepSeek Error]:', e)
     await m.react('❌')
-    throw e.response?.data?.message || e.message || 'Terjadi kesalahan saat menghubungi DeepSeek AI.'
+    throw e.response?.data?.message || e.message || 'حصل خطأ وانا بتواصل مع DeepSeek AI.'
   }
 }
 

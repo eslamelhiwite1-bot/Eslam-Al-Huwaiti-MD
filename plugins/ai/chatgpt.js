@@ -5,8 +5,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(
       `— chatgpt prompt —\n\n` +
-      `❀ usage : ${usedPrefix + command} <pertanyaan / pesan>\n` +
-      `❀ example : ${usedPrefix + command} Siapa penemu listrik?`
+      `❀ الاستخدام : ${usedPrefix + command} <سؤال / رسالة>\n` +
+      `❀ مثال : ${usedPrefix + command} مين مخترع الكهربا؟`
     )
   }
 
@@ -83,7 +83,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await delay(500)
 
     rich.addSuggest([
-      'Jelaskan lebih detail',
+      'اشرح بالتفصيل',
       'اديني مثال',
       'Ringkas jawaban'
     ])

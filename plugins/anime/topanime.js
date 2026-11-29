@@ -38,7 +38,7 @@ let handler = async (m, { text }) => {
   await m.react("🏆")
 
   const data = await topAnime()
-  if (!data.length) return m.reply("Gagal mengambil data")
+  if (!data.length) return m.reply("فشل جلب البيانات")
 
   let jumlah = parseInt(text)
   if (!jumlah || jumlah < 1) jumlah = 10
@@ -62,7 +62,7 @@ let handler = async (m, { text }) => {
   m.reply(teks.trim())
 }
 
-handler.help = ['topanime <jumlah>']
+handler.help = ['topanime <عدد>']
 handler.tags = ['anime']
 handler.command = /^topanime$/i
 handler.limit = true

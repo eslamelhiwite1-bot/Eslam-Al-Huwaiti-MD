@@ -86,7 +86,7 @@ User adalah cowok yang kamu ajak ngobrol, meski kamu sangat grogi.
 
   } catch (e) {
     console.error('[BOCCHI ERROR]', e)
-    m.reply('Bocchi lagi panik dan masuk ke kotak kardus… c-coba lagi nanti ya (Scrape Error)')
+    m.reply('بوتشي اتخضت ودخلت صندوق الكرتون… جرب كمان شوية (خطأ في المصدر)')
   }
 }
 

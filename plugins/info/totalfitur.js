@@ -7,17 +7,17 @@ let handler = async (m, { conn }) => {
       .flatMap(v => v.help)
       .length
 
-    const text = `*\`Total Fitur\`*\n\n✿ Total Plugin : ${totalPlugin}\n✿ Total Fitur : ${totalFitur}`
+    const text = `*\`إجمالي الأوامر\`*\n\n✿ Total Plugin : ${totalPlugin}\n✿ Total Fitur : ${totalFitur}`
 
     await new Button(conn)
-      .setTitle('Total Fitur')
+      .setTitle('إجمالي الأوامر')
       .setBody(text)
       .addButton('inapp_signup', {})
       .send(m.chat, { quoted: m })
 
   } catch (e) {
     console.error(e)
-    m.reply('Terjadi error.')
+    m.reply('حصل خطأ.')
   }
 }
 

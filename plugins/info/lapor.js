@@ -31,7 +31,7 @@ await m.reply(`🌷 البلاغ اتبعت
 ❏ الأونر هيراجع البلاغ.`)
 }
 
-handler.help = ['lapor <pesan>']
+handler.help = ['lapor <رسالة>']
 handler.tags = ['info']
 handler.command = /^(lapor|report)$/i
 

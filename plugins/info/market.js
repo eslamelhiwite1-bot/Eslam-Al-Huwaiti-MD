@@ -44,7 +44,7 @@ let handler = async (m, { conn, text }) => {
 
             output += `*#${c.market_cap_rank} ${c.name} (${c.symbol})*\n`;
             output += `💰 *Harga:* $${c.current_price}\n`;
-            output += `${trend} *24 Jam:* ${c.price_change_percentage_24h.toFixed(2)}%\n`;
+            output += `${trend} *٢٤ ساعة:* ${c.price_change_percentage_24h.toFixed(2)}%\n`;
             output += `🏦 *Market Cap:* $${c.market_cap.toLocaleString()}\n`;
             output += `🔄 *Volume:* $${c.total_volume.toLocaleString()}\n`;
             output += `📦 *Supply:* ${c.circulating_supply.toLocaleString()}\n\n`;

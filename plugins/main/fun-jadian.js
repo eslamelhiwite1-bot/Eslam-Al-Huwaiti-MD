@@ -1,6 +1,6 @@
 let handler = async (m, { conn, groupMetadata }) => {
     let participants = groupMetadata.participants
-    if (participants.length < 2) return m.reply('Anggota kurang 😅')
+    if (participants.length < 2) return m.reply('الأعضاء مش كفاية 😅')
 
     function shuffle(array) {
         for (let i = array.length - 1; i > 0; i--) {

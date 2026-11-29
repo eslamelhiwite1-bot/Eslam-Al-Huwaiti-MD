@@ -4,7 +4,7 @@ let handler = async (m, { conn, text }) => {
   await m.react('✨')
 
   if (!text) {
-    return conn.reply(m.chat, '*Example :* .epsilon Apa itu chatbot', m)
+    return conn.reply(m.chat, '*مثال :* .epsilon يعني إيه شات بوت', m)
   }
 
   let url = `${global.APIs.faa}/faa/epsilon-ai?text=${encodeURIComponent(text)}`

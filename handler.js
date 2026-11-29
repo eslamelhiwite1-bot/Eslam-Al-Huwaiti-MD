@@ -567,7 +567,7 @@ export async function participantsUpdate({ id, participants, action }) {
 
         // ================= DEMOTE =================
         else if (action === 'demote') {
-            text = (chat.sDemote || this.sdemote || '@user Sekarang bukan lagi admin!')
+            text = (chat.sDemote || this.sdemote || '@user دلوقتي مبقاش أدمن!')
                 .replace(/@user/g, `@${pnNumber}`)
                 .replace(/@subject/g, groupName)
 

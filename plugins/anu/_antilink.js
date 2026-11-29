@@ -16,7 +16,7 @@ export async function before(m, {conn, isAdmin, isBotAdmin }) {
         await conn.reply(m.chat, `*≡ Tautan terdeteksi*
             
 Kami tidak mengizinkan link dari grup lain 
-Maaf  ${isBotAdmin ? '' : '\n\nSaya bukan admin jadi saya tidak bisa menghapus pesan'}`, null, { mentions: [m.sender] } )
+Maaf  ${isBotAdmin ? '' : '\n\nأنا مش أدمن فمقدرش أمسح الرسالة'}`, null, { mentions: [m.sender] } )
         if (isBotAdmin && chat.antiLink) {
         	await conn.sendMessage(m.chat, { delete: m.key })
         } else if (!chat.antiLink) return //m.reply('')

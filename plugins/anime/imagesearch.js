@@ -8,7 +8,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     try {
         let q = m.quoted ? m.quoted : m;
         let mime = (q.msg || q).mimetype || '';
-        if (!mime) throw `Kirim/Reply Gambar dengan caption ${usedPrefix + command}`;
+        if (!mime) throw `ابعت/رد على صورة مع الكابشن ${usedPrefix + command}`;
 
         m.reply(wait);
 
@@ -36,7 +36,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         }
     } catch (error) {
         console.error(error);
-        if (error.includes(`Kirim/Reply Gambar dengan caption ${usedPrefix + command}`)) {
+        if (error.includes(`ابعت/رد على صورة مع الكابشن ${usedPrefix + command}`)) {
             m.reply(error);
         } else {
             m.reply('Internal server error');

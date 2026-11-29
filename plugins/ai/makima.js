@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
-    return m.reply(`🐾 *Makima AI*\n\nمثال:\n${usedPrefix + command} Apa perintahmu hari ini?`)
+    return m.reply(`🐾 *Makima AI*\n\nمثال:\n${usedPrefix + command} إيه أوامرك النهاردة؟`)
   }
 
   // Reaksi emoji ✨
@@ -88,7 +88,7 @@ Gunakan panggilan seperti "Anak baik" atau "Peliharaan" jika merasa perlu member
 
   } catch (err) {
     console.error(err)
-    await conn.reply(m.chat, `❌ Terjadi gangguan kontrol.\n${err.message}`, m)
+    await conn.reply(m.chat, `❌ حصل خلل في التحكم.\n${err.message}`, m)
   }
 }
 

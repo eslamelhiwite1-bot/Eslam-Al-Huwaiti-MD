@@ -11,7 +11,7 @@ let handler = async (m, { conn }) => {
   if (!q.mimetype?.includes("image")) return conn.reply(m.chat, "🍭 Kirim atau reply gambar!", m)
 
   let img = await q.download?.()
-  if (!img) return conn.reply(m.chat, "🍬 Gagal ambil gambar", m)
+  if (!img) return conn.reply(m.chat, "🍬 فشل جلب الصورة", m)
 
   try {
     const form = new FormData()

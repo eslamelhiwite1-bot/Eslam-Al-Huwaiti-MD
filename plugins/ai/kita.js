@@ -11,7 +11,7 @@ let sessions = {}
 
 let handler = async (m, { text, usedPrefix, command, conn }) => {
   if (!text) {
-    return m.reply(`🎸 *Kita Ikuyo AI*\n\nمثال:\n${usedPrefix + command} kamu siapa?`)
+    return m.reply(`🎸 *Kita Ikuyo AI*\n\nمثال:\n${usedPrefix + command} انتي مين؟`)
   }
 
   // Memberikan reaksi emoji ✨
@@ -83,7 +83,7 @@ User adalah cowok yang kamu ajak ngobrol santai.
 
   } catch (e) {
     console.error('[KITA ERROR]', e)
-    m.reply('Kita lagi grogi pegang gitar… coba lagi bentar ya (Scrape Error)')
+    m.reply('كيتا متوترة وهي ماسكة الجيتار… جرب كمان شوية (خطأ في المصدر)')
   }
 }
 

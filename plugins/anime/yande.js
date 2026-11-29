@@ -65,7 +65,7 @@ let handler = async (m, { conn, args }) => {
     }
 
     if (args[0] === 'id') {
-      if (!args[1]) return m.reply('Masukkan ID')
+      if (!args[1]) return m.reply('اكتب الرقم التعريفي')
       const img = await getById(args[1])
       return sendImage(conn, m, img)
     }
@@ -74,7 +74,7 @@ let handler = async (m, { conn, args }) => {
     m.reply('Mencari wallpaper...')
 
     const results = await searchYande(query)
-    if (!results.length) return m.reply('Tidak ditemukan')
+    if (!results.length) return m.reply('مش موجود')
 
     for (let img of results) {
       await sendImage(conn, m, img)
@@ -82,7 +82,7 @@ let handler = async (m, { conn, args }) => {
 
   } catch (e) {
     console.log(e)
-    m.reply('Gagal mengambil wallpaper')
+    m.reply('فشل جلب الخلفية')
   }
 }
 
