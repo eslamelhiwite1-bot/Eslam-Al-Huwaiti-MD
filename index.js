@@ -51,9 +51,9 @@ let pairWindowUntil = 0;
 function scanOutput(buf) {
   const text = String(buf).replace(/\x1b\[[0-9;]*m/g, '');
   for (const line of text.split(/\r?\n/)) {
-    if (Date.now() < pairWindowUntil && /pair|kode|code/i.test(line) && line.length < 300) {
+    if (Date.now() < pairWindowUntil && line.trim() && line.length < 400) {
       pairLines.push({ at: Date.now(), line: line.trim() });
-      if (pairLines.length > 10) pairLines.shift();
+      if (pairLines.length > 80) pairLines.shift();
     }
   }
 }
@@ -69,7 +69,7 @@ function start(file) {
   pairLines.length = 0; pairWindowUntil = Date.now() + 240000;
   const p = fork();
   p.process.stdout.on('data', d => { process.stdout.write(d); scanOutput(d); });
-  p.process.stderr.on('data', d => { process.stderr.write(d); });
+  p.process.stderr.on('data', d => { process.stderr.write(d); scanOutput(d); });
   worker = p;
   const startedAt = Date.now();
 
