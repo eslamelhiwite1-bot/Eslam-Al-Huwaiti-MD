@@ -126,11 +126,34 @@ if (ffmpegPath) {
   process.env.PATH = dirname(ffmpegPath) + ':' + (process.env.PATH || '');
 }
 const HEALTH_PORT = Number(process.env.PORT || 3000);
+let lastGo = 0;
+function sessionRegistered() {
+  try { return JSON.parse(readFileSync('./sessions/creds.json', 'utf8')).registered === true; } catch { return false; }
+}
 http.createServer((req, res) => {
   if (req.url && req.url.startsWith('/pair')) {
-    const rows = pairLines.map(r => new Date(r.at).toISOString() + '  ' + r.line).join('\n') || 'no pairing line yet';
-    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
-    return res.end(rows + '\n\nnow: ' + new Date().toISOString() + '\n');
+    let note = '';
+    if (req.url.includes('go=1')) {
+      if (sessionRegistered()) note = 'Already linked. Nothing to do.';
+      else if (Date.now() - lastGo < 15000) note = 'Just restarted, wait a few seconds.';
+      else if (worker) { lastGo = Date.now(); manualReset = true; try { worker.kill(); } catch {} note = 'Restarting the bot, new code in about 10 seconds...'; }
+      else note = 'Bot is starting, wait.';
+      res.writeHead(302, { location: '/pair?n=' + encodeURIComponent(note), 'cache-control': 'no-store' });
+      return res.end();
+    }
+    const m = new URL(req.url, 'http://x').searchParams.get('n') || '';
+    let code = '', at = 0;
+    for (const r of pairLines) { const x = /Pairing Code\s*:\s*([A-Z0-9-]{6,12})/i.exec(r.line); if (x) { code = x[1]; at = r.at; } }
+    const age = at ? Math.round((Date.now() - at) / 1000) : 0;
+    const linked = sessionRegistered();
+    const rows = pairLines.map(r => new Date(r.at).toISOString() + '  ' + r.line).join('\n');
+    const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="3">'
+      + '<body style="font-family:sans-serif;text-align:center;padding:24px">'
+      + (linked ? '<h1>Linked</h1>' : code ? '<h2>Pairing code</h2><div style="font-size:56px;font-weight:bold;letter-spacing:4px">' + code + '</div><p>age: ' + age + ' s (valid about 60-90 s)</p>' : '<h2>No code yet</h2>')
+      + '<p><a href="/pair?go=1" style="font-size:24px">Get a new code</a></p><p>' + m.replace(/[<>&]/g, '') + '</p>'
+      + '<pre style="text-align:left;font-size:12px">' + rows.replace(/[<>&]/g, '') + '\n\nnow: ' + new Date().toISOString() + '</pre>';
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    return res.end(html);
   }
   res.writeHead(200, { 'content-type': 'text/plain' });
   res.end('ryo-yamada-md ok');
