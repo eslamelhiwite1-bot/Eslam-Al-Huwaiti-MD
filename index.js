@@ -45,14 +45,31 @@ if (!opts['test']) {
   });
 }
 
+// --- pairing code capture (shown on /pair of the health page) ----------------
+const pairLines = [];
+let pairWindowUntil = 0;
+function scanOutput(buf) {
+  const text = String(buf).replace(/\x1b\[[0-9;]*m/g, '');
+  for (const line of text.split(/\r?\n/)) {
+    if (Date.now() < pairWindowUntil && /pair|kode|code/i.test(line) && line.length < 300) {
+      pairLines.push({ at: Date.now(), line: line.trim() });
+      if (pairLines.length > 10) pairLines.shift();
+    }
+  }
+}
+// ---------------------------------------------------------------------------
+
 function start(file) {
   if (isRunning) return;
   isRunning = true;
 
   const args = [join(__dirname, file), ...process.argv.slice(2)];
   
-  setupPrimary({ exec: args[0], args: args.slice(1) });
+  setupPrimary({ exec: args[0], args: args.slice(1), silent: true });
+  pairLines.length = 0; pairWindowUntil = Date.now() + 240000;
   const p = fork();
+  p.process.stdout.on('data', d => { process.stdout.write(d); scanOutput(d); });
+  p.process.stderr.on('data', d => { process.stderr.write(d); });
   worker = p;
   const startedAt = Date.now();
 
@@ -110,6 +127,11 @@ if (ffmpegPath) {
 }
 const HEALTH_PORT = Number(process.env.PORT || 3000);
 http.createServer((req, res) => {
+  if (req.url && req.url.startsWith('/pair')) {
+    const rows = pairLines.map(r => new Date(r.at).toISOString() + '  ' + r.line).join('\n') || 'no pairing line yet';
+    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
+    return res.end(rows + '\n\nnow: ' + new Date().toISOString() + '\n');
+  }
   res.writeHead(200, { 'content-type': 'text/plain' });
   res.end('ryo-yamada-md ok');
 }).listen(HEALTH_PORT, '0.0.0.0', () => console.log('[SYSTEM] HTTP health server on :' + HEALTH_PORT));
