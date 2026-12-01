@@ -22,7 +22,42 @@ import os from 'node:os'
 import { tiktokResolve as tikdown } from '../../lib/scrape/tikwm.js'
 import { download as savefromDownload } from '../../lib/scrape/savefrom.js'
 
-const execFileAsync = promisify(execFile)
+const _execFileRaw = promisify(execFile)
+// hardening: max 2 concurrent ffmpeg/ffprobe jobs, per-call timeout, output cap
+const MAX_CONCURRENT = 2
+let _active = 0
+const _waiters = []
+async function _acquire() {
+	if (_active < MAX_CONCURRENT) { _active++; return }
+	await new Promise(r => _waiters.push(r))
+}
+function _release() {
+	const next = _waiters.shift()
+	if (next) next()
+	else _active--
+}
+const execFileAsync = async (cmd, args, opts = {}) => {
+	await _acquire()
+	try {
+		return await _execFileRaw(cmd, args, { timeout: 90000, killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024, ...opts })
+	} finally {
+		_release()
+	}
+}
+const TOTAL_TIMEOUT_MS = 180000
+const MAX_STICKER_BYTES = 1000 * 1024
+// clean stale temp files left by crashed jobs (older than 10 min)
+;(async () => {
+	try {
+		const dir = os.tmpdir()
+		for (const f of await fs.readdir(dir)) {
+			if (!/^(as_|ptt_)/.test(f)) continue
+			const p = path.join(dir, f)
+			const st = await fs.stat(p).catch(() => null)
+			if (st && Date.now() - st.mtimeMs > 600000) await fs.unlink(p).catch(() => {})
+		}
+	} catch {}
+})()
 const MAX_DURATION = 25
 const SESSION_SECONDS = 60
 
@@ -623,6 +658,7 @@ async function videoBufferToAnimatedWebp(buffer) {
 			}
 		}
 		if (!webp) throw lastErr || new Error('❌ تحويل الفيديو لستيكر فشل.')
+		if (webp.length > MAX_STICKER_BYTES) throw new Error('❌ الستيكر طلع كبير أوي، جرب فيديو أقصر.')
 		return webp
 	} finally {
 		await fs.unlink(inPath).catch(() => {})
@@ -852,7 +888,14 @@ async function consumeSessionWithAudio(m, client, send, react, session, audioNod
 	}
 }
 
-const handler = async (m, extra = {}) => {
+const handler = (m, extra = {}) => {
+	let t
+	return Promise.race([
+		handlerInner(m, extra),
+		new Promise((_, rej) => { t = setTimeout(() => rej(new Error('❌ خد وقت طويل أوي، جرب تاني بفيديو أقصر.')), TOTAL_TIMEOUT_MS) })
+	]).finally(() => clearTimeout(t))
+}
+const handlerInner = async (m, extra = {}) => {
 	const { sock, conn, text, reply, usedPrefix = '.', command = 'audiosticker' } = extra
 	const client = sock || conn || m.conn || global.conn || global.sock
 	const send = reply || (t => client.sendMessage(m.chat, { text: t }, { quoted: m }))
