@@ -102,6 +102,7 @@ function start(file) {
 
 // --- PaaS (Cloady) support: health check server + bundled ffmpeg -----------
 import http from 'node:http';
+import { restoreSession } from './lib/sessionSync.js';
 import ffmpegPath from 'ffmpeg-static';
 if (ffmpegPath) {
   process.env.FFMPEG_PATH = ffmpegPath;
@@ -114,5 +115,5 @@ http.createServer((req, res) => {
 }).listen(HEALTH_PORT, '0.0.0.0', () => console.log('[SYSTEM] HTTP health server on :' + HEALTH_PORT));
 // ---------------------------------------------------------------------------
 
+await restoreSession();
 start('main.js');
-
