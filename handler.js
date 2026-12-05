@@ -720,16 +720,7 @@ global.dfail = async (type, m, conn) => {
       fileLength: global.fsizedoc || 999999,
       fileName: global.namebot,
       caption: msg[type],
-      jpegThumbnail: resizedThumb,
-      contextInfo: {
-        forwardingScore: 999,
-        isForwarded: true,
-        forwardedNewsletterMessageInfo: {
-          newsletterJid: global.chId,
-          newsletterName: global.namebot,
-          serverMessageId: 1
-        }
-      }
+      jpegThumbnail: resizedThumb
     }, { quoted: m })
   } catch (e) {
     console.error('dfail media error:', e)
