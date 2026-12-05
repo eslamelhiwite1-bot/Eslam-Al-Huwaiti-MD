@@ -3,7 +3,6 @@
  * -----------------------------
  * Type   : Plugins ESM
  * creator : Hilman
- * Channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  Api : https://api-faa.my.id
  */
 import axios from "axios"

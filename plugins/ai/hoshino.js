@@ -1,7 +1,6 @@
 /*
 creator : hilman 
 ryo Yamada md
-follow my channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import fetch from 'node-fetch'
@@ -55,7 +54,7 @@ User adalah cowok yang bikin Hoshino nyaman ngobrol.
 
     const { prepareWAMessageMedia } = await import('baileys')
 
-    const urlB = 'https://github.com/himanackerman'
+    const urlB = 'https://github.com/eslamelhiwite1-bot'
     const img = 'https://files.catbox.moe/spq2io.jpg'
 
     const { imageMessage: image } = await prepareWAMessageMedia({

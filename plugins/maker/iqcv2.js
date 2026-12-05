@@ -3,7 +3,6 @@
  * -----------------------------
  * Type   : Plugins ESM
  * creator : Hilman
- * Channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  * API    : https://brat.siputzx.my.id/
  */
 

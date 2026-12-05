@@ -3,7 +3,6 @@
  * -----------------------------
  * Type   : Plugins ESM 
  * Author : Hilman
- * Source : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  */
 
 import { createCanvas, loadImage } from "@napi-rs/canvas"

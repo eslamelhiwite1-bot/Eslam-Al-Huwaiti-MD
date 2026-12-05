@@ -1,7 +1,6 @@
 /*
 creator : hilman 
 ryo Yamada md
-follow my channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import fetch from 'node-fetch'
@@ -51,7 +50,7 @@ Kamu adalah Megumin dari anime "Konosuba".
 
     const { prepareWAMessageMedia } = await import('baileys')
 
-    const urlB = 'https://github.com/himanackerman'
+    const urlB = 'https://github.com/eslamelhiwite1-bot'
     const img = 'https://files.catbox.moe/6v7y8y.jpg'
 
     const { imageMessage: image } = await prepareWAMessageMedia({

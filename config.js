@@ -69,7 +69,6 @@ global.apikey = "-" // apikey / plta lu
 global.capikey = "-" // capikey / pltc lu
 
 /*============= CHANNEL =============*/
-global.chId = '120363395114168746@newsletter' // id CH
 
 /*============= TAMPILAN =============*/
 

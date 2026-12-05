@@ -1,7 +1,6 @@
 /*
 creator : hilman 
 ryo Yamada md
-https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import moment from 'moment-timezone'
@@ -17,7 +16,7 @@ moment.locale('id')
 
 const MENU_IMAGE = './media/ryo.jpg'
 const MENU_SOUND = './media/tes.mp3'
-const MENU_LINK = 'https://github.com/himanackerman'
+const MENU_LINK = 'https://github.com/eslamelhiwite1-bot'
 
 const smallCaps = {
   a:'ᴀ', b:'ʙ', c:'ᴄ', d:'ᴅ', e:'ᴇ', f:'ꜰ', g:'ɢ', h:'ʜ',
@@ -159,7 +158,7 @@ ${global.dmenuf || '┗––––––––––✦'}
           .setParams({
             limited_time_offer: {
               text: `${botname}!`,
-              url: 'https://github.com/himanackerman',
+              url: 'https://github.com/eslamelhiwite1-bot',
               copy_code: botname.toLowerCase(),
               expiration_time: Date.now() + 3600000
             },

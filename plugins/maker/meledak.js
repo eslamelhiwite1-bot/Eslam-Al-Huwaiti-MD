@@ -3,12 +3,11 @@
  * -----------------------------
  * type   : Plugins ESM
  * creator : Hilman
- * Channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  */
 
 import { createCanvas, loadImage } from '@napi-rs/canvas'
 
-const BACKGROUND_URL = 'https://raw.githubusercontent.com/himanackerman/Image/refs/heads/main/anu/10a1fe0d21270e01da6efa113c26203b.jpg'
+const BACKGROUND_URL = './media/ryo1.jpg'
 
 export async function removeBgNet(buffer) {
   const blob = new Blob([buffer], { type: 'image/png' })

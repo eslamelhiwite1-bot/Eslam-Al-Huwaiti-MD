@@ -1,6 +1,5 @@
 // Telegram Chanel Search 
 // Type Plugins ESM 
-// Source : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 // Source Scrape : https://whatsapp.com/channel/0029Vb5EZCjIiRotHCI1213L/410
 import axios from "axios"
 import cheerio from "cheerio"

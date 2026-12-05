@@ -1,7 +1,6 @@
 /*
 fitur : to esm to cjs 
 creator : hilman
-follow my channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 let handler = async (m, { command }) => {

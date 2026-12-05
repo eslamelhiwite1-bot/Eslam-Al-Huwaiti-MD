@@ -32,7 +32,7 @@ handler.before = async function (m, { match, usedPrefix }) {
 ❏ Kemiripan : ${similarityPercentage}%
 `.trim()
 
-      const urlA = 'https://github.com/himanackerman'
+      const urlA = 'https://github.com/eslamelhiwite1-bot'
       const invisible = '\u200B'.repeat(400)
 
       await this.sendMessage(

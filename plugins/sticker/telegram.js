@@ -2,7 +2,6 @@
 * Fitur : Telegram Sticker to stickerpack
 * Type : Plugins ESM
 * creator : hilman
-* channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 * Note : butuh jszip ke-install di project (npm i jszip)
 */
 

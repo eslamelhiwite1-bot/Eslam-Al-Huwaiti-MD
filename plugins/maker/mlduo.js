@@ -3,7 +3,6 @@
 * api : ${global.APIs.xrina}/docs
 * type : plugins esm 
 * creator : hilman 
-* channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import { downloadContentFromMessage } from 'baileys'

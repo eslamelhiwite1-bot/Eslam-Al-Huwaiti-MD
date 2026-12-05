@@ -2,7 +2,6 @@
  * Feature : Brat Color 
  * Type    : Plugin ESM 
  * API     : https://brat.siputzx.my.id
- * source  : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  * Author  : Hilman 
  **/
 

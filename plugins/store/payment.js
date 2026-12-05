@@ -3,7 +3,6 @@
 ✿ cara pakai : .addpay nama payment trus reply foto atau url image contoh .addpay dana|085523568687, buat tampilkan payment comand nya .pay, buat liat list paymen .listpay , buat delete payment .delpay nama payment contoh .delpay dana 
 ✿ note : sesuain sama SC kalian
 ✿ creator : hilman
-✿ source : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import { existsSync, mkdirSync, writeFileSync } from 'fs'

@@ -3,7 +3,6 @@
  * -----------------------------
  * type   : plugins ESM
  * creator : hilman
- * channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  * source scrape : https://whatsapp.com/channel/0029Vb8JrC33GJP0ejgQFf22
  */
 

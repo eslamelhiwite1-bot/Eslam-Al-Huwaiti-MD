@@ -2,7 +2,6 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:a970ff,100:ff69b4&height=210&section=header&text=ESLAM%20AL-HUWAITI%20MD&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=WhatsApp%20Multi-Device%20Bot&descSize=18&descAlignY=58" width="100%" alt="ESLAM AL-HUWAITI MD"/>
 
-<img src="https://raw.githubusercontent.com/himanackerman/Image/main/1768265694471-117.jpeg" width="320" style="border-radius:16px" alt="ESLAM AL-HUWAITI MD"/>
 
 <a href="https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=C77DFF&center=true&vCenter=true&width=560&lines=Modular+%E2%8B%85+Ringan+%E2%8B%85+Plugin+Based;Login+lewat+Pairing+Code+atau+QR;Prefix+fleksibel+atau+tanpa+prefix;Plugin+dimuat+otomatis+tanpa+restart" alt="Typing SVG"/></a>
 
@@ -10,10 +9,7 @@
 
 ![Node](https://img.shields.io/badge/Node.js-v20+-a970ff?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=1a1a2e)
 ![Baileys](https://img.shields.io/badge/Baileys-Multi--Device-ff69b4?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1a1a2e)
-![Stars](https://img.shields.io/github/stars/himanackerman/RYO-YAMADA-MD-?style=for-the-badge&color=ffd54f&label=%E2%98%86%20Stars&labelColor=1a1a2e)
-![Forks](https://img.shields.io/github/forks/himanackerman/RYO-YAMADA-MD-?style=for-the-badge&color=6fd6ff&label=%E2%9C%A6%20Forks&labelColor=1a1a2e)
 
-[![WhatsApp Channel](https://img.shields.io/badge/📢_Join_Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K)
 
 <br>
 
@@ -21,7 +17,8 @@
 [![Download ZIP](https://img.shields.io/badge/📦_Download_ZIP-7bed9f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/archive/refs/heads/master.zip)
 [![View Source](https://img.shields.io/badge/📂_View_Source-ff69b4?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD)
 [![Report Issue](https://img.shields.io/badge/🐛_Report_Issue-ffd54f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/issues)
-[![License](https://img.shields.io/github/license/himanackerman/RYO-YAMADA-MD-?style=for-the-badge&color=6fd6ff&label=📜%20License&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/blob/master/LICENSE)
+[![WhatsApp Channel](https://img.shields.io/badge/📢_Join_Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbEPLhb4IBh7oBc2250W)
+[![License](https://img.shields.io/github/license/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD?style=for-the-badge&color=6fd6ff&label=📜%20License&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/blob/master/LICENSE)
 
 <br>
 

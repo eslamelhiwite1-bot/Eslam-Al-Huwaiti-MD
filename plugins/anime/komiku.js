@@ -3,7 +3,6 @@
  * -----------------------------
  * Type   : Plugins ESM
  * creator : Hilman
- * Channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  * API : https://api.nexray.web.id
  * Note : Install dulu npm install pdfkit
  */

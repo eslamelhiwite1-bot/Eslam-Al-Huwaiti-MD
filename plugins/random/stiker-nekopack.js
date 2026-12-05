@@ -1,7 +1,6 @@
 /* 
 Fitur : Stiker nekopack
 type : plugins esm
-sumber : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 
 */
 

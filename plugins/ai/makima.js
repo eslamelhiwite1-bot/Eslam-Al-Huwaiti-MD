@@ -1,7 +1,6 @@
 /*
 creator : hilman 
 ryo Yamada md
-follow my channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import fetch from "node-fetch"
@@ -53,7 +52,7 @@ Gunakan panggilan seperti "Anak baik" atau "Peliharaan" jika merasa perlu member
 
     const { prepareWAMessageMedia } = await import('baileys')
 
-    const urlB = "https://github.com/himanackerman"
+    const urlB = "https://github.com/eslamelhiwite1-bot"
     const img = "https://cdn.nekohime.site/file/xWIEgMEO.jpeg"
 
     const { imageMessage: image } = await prepareWAMessageMedia({

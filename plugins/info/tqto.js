@@ -4,7 +4,7 @@ import fs from 'fs'
 import { prepareWAMessageMedia } from 'baileys'
 
 let handler = async (m, { conn }) => {
-    const urlB = 'https://github.com/himanackerman'
+    const urlB = 'https://github.com/eslamelhiwite1-bot'
 
     const thumb = fs.readFileSync('./media/thumbnail.jpg')
 
@@ -49,7 +49,6 @@ let handler = async (m, { conn }) => {
 ❏ Contributor
 ❏ Tester
 
-❏ Hilman (Creator Ryo Yamada - MD)
 
 ❏ Semua Supporter
 ❏ Semua User Eslam Al-Huwaiti MD

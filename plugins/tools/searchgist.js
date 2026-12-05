@@ -2,7 +2,6 @@
  * Fitur    : Search GitHub Gist
  * Type     : Plugins ESM
  * Creator  : Hilman
- * Channel  : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
  */
 
 let handler = async (m, { text, usedPrefix, command }) => {

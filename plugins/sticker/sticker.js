@@ -1,7 +1,6 @@
 /* 
 * creator hilman
 * ryo yamada md
-* channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import { sticker } from '../../lib/core/sticker.js'

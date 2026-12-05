@@ -2,7 +2,6 @@
 * Fitur : Stickerly send stickerpack (EXIF Fix)
 * Type : Plugins ESM 
 * Creator : Hilman
-* Channel : https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 */
 
 import axios from 'axios'

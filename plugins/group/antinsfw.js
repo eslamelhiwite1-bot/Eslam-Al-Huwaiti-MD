@@ -1,7 +1,6 @@
 /*
 creator : hilman 
 ryo Yamada md
-follow my channel https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K
 note : klo masi kurang sesuain lagi aja ya 
 */
 
