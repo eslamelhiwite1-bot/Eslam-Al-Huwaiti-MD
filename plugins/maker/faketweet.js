@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 ${usedPrefix + command} name|username|comment|verified
 
 Contoh:
-${usedPrefix + command} hilman|anu|halo hilman|true`)
+${usedPrefix + command} Eslam Al-Huwaiti|anu|halo Eslam Al-Huwaiti|true`)
     }
 
     let [name, username, comment, verified] = text.split('|')

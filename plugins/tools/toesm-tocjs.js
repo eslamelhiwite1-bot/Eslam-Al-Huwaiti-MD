@@ -1,6 +1,6 @@
 /*
 fitur : to esm to cjs 
-creator : hilman
+creator : Eslam Al-Huwaiti
 */
 
 let handler = async (m, { command }) => {

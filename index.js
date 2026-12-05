@@ -22,10 +22,10 @@ console.log(chalk.greenBright.bold('│   ██║  ██║   ██║   ╚
 console.log(chalk.greenBright.bold('│   ╚═╝  ╚═╝   ╚═╝    ╚═════╝          │'))
 console.log(chalk.magentaBright('│                                      │'))
 console.log(chalk.hex('#9b5cff')('├──────────────────────────────────────┤'))
-console.log(chalk.white(`│ Bot Name : ${name || 'ryo-yamada-md'}           │`))
-console.log(chalk.white(`│ Author   : @${author.name || author || 'Hilman'}               │`))
+console.log(chalk.white(`│ Bot Name : ${name || 'LOSKER'}           │`))
+console.log(chalk.white(`│ Author   : @${author.name || author || 'Eslam Al-Huwaiti'}               │`))
 console.log(chalk.hex('#9b5cff')('└──────────────────────────────────────┘'))
-console.log(chalk.green('🎸 [SYSTEM] Ryo Yamada MD is booting up...\n'));
+console.log(chalk.green('🎸 [SYSTEM] LOSKER is booting up...\n'));
 
 let isRunning = false;
 let worker = null;
@@ -156,7 +156,7 @@ http.createServer((req, res) => {
     return res.end(html);
   }
   res.writeHead(200, { 'content-type': 'text/plain' });
-  res.end('ryo-yamada-md ok');
+  res.end('LOSKER ok');
 }).listen(HEALTH_PORT, '0.0.0.0', () => console.log('[SYSTEM] HTTP health server on :' + HEALTH_PORT));
 // ---------------------------------------------------------------------------
 

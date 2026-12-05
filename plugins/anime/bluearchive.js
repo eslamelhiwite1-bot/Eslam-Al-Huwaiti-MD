@@ -8,7 +8,7 @@ let handler = async (m, { conn, command }) => {
     await conn.sendMessage(m.chat, {
       image: buffer,
       caption: `ورقة عشوائية من Blue Archive\n\nاضغط الزرار تحت لواحدة جديدة`,
-      footer: 'Eslam Al-Huwaiti MD',
+      footer: 'LOSKER',
 
       nativeFlow: [
         {

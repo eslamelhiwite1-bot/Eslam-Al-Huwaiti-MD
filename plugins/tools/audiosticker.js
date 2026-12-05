@@ -949,7 +949,7 @@ const handlerInner = async (m, extra = {}) => {
 			const [customPack, customAuth] = packText.includes('|')
 				? packText.split('|').map(s => s.trim())
 				: [packText, '']
-			const packname = customPack || global.packname || global.stickpack || global.namaBot || 'Eslam Al-Huwaiti MD'
+			const packname = customPack || global.packname || global.stickpack || global.namaBot || 'LOSKER'
 			const author = customAuth || global.author || global.stickauth || global.namaOwner || m.pushName || 'Sticker'
 
 			let videoBuf = await resolveLinkToVideoBuffer(link)
@@ -1041,7 +1041,7 @@ const handlerInner = async (m, extra = {}) => {
 			global.packname ||
 			global.stickpack ||
 			global.namaBot ||
-			'Eslam Al-Huwaiti MD'
+			'LOSKER'
 
 		const author =
 			customAuth ||

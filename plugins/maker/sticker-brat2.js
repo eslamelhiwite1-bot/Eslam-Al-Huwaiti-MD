@@ -59,7 +59,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     try {
         const buffer = canvas.toBuffer('image/png')
-        const stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
+        const stickerBuffer = await sticker(buffer, false, 'LOSKER', 'ʙy ᴇsʟᴀᴍ')
 
         if (!stickerBuffer) throw '❌ فشل تحويل الكانفاس لستيكر'
 

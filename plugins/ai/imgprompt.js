@@ -1,7 +1,7 @@
 // • Image to prompt 
 // • Type : Plugins ESM 
 // • Scrape : https://whatsapp.com/channel/0029VbAwMQz5a240uWauNY13/180
-// • Author : Hilman 
+// • Author : Eslam Al-Huwaiti 
 import axios from "axios"
 import FormData from "form-data"
 import fs from "fs"

@@ -1,7 +1,7 @@
 // plugins/ringtone.js
 // Ringtone Downloader
 // API : https://anabot.my.id
-// Author : Hilman
+// Author : Eslam Al-Huwaiti
 
 import fetch from "node-fetch"
 

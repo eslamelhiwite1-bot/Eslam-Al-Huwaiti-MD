@@ -1,6 +1,6 @@
 /*
-creator : hilman 
-ryo Yamada md
+creator : Eslam Al-Huwaiti 
+LOSKER
 */
 
 import moment from 'moment-timezone'
@@ -131,7 +131,7 @@ ${global.dmenuf || '┗––––––––––✦'}
         const btn = new Button(conn)
           .setBody(bodyText)
           .setImage(mainBuffer)
-          .setFooter('ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
+          .setFooter('LOSKER')
           .addSelection('Pilih Kategori', { icon: 'DEFAULT' })
           .makeSection('كل الأقسام')
 
@@ -282,7 +282,7 @@ ${global.dmenuf || '┗––––––––––✦'}
           .setTitle(`${botname}`)
           .setSubtitle('القائمة الرئيسية')
           .setBody(body)
-          .setFooter('ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
+          .setFooter('LOSKER')
           .setThumbnail(mainBuffer)
           .addRawButton({
             buttonText: { displayText: '❏ عرض الأقسام' },

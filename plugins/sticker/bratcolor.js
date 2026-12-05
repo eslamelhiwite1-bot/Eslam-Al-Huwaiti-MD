@@ -2,7 +2,7 @@
  * Feature : Brat Color 
  * Type    : Plugin ESM 
  * API     : https://brat.siputzx.my.id
- * Author  : Hilman 
+ * Author  : Eslam Al-Huwaiti 
  **/
 
 import axios from 'axios'
@@ -21,7 +21,7 @@ const colorMap = {
   orange: '#ffa500'
 }
 
-let hilman = async (m, { conn, text }) => {
+let bratcolorHandler = async (m, { conn, text }) => {
   if (!text) {
     let warnaList = Object.keys(colorMap).map(v => `- ${v}`).join('\n')
     return m.reply(`⚠️ مثال:\n.bratcolor أهلا يا صاحبي | merah | biru\n\n🎨 الألوان المتاحة:\n${warnaList}`)
@@ -39,7 +39,7 @@ let hilman = async (m, { conn, text }) => {
     let { data } = await axios.get(url, { responseType: 'arraybuffer' })
     let buffer = Buffer.from(data)
 
-    let stickerBuffer = await sticker(buffer, false, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
+    let stickerBuffer = await sticker(buffer, false, 'LOSKER', 'ʙy ᴇsʟᴀᴍ')
     if (!stickerBuffer) throw 'فشل تحويل الصورة لستيكر'
 
     await conn.sendFile(m.chat, stickerBuffer, 'brat.webp', '', m)
@@ -49,9 +49,9 @@ let hilman = async (m, { conn, text }) => {
   }
 }
 
-hilman.help = ['bratcolor']
-hilman.tags = ['sticker']
-hilman.command = /^bratcolor$/i
-hilman.limit = true
+bratcolorHandler.help = ['bratcolor']
+bratcolorHandler.tags = ['sticker']
+bratcolorHandler.command = /^bratcolor$/i
+bratcolorHandler.limit = true
 
-export default hilman
+bratcolorHandler

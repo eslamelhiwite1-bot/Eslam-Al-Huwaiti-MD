@@ -1,7 +1,7 @@
 let handler = async (m) => {
   await m.reply(
     `❐═━━═╊⊰👑⊱╉═━━═❐
-*❮🤖↜الاسـم┇ Eslam Al-Huwaiti MD ❯*
+*❮🤖↜الاسـم┇ LOSKER ❯*
 *❮📜↜الاوامـر┇ .الاوامر ❯*
 ❐═━━═╊⊰⚜️⊱╉═━━═❐
 

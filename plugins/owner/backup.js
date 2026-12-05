@@ -66,8 +66,8 @@ let handler = async (m, { conn }) => {
         'tmp/**/*',
         'backup_update/**',
         'backup_update',
-        'RYO-YAMADA-MD--main/**',
-        'RYO-YAMADA-MD--main',
+        'Eslam-Al-Huwaiti-MD-main/**',
+        'Eslam-Al-Huwaiti-MD-main',
         backupName
       ]
     })

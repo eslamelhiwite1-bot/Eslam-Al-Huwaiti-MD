@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:a970ff,100:ff69b4&height=210&section=header&text=ESLAM%20AL-HUWAITI%20MD&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=WhatsApp%20Multi-Device%20Bot&descSize=18&descAlignY=58" width="100%" alt="ESLAM AL-HUWAITI MD"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:a970ff,100:ff69b4&height=210&section=header&text=LOSKER&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=WhatsApp%20Multi-Device%20Bot&descSize=18&descAlignY=58" width="100%" alt="LOSKER"/>
 
 
 <a href="https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=C77DFF&center=true&vCenter=true&width=560&lines=Modular+%E2%8B%85+Ringan+%E2%8B%85+Plugin+Based;Login+lewat+Pairing+Code+atau+QR;Prefix+fleksibel+atau+tanpa+prefix;Plugin+dimuat+otomatis+tanpa+restart" alt="Typing SVG"/></a>
@@ -14,11 +14,11 @@
 <br>
 
 [![Clone Repo](https://img.shields.io/badge/⬇_Clone_Repo-a970ff?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD.git)
-[![Download ZIP](https://img.shields.io/badge/📦_Download_ZIP-7bed9f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/archive/refs/heads/master.zip)
+[![Download ZIP](https://img.shields.io/badge/📦_Download_ZIP-7bed9f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/archive/refs/heads/main.zip)
 [![View Source](https://img.shields.io/badge/📂_View_Source-ff69b4?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD)
 [![Report Issue](https://img.shields.io/badge/🐛_Report_Issue-ffd54f?style=for-the-badge&logo=github&logoColor=black&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/issues)
 [![WhatsApp Channel](https://img.shields.io/badge/📢_Join_Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbEPLhb4IBh7oBc2250W)
-[![License](https://img.shields.io/github/license/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD?style=for-the-badge&color=6fd6ff&label=📜%20License&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/blob/master/LICENSE)
+[![License](https://img.shields.io/github/license/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD?style=for-the-badge&color=6fd6ff&label=📜%20License&labelColor=1a1a2e)](https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD/blob/main/LICENSE)
 
 <br>
 
@@ -36,7 +36,7 @@
 
 ## ⊹ ࣪ ˖ Tentang
 
-**ESLAM AL-HUWAITI MD** adalah bot WhatsApp Multi-Device berbasis Node.js & Baileys dengan sistem **plugin modular**. Dibuat untuk hiburan, downloader, AI, sticker, game, dan otomatisasi WhatsApp — semuanya rapi dalam satu ekosistem plugin yang gampang dikembangkan.
+**LOSKER** adalah bot WhatsApp Multi-Device berbasis Node.js & Baileys dengan sistem **plugin modular**. Dibuat untuk hiburan, downloader, AI, sticker, game, dan otomatisasi WhatsApp — semuanya rapi dalam satu ekosistem plugin yang gampang dikembangkan.
 
 <br>
 
@@ -97,14 +97,14 @@
 
 ```bash
 git clone https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD.git
-cd RYO-YAMADA-MD-
+cd Eslam-Al-Huwaiti-MD
 npm install
 ```
 
 **Atau tanpa Git** — klik tombol **Download ZIP** di atas, extract, lalu:
 
 ```bash
-cd RYO-YAMADA-MD--master
+cd Eslam-Al-Huwaiti-MD-main
 npm install
 ```
 
@@ -118,7 +118,7 @@ Edit `config.js`:
 
 ```js
 global.owner = [...]
-global.namebot = 'ESLAM AL-HUWAITI MD'
+global.namebot = 'LOSKER'
 
 global.usePairingCode = true        // true = pairing code, false = QR
 global.pairingNumber = '628xxxxxxxxxx'   // nomor WhatsApp bot (format 62, tanpa + / spasi)
@@ -199,7 +199,7 @@ Setelah upload, jalankan `npm install` (atau hapus `node_modules` lalu install u
 ## ✦ Struktur Folder
 
 ```
-RYO-YAMADA-MD-/
+Eslam-Al-Huwaiti-MD/
 ├── index.js        → launcher + auto restart
 ├── main.js         → koneksi WhatsApp, login, loader plugin
 ├── handler.js      → pemroses pesan & command
@@ -386,7 +386,7 @@ Project ini dibuat untuk pembelajaran dan penggunaan pribadi. Jangan gunakan unt
 
 ⭐ **Suka project ini? Kasih bintang ya~** ⭐
 
-**ESLAM AL-HUWAITI MD**
+**LOSKER**
 *Simple ⋅ Fast ⋅ Modular*
 
 made with Node.js

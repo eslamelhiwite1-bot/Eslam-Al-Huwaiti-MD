@@ -2,7 +2,7 @@
  *  roblox stalk
  * -----------------------------
  * type   : plugins ESM
- * creator : hilman
+ * creator : Eslam Al-Huwaiti
  * source scrape : https://whatsapp.com/channel/0029Vb8JrC33GJP0ejgQFf22
  */
 

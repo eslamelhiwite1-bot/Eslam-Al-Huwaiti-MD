@@ -6,7 +6,7 @@ let handler = async (m, { conn, args }) => {
 
   try {
     const url = `https://brat.siputzx.my.id/gif?text=${encodeURIComponent(text)}`
-    let stiker = await sticker(false, url, 'Sticker', 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ')
+    let stiker = await sticker(false, url, 'Sticker', 'LOSKER')
 
     await conn.sendFile(m.chat, stiker, 'sticker.webp', '', m)
   } catch (e) {

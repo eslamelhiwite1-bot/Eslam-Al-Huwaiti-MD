@@ -2,7 +2,7 @@
  *  instagram downloader 
  * -----------------------------
  * type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  * base : https://igexport.com
  */
 

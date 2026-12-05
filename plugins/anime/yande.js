@@ -1,7 +1,7 @@
 /*
  * Fitur  : Yande Wallpaper
  * Base   : yande.re
- * Author : Hilman
+ * Author : Eslam Al-Huwaiti
  */
 
 import axios from 'axios'
@@ -39,7 +39,7 @@ async function sendImage(conn, m, img) {
 `Size : ${img.width}x${img.height}
 Rating : ${img.rating}
 ID : ${img.id}`,
-    footer: 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ',
+    footer: 'LOSKER',
 
     nativeFlow: [
       {

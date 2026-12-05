@@ -2,7 +2,7 @@
  * ✨ Brat Bahlil
  * -----------------------------
  * Type   : Plugins ESM 
- * Author : Hilman
+ * Author : Eslam Al-Huwaiti
  */
 
 import { createCanvas, loadImage } from "@napi-rs/canvas"
@@ -95,7 +95,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
     })
 
     const pngBuffer = canvas.toBuffer("image/png")
-    const stickerBuffer = await sticker(pngBuffer, false, "ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ", "ʙy ᴇsʟᴀᴍ")
+    const stickerBuffer = await sticker(pngBuffer, false, "LOSKER", "ʙy ᴇsʟᴀᴍ")
 
     if (!stickerBuffer) throw "❌ فشل تحويل الكانفاس لستيكر"
 

@@ -1,7 +1,7 @@
 /**
  * Fitur    : GitHub stalk
  * Type     : Plugins ESM
- * Creator  : Hilman
+ * Creator  : Eslam Al-Huwaiti
  */
 
 let handler = async (m, { text, usedPrefix, command }) => {

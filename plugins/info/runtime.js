@@ -15,7 +15,7 @@ let handler = async (m, { conn }) => {
 ❏ Arch : ${os.arch()}
 ❏ RAM : ${(os.totalmem() / 1024 / 1024).toFixed(0)} MB
 
-✨ Eslam Al-Huwaiti MD`
+✨ LOSKER`
 
     await new Button(conn)
       .setTitle('مدة تشغيل البوت')

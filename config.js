@@ -44,12 +44,12 @@ global.backupGroup = '' // opsional kalo mau kirim backup ke grup tertentu isi i
 /*============= WATERMARK =============*/
 global.readMore = readMore
 global.author = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ'
-global.namebot = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
-global.wm = 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
+global.namebot = 'LOSKER'
+global.wm = 'LOSKER'
 global.watermark = wm
 global.botdate = `⫹⫺ DATE: ${week} ${date}\n⫹⫺ 𝗧𝗶𝗺𝗲: ${wktuwib}`
 global.bottime = `T I M E : ${wktuwib}`
-global.stickpack = `ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ ✦\nPowered by ${namebot}\nwa.me/${nomorbot}`
+global.stickpack = `LOSKER ✦\nPowered by ${namebot}\nwa.me/${nomorbot}`
 global.stickauth = `ʙy ᴇsʟᴀᴍ`
 global.week = `${week} ${date}`
 global.wibb = `${wktuwib}`

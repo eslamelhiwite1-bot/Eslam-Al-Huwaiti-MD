@@ -2,7 +2,7 @@
 * fitur : fakemlduo
 * api : ${global.APIs.xrina}/docs
 * type : plugins esm 
-* creator : hilman 
+* creator : Eslam Al-Huwaiti 
 */
 
 import { downloadContentFromMessage } from 'baileys'

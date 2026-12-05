@@ -2,7 +2,7 @@
    📺 Fitur   : Bilibili Downloader
    📦 Tipe    : Plugin ESM
    🔍 Scrape  : https://nekolabs.my.id/code
-   👤 Author  : Hilman
+   👤 Author  : Eslam Al-Huwaiti
 ──────────────────────────────────────────────*/
 
 import axios from 'axios'

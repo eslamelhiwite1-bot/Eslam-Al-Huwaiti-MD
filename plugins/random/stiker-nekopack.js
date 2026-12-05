@@ -24,7 +24,7 @@ let handler = async (m, { conn, command }) => {
     let url = data.url
 
     // sticker(img, url, packname, author)
-    let buffer = await sticker(false, url, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ')
+    let buffer = await sticker(false, url, 'LOSKER', 'ʙy ᴇsʟᴀᴍ')
     if (!buffer) throw 'فشل إنشاء الستيكر.'
 
     await conn.sendMessage(m.chat, { sticker: buffer }, { quoted: m })

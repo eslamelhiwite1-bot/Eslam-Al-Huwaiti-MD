@@ -22,7 +22,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
     await new ButtonV2(conn)
       .setBody(caption)
-      .setFooter('Eslam Al-Huwaiti MD')
+      .setFooter('LOSKER')
       .setThumbnail(video.thumbnail)
       .addButton('🎵 Audio MP3', `.ytmp3 ${video.url}`)
       .addButton('🎥 فيديو MP4', `.ytmp4 ${video.url}`)

@@ -73,7 +73,7 @@ Contoh:
         { id: 'ownerButton' }
       )
 
-      .setFooter('Eslam Al-Huwaiti MD')
+      .setFooter('LOSKER')
 
     return await rich.send(m.chat, { quoted: m })
   }
@@ -110,7 +110,7 @@ Contoh:
       { id: 'tip' }
     )
 
-    .setFooter('Eslam Al-Huwaiti MD')
+    .setFooter('LOSKER')
 
   await rich.send(m.chat, { quoted: m })
 
@@ -121,7 +121,7 @@ Contoh:
 ❏ Harga : ${paket.price}
 ❏ Waktu : ${new Date().toLocaleString('id-ID')}
 
-Eslam Al-Huwaiti MD`
+LOSKER`
 
   let owner = Array.isArray(global.owner)
     ? global.owner[0]

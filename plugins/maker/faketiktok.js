@@ -9,13 +9,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!/image/i.test(mime)) {
     return m.reply(`Reply sebuah foto dengan caption:
 
-${usedPrefix + command} Hilman|Halo semuanya 😂`)
+${usedPrefix + command} Eslam Al-Huwaiti|Halo semuanya 😂`)
   }
 
   if (!text) {
     return m.reply(`Contoh:
 
-${usedPrefix + command} Hilman|Halo semuanya 😂`)
+${usedPrefix + command} Eslam Al-Huwaiti|Halo semuanya 😂`)
   }
 
   const [username, ...msg] = text.split('|')
@@ -25,7 +25,7 @@ ${usedPrefix + command} Hilman|Halo semuanya 😂`)
     return m.reply(`الصيغة غلط.
 
 مثال:
-${usedPrefix + command} Hilman|أهلا يا جماعة 😂`)
+${usedPrefix + command} Eslam Al-Huwaiti|أهلا يا جماعة 😂`)
   }
 
   await m.react('🕒')

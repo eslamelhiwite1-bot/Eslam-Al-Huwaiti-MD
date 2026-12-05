@@ -51,14 +51,14 @@ let handler = async (m, { conn }) => {
 
 
 ❏ Semua Supporter
-❏ Semua User Eslam Al-Huwaiti MD
+❏ Semua User LOSKER
 `.trim()
 
     await conn.sendMessage(m.chat, {
         text: `${urlB}\n\n${teks}`,
         linkPreview: {
             'matched-text': urlB,
-            title: 'Eslam Al-Huwaiti MD',
+            title: 'LOSKER',
             description: 'Eslam Al-Huwaiti - MD',
             previewType: 0,
             jpegThumbnail: thumb,

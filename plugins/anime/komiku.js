@@ -2,7 +2,7 @@
  * Komiku
  * -----------------------------
  * Type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  * API : https://api.nexray.web.id
  * Note : Install dulu npm install pdfkit
  */

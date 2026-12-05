@@ -19,7 +19,7 @@ let laporan = `🌷 Laporan Pengguna
 ❏ Laporan : ${text}
 ❏ Waktu : ${new Date().toLocaleString('id-ID')}
 
-✨ Eslam Al-Huwaiti MD`
+✨ LOSKER`
 
 await conn.sendMessage(owner + '@s.whatsapp.net', {
 text: laporan

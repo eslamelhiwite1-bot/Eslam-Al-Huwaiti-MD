@@ -60,7 +60,7 @@ if (!input) {
 return m.reply(
 'مثال:\n' +
 usedPrefix + command + ' https://vt.tiktok.com/xxxx\n' +
-usedPrefix + command + ' ryo yamada edit'
+usedPrefix + command + ' LOSKER edit'
 )
 }
 

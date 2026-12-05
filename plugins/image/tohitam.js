@@ -2,7 +2,7 @@
  * to hitam dan lain lain
  * -----------------------------
  * Type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  Api : https://api-faa.my.id
  */
 import axios from "axios"

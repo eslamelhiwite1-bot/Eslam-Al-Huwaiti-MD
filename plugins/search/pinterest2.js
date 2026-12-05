@@ -3,7 +3,7 @@ import pinterest from '../../lib/scrape/pinterest.js'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text?.trim()) {
     return m.reply(
-      `اكتب كلمة البحث.\n\nمثال: *${usedPrefix + command} ryo yamada anime*`
+      `اكتب كلمة البحث.\n\nمثال: *${usedPrefix + command} LOSKER anime*`
     )
   }
 

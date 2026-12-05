@@ -2,7 +2,7 @@
  * Luvyaa
  * -------------------------
  * Type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  * Source scrape : Zynn
  * note : npm install pdfkit sharp
  */

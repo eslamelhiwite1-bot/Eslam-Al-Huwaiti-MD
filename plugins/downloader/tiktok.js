@@ -80,7 +80,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     return m.reply(
       `مثال:\n\n` +
       `${usedPrefix + command} https://vt.tiktok.com/xxxx\n` +
-      `${usedPrefix + command} ryo yamada edit`
+      `${usedPrefix + command} LOSKER edit`
     )
   }
 

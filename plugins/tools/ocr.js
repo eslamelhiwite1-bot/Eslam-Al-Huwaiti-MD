@@ -2,7 +2,7 @@
  * OCR Image (Optical Character Recognition)
  * -----------------------------
  * Type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  * Note : install dulu npm install ocr-space-api-wrapper
  */
 

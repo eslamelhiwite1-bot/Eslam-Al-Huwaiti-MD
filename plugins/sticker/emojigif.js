@@ -6,7 +6,7 @@ let handler = async (m, { conn, args }) => {
 
   try {
     const url = `https://api-faa.my.id/faa/emojigerak?emoji=${encodeURIComponent(text)}`
-    let stiker = await sticker(false, url, 'Eslam Al-Huwaiti - MD', 'By Hilman')
+    let stiker = await sticker(false, url, 'Eslam Al-Huwaiti - MD', 'By Eslam Al-Huwaiti')
 
     await conn.sendFile(m.chat, stiker, 'emoji.webp', '', m)
   } catch (e) {

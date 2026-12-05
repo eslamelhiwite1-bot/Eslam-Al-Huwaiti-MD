@@ -2,7 +2,7 @@
  * IQCV2 Fake Chat iPhone
  * -----------------------------
  * Type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  * API    : https://brat.siputzx.my.id/
  */
 

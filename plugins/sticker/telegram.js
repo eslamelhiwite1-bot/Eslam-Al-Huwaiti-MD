@@ -1,7 +1,7 @@
 /*
 * Fitur : Telegram Sticker to stickerpack
 * Type : Plugins ESM
-* creator : hilman
+* creator : Eslam Al-Huwaiti
 * Note : butuh jszip ke-install di project (npm i jszip)
 */
 
@@ -441,8 +441,8 @@ let handler = async (m, { conn, text, command }) => {
 
     await sendStickerPack(conn, m, res.stickers, {
       name: `✨ ${res.title}`,
-      publisher: 'Hilman',
-      description: 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
+      publisher: 'Eslam Al-Huwaiti',
+      description: 'LOSKER'
     })
 
   } catch (e) {

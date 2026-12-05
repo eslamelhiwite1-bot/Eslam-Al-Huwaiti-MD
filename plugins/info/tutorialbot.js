@@ -40,7 +40,7 @@ let hlmn = `
 ├  Gunakan fitur dengan benar dan seperlunya
 ├  Beri jeda agar bot tetap stabil
 │
-└─「 Eslam Al-Huwaiti MD 」
+└─「 LOSKER 」
 `
 
 conn.reply(m.chat, hlmn.trim(), global.fkontak)

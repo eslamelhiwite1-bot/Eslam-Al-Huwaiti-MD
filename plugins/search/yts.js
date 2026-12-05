@@ -1,6 +1,6 @@
 /*
-creator : hilman 
-ryo Yamada md
+creator : Eslam Al-Huwaiti 
+LOSKER
 */
 
 import yts from 'yt-search'

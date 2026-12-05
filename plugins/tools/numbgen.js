@@ -56,7 +56,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       await conn.sendMessage(m.chat, {
         text: `LUBAN NUMBERS\nNegara: ${negara.toUpperCase()}\nTotal: ${list.length}`,
 
-        footer: 'Eslam Al-Huwaiti MD',
+        footer: 'LOSKER',
 
         nativeFlow: [
           {

@@ -3,7 +3,7 @@ import scraper from '@zenaveline/scraper'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {
     return m.reply(`مثال:
-${usedPrefix + command} أهلا Hilman`)
+${usedPrefix + command} أهلا Eslam Al-Huwaiti`)
   }
 
   await m.react('🕒')

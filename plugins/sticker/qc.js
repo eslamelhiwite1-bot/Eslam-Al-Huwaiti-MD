@@ -325,7 +325,7 @@ ${availableColors}`
 
   const buffer = canvas.toBuffer('image/png')
   const packname = global.stickpack || 'Elaina - MD'
-  const author = global.stickauth || 'Hilman'
+  const author = global.stickauth || 'Eslam Al-Huwaiti'
 
   const stiker = await sticker(buffer, null, packname, author, false)
 

@@ -30,7 +30,7 @@ ${usedPrefix + command} <model> <teks>
 ${Object.keys(AvailableVoices).join(", ")}
 
 Contoh:
-${usedPrefix + command} nahida halo hilman`
+${usedPrefix + command} nahida halo Eslam Al-Huwaiti`
     )
 
   model = model.toLowerCase()

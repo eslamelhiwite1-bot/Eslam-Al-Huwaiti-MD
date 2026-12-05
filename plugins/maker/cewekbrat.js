@@ -3,7 +3,7 @@ import axios from 'axios'
 let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text) {
         return m.reply(`Contoh penggunaan:
-${usedPrefix + command} Halo hilman`)
+${usedPrefix + command} Halo Eslam Al-Huwaiti`)
     }
 
     const url = `${global.APIs.deline}/maker/cewekbrat?text=${encodeURIComponent(text)}`

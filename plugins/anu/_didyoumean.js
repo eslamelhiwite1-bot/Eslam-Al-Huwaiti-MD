@@ -41,7 +41,7 @@ handler.before = async function (m, { match, usedPrefix }) {
           text: `${urlA}${invisible}\n${text}`,
           linkPreview: {
             'matched-text': urlA,
-            title: 'Eslam Al-Huwaiti MD',
+            title: 'LOSKER',
             description: 'WhatsApp Multi Device Bot',
             previewType: 0,
             jpegThumbnail: fs.readFileSync('./media/thumbnail.jpg')

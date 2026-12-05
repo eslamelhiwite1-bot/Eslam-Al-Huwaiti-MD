@@ -172,7 +172,7 @@ let handler = async (m, { conn, text, command }) => {
     }
 
     // Menambahkan Watermark / Exif via lib/core/sticker.js
-    const stickerBuffer = await addExif(rawBuffer, 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ', 'ʙy ᴇsʟᴀᴍ');
+    const stickerBuffer = await addExif(rawBuffer, 'LOSKER', 'ʙy ᴇsʟᴀᴍ');
 
     await conn.sendMessage(m.chat, { sticker: stickerBuffer }, { quoted: m });
   } catch (e) {

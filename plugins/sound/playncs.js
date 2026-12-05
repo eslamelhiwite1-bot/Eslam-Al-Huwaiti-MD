@@ -1,6 +1,6 @@
 /**
   ⊱ ───〔✨ NCS Player 〕─── ⊰
-  │ Author : Hilman 🍁
+  │ Author : Eslam Al-Huwaiti 🍁
   │ Type: Plugins ESM 
   │ Desc: Mainkan & cari lagu dari NCS.io (random, search, play)
   ⊱ ──────────────────────────────── ⊰

@@ -20,7 +20,7 @@ let handler = async (m, extra = {}) => {
         if (link) raw = raw.replace(link, ' ').trim()
         const r = T.extractRange(raw)
         const [pack, auth] = r.rest.includes('|') ? r.rest.split('|').map(x => x.trim()) : [r.rest, '']
-        const packname = pack || global.packname || global.stickpack || 'Eslam Al-Huwaiti MD'
+        const packname = pack || global.packname || global.stickpack || 'LOSKER'
         const author = auth || global.author || global.stickauth || m.pushName || 'Sticker'
         await T.ensurePatched()
         let buf

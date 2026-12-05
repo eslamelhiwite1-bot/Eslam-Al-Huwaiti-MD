@@ -1,7 +1,7 @@
 /*
 * Fitur : Stickerly send stickerpack (EXIF Fix)
 * Type : Plugins ESM 
-* Creator : Hilman
+* Creator : Eslam Al-Huwaiti
 */
 
 import axios from 'axios'

@@ -2,7 +2,7 @@
  *  canvas meledak
  * -----------------------------
  * type   : Plugins ESM
- * creator : Hilman
+ * creator : Eslam Al-Huwaiti
  */
 
 import { createCanvas, loadImage } from '@napi-rs/canvas'

@@ -1,6 +1,6 @@
 /* 
-* creator hilman
-* ryo yamada md
+* creator Eslam Al-Huwaiti
+* LOSKER
 */
 
 import { sticker } from '../../lib/core/sticker.js'
@@ -339,7 +339,7 @@ let handler = async (m, { conn, args, usedPrefix, command, ...restExtra }) => {
   }
   let [packname, ...authorArr] = args.join(' ').split('|')
 
-  packname = packname || global.stickpack || 'ᴇsʟᴀᴍ ᴀʟ-ʜᴜᴡᴀɪᴛɪ - ᴍᴅ'
+  packname = packname || global.stickpack || 'LOSKER'
 
   let author =
     authorArr.join('|') ||
