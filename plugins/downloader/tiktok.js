@@ -31,7 +31,7 @@ async function sendCustomMessage(client, jid, content, options = {}) {
             songId: '244215252974958',
             author: global.author || 'ᴇʟᴀɪɴᴀ ᴍᴜʟᴛɪ ᴅᴇᴠɪᴄᴇ',
             title: global.namebot || 'ᴇʟᴀɪɴᴀ ᴍᴜʟᴛɪ ᴅᴇᴠɪᴄᴇ',
-            artistAttribution: 'https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K',
+            artistAttribution: '',
             countryBlocklist: '',
             isExplicit: false
           }
