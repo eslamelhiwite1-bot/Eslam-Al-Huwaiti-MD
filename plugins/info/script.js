@@ -1,32 +1,13 @@
-let handler = async (m, { conn }) => {
-  const rich = new AIRich(conn)
-    .addText(
-      `أهلاً!
+let handler = async (m) => {
+  await m.reply(
+    `❐═━━═╊⊰👑⊱╉═━━═❐
+*❮🤖↜الاسـم┇ Eslam Al-Huwaiti MD ❯*
+*❮📜↜الاوامـر┇ .الاوامر ❯*
+❐═━━═╊⊰⚜️⊱╉═━━═❐
 
-❏ *Eslam Al-Huwaiti MD* متاح على القناة الرسمية.
-
-دوس على زرار *Channel* عشان توصل للسكريبت.`,
-      { id: 'intro' }
-    )
-    .addReels({
-      profile: 'https://raw.githubusercontent.com/himanackerman/Image/refs/heads/main/1769664206535-179.jpeg',
-      username: 'ryoyamada',
-      thumbnail: 'https://raw.githubusercontent.com/himanackerman/Image/main/1768265694471-117.jpeg',
-      url: 'https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K',
-      verified: true
-    })
-    .addFooterAction(
-      {
-        text: 'Channel',
-        url: 'https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K'
-      },
-      {
-        id: 'footer1'
-      }
-    )
-    .setFooter('Eslam Al-Huwaiti MD')
-
-  await rich.send(m.chat, { quoted: m })
+> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★
+> 𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★`
+  )
 }
 
 handler.help = ['sc', 'script']
