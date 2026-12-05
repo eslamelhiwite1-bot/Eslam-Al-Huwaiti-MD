@@ -50,7 +50,7 @@ ${cleanText(res.title || '-')}
             songId: "244215252974958",
             author: "Elaina - MD",
             title: "\u200B",
-            artistAttribution: "https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K",
+            artistAttribution: "",
             countryBlocklist: "",
             isExplicit: false,
             artworkMediaKey: ""
