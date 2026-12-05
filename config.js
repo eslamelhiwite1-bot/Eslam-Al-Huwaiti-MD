@@ -69,9 +69,7 @@ global.apikey = "-" // apikey / plta lu
 global.capikey = "-" // capikey / pltc lu
 
 /*============= CHANNEL =============*/
-global.linkch = 'https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K'
 global.chId = '120363395114168746@newsletter' // id CH
-global.newsletterName = 'ʀyᴏ yᴀᴍᴀᴅᴀ - ᴍᴅ' // anu 
 
 /*============= TAMPILAN =============*/
 
@@ -224,4 +222,3 @@ watchFile(file, () => {
     console.log(chalk.redBright("Update 'config.js'"))
     import(`${file}?update=${Date.now()}`)
 })
-
