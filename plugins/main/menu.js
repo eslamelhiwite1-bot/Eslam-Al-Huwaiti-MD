@@ -156,12 +156,6 @@ ${global.dmenuf || '┗––––––––––✦'}
         btn
           .addReply('All Menu', `${usedPrefix}${command} all`, { icon: 'REVIEW' })
           .addReply('Owner', `${usedPrefix}owner`, { icon: 'DEFAULT' })
-          .addUrl(
-            'Channel',
-            'https://whatsapp.com/channel/0029VbAYjQgKrWQulDTYcg2K',
-            true,
-            { icon: 'PROMOTION' }
-          )
           .setParams({
             limited_time_offer: {
               text: `${botname}!`,
