@@ -132,6 +132,11 @@ function sessionRegistered() {
 }
 http.createServer((req, res) => {
   if (req.url && req.url.startsWith('/pair')) {
+    const pairToken = process.env.PAIR_TOKEN || '';
+    if (!pairToken || new URL(req.url, 'http://x').searchParams.get('t') !== pairToken) {
+      res.writeHead(404, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
+      return res.end('Not found');
+    }
     let note = '';
     if (req.url.includes('go=1')) {
       if (sessionRegistered()) note = 'Already linked. Nothing to do.';
