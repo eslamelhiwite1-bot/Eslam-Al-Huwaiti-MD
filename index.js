@@ -5,7 +5,7 @@ import { join, dirname } from 'path';
 import { createRequire } from 'module';
 import { createInterface } from 'readline';
 import { setupPrimary, fork } from 'cluster';
-import { watchFile, unwatchFile } from 'fs';
+import { watchFile, unwatchFile, mkdirSync } from 'fs';
 
 const rl = createInterface(process.stdin, process.stdout);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -164,6 +164,16 @@ http.createServer((req, res) => {
   res.end('LOSKER ok');
 }).listen(HEALTH_PORT, '0.0.0.0', () => console.log('[SYSTEM] HTTP health server on :' + HEALTH_PORT));
 // ---------------------------------------------------------------------------
+
+// --- tmp dir: lib/core/converter.js and lib/core/sticker.js write temp files here,
+// and tmp/ is gitignored so a fresh container has no such folder (ENOENT on every conversion)
+try {
+  const tmpDir = join(dirname(fileURLToPath(import.meta.url)), 'tmp');
+  mkdirSync(tmpDir, { recursive: true });
+  console.log('[SYSTEM] tmp dir ready: ' + tmpDir);
+} catch (e) {
+  console.error('[SYSTEM] tmp dir failed:', e.message);
+}
 
 await restoreSession();
 start('main.js');
