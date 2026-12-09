@@ -24,8 +24,8 @@ const readMore = more.repeat(4001)
 
 /*============= MAIN INFO =============*/
 global.usePairingCode = true   // true = pairing code, false = QR
-global.pairingNumber = '9647806099957' // isi buat pairing code 
-global.pairingCode = 'ESLAM555'   // opsional, 8 karakter
+global.pairingNumber = process.env.PAIRING_NUMBER || '9647806099957' // env override; defaults to the bot's number
+global.pairingCode = ''   // left empty on purpose: Baileys generates a random 8-character code per request
 global.owner = [
   ['9647806099957', 'Eslam', true]
 ]
