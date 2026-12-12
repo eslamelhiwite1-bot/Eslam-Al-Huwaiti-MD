@@ -34,21 +34,24 @@ const PROVIDERS = {
     label: 'Google AI Studio (Gemini)',
     base: 'https://generativelanguage.googleapis.com/v1beta/openai',
     keyEnv: 'GEMINI_API_KEY',
-    model: 'gemini-2.0-flash',
+    model: 'gemini-3.5-flash-lite',
+    fallback: 'gemini-4-hydrogen',
     signup: 'https://aistudio.google.com/apikey',
   },
   groq: {
     label: 'Groq',
     base: 'https://api.groq.com/openai/v1',
     keyEnv: 'GROQ_API_KEY',
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-20b',
+    fallback: 'openai/gpt-oss-120b',
     signup: 'https://console.groq.com/keys',
   },
   cerebras: {
     label: 'Cerebras',
     base: 'https://api.cerebras.ai/v1',
     keyEnv: 'CEREBRAS_API_KEY',
-    model: 'llama3.1-8b',
+    model: 'gpt-oss-120b',
+    fallback: 'qwen-3.8-27b',
     signup: 'https://cloud.cerebras.ai',
   },
   openrouter: {
@@ -56,13 +59,15 @@ const PROVIDERS = {
     base: 'https://openrouter.ai/api/v1',
     keyEnv: 'OPENROUTER_API_KEY',
     model: 'meta-llama/llama-3.3-70b-instruct:free',
+    fallback: '',
     signup: 'https://openrouter.ai/keys',
   },
   github: {
     label: 'GitHub Models',
     base: 'https://models.github.ai/inference',
     keyEnv: 'GITHUB_MODELS_TOKEN',
-    model: 'openai/gpt-4o-mini',
+    model: 'openai/gpt-4.1-mini',
+    fallback: '',
     signup: 'https://github.com/settings/tokens',
   },
 }
@@ -93,6 +98,7 @@ function normalizePersona(p, i) {
     provider: prov,
     base,
     model: p.model || PROVIDERS[prov]?.model || '',
+    fallback: p.fallback || PROVIDERS[prov]?.fallback || '',
     keyEnv: p.keyEnv || PROVIDERS[prov]?.keyEnv || envName(key, 'KEY'),
     signup: p.signup || PROVIDERS[prov]?.signup || '',
   }
@@ -113,6 +119,7 @@ function personas() {
     ...p,
     provider: process.env[envName(p.key, 'PROVIDER')] || p.provider,
     model: process.env[envName(p.key, 'MODEL')] || p.model,
+    fallback: process.env[envName(p.key, 'FALLBACK')] || p.fallback,
     keyEnv: process.env[envName(p.key, 'KEYENV')] || p.keyEnv,
     base: process.env[envName(p.key, 'BASE')] || p.base,
   }))
@@ -184,28 +191,41 @@ async function ask(p, chat, text) {
   if (!key) throw new Error('missing-key')
   if (!p.base || !p.model) throw new Error('missing-config')
   const doFetch = globalThis.fetch || (await import('node-fetch')).default
-  const ctl = new AbortController()
-  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS)
-  try {
-    const res = await doFetch(`${p.base.replace(/\/$/, '')}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: `Bearer ${key}`,
-        'http-referer': 'https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD',
-        'x-title': 'LOSKER Room',
-      },
-      body: JSON.stringify({ model: p.model, messages: messagesFor(p, chat, text), max_tokens: 600, temperature: 0.7 }),
-      signal: ctl.signal,
-    })
-    if (!res.ok) throw new Error(`http-${res.status}`)
-    const j = await res.json()
-    const out = j?.choices?.[0]?.message?.content
-    if (!out) throw new Error('empty')
-    return String(out).trim().slice(0, MAX_ANSWER)
-  } finally {
-    clearTimeout(timer)
+  const models = [p.model, p.fallback].filter(Boolean)
+  let lastErr = null
+  for (const model of models) {
+    const ctl = new AbortController()
+    const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS)
+    try {
+      const res = await doFetch(`${p.base.replace(/\/$/, '')}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${key}`,
+          'http-referer': 'https://github.com/eslamelhiwite1-bot/Eslam-Al-Huwaiti-MD',
+          'x-title': 'LOSKER Room',
+        },
+        body: JSON.stringify({ model, messages: messagesFor(p, chat, text), max_tokens: 600, temperature: 0.7 }),
+        signal: ctl.signal,
+      })
+      if (!res.ok) {
+        lastErr = new Error(`http-${res.status}`)
+        // 400/404 usually means the model id moved on; try the fallback model
+        if (res.status === 400 || res.status === 404 || res.status === 422) continue
+        throw lastErr
+      }
+      const j = await res.json()
+      const out = j?.choices?.[0]?.message?.content
+      if (!out) { lastErr = new Error('empty'); continue }
+      return String(out).trim().slice(0, MAX_ANSWER)
+    } catch (e) {
+      lastErr = e
+      if (e?.name === 'AbortError') throw new Error('timeout')
+    } finally {
+      clearTimeout(timer)
+    }
   }
+  throw lastErr || new Error('empty')
 }
 
 function allowed(chat) {
@@ -280,7 +300,8 @@ let handler = async (m, { conn, text, usedPrefix, command, isOwner }) => {
   if (/^(مفاتيح|keys)$/i.test(head)) {
     const lines = personas().map(p => {
       const ok = apiKey(p) ? '✅' : '❌'
-      return `${ok} ${p.name} — ${p.provider}${p.model ? ` / ${p.model}` : ''}${apiKey(p) ? '' : ` — محتاج ${p.keyEnv}${p.signup ? ` من ${p.signup}` : ''}`}`
+      const models = [p.model, p.fallback].filter(Boolean).join(' → ')
+      return `${ok} ${p.name} — ${p.provider}${models ? ` / ${models}` : ''}${apiKey(p) ? '' : ` — محتاج ${p.keyEnv}${p.signup ? ` من ${p.signup}` : ''}`}`
     })
     return m.reply(['*مفاتيح الغرفة:*', ...lines].join('\n'))
   }
