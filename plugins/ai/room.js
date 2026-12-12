@@ -130,13 +130,19 @@ function apiKey(p) {
   return process.env[p.keyEnv] || process.env[PROVIDERS[p.provider]?.keyEnv || ''] || ''
 }
 
-function roomOf(chat) {
+function roomOf(chat, create = false) {
   try {
     const chats = global.db?.data?.chats
     if (!chats) return null
-    if (!chats[chat]) chats[chat] = {}
+    if (!chats[chat]) {
+      if (!create) return null
+      chats[chat] = {}
+    }
     const c = chats[chat]
-    if (!c.room || typeof c.room !== 'object') c.room = { on: false, off: {} }
+    if (!c.room || typeof c.room !== 'object') {
+      if (!create) return null
+      c.room = { on: false, off: {} }
+    }
     if (!c.room.off || typeof c.room.off !== 'object') c.room.off = {}
     return c.room
   } catch (e) {
@@ -226,7 +232,7 @@ function header(p) {
 
 let handler = async (m, { conn, text, usedPrefix, command, isOwner }) => {
   if (!isOwner) return m.reply('الأمر ده للمالك بس.')
-  const room = roomOf(m.chat)
+  const room = roomOf(m.chat, true)
   if (!room) return m.reply('قاعدة البيانات مش جاهزة، جرب تاني بعد لحظة.')
   const arg = String(text || '').trim()
   const [head, ...rest] = arg.split(/\s+/).filter(Boolean)
@@ -291,7 +297,7 @@ handler.before = async function (m, { isOwner }) {
     if (!text || m.isBaileys || m.key?.fromMe) return false
     if (text.startsWith('.') || text.startsWith('/') || text.startsWith('#') || text.startsWith('!')) return false
     if (m.isGroup && !isOwner) return false
-    const room = roomOf(m.chat)
+    const room = roomOf(m.chat, true)
     if (!room || !room.on) return false
     if (!allowed(m.chat)) return false
 
