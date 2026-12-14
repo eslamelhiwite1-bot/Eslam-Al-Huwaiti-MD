@@ -240,7 +240,7 @@ let nextCodeAt = 0
 let reconnecting = false
 let stopped = false
 
-export const getState = () => ({ ...state, owner: OWNER, pairingNumber: NUMBER })
+export const getState = () => ({ ...state, owner: OWNER, pairingNumber: NUMBER, nextAttemptAt: nextCodeAt ? new Date(nextCodeAt).toISOString() : null })
 
 const store = createSessionStore({ dir: DIR, collection: 'sessions' })
 
@@ -359,6 +359,22 @@ async function connect() {
       const loggedOut = code === (DisconnectReason?.loggedOut ?? 401)
       log('connection closed, status', code, loggedOut ? '(logged out)' : '')
       if (loggedOut) {
+        if (authState && !authState.creds.registered) {
+          // A 408 during pairing makes Baileys reconnect with the half-finished pairing
+          // creds and WhatsApp answers 401. Clear them and start a fresh pairing attempt.
+          log('pairing attempt rejected (401) while unpaired; clearing pairing creds and retrying')
+          try {
+            delete authState.creds.me
+            delete authState.creds.pairingCode
+            if (saveCreds) await saveCreds()
+          } catch (e) { log('could not clear pairing creds:', e.message) }
+          nextCodeAt = Date.now() + 20000
+          if (!reconnecting) {
+            reconnecting = true
+            setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, 12000)
+          }
+          return
+        }
         stopped = true
         log('logged out: not reconnecting. The stored session is kept by the guard; a new pairing code is needed.')
         return
@@ -445,7 +461,7 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === '/bridge/status' && req.method === 'GET') {
         const state = getState()
         const pending = await pendingCount().catch(() => null)
-        return json(res, 200, { ok: true, ...state, pending })
+        return json(res, 200, { ok: true, ...state, pending, nextAttemptAt: nextCodeAt ? new Date(nextCodeAt).toISOString() : null })
       }
 
       if (url.pathname === '/bridge/pending' && req.method === 'GET') {
