@@ -5,6 +5,7 @@
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import * as B from 'baileys'
 import pino from 'pino'
 import { MongoClient } from 'mongodb'
@@ -192,6 +193,8 @@ export async function saveInbound({ msg_id, ts, text }) {
   )
 }
 
+const REPLY_TTL_MS = 15 * 60 * 1000
+
 export async function takePending(limit = 50) {
   const c = await inbox()
   const docs = await c.find({ claimed: false }).sort({ ts: 1 }).limit(limit).toArray()
@@ -201,7 +204,36 @@ export async function takePending(limit = 50) {
       { $set: { claimed: true, claimed_at: new Date() } }
     )
   }
-  return docs.map(d => ({ msg_id: d.msg_id, ts: d.ts, text: d.text }))
+  const out = []
+  for (const d of docs) {
+    const fresh = d.reply_token && d.reply_token_at && (Date.now() - new Date(d.reply_token_at).getTime() < REPLY_TTL_MS)
+    let token = d.reply_token
+    if (!fresh) {
+      token = crypto.randomBytes(16).toString('hex')
+      await c.updateOne({ _id: d._id }, { $set: { reply_token: token, reply_token_at: new Date() } })
+    }
+    out.push({ msg_id: d.msg_id, ts: d.ts, text: d.text, reply_token: token })
+  }
+  return out
+}
+
+export async function findReplyToken(token) {
+  if (!token) return null
+  const c = await inbox()
+  const doc = await c.findOne({ reply_token: token })
+  if (!doc) return null
+  const at = doc.reply_token_at ? new Date(doc.reply_token_at).getTime() : 0
+  if (!at || Date.now() - at > REPLY_TTL_MS) return null
+  return doc
+}
+
+export async function consumeReplyToken(token) {
+  const doc = await findReplyToken(token)
+  if (!doc) return null
+  const c = await inbox()
+  const res = await c.updateOne({ _id: doc._id, reply_token: token }, { $set: { reply_token: null, replied_at: new Date() } })
+  if (!res.modifiedCount) return null
+  return doc
 }
 
 export async function pendingCount() {
@@ -429,20 +461,12 @@ export async function sendText(text) {
 // HTTP bridge so Instinct can read the user's messages and reply from that number.
 
 const PORT = Number(process.env.PORT || 3000)
-const TOKEN = process.env.BRIDGE_TOKEN || ''
+const BRIDGE_PATH = String(process.env.BRIDGE_PATH || '').trim()
 
 const json = (res, code, body) => {
   const data = JSON.stringify(body)
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
   res.end(data)
-}
-
-const authorized = (req, url) => {
-  if (!TOKEN) return false
-  const header = req.headers['x-bridge-token']
-  const bearer = req.headers['authorization'] || ''
-  const query = url ? url.searchParams.get('token') : null
-  return header === TOKEN || bearer === `Bearer ${TOKEN}` || query === TOKEN
 }
 
 const readBody = (req) => new Promise((resolve, reject) => {
@@ -460,13 +484,15 @@ const readBody = (req) => new Promise((resolve, reject) => {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', 'http://localhost')
+    const parts = url.pathname.split('/').filter(Boolean)
 
     if (url.pathname === '/' || url.pathname === '/health') {
       res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
       return res.end('LOSKER bridge ok')
     }
 
-    if (url.pathname === '/bridge/health' && req.method === 'GET') {
+    // public, safe for a watcher: no secrets, no message content
+    if (parts.length === 2 && parts[0] === 'bridge' && parts[1] === 'health') {
       const state = getState()
       const pending = await pendingCount().catch(() => null)
       const digitsOnly = String(state.number || '').split('@')[0].split(':')[0].replace(/\D/g, '')
@@ -474,32 +500,18 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { linked: Boolean(state.linked), number_masked: masked, pending })
     }
 
-    if (url.pathname.startsWith('/bridge/')) {
-      if (!authorized(req, url)) return json(res, 401, { error: 'unauthorized' })
+    if (parts.length === 3 && parts[0] === 'bridge' && BRIDGE_PATH && parts[1] === BRIDGE_PATH) {
+      const action = parts[2]
 
-      if (url.pathname === '/bridge/status' && req.method === 'GET') {
-        const state = getState()
-        const pending = await pendingCount().catch(() => null)
-        return json(res, 200, { ok: true, ...state, pending, nextAttemptAt: nextCodeAt ? new Date(nextCodeAt).toISOString() : null })
-      }
-
-      if (url.pathname === '/bridge/pair' && req.method === 'POST') {
-        try {
-          const code = await pairNow()
-          return json(res, 200, { ok: true, code, at: new Date().toISOString() })
-        } catch (e) {
-          return json(res, 503, { ok: false, error: e.message })
-        }
-      }
-
-      if (url.pathname === '/bridge/pending' && req.method === 'GET') {
+      if (action === 'pending' && req.method === 'GET') {
         const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100)
         const messages = await takePending(limit)
         return json(res, 200, { ok: true, count: messages.length, messages })
       }
 
-      if (url.pathname === '/bridge/send' && (req.method === 'POST' || req.method === 'GET')) {
+      if (action === 'send' && (req.method === 'GET' || req.method === 'POST')) {
         let text = ''
+        let replyToken = url.searchParams.get('reply_token') || ''
         if (req.method === 'GET') {
           text = (url.searchParams.get('text') || '').trim()
         } else {
@@ -507,12 +519,32 @@ const server = http.createServer(async (req, res) => {
           let body = {}
           try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
           text = typeof body.text === 'string' ? body.text.trim() : ''
+          if (body.reply_token) replyToken = String(body.reply_token)
         }
         if (!text) return json(res, 400, { error: 'text is required' })
         if (text.length > 4000) return json(res, 400, { error: 'text too long' })
+        if (!replyToken) return json(res, 400, { error: 'reply_token is required' })
+        const doc = await findReplyToken(replyToken)
+        if (!doc) return json(res, 410, { error: 'reply_token is invalid, expired or already used' })
         try {
           const id = await sendText(text)
-          return json(res, 200, { ok: true, id })
+          await consumeReplyToken(replyToken)
+          return json(res, 200, { ok: true, id, msg_id: doc.msg_id })
+        } catch (e) {
+          return json(res, 503, { ok: false, error: e.message })
+        }
+      }
+
+      if (action === 'status' && req.method === 'GET') {
+        const state = getState()
+        const pending = await pendingCount().catch(() => null)
+        return json(res, 200, { ok: true, ...state, pending })
+      }
+
+      if (action === 'pair' && req.method === 'POST') {
+        try {
+          const code = await pairNow()
+          return json(res, 200, { ok: true, code, at: new Date().toISOString() })
         } catch (e) {
           return json(res, 503, { ok: false, error: e.message })
         }
