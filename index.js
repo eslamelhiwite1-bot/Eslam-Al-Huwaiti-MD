@@ -464,7 +464,7 @@ const PORT = Number(process.env.PORT || 3000)
 // The public path segment is derived from a seed that only lives in the Render env,
 // so rotating it is a code change here (bump BRIDGE_SALT) and never needs the seed
 // to be handled or re-entered anywhere.
-const BRIDGE_SEED = String(process.env.BRIDGE_PATH || '').trim()
+const BRIDGE_SEED = String(process.env.BRIDGE_SEED || process.env.BRIDGE_PATH || '').trim()
 const BRIDGE_SALT = 'v2'
 const BRIDGE_PATH = BRIDGE_SEED
   ? crypto.createHash('sha256').update(BRIDGE_SEED + ':' + BRIDGE_SALT).digest('hex').slice(0, 32)
