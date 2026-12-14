@@ -218,6 +218,10 @@ const useMultiFileAuthState = B.useMultiFileAuthState || (B.default && B.default
 const fetchLatestBaileysVersion = B.fetchLatestBaileysVersion || (B.default && B.default.fetchLatestBaileysVersion)
 const makeCacheableSignalKeyStore = B.makeCacheableSignalKeyStore || (B.default && B.default.makeCacheableSignalKeyStore)
 const DisconnectReason = B.DisconnectReason || (B.default && B.default.DisconnectReason)
+const Browsers = B.Browsers || (B.default && B.default.Browsers)
+// WhatsApp's pairing-code flow rejects a custom browser label with 400 bad-request,
+// so the socket must present a canonical one.
+const BROWSER = (Browsers && Browsers.ubuntu) ? Browsers.ubuntu('Chrome') : ['Ubuntu', 'Chrome', '22.04.4']
 
 const digits = (v) => String(v || '').replace(/\D/g, '')
 const NUMBER = digits(process.env.PAIRING_NUMBER || '9647801263726')
@@ -310,7 +314,9 @@ async function connect() {
   const auth = await useMultiFileAuthState(DIR)
   authState = auth.state
   saveCreds = auth.saveCreds
-  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }))
+  let version
+  try { ({ version } = await fetchLatestBaileysVersion()) } catch (e) { log('fetchLatestBaileysVersion failed:', e.message) }
+  log('baileys version:', JSON.stringify(version), 'browser:', JSON.stringify(BROWSER))
   const logger = pino({ level: 'silent' })
 
   sock = makeWASocket({
@@ -320,7 +326,7 @@ async function connect() {
       creds: authState.creds,
       keys: makeCacheableSignalKeyStore(authState.keys, logger)
     },
-    browser: ['LOSKER Bridge', 'Chrome', '1.0.0'],
+    browser: BROWSER,
     printQRInTerminal: false,
     markOnlineOnConnect: false,
     syncFullHistory: false,
@@ -361,7 +367,7 @@ async function connect() {
   })
 
   if (!authState.creds.registered) {
-    await new Promise(r => setTimeout(r, 3000))
+    await new Promise(r => setTimeout(r, 5000))
     await requestCode()
   }
 }
