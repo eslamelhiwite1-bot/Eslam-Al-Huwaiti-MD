@@ -227,6 +227,9 @@ const digits = (v) => String(v || '').replace(/\D/g, '')
 const NUMBER = digits(process.env.PAIRING_NUMBER || '9647801263726')
 const OWNER = digits(process.env.BRIDGE_OWNER || '201033284645')
 const DIR = process.env.HAMDAN_SESSION_DIR || './sessions/hamdan'
+// Pairing is on demand: a code is only requested when POST /bridge/pair is called,
+// so an expiring code never wastes WhatsApp's pairing rate limit.
+const AUTO_PAIR = process.env.AUTO_PAIR === '1'
 
 const log = (...a) => console.log('[bridge]', ...a)
 const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0 }
@@ -294,9 +297,9 @@ async function onMessages({ messages, type }) {
   }
 }
 
-async function requestCode() {
-  if (!sock || authState?.creds?.registered) return
-  if (Date.now() - lastCodeAt < 20000) return
+async function requestCode(force = false) {
+  if (!sock || authState?.creds?.registered) throw new Error('already linked')
+  if (!force && Date.now() - lastCodeAt < 20000) throw new Error('cooldown, try again in a moment')
   lastCodeAt = Date.now()
   try {
     const raw = await sock.requestPairingCode(NUMBER)
@@ -306,11 +309,13 @@ async function requestCode() {
     nextCodeAt = Date.now() + 15 * 60 * 1000
     console.log(`Pairing Code : ${code}`)
     log(`pairing code for +${NUMBER} printed at ${new Date().toISOString()} (valid about 1-3 minutes)`)
+    return code
   } catch (e) {
     const msg = e?.message || String(e)
     log('requestPairingCode failed:', msg)
     nextCodeAt = Date.now() + (msg.includes('rate-overlimit') ? 20 : 10) * 60 * 1000
     log('backing off, next attempt at', new Date(nextCodeAt).toISOString())
+    throw e
   }
 }
 
@@ -387,9 +392,9 @@ async function connect() {
     }
   })
 
-  if (!authState.creds.registered) {
+  if (!authState.creds.registered && AUTO_PAIR) {
     await new Promise(r => setTimeout(r, 5000))
-    await requestCode()
+    await requestCode().catch(() => {})
   }
 }
 
@@ -397,13 +402,18 @@ export async function startBot() {
   await store.restore()
   await connect()
   // keep a fresh code available while unpaired: if the code lapses, reconnect and print a new one
-  setInterval(async () => {
+  if (AUTO_PAIR) setInterval(async () => {
     if (stopped || state.linked || !sock) return
     if (!authState || authState.creds.registered) return
     if (Date.now() < nextCodeAt) return
     log('requesting a fresh pairing code')
-    await requestCode()
+    await requestCode().catch(() => {})
   }, 60000)
+}
+
+export async function pairNow() {
+  if (state.linked) throw new Error('already linked')
+  return requestCode(true)
 }
 
 export async function sendText(text) {
@@ -462,6 +472,15 @@ const server = http.createServer(async (req, res) => {
         const state = getState()
         const pending = await pendingCount().catch(() => null)
         return json(res, 200, { ok: true, ...state, pending, nextAttemptAt: nextCodeAt ? new Date(nextCodeAt).toISOString() : null })
+      }
+
+      if (url.pathname === '/bridge/pair' && req.method === 'POST') {
+        try {
+          const code = await pairNow()
+          return json(res, 200, { ok: true, code, at: new Date().toISOString() })
+        } catch (e) {
+          return json(res, 503, { ok: false, error: e.message })
+        }
       }
 
       if (url.pathname === '/bridge/pending' && req.method === 'GET') {
