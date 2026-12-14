@@ -486,7 +486,12 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url || '/', 'http://localhost')
     const parts = url.pathname.split('/').filter(Boolean)
     // Never log the query string: message text and reply tokens travel there.
-    res.on('finish', () => console.log(`[bridge] ${req.method} ${url.pathname} -> ${res.statusCode}`))
+    res.on('finish', () => {
+      const safePath = (BRIDGE_PATH && parts[0] === 'bridge' && parts[1] === BRIDGE_PATH)
+        ? '/bridge/[seg]' + (parts[2] ? '/' + parts[2] : '')
+        : url.pathname
+      console.log(`[bridge] ${req.method} ${safePath} -> ${res.statusCode}`)
+    })
 
     if (url.pathname === '/' || url.pathname === '/health') {
       res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
