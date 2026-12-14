@@ -322,7 +322,7 @@ async function onMessages({ messages, type }) {
       const text = extractText(msg.message)
       if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
       await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
-      log('stored inbound', msg.key.id, JSON.stringify(text.slice(0, 60)))
+      log('stored inbound', msg.key.id, 'chars=' + text.length)
     } catch (e) {
       log('inbound error:', e.message)
     }
@@ -485,6 +485,8 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', 'http://localhost')
     const parts = url.pathname.split('/').filter(Boolean)
+    // Never log the query string: message text and reply tokens travel there.
+    res.on('finish', () => console.log(`[bridge] ${req.method} ${url.pathname} -> ${res.statusCode}`))
 
     if (url.pathname === '/' || url.pathname === '/health') {
       res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
@@ -529,6 +531,7 @@ const server = http.createServer(async (req, res) => {
         try {
           const id = await sendText(text)
           await consumeReplyToken(replyToken)
+          console.log('[bridge] replied to', doc.msg_id, 'as', id)
           return json(res, 200, { ok: true, id, msg_id: doc.msg_id })
         } catch (e) {
           return json(res, 503, { ok: false, error: e.message })
