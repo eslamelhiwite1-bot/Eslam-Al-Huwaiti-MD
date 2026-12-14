@@ -236,6 +236,7 @@ let saveCreds = null
 let authState = null
 let attempts = 0
 let lastCodeAt = 0
+let nextCodeAt = 0
 let reconnecting = false
 let stopped = false
 
@@ -302,10 +303,14 @@ async function requestCode() {
     const code = (raw && raw.match && raw.match(/.{1,4}/g)) ? raw.match(/.{1,4}/g).join('-') : raw
     state.lastCode = code
     state.codeAt = Date.now()
+    nextCodeAt = Date.now() + 15 * 60 * 1000
     console.log(`Pairing Code : ${code}`)
     log(`pairing code for +${NUMBER} printed at ${new Date().toISOString()} (valid about 1-3 minutes)`)
   } catch (e) {
-    log('requestPairingCode failed:', e.message)
+    const msg = e?.message || String(e)
+    log('requestPairingCode failed:', msg)
+    nextCodeAt = Date.now() + (msg.includes('rate-overlimit') ? 20 : 10) * 60 * 1000
+    log('backing off, next attempt at', new Date(nextCodeAt).toISOString())
   }
 }
 
@@ -379,11 +384,10 @@ export async function startBot() {
   setInterval(async () => {
     if (stopped || state.linked || !sock) return
     if (!authState || authState.creds.registered) return
-    if (Date.now() - state.codeAt < 150000) return
-    log('pairing code looks stale, requesting a new one')
-    try { sock.end(undefined) } catch {}
-    if (!reconnecting) { reconnecting = true; setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, 2000) }
-  }, 30000)
+    if (Date.now() < nextCodeAt) return
+    log('requesting a fresh pairing code')
+    await requestCode()
+  }, 60000)
 }
 
 export async function sendText(text) {
