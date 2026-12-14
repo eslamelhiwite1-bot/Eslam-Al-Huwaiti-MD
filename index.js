@@ -437,11 +437,12 @@ const json = (res, code, body) => {
   res.end(data)
 }
 
-const authorized = (req) => {
+const authorized = (req, url) => {
   if (!TOKEN) return false
   const header = req.headers['x-bridge-token']
   const bearer = req.headers['authorization'] || ''
-  return header === TOKEN || bearer === `Bearer ${TOKEN}`
+  const query = url ? url.searchParams.get('token') : null
+  return header === TOKEN || bearer === `Bearer ${TOKEN}` || query === TOKEN
 }
 
 const readBody = (req) => new Promise((resolve, reject) => {
@@ -465,8 +466,16 @@ const server = http.createServer(async (req, res) => {
       return res.end('LOSKER bridge ok')
     }
 
+    if (url.pathname === '/bridge/health' && req.method === 'GET') {
+      const state = getState()
+      const pending = await pendingCount().catch(() => null)
+      const digitsOnly = String(state.number || '').split('@')[0].split(':')[0].replace(/\D/g, '')
+      const masked = digitsOnly ? '••••' + digitsOnly.slice(-4) : null
+      return json(res, 200, { linked: Boolean(state.linked), number_masked: masked, pending })
+    }
+
     if (url.pathname.startsWith('/bridge/')) {
-      if (!authorized(req)) return json(res, 401, { error: 'unauthorized' })
+      if (!authorized(req, url)) return json(res, 401, { error: 'unauthorized' })
 
       if (url.pathname === '/bridge/status' && req.method === 'GET') {
         const state = getState()
