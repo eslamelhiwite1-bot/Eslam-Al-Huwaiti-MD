@@ -1,169 +1,477 @@
-import yargs from 'yargs';
-import chalk from 'chalk';
-import { fileURLToPath } from 'url';
-import { join, dirname } from 'path';
-import { createRequire } from 'module';
-import { createInterface } from 'readline';
-import { setupPrimary, fork } from 'cluster';
-import { watchFile, unwatchFile } from 'fs';
+// LOSKER bridge service — one WhatsApp socket on the حمدان line (+9647801263726)
+// plus a small HTTP bridge so Instinct can read the user's DMs and reply.
+// Session state lives in MongoDB Atlas (db losker_hamdan) so the link survives
+// Render restarts, redeploys and free-tier sleep.
+import http from 'node:http'
+import fs from 'node:fs'
+import path from 'node:path'
+import * as B from 'baileys'
+import pino from 'pino'
+import { MongoClient } from 'mongodb'
 
-const rl = createInterface(process.stdin, process.stdout);
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const require = createRequire(__dirname);
-const { name, author } = require(join(__dirname, './package.json'));
 
-console.log(chalk.hex('#9b5cff')('┌──────────────────────────────────────┐'))
-console.log(chalk.magentaBright('│                                      │'))
-console.log(chalk.cyanBright.bold('│   ██████╗ ██╗   ██╗ ██████╗          │'))
-console.log(chalk.cyanBright.bold('│   ██╔══██╗╚██╗ ██╔╝██╔═══██╗         │'))
-console.log(chalk.yellowBright.bold('│   ██████╔╝ ╚████╔╝ ██║   ██║         │'))
-console.log(chalk.yellowBright.bold('│   ██╔══██╗  ╚██╔╝  ██║   ██║         │'))
-console.log(chalk.greenBright.bold('│   ██║  ██║   ██║   ╚██████╔╝         │'))
-console.log(chalk.greenBright.bold('│   ╚═╝  ╚═╝   ╚═╝    ╚═════╝          │'))
-console.log(chalk.magentaBright('│                                      │'))
-console.log(chalk.hex('#9b5cff')('├──────────────────────────────────────┤'))
-console.log(chalk.white(`│ Bot Name : ${name || 'LOSKER'}           │`))
-console.log(chalk.white(`│ Author   : @${author.name || author || 'Eslam Al-Huwaiti'}               │`))
-console.log(chalk.hex('#9b5cff')('└──────────────────────────────────────┘'))
-console.log(chalk.green('🎸 [SYSTEM] LOSKER is booting up...\n'));
+// ===== session store =====
+// Session storage for the حمدان bridge socket.
+// Keeps ./sessions/hamdan (Baileys auth state) in MongoDB Atlas so the link
+// survives Render restarts, redeploys and free-tier sleep.
+//
+// Guards:
+//  - never overwrite a stored creds.json that is registered with an unregistered one
+//  - never delete a stored creds.json that is registered
+//  - one rolling daily backup copy of creds.json in <collection>_backup
 
-let isRunning = false;
-let worker = null;
-let manualReset = false;
-let restartTimer = null;
-let crashStreak = 0;
+const HOST = process.env.MONGODB_HOST || 'cluster0.eym8ac5.mongodb.net'
+const USER = process.env.MONGODB_USER || 'wabot'
+const PASS = process.env.MONGODB_PASSWORD
+const URI = process.env.MONGODB_URI ||
+  (PASS ? `mongodb+srv://${encodeURIComponent(USER)}:${encodeURIComponent(PASS)}@${HOST}/?retryWrites=true&w=majority` : '')
 
-const MIN_DELAY = 3000;
-const MAX_DELAY = 30000;
-const STABLE_AFTER = 10000;
+export const HAMDAN_DB = process.env.HAMDAN_DB || 'losker_hamdan'
+export const hasMongo = () => Boolean(URI)
 
-const opts = yargs(process.argv.slice(2)).exitProcess(false).parse();
-
-if (!opts['test']) {
-  rl.on('line', line => {
-    worker?.emit('message', line.trim());
-  });
+let client = null
+export async function getDb(name = HAMDAN_DB) {
+  if (!URI) throw new Error('no MongoDB URI configured')
+  if (!client) {
+    client = new MongoClient(URI, { serverSelectionTimeoutMS: 15000 })
+    await client.connect()
+  }
+  return client.db(name)
 }
 
-// --- pairing code capture (shown on /pair of the health page) ----------------
-const pairLines = [];
-let pairWindowUntil = 0;
-function scanOutput(buf) {
-  const text = String(buf).replace(/\x1b\[[0-9;]*m/g, '');
-  for (const line of text.split(/\r?\n/)) {
-    if (Date.now() < pairWindowUntil && line.trim() && line.length < 400) {
-      pairLines.push({ at: Date.now(), line: line.trim() });
-      if (pairLines.length > 80) pairLines.shift();
+const registered = (data) => {
+  try { return JSON.parse(data).registered === true } catch { return false }
+}
+
+export function createSessionStore({ dir, dbName = HAMDAN_DB, collection = 'sessions' }) {
+  const credsPath = path.join(dir, 'creds.json')
+  const backupName = `${collection}_backup`
+  const known = new Map()
+  let col = null
+  let bcol = null
+  let busy = false
+  let lastBackupAt = 0
+  let watcher = null
+  let timer = null
+
+  async function maybeBackup(force) {
+    try {
+      if (!bcol || !fs.existsSync(credsPath)) return
+      const data = fs.readFileSync(credsPath, 'utf8')
+      if (!registered(data)) return
+      if (!force && Date.now() - lastBackupAt < 24 * 3600 * 1000) return
+      const prev = await bcol.findOne({ _id: 'creds.json' })
+      if (prev && prev.data === data) { lastBackupAt = Date.now(); return }
+      await bcol.updateOne({ _id: 'creds.json' }, { $set: { data, at: new Date() } }, { upsert: true })
+      lastBackupAt = Date.now()
+      console.log('[session] daily creds backup updated')
+    } catch (e) {
+      console.log('[session] backup error:', e.message)
+    }
+  }
+
+  async function syncNow() {
+    if (!col || busy) return
+    busy = true
+    try {
+      const files = fs.existsSync(dir) ? fs.readdirSync(dir) : []
+      const seen = new Set()
+      for (const f of files) {
+        const p = path.join(dir, f)
+        let data
+        try { if (!fs.statSync(p).isFile()) continue; data = fs.readFileSync(p, 'utf8') } catch { continue }
+        seen.add(f)
+        if (known.get(f) === data) continue
+        if (f === 'creds.json') {
+          const stored = await col.findOne({ _id: f })
+          if (stored && registered(stored.data) && !registered(data)) {
+            console.log('[session] guard: refused to overwrite a registered creds.json with an unregistered one')
+            try { fs.writeFileSync(p, stored.data) } catch {}
+            known.set(f, stored.data)
+            continue
+          }
+        }
+        await col.updateOne({ _id: f }, { $set: { data, at: new Date() } }, { upsert: true })
+        known.set(f, data)
+      }
+      for (const f of [...known.keys()]) {
+        if (seen.has(f)) continue
+        if (f === 'creds.json') {
+          const stored = await col.findOne({ _id: f })
+          if (stored && registered(stored.data)) {
+            console.log('[session] guard: kept registered creds.json in MongoDB')
+            continue
+          }
+        }
+        await col.deleteOne({ _id: f })
+        known.delete(f)
+      }
+      await maybeBackup(false)
+    } catch (e) {
+      console.log('[session] sync error:', e.message)
+    } finally {
+      busy = false
+    }
+  }
+
+  function startSync() {
+    try {
+      watcher = fs.watch(dir, () => { clearTimeout(timer); timer = setTimeout(syncNow, 2000) })
+    } catch (e) {
+      console.log('[session] watch failed:', e.message)
+    }
+    setInterval(syncNow, 60000)
+    for (const sig of ['SIGTERM', 'SIGINT']) {
+      process.on(sig, async () => { await syncNow(); process.exit(0) })
+    }
+  }
+
+  async function restore() {
+    if (!URI) {
+      console.log('[session] no MongoDB URI, session stays on local disk only')
+      return false
+    }
+    try {
+      const d = await getDb(dbName)
+      col = d.collection(collection)
+      bcol = d.collection(backupName)
+      fs.mkdirSync(dir, { recursive: true })
+      const docs = await col.find({}).toArray()
+      for (const doc of docs) {
+        fs.writeFileSync(path.join(dir, doc._id), doc.data)
+        known.set(doc._id, doc.data)
+      }
+      console.log(`[session] restored ${docs.length} file(s) from ${dbName}.${collection}`)
+      const local = fs.existsSync(credsPath) ? fs.readFileSync(credsPath, 'utf8') : ''
+      if (!local || !registered(local)) {
+        const bak = await bcol.findOne({ _id: 'creds.json' })
+        if (bak && registered(bak.data)) {
+          fs.writeFileSync(credsPath, bak.data)
+          known.set('creds.json', bak.data)
+          await col.updateOne({ _id: 'creds.json' }, { $set: { data: bak.data, at: new Date() } }, { upsert: true })
+          console.log('[session] restored creds.json from the daily backup')
+        }
+      }
+      const bakNow = await bcol.findOne({ _id: 'creds.json' })
+      if (bakNow && bakNow.at) lastBackupAt = new Date(bakNow.at).getTime()
+      startSync()
+      await maybeBackup(true)
+      return true
+    } catch (e) {
+      console.log('[session] restore failed:', e.message)
+      return false
+    }
+  }
+
+  return { restore, syncNow, maybeBackup }
+}
+
+// ===== bridge inbox =====
+// Bridge inbox: WhatsApp DMs from Eslam's own number -> Mongo -> HTTP poller.
+
+const BRIDGE_DB = process.env.BRIDGE_DB || HAMDAN_DB
+const COLLECTION = 'bridge_inbox'
+
+let col = null
+async function inbox() {
+  if (!col) {
+    const d = await getDb(BRIDGE_DB)
+    col = d.collection(COLLECTION)
+    await col.createIndex({ msg_id: 1 }, { unique: true }).catch(() => {})
+    await col.createIndex({ claimed: 1, ts: 1 }).catch(() => {})
+  }
+  return col
+}
+
+export async function saveInbound({ msg_id, ts, text }) {
+  const c = await inbox()
+  await c.updateOne(
+    { msg_id },
+    { $setOnInsert: { msg_id, ts, text, claimed: false, created_at: new Date() } },
+    { upsert: true }
+  )
+}
+
+export async function takePending(limit = 50) {
+  const c = await inbox()
+  const docs = await c.find({ claimed: false }).sort({ ts: 1 }).limit(limit).toArray()
+  if (docs.length) {
+    await c.updateMany(
+      { _id: { $in: docs.map(d => d._id) } },
+      { $set: { claimed: true, claimed_at: new Date() } }
+    )
+  }
+  return docs.map(d => ({ msg_id: d.msg_id, ts: d.ts, text: d.text }))
+}
+
+export async function pendingCount() {
+  const c = await inbox()
+  return c.countDocuments({ claimed: false })
+}
+
+// ===== whatsapp socket =====
+// One Baileys socket on the حمدان line (+9647801263726).
+// Pairs with a phone-number code, keeps its own auth state, and feeds the bridge.
+
+const makeWASocket = B.makeWASocket || (B.default && B.default.makeWASocket) || B.default
+const useMultiFileAuthState = B.useMultiFileAuthState || (B.default && B.default.useMultiFileAuthState)
+const fetchLatestBaileysVersion = B.fetchLatestBaileysVersion || (B.default && B.default.fetchLatestBaileysVersion)
+const makeCacheableSignalKeyStore = B.makeCacheableSignalKeyStore || (B.default && B.default.makeCacheableSignalKeyStore)
+const DisconnectReason = B.DisconnectReason || (B.default && B.default.DisconnectReason)
+
+const digits = (v) => String(v || '').replace(/\D/g, '')
+const NUMBER = digits(process.env.PAIRING_NUMBER || '9647801263726')
+const OWNER = digits(process.env.BRIDGE_OWNER || '201033284645')
+const DIR = process.env.HAMDAN_SESSION_DIR || './sessions/hamdan'
+
+const log = (...a) => console.log('[bridge]', ...a)
+const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0 }
+
+let sock = null
+let saveCreds = null
+let authState = null
+let attempts = 0
+let lastCodeAt = 0
+let reconnecting = false
+let stopped = false
+
+export const getState = () => ({ ...state, owner: OWNER, pairingNumber: NUMBER })
+
+const store = createSessionStore({ dir: DIR, collection: 'sessions' })
+
+function extractText(message) {
+  if (!message) return ''
+  const m = message
+  return (
+    m.conversation ||
+    m.extendedTextMessage?.text ||
+    m.imageMessage?.caption ||
+    m.videoMessage?.caption ||
+    m.documentMessage?.caption ||
+    m.buttonsResponseMessage?.selectedDisplayText ||
+    m.listResponseMessage?.title ||
+    m.templateButtonReplyMessage?.selectedDisplayText ||
+    ''
+  ).trim()
+}
+
+function messageTs(msg) {
+  const raw = msg.messageTimestamp
+  let n = raw
+  if (raw && typeof raw === 'object' && typeof raw.toNumber === 'function') n = raw.toNumber()
+  if (raw && typeof raw === 'object' && typeof raw.low === 'number') n = raw.low
+  n = Number(n)
+  if (!Number.isFinite(n) || n <= 0) return Date.now()
+  return n > 1e12 ? n : n * 1000
+}
+
+async function onMessages({ messages, type }) {
+  if (type !== 'notify' || !Array.isArray(messages)) return
+  for (const msg of messages) {
+    try {
+      if (!msg?.message || msg.key?.fromMe) continue
+      const jid = msg.key.remoteJid || ''
+      if (!jid || jid === 'status@broadcast' || jid.endsWith('@g.us') || jid.endsWith('@newsletter')) continue
+      const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
+        .filter(Boolean)
+        .map(j => digits(String(j).split('@')[0].split(':')[0]))
+      if (!ids.includes(OWNER)) {
+        log('DM ignored (not the owner number):', jid)
+        continue
+      }
+      const text = extractText(msg.message)
+      if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
+      await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
+      log('stored inbound', msg.key.id, JSON.stringify(text.slice(0, 60)))
+    } catch (e) {
+      log('inbound error:', e.message)
     }
   }
 }
-// ---------------------------------------------------------------------------
 
-function start(file) {
-  if (isRunning) return;
-  isRunning = true;
-
-  const args = [join(__dirname, file), ...process.argv.slice(2)];
-  
-  setupPrimary({ exec: args[0], args: args.slice(1), silent: true });
-  pairLines.length = 0; pairWindowUntil = Date.now() + 240000;
-  const p = fork();
-  p.process.stdout.on('data', d => { process.stdout.write(d); scanOutput(d); });
-  p.process.stderr.on('data', d => { process.stderr.write(d); scanOutput(d); });
-  worker = p;
-  const startedAt = Date.now();
-
-  p.on('message', data => {
-    console.log('[✅RECEIVED]', data);
-    switch (data) {
-      case 'reset':
-        manualReset = true;
-        p.kill();
-        break;
-      case 'uptime':
-        p.send(process.uptime());
-        break;
-      default:
-        console.warn('[⚠️ UNRECOGNIZED MESSAGE]', data);
-    }
-  });
-
-  p.on('exit', (code, signal) => {
-    isRunning = false;
-    if (worker === p) worker = null;
-    console.error('[❗] Exited with code:', code, signal ? `signal: ${signal}` : '');
-
-    if (manualReset) {
-      manualReset = false;
-      crashStreak = 0;
-      return start(file);
-    }
-
-    if (code !== 0) {
-      crashStreak = Date.now() - startedAt < STABLE_AFTER ? crashStreak + 1 : 0;
-      const delay = Math.min(MIN_DELAY * 2 ** Math.max(crashStreak - 1, 0), MAX_DELAY);
-      console.log(`[🔄] Restarting worker in ${delay / 1000}s...`);
-      clearTimeout(restartTimer);
-      restartTimer = setTimeout(() => start(file), delay);
-      return;
-    }
-
-    crashStreak = 0;
-    watchFile(args[0], () => {
-      unwatchFile(args[0]);
-      start(file);
-    });
-  });
-}
-
-
-// --- PaaS (Cloady) support: health check server + bundled ffmpeg -----------
-import http from 'node:http';
-import { restoreSession } from './lib/sessionSync.js';
-import ffmpegPath from 'ffmpeg-static';
-if (ffmpegPath) {
-  process.env.FFMPEG_PATH = ffmpegPath;
-  process.env.PATH = dirname(ffmpegPath) + ':' + (process.env.PATH || '');
-}
-const HEALTH_PORT = Number(process.env.PORT || 3000);
-let lastGo = 0;
-function sessionRegistered() {
-  try { return JSON.parse(readFileSync('./sessions/creds.json', 'utf8')).registered === true; } catch { return false; }
-}
-http.createServer((req, res) => {
-  if (req.url && req.url.startsWith('/pair')) {
-    const pairToken = process.env.PAIR_TOKEN || '';
-    if (!pairToken || new URL(req.url, 'http://x').searchParams.get('t') !== pairToken) {
-      res.writeHead(404, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
-      return res.end('Not found');
-    }
-    let note = '';
-    if (req.url.includes('go=1')) {
-      if (sessionRegistered()) note = 'Already linked. Nothing to do.';
-      else if (Date.now() - lastGo < 15000) note = 'Just restarted, wait a few seconds.';
-      else if (worker) { lastGo = Date.now(); manualReset = true; try { worker.kill(); } catch {} note = 'Restarting the bot, new code in about 10 seconds...'; }
-      else note = 'Bot is starting, wait.';
-      res.writeHead(302, { location: '/pair?n=' + encodeURIComponent(note), 'cache-control': 'no-store' });
-      return res.end();
-    }
-    const m = new URL(req.url, 'http://x').searchParams.get('n') || '';
-    let code = '', at = 0;
-    for (const r of pairLines) { const x = /Pairing Code\s*:\s*([A-Z0-9-]{6,12})/i.exec(r.line); if (x) { code = x[1]; at = r.at; } }
-    const age = at ? Math.round((Date.now() - at) / 1000) : 0;
-    const linked = sessionRegistered();
-    const rows = pairLines.map(r => new Date(r.at).toISOString() + '  ' + r.line).join('\n');
-    const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="3">'
-      + '<body style="font-family:sans-serif;text-align:center;padding:24px">'
-      + (linked ? '<h1>Linked</h1>' : code ? '<h2>Pairing code</h2><div style="font-size:56px;font-weight:bold;letter-spacing:4px">' + code + '</div><p>age: ' + age + ' s (valid about 60-90 s)</p>' : '<h2>No code yet</h2>')
-      + '<p><a href="/pair?go=1" style="font-size:24px">Get a new code</a></p><p>' + m.replace(/[<>&]/g, '') + '</p>'
-      + '<pre style="text-align:left;font-size:12px">' + rows.replace(/[<>&]/g, '') + '\n\nnow: ' + new Date().toISOString() + '</pre>';
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-    return res.end(html);
+async function requestCode() {
+  if (!sock || authState?.creds?.registered) return
+  if (Date.now() - lastCodeAt < 20000) return
+  lastCodeAt = Date.now()
+  try {
+    const raw = await sock.requestPairingCode(NUMBER)
+    const code = (raw && raw.match && raw.match(/.{1,4}/g)) ? raw.match(/.{1,4}/g).join('-') : raw
+    state.lastCode = code
+    state.codeAt = Date.now()
+    console.log(`Pairing Code : ${code}`)
+    log(`pairing code for +${NUMBER} printed at ${new Date().toISOString()} (valid about 1-3 minutes)`)
+  } catch (e) {
+    log('requestPairingCode failed:', e.message)
   }
-  res.writeHead(200, { 'content-type': 'text/plain' });
-  res.end('LOSKER ok');
-}).listen(HEALTH_PORT, '0.0.0.0', () => console.log('[SYSTEM] HTTP health server on :' + HEALTH_PORT));
-// ---------------------------------------------------------------------------
+}
 
-await restoreSession();
-start('main.js');
+async function connect() {
+  if (stopped) return
+  const auth = await useMultiFileAuthState(DIR)
+  authState = auth.state
+  saveCreds = auth.saveCreds
+  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }))
+  const logger = pino({ level: 'silent' })
+
+  sock = makeWASocket({
+    version,
+    logger,
+    auth: {
+      creds: authState.creds,
+      keys: makeCacheableSignalKeyStore(authState.keys, logger)
+    },
+    browser: ['LOSKER Bridge', 'Chrome', '1.0.0'],
+    printQRInTerminal: false,
+    markOnlineOnConnect: false,
+    syncFullHistory: false,
+    generateHighQualityLinkPreview: false
+  })
+
+  sock.ev.on('creds.update', saveCreds)
+  sock.ev.on('messages.upsert', onMessages)
+
+  sock.ev.on('connection.update', async (u) => {
+    const { connection, lastDisconnect } = u
+    if (connection) state.connection = connection
+
+    if (connection === 'open') {
+      state.linked = true
+      state.number = sock.user?.id || null
+      attempts = 0
+      console.log('✅ Tersambung')
+      log('linked as', state.number)
+    }
+
+    if (connection === 'close') {
+      state.linked = false
+      const code = lastDisconnect?.error?.output?.statusCode
+      const loggedOut = code === (DisconnectReason?.loggedOut ?? 401)
+      log('connection closed, status', code, loggedOut ? '(logged out)' : '')
+      if (loggedOut) {
+        stopped = true
+        log('logged out: not reconnecting. The stored session is kept by the guard; a new pairing code is needed.')
+        return
+      }
+      if (reconnecting) return
+      reconnecting = true
+      const wait = Math.min(3000 * 2 ** Math.min(attempts, 4), 30000)
+      attempts += 1
+      setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, wait)
+    }
+  })
+
+  if (!authState.creds.registered) {
+    await new Promise(r => setTimeout(r, 3000))
+    await requestCode()
+  }
+}
+
+export async function startBot() {
+  await store.restore()
+  await connect()
+  // keep a fresh code available while unpaired: if the code lapses, reconnect and print a new one
+  setInterval(async () => {
+    if (stopped || state.linked || !sock) return
+    if (!authState || authState.creds.registered) return
+    if (Date.now() - state.codeAt < 150000) return
+    log('pairing code looks stale, requesting a new one')
+    try { sock.end(undefined) } catch {}
+    if (!reconnecting) { reconnecting = true; setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, 2000) }
+  }, 30000)
+}
+
+export async function sendText(text) {
+  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
+  const jid = `${OWNER}@s.whatsapp.net`
+  const sent = await sock.sendMessage(jid, { text })
+  return sent?.key?.id || null
+}
+
+// ===== http server =====
+// LOSKER bridge service.
+// Runs one WhatsApp socket on the حمدان line (+9647801263726) and exposes a small
+// HTTP bridge so Instinct can read the user's messages and reply from that number.
+
+const PORT = Number(process.env.PORT || 3000)
+const TOKEN = process.env.BRIDGE_TOKEN || ''
+
+const json = (res, code, body) => {
+  const data = JSON.stringify(body)
+  res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
+  res.end(data)
+}
+
+const authorized = (req) => {
+  if (!TOKEN) return false
+  const header = req.headers['x-bridge-token']
+  const bearer = req.headers['authorization'] || ''
+  return header === TOKEN || bearer === `Bearer ${TOKEN}`
+}
+
+const readBody = (req) => new Promise((resolve, reject) => {
+  let raw = ''
+  let size = 0
+  req.on('data', (chunk) => {
+    size += chunk.length
+    if (size > 65536) { reject(new Error('body too large')); req.destroy(); return }
+    raw += chunk
+  })
+  req.on('end', () => resolve(raw))
+  req.on('error', reject)
+})
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', 'http://localhost')
+
+    if (url.pathname === '/' || url.pathname === '/health') {
+      res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
+      return res.end('LOSKER bridge ok')
+    }
+
+    if (url.pathname.startsWith('/bridge/')) {
+      if (!authorized(req)) return json(res, 401, { error: 'unauthorized' })
+
+      if (url.pathname === '/bridge/status' && req.method === 'GET') {
+        const state = getState()
+        const pending = await pendingCount().catch(() => null)
+        return json(res, 200, { ok: true, ...state, pending })
+      }
+
+      if (url.pathname === '/bridge/pending' && req.method === 'GET') {
+        const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100)
+        const messages = await takePending(limit)
+        return json(res, 200, { ok: true, count: messages.length, messages })
+      }
+
+      if (url.pathname === '/bridge/send' && req.method === 'POST') {
+        const raw = await readBody(req)
+        let body = {}
+        try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+        const text = typeof body.text === 'string' ? body.text.trim() : ''
+        if (!text) return json(res, 400, { error: 'text is required' })
+        if (text.length > 4000) return json(res, 400, { error: 'text too long' })
+        try {
+          const id = await sendText(text)
+          return json(res, 200, { ok: true, id })
+        } catch (e) {
+          return json(res, 503, { ok: false, error: e.message })
+        }
+      }
+
+      return json(res, 404, { error: 'not found' })
+    }
+
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
+    res.end('Not found')
+  } catch (e) {
+    json(res, 500, { error: e.message })
+  }
+})
+
+server.listen(PORT, '0.0.0.0', () => console.log('[bridge] HTTP listening on :' + PORT))
+
+process.on('unhandledRejection', (e) => console.log('[bridge] unhandled rejection:', e?.message || e))
+process.on('uncaughtException', (e) => console.log('[bridge] uncaught exception:', e?.message || e))
+
+startBot().catch((e) => console.log('[bridge] start failed:', e.message))
