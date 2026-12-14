@@ -461,7 +461,14 @@ export async function sendText(text) {
 // HTTP bridge so Instinct can read the user's messages and reply from that number.
 
 const PORT = Number(process.env.PORT || 3000)
-const BRIDGE_PATH = String(process.env.BRIDGE_PATH || '').trim()
+// The public path segment is derived from a seed that only lives in the Render env,
+// so rotating it is a code change here (bump BRIDGE_SALT) and never needs the seed
+// to be handled or re-entered anywhere.
+const BRIDGE_SEED = String(process.env.BRIDGE_PATH || '').trim()
+const BRIDGE_SALT = 'v2'
+const BRIDGE_PATH = BRIDGE_SEED
+  ? crypto.createHash('sha256').update(BRIDGE_SEED + ':' + BRIDGE_SALT).digest('hex').slice(0, 32)
+  : ''
 
 const json = (res, code, body) => {
   const data = JSON.stringify(body)
