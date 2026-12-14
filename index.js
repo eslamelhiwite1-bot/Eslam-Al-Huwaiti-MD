@@ -498,11 +498,16 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { ok: true, count: messages.length, messages })
       }
 
-      if (url.pathname === '/bridge/send' && req.method === 'POST') {
-        const raw = await readBody(req)
-        let body = {}
-        try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
-        const text = typeof body.text === 'string' ? body.text.trim() : ''
+      if (url.pathname === '/bridge/send' && (req.method === 'POST' || req.method === 'GET')) {
+        let text = ''
+        if (req.method === 'GET') {
+          text = (url.searchParams.get('text') || '').trim()
+        } else {
+          const raw = await readBody(req)
+          let body = {}
+          try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+          text = typeof body.text === 'string' ? body.text.trim() : ''
+        }
         if (!text) return json(res, 400, { error: 'text is required' })
         if (text.length > 4000) return json(res, 400, { error: 'text too long' })
         try {
