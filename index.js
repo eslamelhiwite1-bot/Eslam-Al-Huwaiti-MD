@@ -49,6 +49,16 @@ function scanOutput(buf) {
 }
 export const botPairLines = () => pairLines.slice(-40)
 
+// Last lines the bot worker printed, so its state (linked, plugins, errors) can
+// be read without the dashboard. Only served behind the private bridge segment.
+const botLog = []
+function recordBotLine(line) {
+  const s = String(line).trim()
+  if (!s || s.length > 300) return
+  botLog.push(s)
+  if (botLog.length > 300) botLog.shift()
+}
+
 function startBotWorker() {
   if (botRunning) return
   botRunning = true
@@ -58,8 +68,16 @@ function startBotWorker() {
   pairLines.length = 0
   pairWindowUntil = Date.now() + 240000
   const p = fork()
-  p.process.stdout.on('data', (d) => { process.stdout.write(d); scanOutput(d) })
-  p.process.stderr.on('data', (d) => { process.stderr.write(d); scanOutput(d) })
+  p.process.stdout.on('data', (d) => {
+    process.stdout.write(d)
+    scanOutput(d)
+    for (const line of String(d).split(/\r?\n/)) recordBotLine(line)
+  })
+  p.process.stderr.on('data', (d) => {
+    process.stderr.write(d)
+    scanOutput(d)
+    for (const line of String(d).split(/\r?\n/)) recordBotLine(line)
+  })
   botWorker = p
   const startedAt = Date.now()
   p.on('message', (data) => {
@@ -620,6 +638,10 @@ const server = http.createServer(async (req, res) => {
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
+ }
+
+ if (action === 'botlog' && req.method === 'GET') {
+ return json(res, 200, { ok: true, running: botRunning, pid: botWorker ? botWorker.pid : null, lines: botLog.slice(-120) })
  }
 
  if (action === 'status' && req.method === 'GET') {
