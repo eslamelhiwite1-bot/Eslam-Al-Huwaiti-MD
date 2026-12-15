@@ -10,161 +10,160 @@ import * as B from 'baileys'
 import pino from 'pino'
 import { MongoClient } from 'mongodb'
 
-
 // ===== session store =====
 // Session storage for the حمدان bridge socket.
 // Keeps ./sessions/hamdan (Baileys auth state) in MongoDB Atlas so the link
 // survives Render restarts, redeploys and free-tier sleep.
 //
 // Guards:
-//  - never overwrite a stored creds.json that is registered with an unregistered one
-//  - never delete a stored creds.json that is registered
-//  - one rolling daily backup copy of creds.json in <collection>_backup
+// - never overwrite a stored creds.json that is registered with an unregistered one
+// - never delete a stored creds.json that is registered
+// - one rolling daily backup copy of creds.json in _backup
 
 const HOST = process.env.MONGODB_HOST || 'cluster0.eym8ac5.mongodb.net'
 const USER = process.env.MONGODB_USER || 'wabot'
 const PASS = process.env.MONGODB_PASSWORD
 const URI = process.env.MONGODB_URI ||
-  (PASS ? `mongodb+srv://${encodeURIComponent(USER)}:${encodeURIComponent(PASS)}@${HOST}/?retryWrites=true&w=majority` : '')
+ (PASS ? `mongodb+srv://${encodeURIComponent(USER)}:${encodeURIComponent(PASS)}@${HOST}/?retryWrites=true&w=majority` : '')
 
 export const HAMDAN_DB = process.env.HAMDAN_DB || 'losker_hamdan'
 export const hasMongo = () => Boolean(URI)
 
 let client = null
 export async function getDb(name = HAMDAN_DB) {
-  if (!URI) throw new Error('no MongoDB URI configured')
-  if (!client) {
-    client = new MongoClient(URI, { serverSelectionTimeoutMS: 15000 })
-    await client.connect()
-  }
-  return client.db(name)
+ if (!URI) throw new Error('no MongoDB URI configured')
+ if (!client) {
+ client = new MongoClient(URI, { serverSelectionTimeoutMS: 15000 })
+ await client.connect()
+ }
+ return client.db(name)
 }
 
 const registered = (data) => {
-  try { return JSON.parse(data).registered === true } catch { return false }
+ try { return JSON.parse(data).registered === true } catch { return false }
 }
 
 export function createSessionStore({ dir, dbName = HAMDAN_DB, collection = 'sessions' }) {
-  const credsPath = path.join(dir, 'creds.json')
-  const backupName = `${collection}_backup`
-  const known = new Map()
-  let col = null
-  let bcol = null
-  let busy = false
-  let lastBackupAt = 0
-  let watcher = null
-  let timer = null
+ const credsPath = path.join(dir, 'creds.json')
+ const backupName = `${collection}_backup`
+ const known = new Map()
+ let col = null
+ let bcol = null
+ let busy = false
+ let lastBackupAt = 0
+ let watcher = null
+ let timer = null
 
-  async function maybeBackup(force) {
-    try {
-      if (!bcol || !fs.existsSync(credsPath)) return
-      const data = fs.readFileSync(credsPath, 'utf8')
-      if (!registered(data)) return
-      if (!force && Date.now() - lastBackupAt < 24 * 3600 * 1000) return
-      const prev = await bcol.findOne({ _id: 'creds.json' })
-      if (prev && prev.data === data) { lastBackupAt = Date.now(); return }
-      await bcol.updateOne({ _id: 'creds.json' }, { $set: { data, at: new Date() } }, { upsert: true })
-      lastBackupAt = Date.now()
-      console.log('[session] daily creds backup updated')
-    } catch (e) {
-      console.log('[session] backup error:', e.message)
-    }
-  }
+ async function maybeBackup(force) {
+ try {
+ if (!bcol || !fs.existsSync(credsPath)) return
+ const data = fs.readFileSync(credsPath, 'utf8')
+ if (!registered(data)) return
+ if (!force && Date.now() - lastBackupAt < 24 * 3600 * 1000) return
+ const prev = await bcol.findOne({ _id: 'creds.json' })
+ if (prev && prev.data === data) { lastBackupAt = Date.now(); return }
+ await bcol.updateOne({ _id: 'creds.json' }, { $set: { data, at: new Date() } }, { upsert: true })
+ lastBackupAt = Date.now()
+ console.log('[session] daily creds backup updated')
+ } catch (e) {
+ console.log('[session] backup error:', e.message)
+ }
+ }
 
-  async function syncNow() {
-    if (!col || busy) return
-    busy = true
-    try {
-      const files = fs.existsSync(dir) ? fs.readdirSync(dir) : []
-      const seen = new Set()
-      for (const f of files) {
-        const p = path.join(dir, f)
-        let data
-        try { if (!fs.statSync(p).isFile()) continue; data = fs.readFileSync(p, 'utf8') } catch { continue }
-        seen.add(f)
-        if (known.get(f) === data) continue
-        if (f === 'creds.json') {
-          const stored = await col.findOne({ _id: f })
-          if (stored && registered(stored.data) && !registered(data)) {
-            console.log('[session] guard: refused to overwrite a registered creds.json with an unregistered one')
-            try { fs.writeFileSync(p, stored.data) } catch {}
-            known.set(f, stored.data)
-            continue
-          }
-        }
-        await col.updateOne({ _id: f }, { $set: { data, at: new Date() } }, { upsert: true })
-        known.set(f, data)
-      }
-      for (const f of [...known.keys()]) {
-        if (seen.has(f)) continue
-        if (f === 'creds.json') {
-          const stored = await col.findOne({ _id: f })
-          if (stored && registered(stored.data)) {
-            console.log('[session] guard: kept registered creds.json in MongoDB')
-            continue
-          }
-        }
-        await col.deleteOne({ _id: f })
-        known.delete(f)
-      }
-      await maybeBackup(false)
-    } catch (e) {
-      console.log('[session] sync error:', e.message)
-    } finally {
-      busy = false
-    }
-  }
+ async function syncNow() {
+ if (!col || busy) return
+ busy = true
+ try {
+ const files = fs.existsSync(dir) ? fs.readdirSync(dir) : []
+ const seen = new Set()
+ for (const f of files) {
+ const p = path.join(dir, f)
+ let data
+ try { if (!fs.statSync(p).isFile()) continue; data = fs.readFileSync(p, 'utf8') } catch { continue }
+ seen.add(f)
+ if (known.get(f) === data) continue
+ if (f === 'creds.json') {
+ const stored = await col.findOne({ _id: f })
+ if (stored && registered(stored.data) && !registered(data)) {
+ console.log('[session] guard: refused to overwrite a registered creds.json with an unregistered one')
+ try { fs.writeFileSync(p, stored.data) } catch {}
+ known.set(f, stored.data)
+ continue
+ }
+ }
+ await col.updateOne({ _id: f }, { $set: { data, at: new Date() } }, { upsert: true })
+ known.set(f, data)
+ }
+ for (const f of [...known.keys()]) {
+ if (seen.has(f)) continue
+ if (f === 'creds.json') {
+ const stored = await col.findOne({ _id: f })
+ if (stored && registered(stored.data)) {
+ console.log('[session] guard: kept registered creds.json in MongoDB')
+ continue
+ }
+ }
+ await col.deleteOne({ _id: f })
+ known.delete(f)
+ }
+ await maybeBackup(false)
+ } catch (e) {
+ console.log('[session] sync error:', e.message)
+ } finally {
+ busy = false
+ }
+ }
 
-  function startSync() {
-    try {
-      watcher = fs.watch(dir, () => { clearTimeout(timer); timer = setTimeout(syncNow, 2000) })
-    } catch (e) {
-      console.log('[session] watch failed:', e.message)
-    }
-    setInterval(syncNow, 60000)
-    for (const sig of ['SIGTERM', 'SIGINT']) {
-      process.on(sig, async () => { await syncNow(); process.exit(0) })
-    }
-  }
+ function startSync() {
+ try {
+ watcher = fs.watch(dir, () => { clearTimeout(timer); timer = setTimeout(syncNow, 2000) })
+ } catch (e) {
+ console.log('[session] watch failed:', e.message)
+ }
+ setInterval(syncNow, 60000)
+ for (const sig of ['SIGTERM', 'SIGINT']) {
+ process.on(sig, async () => { await syncNow(); process.exit(0) })
+ }
+ }
 
-  async function restore() {
-    if (!URI) {
-      console.log('[session] no MongoDB URI, session stays on local disk only')
-      return false
-    }
-    try {
-      const d = await getDb(dbName)
-      col = d.collection(collection)
-      bcol = d.collection(backupName)
-      fs.mkdirSync(dir, { recursive: true })
-      const docs = await col.find({}).toArray()
-      for (const doc of docs) {
-        fs.writeFileSync(path.join(dir, doc._id), doc.data)
-        known.set(doc._id, doc.data)
-      }
-      console.log(`[session] restored ${docs.length} file(s) from ${dbName}.${collection}`)
-      const local = fs.existsSync(credsPath) ? fs.readFileSync(credsPath, 'utf8') : ''
-      if (!local || !registered(local)) {
-        const bak = await bcol.findOne({ _id: 'creds.json' })
-        if (bak && registered(bak.data)) {
-          fs.writeFileSync(credsPath, bak.data)
-          known.set('creds.json', bak.data)
-          await col.updateOne({ _id: 'creds.json' }, { $set: { data: bak.data, at: new Date() } }, { upsert: true })
-          console.log('[session] restored creds.json from the daily backup')
-        }
-      }
-      const bakNow = await bcol.findOne({ _id: 'creds.json' })
-      if (bakNow && bakNow.at) lastBackupAt = new Date(bakNow.at).getTime()
-      startSync()
-      await maybeBackup(true)
-      return true
-    } catch (e) {
-      console.log('[session] restore failed:', e.message)
-      return false
-    }
-  }
+ async function restore() {
+ if (!URI) {
+ console.log('[session] no MongoDB URI, session stays on local disk only')
+ return false
+ }
+ try {
+ const d = await getDb(dbName)
+ col = d.collection(collection)
+ bcol = d.collection(backupName)
+ fs.mkdirSync(dir, { recursive: true })
+ const docs = await col.find({}).toArray()
+ for (const doc of docs) {
+ fs.writeFileSync(path.join(dir, doc._id), doc.data)
+ known.set(doc._id, doc.data)
+ }
+ console.log(`[session] restored ${docs.length} file(s) from ${dbName}.${collection}`)
+ const local = fs.existsSync(credsPath) ? fs.readFileSync(credsPath, 'utf8') : ''
+ if (!local || !registered(local)) {
+ const bak = await bcol.findOne({ _id: 'creds.json' })
+ if (bak && registered(bak.data)) {
+ fs.writeFileSync(credsPath, bak.data)
+ known.set('creds.json', bak.data)
+ await col.updateOne({ _id: 'creds.json' }, { $set: { data: bak.data, at: new Date() } }, { upsert: true })
+ console.log('[session] restored creds.json from the daily backup')
+ }
+ }
+ const bakNow = await bcol.findOne({ _id: 'creds.json' })
+ if (bakNow && bakNow.at) lastBackupAt = new Date(bakNow.at).getTime()
+ startSync()
+ await maybeBackup(true)
+ return true
+ } catch (e) {
+ console.log('[session] restore failed:', e.message)
+ return false
+ }
+ }
 
-  return { restore, syncNow, maybeBackup }
+ return { restore, syncNow, maybeBackup }
 }
 
 // ===== bridge inbox =====
@@ -175,70 +174,70 @@ const COLLECTION = 'bridge_inbox'
 
 let col = null
 async function inbox() {
-  if (!col) {
-    const d = await getDb(BRIDGE_DB)
-    col = d.collection(COLLECTION)
-    await col.createIndex({ msg_id: 1 }, { unique: true }).catch(() => {})
-    await col.createIndex({ claimed: 1, ts: 1 }).catch(() => {})
-  }
-  return col
+ if (!col) {
+ const d = await getDb(BRIDGE_DB)
+ col = d.collection(COLLECTION)
+ await col.createIndex({ msg_id: 1 }, { unique: true }).catch(() => {})
+ await col.createIndex({ claimed: 1, ts: 1 }).catch(() => {})
+ }
+ return col
 }
 
 export async function saveInbound({ msg_id, ts, text }) {
-  const c = await inbox()
-  await c.updateOne(
-    { msg_id },
-    { $setOnInsert: { msg_id, ts, text, claimed: false, created_at: new Date() } },
-    { upsert: true }
-  )
+ const c = await inbox()
+ await c.updateOne(
+ { msg_id },
+ { $setOnInsert: { msg_id, ts, text, claimed: false, created_at: new Date() } },
+ { upsert: true }
+ )
 }
 
 const REPLY_TTL_MS = 15 * 60 * 1000
 
 export async function takePending(limit = 50) {
-  const c = await inbox()
-  const docs = await c.find({ claimed: false }).sort({ ts: 1 }).limit(limit).toArray()
-  if (docs.length) {
-    await c.updateMany(
-      { _id: { $in: docs.map(d => d._id) } },
-      { $set: { claimed: true, claimed_at: new Date() } }
-    )
-  }
-  const out = []
-  for (const d of docs) {
-    const fresh = d.reply_token && d.reply_token_at && (Date.now() - new Date(d.reply_token_at).getTime() < REPLY_TTL_MS)
-    let token = d.reply_token
-    if (!fresh) {
-      token = crypto.randomBytes(16).toString('hex')
-      await c.updateOne({ _id: d._id }, { $set: { reply_token: token, reply_token_at: new Date() } })
-    }
-    out.push({ msg_id: d.msg_id, ts: d.ts, text: d.text, reply_token: token })
-  }
-  return out
+ const c = await inbox()
+ const docs = await c.find({ claimed: false }).sort({ ts: 1 }).limit(limit).toArray()
+ if (docs.length) {
+ await c.updateMany(
+ { _id: { $in: docs.map(d => d._id) } },
+ { $set: { claimed: true, claimed_at: new Date() } }
+ )
+ }
+ const out = []
+ for (const d of docs) {
+ const fresh = d.reply_token && d.reply_token_at && (Date.now() - new Date(d.reply_token_at).getTime() < REPLY_TTL_MS)
+ let token = d.reply_token
+ if (!fresh) {
+ token = crypto.randomBytes(16).toString('hex')
+ await c.updateOne({ _id: d._id }, { $set: { reply_token: token, reply_token_at: new Date() } })
+ }
+ out.push({ msg_id: d.msg_id, ts: d.ts, text: d.text, reply_token: token })
+ }
+ return out
 }
 
 export async function findReplyToken(token) {
-  if (!token) return null
-  const c = await inbox()
-  const doc = await c.findOne({ reply_token: token })
-  if (!doc) return null
-  const at = doc.reply_token_at ? new Date(doc.reply_token_at).getTime() : 0
-  if (!at || Date.now() - at > REPLY_TTL_MS) return null
-  return doc
+ if (!token) return null
+ const c = await inbox()
+ const doc = await c.findOne({ reply_token: token })
+ if (!doc) return null
+ const at = doc.reply_token_at ? new Date(doc.reply_token_at).getTime() : 0
+ if (!at || Date.now() - at > REPLY_TTL_MS) return null
+ return doc
 }
 
 export async function consumeReplyToken(token) {
-  const doc = await findReplyToken(token)
-  if (!doc) return null
-  const c = await inbox()
-  const res = await c.updateOne({ _id: doc._id, reply_token: token }, { $set: { reply_token: null, replied_at: new Date() } })
-  if (!res.modifiedCount) return null
-  return doc
+ const doc = await findReplyToken(token)
+ if (!doc) return null
+ const c = await inbox()
+ const res = await c.updateOne({ _id: doc._id, reply_token: token }, { $set: { reply_token: null, replied_at: new Date() } })
+ if (!res.modifiedCount) return null
+ return doc
 }
 
 export async function pendingCount() {
-  const c = await inbox()
-  return c.countDocuments({ claimed: false })
+ const c = await inbox()
+ return c.countDocuments({ claimed: false })
 }
 
 // ===== whatsapp socket =====
@@ -280,179 +279,179 @@ export const getState = () => ({ ...state, owner: OWNER, pairingNumber: NUMBER, 
 const store = createSessionStore({ dir: DIR, collection: 'sessions' })
 
 function extractText(message) {
-  if (!message) return ''
-  const m = message
-  return (
-    m.conversation ||
-    m.extendedTextMessage?.text ||
-    m.imageMessage?.caption ||
-    m.videoMessage?.caption ||
-    m.documentMessage?.caption ||
-    m.buttonsResponseMessage?.selectedDisplayText ||
-    m.listResponseMessage?.title ||
-    m.templateButtonReplyMessage?.selectedDisplayText ||
-    ''
-  ).trim()
+ if (!message) return ''
+ const m = message
+ return (
+ m.conversation ||
+ m.extendedTextMessage?.text ||
+ m.imageMessage?.caption ||
+ m.videoMessage?.caption ||
+ m.documentMessage?.caption ||
+ m.buttonsResponseMessage?.selectedDisplayText ||
+ m.listResponseMessage?.title ||
+ m.templateButtonReplyMessage?.selectedDisplayText ||
+ ''
+ ).trim()
 }
 
 function messageTs(msg) {
-  const raw = msg.messageTimestamp
-  let n = raw
-  if (raw && typeof raw === 'object' && typeof raw.toNumber === 'function') n = raw.toNumber()
-  if (raw && typeof raw === 'object' && typeof raw.low === 'number') n = raw.low
-  n = Number(n)
-  if (!Number.isFinite(n) || n <= 0) return Date.now()
-  return n > 1e12 ? n : n * 1000
+ const raw = msg.messageTimestamp
+ let n = raw
+ if (raw && typeof raw === 'object' && typeof raw.toNumber === 'function') n = raw.toNumber()
+ if (raw && typeof raw === 'object' && typeof raw.low === 'number') n = raw.low
+ n = Number(n)
+ if (!Number.isFinite(n) || n <= 0) return Date.now()
+ return n > 1e12 ? n : n * 1000
 }
 
 async function onMessages({ messages, type }) {
-  if (type !== 'notify' || !Array.isArray(messages)) return
-  for (const msg of messages) {
-    try {
-      if (!msg?.message || msg.key?.fromMe) continue
-      const jid = msg.key.remoteJid || ''
-      if (!jid || jid === 'status@broadcast' || jid.endsWith('@g.us') || jid.endsWith('@newsletter')) continue
-      const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
-        .filter(Boolean)
-        .map(j => digits(String(j).split('@')[0].split(':')[0]))
-      if (!ids.includes(OWNER)) {
-        log('DM ignored (not the owner number):', jid)
-        continue
-      }
-      const text = extractText(msg.message)
-      if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
-      await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
-      log('stored inbound', msg.key.id, 'chars=' + text.length)
-    } catch (e) {
-      log('inbound error:', e.message)
-    }
-  }
+ if (type !== 'notify' || !Array.isArray(messages)) return
+ for (const msg of messages) {
+ try {
+ if (!msg?.message || msg.key?.fromMe) continue
+ const jid = msg.key.remoteJid || ''
+ if (!jid || jid === 'status@broadcast' || jid.endsWith('@g.us') || jid.endsWith('@newsletter')) continue
+ const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
+ .filter(Boolean)
+ .map(j => digits(String(j).split('@')[0].split(':')[0]))
+ if (!ids.includes(OWNER)) {
+ log('DM ignored (not the owner number):', jid)
+ continue
+ }
+ const text = extractText(msg.message)
+ if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
+ await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
+ log('stored inbound', msg.key.id, 'chars=' + text.length)
+ } catch (e) {
+ log('inbound error:', e.message)
+ }
+ }
 }
 
 async function requestCode(force = false) {
-  if (!sock || authState?.creds?.registered) throw new Error('already linked')
-  if (!force && Date.now() - lastCodeAt < 20000) throw new Error('cooldown, try again in a moment')
-  lastCodeAt = Date.now()
-  try {
-    const raw = await sock.requestPairingCode(NUMBER)
-    const code = (raw && raw.match && raw.match(/.{1,4}/g)) ? raw.match(/.{1,4}/g).join('-') : raw
-    state.lastCode = code
-    state.codeAt = Date.now()
-    nextCodeAt = Date.now() + 15 * 60 * 1000
-    console.log(`Pairing Code : ${code}`)
-    log(`pairing code for +${NUMBER} printed at ${new Date().toISOString()} (valid about 1-3 minutes)`)
-    return code
-  } catch (e) {
-    const msg = e?.message || String(e)
-    log('requestPairingCode failed:', msg)
-    nextCodeAt = Date.now() + (msg.includes('rate-overlimit') ? 20 : 10) * 60 * 1000
-    log('backing off, next attempt at', new Date(nextCodeAt).toISOString())
-    throw e
-  }
+ if (!sock || authState?.creds?.registered) throw new Error('already linked')
+ if (!force && Date.now() - lastCodeAt < 20000) throw new Error('cooldown, try again in a moment')
+ lastCodeAt = Date.now()
+ try {
+ const raw = await sock.requestPairingCode(NUMBER)
+ const code = (raw && raw.match && raw.match(/.{1,4}/g)) ? raw.match(/.{1,4}/g).join('-') : raw
+ state.lastCode = code
+ state.codeAt = Date.now()
+ nextCodeAt = Date.now() + 15 * 60 * 1000
+ console.log(`Pairing Code : ${code}`)
+ log(`pairing code for +${NUMBER} printed at ${new Date().toISOString()} (valid about 1-3 minutes)`)
+ return code
+ } catch (e) {
+ const msg = e?.message || String(e)
+ log('requestPairingCode failed:', msg)
+ nextCodeAt = Date.now() + (msg.includes('rate-overlimit') ? 20 : 10) * 60 * 1000
+ log('backing off, next attempt at', new Date(nextCodeAt).toISOString())
+ throw e
+ }
 }
 
 async function connect() {
-  if (stopped) return
-  const auth = await useMultiFileAuthState(DIR)
-  authState = auth.state
-  saveCreds = auth.saveCreds
-  let version
-  try { ({ version } = await fetchLatestBaileysVersion()) } catch (e) { log('fetchLatestBaileysVersion failed:', e.message) }
-  log('baileys version:', JSON.stringify(version), 'browser:', JSON.stringify(BROWSER))
-  const logger = pino({ level: 'silent' })
+ if (stopped) return
+ const auth = await useMultiFileAuthState(DIR)
+ authState = auth.state
+ saveCreds = auth.saveCreds
+ let version
+ try { ({ version } = await fetchLatestBaileysVersion()) } catch (e) { log('fetchLatestBaileysVersion failed:', e.message) }
+ log('baileys version:', JSON.stringify(version), 'browser:', JSON.stringify(BROWSER))
+ const logger = pino({ level: 'silent' })
 
-  sock = makeWASocket({
-    version,
-    logger,
-    auth: {
-      creds: authState.creds,
-      keys: makeCacheableSignalKeyStore(authState.keys, logger)
-    },
-    browser: BROWSER,
-    printQRInTerminal: false,
-    markOnlineOnConnect: false,
-    syncFullHistory: false,
-    generateHighQualityLinkPreview: false
-  })
+ sock = makeWASocket({
+ version,
+ logger,
+ auth: {
+ creds: authState.creds,
+ keys: makeCacheableSignalKeyStore(authState.keys, logger)
+ },
+ browser: BROWSER,
+ printQRInTerminal: false,
+ markOnlineOnConnect: false,
+ syncFullHistory: false,
+ generateHighQualityLinkPreview: false
+ })
 
-  sock.ev.on('creds.update', saveCreds)
-  sock.ev.on('messages.upsert', onMessages)
+ sock.ev.on('creds.update', saveCreds)
+ sock.ev.on('messages.upsert', onMessages)
 
-  sock.ev.on('connection.update', async (u) => {
-    const { connection, lastDisconnect } = u
-    if (connection) state.connection = connection
+ sock.ev.on('connection.update', async (u) => {
+ const { connection, lastDisconnect } = u
+ if (connection) state.connection = connection
 
-    if (connection === 'open') {
-      state.linked = true
-      state.number = sock.user?.id || null
-      attempts = 0
-      console.log('✅ Tersambung')
-      log('linked as', state.number)
-    }
+ if (connection === 'open') {
+ state.linked = true
+ state.number = sock.user?.id || null
+ attempts = 0
+ console.log('✅ Tersambung')
+ log('linked as', state.number)
+ }
 
-    if (connection === 'close') {
-      state.linked = false
-      const code = lastDisconnect?.error?.output?.statusCode
-      const loggedOut = code === (DisconnectReason?.loggedOut ?? 401)
-      log('connection closed, status', code, loggedOut ? '(logged out)' : '')
-      if (loggedOut) {
-        if (authState && !authState.creds.registered) {
-          // A 408 during pairing makes Baileys reconnect with the half-finished pairing
-          // creds and WhatsApp answers 401. Clear them and start a fresh pairing attempt.
-          log('pairing attempt rejected (401) while unpaired; clearing pairing creds and retrying')
-          try {
-            delete authState.creds.me
-            delete authState.creds.pairingCode
-            if (saveCreds) await saveCreds()
-          } catch (e) { log('could not clear pairing creds:', e.message) }
-          nextCodeAt = Date.now() + 20000
-          if (!reconnecting) {
-            reconnecting = true
-            setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, 12000)
-          }
-          return
-        }
-        stopped = true
-        log('logged out: not reconnecting. The stored session is kept by the guard; a new pairing code is needed.')
-        return
-      }
-      if (reconnecting) return
-      reconnecting = true
-      const wait = Math.min(3000 * 2 ** Math.min(attempts, 4), 30000)
-      attempts += 1
-      setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, wait)
-    }
-  })
+ if (connection === 'close') {
+ state.linked = false
+ const code = lastDisconnect?.error?.output?.statusCode
+ const loggedOut = code === (DisconnectReason?.loggedOut ?? 401)
+ log('connection closed, status', code, loggedOut ? '(logged out)' : '')
+ if (loggedOut) {
+ if (authState && !authState.creds.registered) {
+ // A 408 during pairing makes Baileys reconnect with the half-finished pairing
+ // creds and WhatsApp answers 401. Clear them and start a fresh pairing attempt.
+ log('pairing attempt rejected (401) while unpaired; clearing pairing creds and retrying')
+ try {
+ delete authState.creds.me
+ delete authState.creds.pairingCode
+ if (saveCreds) await saveCreds()
+ } catch (e) { log('could not clear pairing creds:', e.message) }
+ nextCodeAt = Date.now() + 20000
+ if (!reconnecting) {
+ reconnecting = true
+ setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, 12000)
+ }
+ return
+ }
+ stopped = true
+ log('logged out: not reconnecting. The stored session is kept by the guard; a new pairing code is needed.')
+ return
+ }
+ if (reconnecting) return
+ reconnecting = true
+ const wait = Math.min(3000 * 2 ** Math.min(attempts, 4), 30000)
+ attempts += 1
+ setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, wait)
+ }
+ })
 
-  if (!authState.creds.registered && AUTO_PAIR) {
-    await new Promise(r => setTimeout(r, 5000))
-    await requestCode().catch(() => {})
-  }
+ if (!authState.creds.registered && AUTO_PAIR) {
+ await new Promise(r => setTimeout(r, 5000))
+ await requestCode().catch(() => {})
+ }
 }
 
 export async function startBot() {
-  await store.restore()
-  await connect()
-  // keep a fresh code available while unpaired: if the code lapses, reconnect and print a new one
-  if (AUTO_PAIR) setInterval(async () => {
-    if (stopped || state.linked || !sock) return
-    if (!authState || authState.creds.registered) return
-    if (Date.now() < nextCodeAt) return
-    log('requesting a fresh pairing code')
-    await requestCode().catch(() => {})
-  }, 60000)
+ await store.restore()
+ await connect()
+ // keep a fresh code available while unpaired: if the code lapses, reconnect and print a new one
+ if (AUTO_PAIR) setInterval(async () => {
+ if (stopped || state.linked || !sock) return
+ if (!authState || authState.creds.registered) return
+ if (Date.now() < nextCodeAt) return
+ log('requesting a fresh pairing code')
+ await requestCode().catch(() => {})
+ }, 60000)
 }
 
 export async function pairNow() {
-  if (state.linked) throw new Error('already linked')
-  return requestCode(true)
+ if (state.linked) throw new Error('already linked')
+ return requestCode(true)
 }
 
 export async function sendText(text) {
-  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
-  const jid = `${OWNER}@s.whatsapp.net`
-  const sent = await sock.sendMessage(jid, { text })
-  return sent?.key?.id || null
+ if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
+ const jid = `${OWNER}@s.whatsapp.net`
+ const sent = await sock.sendMessage(jid, { text })
+ return sent?.key?.id || null
 }
 
 // ===== http server =====
@@ -467,112 +466,111 @@ const PORT = Number(process.env.PORT || 3000)
 const BRIDGE_SEED = String(process.env.BRIDGE_SEED || process.env.BRIDGE_PATH || '').trim()
 const BRIDGE_SALT = 'v2'
 const BRIDGE_PATH = BRIDGE_SEED
-  ? crypto.createHash('sha256').update(BRIDGE_SEED + ':' + BRIDGE_SALT).digest('hex').slice(0, 32)
-  : ''
+ ? crypto.createHash('sha256').update(BRIDGE_SEED + ':' + BRIDGE_SALT).digest('hex').slice(0, 32)
+ : ''
 
 const json = (res, code, body) => {
-  const data = JSON.stringify(body)
-  res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
-  res.end(data)
+ const data = JSON.stringify(body)
+ res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
+ res.end(data)
 }
 
 const readBody = (req) => new Promise((resolve, reject) => {
-  let raw = ''
-  let size = 0
-  req.on('data', (chunk) => {
-    size += chunk.length
-    if (size > 65536) { reject(new Error('body too large')); req.destroy(); return }
-    raw += chunk
-  })
-  req.on('end', () => resolve(raw))
-  req.on('error', reject)
+ let raw = ''
+ let size = 0
+ req.on('data', (chunk) => {
+ size += chunk.length
+ if (size > 65536) { reject(new Error('body too large')); req.destroy(); return }
+ raw += chunk
+ })
+ req.on('end', () => resolve(raw))
+ req.on('error', reject)
 })
 
 const server = http.createServer(async (req, res) => {
-  try {
-    const url = new URL(req.url || '/', 'http://localhost')
-    const parts = url.pathname.split('/').filter(Boolean)
-    // Never log the query string: message text and reply tokens travel there.
-    res.on('finish', () => {
-      const safePath = (BRIDGE_PATH && parts[0] === 'bridge' && parts[1] === BRIDGE_PATH)
-        ? '/bridge/[seg]' + (parts[2] ? '/' + parts[2] : '')
-        : url.pathname
-      console.log(`[bridge] ${req.method} ${safePath} -> ${res.statusCode}`)
-    })
+ try {
+ const url = new URL(req.url || '/', 'http://localhost')
+ const parts = url.pathname.split('/').filter(Boolean)
+ // Never log the query string: message text and reply tokens travel there.
+ res.on('finish', () => {
+ const safePath = (BRIDGE_PATH && parts[0] === 'bridge' && parts[1] === BRIDGE_PATH)
+ ? '/bridge/[seg]' + (parts[2] ? '/' + parts[2] : '')
+ : url.pathname
+ console.log(`[bridge] ${req.method} ${safePath} -> ${res.statusCode}`)
+ })
 
-    if (url.pathname === '/' || url.pathname === '/health') {
-      res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
-      return res.end('LOSKER bridge ok')
-    }
+ if (url.pathname === '/' || url.pathname === '/health') {
+ res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' })
+ return res.end('LOSKER bridge ok')
+ }
 
-    // public, safe for a watcher: no secrets, no message content
-    if (parts.length === 2 && parts[0] === 'bridge' && parts[1] === 'health') {
-      const state = getState()
-      const pending = await pendingCount().catch(() => null)
-      const digitsOnly = String(state.number || '').split('@')[0].split(':')[0].replace(/\D/g, '')
-      const masked = digitsOnly ? '••••' + digitsOnly.slice(-4) : null
-      return json(res, 200, { linked: Boolean(state.linked), number_masked: masked, pending })
-    }
+ // public, safe for a watcher: no secrets, no message content
+ if (parts.length === 2 && parts[0] === 'bridge' && parts[1] === 'health') {
+ const state = getState()
+ const pending = await pendingCount().catch(() => null)
+ const digitsOnly = String(state.number || '').split('@')[0].split(':')[0].replace(/\D/g, '')
+ const masked = digitsOnly ? '••••' + digitsOnly.slice(-4) : null
+ return json(res, 200, { linked: Boolean(state.linked), number_masked: masked, pending })
+ }
 
-    if (parts.length === 3 && parts[0] === 'bridge' && BRIDGE_PATH && parts[1] === BRIDGE_PATH) {
-      const action = parts[2]
+ if (parts.length === 3 && parts[0] === 'bridge' && BRIDGE_PATH && parts[1] === BRIDGE_PATH) {
+ const action = parts[2]
 
-      if (action === 'pending' && req.method === 'GET') {
-        const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100)
-        const messages = await takePending(limit)
-        return json(res, 200, { ok: true, count: messages.length, messages })
-      }
+ if (action === 'pending' && req.method === 'GET') {
+ const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100)
+ const messages = await takePending(limit)
+ return json(res, 200, { ok: true, count: messages.length, messages })
+ }
 
-      if (action === 'send' && (req.method === 'GET' || req.method === 'POST')) {
-        let text = ''
-        let replyToken = url.searchParams.get('reply_token') || ''
-        if (req.method === 'GET') {
-          text = (url.searchParams.get('text') || '').trim()
-        } else {
-          const raw = await readBody(req)
-          let body = {}
-          try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
-          text = typeof body.text === 'string' ? body.text.trim() : ''
-          if (body.reply_token) replyToken = String(body.reply_token)
-        }
-        if (!text) return json(res, 400, { error: 'text is required' })
-        if (text.length > 4000) return json(res, 400, { error: 'text too long' })
-        if (!replyToken) return json(res, 400, { error: 'reply_token is required' })
-        const doc = await findReplyToken(replyToken)
-        if (!doc) return json(res, 410, { error: 'reply_token is invalid, expired or already used' })
-        try {
-          const id = await sendText(text)
-          await consumeReplyToken(replyToken)
-          console.log('[bridge] replied to', doc.msg_id, 'as', id)
-          return json(res, 200, { ok: true, id, msg_id: doc.msg_id })
-        } catch (e) {
-          return json(res, 503, { ok: false, error: e.message })
-        }
-      }
+ if (action === 'send') {
+   // POST only: the GET form is gone, so no message text or reply token ever rides in a URL
+   if (req.method !== 'POST') {
+     res.setHeader('allow', 'POST')
+     return json(res, 405, { error: 'method not allowed: POST only' })
+   }
+   const raw = await readBody(req)
+   let body = {}
+   try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+   const text = typeof body.text === 'string' ? body.text.trim() : ''
+   const replyToken = body.reply_token ? String(body.reply_token) : ''
+   if (!text) return json(res, 400, { error: 'text is required' })
+   if (text.length > 4000) return json(res, 400, { error: 'text too long' })
+   if (!replyToken) return json(res, 400, { error: 'reply_token is required' })
+   const doc = await findReplyToken(replyToken)
+   if (!doc) return json(res, 410, { error: 'reply_token is invalid, expired or already used' })
+   try {
+     const id = await sendText(text)
+     await consumeReplyToken(replyToken)
+     console.log('[bridge] replied to', doc.msg_id, 'as', id)
+     return json(res, 200, { ok: true, id, msg_id: doc.msg_id })
+   } catch (e) {
+     return json(res, 503, { ok: false, error: e.message })
+   }
+ }
 
-      if (action === 'status' && req.method === 'GET') {
-        const state = getState()
-        const pending = await pendingCount().catch(() => null)
-        return json(res, 200, { ok: true, ...state, pending })
-      }
+ if (action === 'status' && req.method === 'GET') {
+ const state = getState()
+ const pending = await pendingCount().catch(() => null)
+ return json(res, 200, { ok: true, ...state, pending })
+ }
 
-      if (action === 'pair' && req.method === 'POST') {
-        try {
-          const code = await pairNow()
-          return json(res, 200, { ok: true, code, at: new Date().toISOString() })
-        } catch (e) {
-          return json(res, 503, { ok: false, error: e.message })
-        }
-      }
+ if (action === 'pair' && req.method === 'POST') {
+ try {
+ const code = await pairNow()
+ return json(res, 200, { ok: true, code, at: new Date().toISOString() })
+ } catch (e) {
+ return json(res, 503, { ok: false, error: e.message })
+ }
+ }
 
-      return json(res, 404, { error: 'not found' })
-    }
+ return json(res, 404, { error: 'not found' })
+ }
 
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
-    res.end('Not found')
-  } catch (e) {
-    json(res, 500, { error: e.message })
-  }
+ res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
+ res.end('Not found')
+ } catch (e) {
+ json(res, 500, { error: e.message })
+ }
 })
 
 server.listen(PORT, '0.0.0.0', () => console.log('[bridge] HTTP listening on :' + PORT))
