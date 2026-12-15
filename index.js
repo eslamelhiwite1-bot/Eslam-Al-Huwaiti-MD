@@ -10,6 +10,80 @@ import * as B from 'baileys'
 import pino from 'pino'
 import { MongoClient } from 'mongodb'
 
+// ===== sticker bot (LOSKER) =================================================
+// main.js is the bot itself: socket on the bot's own number, plugins, menu,
+// stickers, downloads. It runs as a forked worker so a crash restarts it with
+// backoff without touching the bridge socket, and so its stdout (where the
+// pairing code prints) can be scanned.
+import { setupPrimary, fork } from 'node:cluster'
+import { createInterface } from 'node:readline'
+import { fileURLToPath } from 'node:url'
+import { restoreSession } from './lib/sessionSync.js'
+import ffmpegPath from 'ffmpeg-static'
+
+if (ffmpegPath) {
+  process.env.FFMPEG_PATH = ffmpegPath
+  process.env.PATH = path.dirname(ffmpegPath) + ':' + (process.env.PATH || '')
+}
+
+const BOT_ENTRY = 'main.js'
+let botWorker = null
+let botRunning = false
+let botManualReset = false
+let botRestartTimer = null
+let botCrashStreak = 0
+const BOT_MIN_DELAY = 3000
+const BOT_MAX_DELAY = 30000
+const BOT_STABLE_AFTER = 10000
+
+const pairLines = []
+let pairWindowUntil = 0
+function scanOutput(buf) {
+  const text = String(buf).replace(/\x1b\[[0-9;]*m/g, '')
+  for (const line of text.split(/\r?\n/)) {
+    if (Date.now() < pairWindowUntil && line.trim() && line.length < 400) {
+      pairLines.push({ at: Date.now(), line: line.trim() })
+      if (pairLines.length > 80) pairLines.shift()
+    }
+  }
+}
+export const botPairLines = () => pairLines.slice(-40)
+
+function startBotWorker() {
+  if (botRunning) return
+  botRunning = true
+  const here = path.dirname(fileURLToPath(import.meta.url))
+  const args = [path.join(here, BOT_ENTRY), ...process.argv.slice(2)]
+  setupPrimary({ exec: args[0], args: args.slice(1), silent: true })
+  pairLines.length = 0
+  pairWindowUntil = Date.now() + 240000
+  const p = fork()
+  p.process.stdout.on('data', (d) => { process.stdout.write(d); scanOutput(d) })
+  p.process.stderr.on('data', (d) => { process.stderr.write(d); scanOutput(d) })
+  botWorker = p
+  const startedAt = Date.now()
+  p.on('message', (data) => {
+    if (data === 'reset') { botManualReset = true; try { p.kill() } catch {} }
+  })
+  p.on('exit', (code, signal) => {
+    botRunning = false
+    if (botWorker === p) botWorker = null
+    console.log('[bot] worker exited code=' + code + (signal ? ' signal=' + signal : ''))
+    if (botManualReset) { botManualReset = false; botCrashStreak = 0; return startBotWorker() }
+    if (code !== 0) {
+      botCrashStreak = Date.now() - startedAt < BOT_STABLE_AFTER ? botCrashStreak + 1 : 0
+      const delay = Math.min(BOT_MIN_DELAY * 2 ** Math.max(botCrashStreak - 1, 0), BOT_MAX_DELAY)
+      console.log('[bot] restarting worker in ' + delay / 1000 + 's')
+      clearTimeout(botRestartTimer)
+      botRestartTimer = setTimeout(() => startBotWorker(), delay)
+    }
+  })
+}
+
+const botStdin = createInterface({ input: process.stdin, output: process.stdout })
+botStdin.on('line', (line) => { try { botWorker?.emit('message', line.trim()) } catch {} })
+// ===========================================================================
+
 // ===== session store =====
 // Session storage for the حمدان bridge socket.
 // Keeps ./sessions/hamdan (Baileys auth state) in MongoDB Atlas so the link
@@ -255,7 +329,7 @@ const Browsers = B.Browsers || (B.default && B.default.Browsers)
 const BROWSER = (Browsers && Browsers.ubuntu) ? Browsers.ubuntu('Chrome') : ['Ubuntu', 'Chrome', '22.04.4']
 
 const digits = (v) => String(v || '').replace(/\D/g, '')
-const NUMBER = digits(process.env.PAIRING_NUMBER || '9647801263726')
+const NUMBER = digits(process.env.HAMDAN_NUMBER || process.env.BRIDGE_NUMBER || '9647801263726')
 const OWNER = digits(process.env.BRIDGE_OWNER || '201033284645')
 const DIR = process.env.HAMDAN_SESSION_DIR || './sessions/hamdan'
 // Pairing is on demand: a code is only requested when POST /bridge/pair is called,
@@ -579,3 +653,12 @@ process.on('unhandledRejection', (e) => console.log('[bridge] unhandled rejectio
 process.on('uncaughtException', (e) => console.log('[bridge] uncaught exception:', e?.message || e))
 
 startBot().catch((e) => console.log('[bridge] start failed:', e.message))
+
+// Bot session first (it lives in ./sessions, restored from Atlas), then the bot worker.
+try {
+  const restored = await restoreSession()
+  console.log('[bot] session restore:', restored ? 'ok' : 'skipped')
+} catch (e) {
+  console.log('[bot] session restore failed:', e.message)
+}
+startBotWorker()
