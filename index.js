@@ -390,12 +390,6 @@ const BROWSER = (Browsers && Browsers.ubuntu) ? Browsers.ubuntu('Chrome') : ['Ub
 const digits = (v) => String(v || '').replace(/\D/g, '')
 const NUMBER = digits(process.env.HAMDAN_NUMBER || process.env.BRIDGE_NUMBER || '9647801263726')
 const OWNER = digits(process.env.BRIDGE_OWNER || '201033284645')
-// WhatsApp delivers some chats under a linked ID (@lid) instead of the phone number,
-// so the owner's LID is accepted too, and any @lid is resolved to a PN when possible.
-const OWNER_LIDS = new Set(
- String(process.env.BRIDGE_OWNER_LIDS || '167967782391821')
- .split(',').map(s => digits(s)).filter(Boolean)
-)
 const DIR = process.env.HAMDAN_SESSION_DIR || './sessions/hamdan'
 // Pairing is on demand: a code is only requested when POST /bridge/pair is called,
 // so an expiring code never wastes WhatsApp's pairing rate limit.
@@ -453,17 +447,7 @@ async function onMessages({ messages, type }) {
  const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
  .filter(Boolean)
  .map(j => digits(String(j).split('@')[0].split(':')[0]))
- let mine = ids.includes(OWNER) || ids.some(id => OWNER_LIDS.has(id))
- if (!mine && jid.endsWith('@lid')) {
- try {
- const pn = sock && sock.signalRepository && sock.signalRepository.lidMapping && sock.signalRepository.lidMapping.getPNForLID
- ? await sock.signalRepository.lidMapping.getPNForLID(jid)
- : null
- if (pn && digits(String(pn).split('@')[0].split(':')[0]) === OWNER) mine = true
- else log('lid did not resolve to the owner:', jid, String(pn || 'no mapping'))
- } catch (e) { log('lid resolve failed:', e.message) }
- }
- if (!mine) {
+ if (!ids.includes(OWNER)) {
  log('DM ignored (not the owner number):', jid)
  continue
  }
@@ -603,6 +587,16 @@ export async function sendText(text) {
  return sent?.key?.id || null
 }
 
+export async function sendImage({ url, base64, mimetype, caption }) {
+ if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
+ const jid = `${OWNER}@s.whatsapp.net`
+ const content = url
+ ? { image: { url }, caption: caption || undefined }
+ : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
+ const sent = await sock.sendMessage(jid, content)
+ return sent?.key?.id || null
+}
+
 // ===== http server =====
 // LOSKER bridge service.
 // Runs one WhatsApp socket on the حمدان line (+9647801263726) and exposes a small
@@ -629,7 +623,7 @@ const readBody = (req) => new Promise((resolve, reject) => {
  let size = 0
  req.on('data', (chunk) => {
  size += chunk.length
- if (size > 65536) { reject(new Error('body too large')); req.destroy(); return }
+ if (size > 12582912) { reject(new Error('body too large')); req.destroy(); return }
  raw += chunk
  })
  req.on('end', () => resolve(raw))
@@ -696,16 +690,24 @@ const server = http.createServer(async (req, res) => {
    try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
    const text = typeof body.text === 'string' ? body.text.trim() : ''
    const replyToken = body.reply_token ? String(body.reply_token) : ''
-   if (!text) return json(res, 400, { error: 'text is required' })
-   if (text.length > 4000) return json(res, 400, { error: 'text too long' })
+   const caption = typeof body.caption === 'string' ? body.caption.trim() : ''
+   const imageUrl = typeof body.image_url === 'string' ? body.image_url.trim() : ''
+   const b64 = typeof body.base64 === 'string' ? body.base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const mime = typeof body.mime_type === 'string' ? body.mime_type.trim() : ''
+   const hasImage = Boolean(imageUrl || b64)
+   if (!hasImage && !text) return json(res, 400, { error: 'text or an image is required' })
+   if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
    if (!replyToken) return json(res, 400, { error: 'reply_token is required' })
+   if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
    const doc = await findReplyToken(replyToken)
    if (!doc) return json(res, 410, { error: 'reply_token is invalid, expired or already used' })
    try {
-     const id = await sendText(text)
+     const id = hasImage
+       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' })
+       : await sendText(text)
      await consumeReplyToken(replyToken)
-     console.log('[bridge] replied to', doc.msg_id, 'as', id)
-     return json(res, 200, { ok: true, id, msg_id: doc.msg_id })
+     console.log('[bridge] replied to', doc.msg_id, 'as', id, hasImage ? '(image)' : '')
+     return json(res, 200, { ok: true, id, msg_id: doc.msg_id, kind: hasImage ? 'image' : 'text' })
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
