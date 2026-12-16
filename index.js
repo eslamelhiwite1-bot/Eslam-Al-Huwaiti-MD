@@ -713,6 +713,36 @@ const server = http.createServer(async (req, res) => {
    }
  }
 
+ if (action === 'notify') {
+   // Owner push: text or an image to the owner's own chat, no reply token needed, so
+   // scheduled briefings can reach him even when he has not written first.
+   if (req.method !== 'POST') {
+     res.setHeader('allow', 'POST')
+     return json(res, 405, { error: 'method not allowed: POST only' })
+   }
+   const raw = await readBody(req)
+   let body = {}
+   try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+   const text = typeof body.text === 'string' ? body.text.trim() : ''
+   const caption = typeof body.caption === 'string' ? body.caption.trim() : ''
+   const imageUrl = typeof body.image_url === 'string' ? body.image_url.trim() : ''
+   const b64 = typeof body.base64 === 'string' ? body.base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const mime = typeof body.mime_type === 'string' ? body.mime_type.trim() : ''
+   const hasImage = Boolean(imageUrl || b64)
+   if (!hasImage && !text) return json(res, 400, { error: 'notify needs text or an image' })
+   if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
+   if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
+   try {
+     const id = hasImage
+       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' })
+       : await sendText(text)
+     console.log('[bridge] notify sent', id, hasImage ? '(image)' : '')
+     return json(res, 200, { ok: true, id, kind: hasImage ? 'image' : 'text' })
+   } catch (e) {
+     return json(res, 503, { ok: false, error: e.message })
+   }
+ }
+
  if (action === 'botrepair' && (req.method === 'POST' || req.method === 'GET')) {
  // Wipe the bot's dead session on disk and in Atlas, then restart the worker so
  // it asks WhatsApp for a fresh pairing code (the code prints to its stdout).
