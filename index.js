@@ -289,11 +289,13 @@ async function inbox() {
 
 export async function saveInbound({ msg_id, ts, text }) {
  const c = await inbox()
- await c.updateOne(
+ const res = await c.updateOne(
  { msg_id },
  { $setOnInsert: { msg_id, ts, text, claimed: false, created_at: new Date() } },
  { upsert: true }
  )
+ // wake any long-poll waiting on the next inbound message
+ if (res && (res.upsertedCount || res.upsertedId)) notifyInbound()
 }
 
 const REPLY_TTL_MS = 15 * 60 * 1000
@@ -342,6 +344,33 @@ export async function consumeReplyToken(token) {
 export async function pendingCount() {
  const c = await inbox()
  return c.countDocuments({ claimed: false })
+}
+
+// ===== long-poll =====
+// One HTTP call blocks until the next inbound message is waiting or the window
+// runs out, so a relay gets the message the moment it lands instead of polling.
+const inboxWaiters = new Set()
+
+function notifyInbound() {
+ for (const fn of [...inboxWaiters]) {
+ try { fn() } catch {}
+ }
+}
+
+function waitForInbound(deadline) {
+ return new Promise(resolve => {
+ let done = false
+ let timer = null
+ const finish = () => {
+ if (done) return
+ done = true
+ if (timer) clearTimeout(timer)
+ inboxWaiters.delete(finish)
+ resolve()
+ }
+ timer = setTimeout(finish, Math.max(0, deadline - Date.now()))
+ inboxWaiters.add(finish)
+ })
 }
 
 // ===== whatsapp socket =====
@@ -624,6 +653,20 @@ const server = http.createServer(async (req, res) => {
  const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100)
  const messages = await takePending(limit)
  return json(res, 200, { ok: true, count: messages.length, messages })
+ }
+
+ if (action === 'wait' && req.method === 'GET') {
+ // long-poll: return the moment an inbound message exists, or empty when the window ends
+ const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100)
+ const ms = Math.min(Math.max(Number(url.searchParams.get('ms')) || 55000, 1000), 58000)
+ const started = Date.now()
+ const deadline = started + ms
+ let messages = await takePending(limit)
+ while (!messages.length && Date.now() < deadline) {
+ await waitForInbound(deadline)
+ messages = await takePending(limit)
+ }
+ return json(res, 200, { ok: true, count: messages.length, waited_ms: Date.now() - started, messages })
  }
 
  if (action === 'send') {
