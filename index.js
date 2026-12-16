@@ -19,6 +19,7 @@ import { setupPrimary, fork } from 'node:cluster'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { restoreSession } from './lib/sessionSync.js'
+import { createTelegram } from './lib/tg.js'
 import ffmpegPath from 'ffmpeg-static'
 
 if (ffmpegPath) {
@@ -346,6 +347,12 @@ export async function pendingCount() {
  return c.countDocuments({ claimed: false })
 }
 
+// Telegram took the message: mark it claimed so the relay does not handle it a second time.
+export async function claimForTelegram(msg_id) {
+ const c = await inbox()
+ await c.updateOne({ msg_id, claimed: false }, { $set: { claimed: true, claimed_at: new Date(), via: 'telegram' } })
+}
+
 // ===== long-poll =====
 // One HTTP call blocks until the next inbound message is waiting or the window
 // runs out, so a relay gets the message the moment it lands instead of polling.
@@ -400,6 +407,9 @@ const DIR = process.env.HAMDAN_SESSION_DIR || './sessions/hamdan'
 // Pairing is on demand: a code is only requested when POST /bridge/pair is called,
 // so an expiring code never wastes WhatsApp's pairing rate limit.
 const AUTO_PAIR = process.env.AUTO_PAIR === '1'
+// Telegram destination. tg is created after the HTTP server so the endpoints exist first.
+const TG_TAKEOVER = process.env.TG_TAKEOVER === '1'
+let tg = null
 
 const log = (...a) => console.log('[bridge]', ...a)
 const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0 }
@@ -471,6 +481,18 @@ async function onMessages({ messages, type }) {
  if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
  await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
  log('stored inbound', msg.key.id, 'chars=' + text.length)
+ // Telegram destination: post it into his chat with the bot as him, right away.
+ // If that fails the message stays unclaimed and the relay still picks it up.
+ if (tg && tg.ready()) {
+ try {
+ const t0 = Date.now()
+ const tgId = await tg.deliver(text)
+ log('telegram: DM', msg.key.id, '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
+ if (TG_TAKEOVER) await claimForTelegram(msg.key.id)
+ } catch (e) {
+ log('telegram forward failed, leaving it for the relay:', e.message)
+ }
+ }
  } catch (e) {
  log('inbound error:', e.message)
  }
@@ -813,6 +835,74 @@ const server = http.createServer(async (req, res) => {
  }
  }
 
+ // ----- telegram destination (account mode) -----
+ if (action === 'tgstatus' && req.method === 'GET') {
+ return json(res, 200, { ok: true, ...tg.status(), takeover: TG_TAKEOVER })
+ }
+
+ if (action === 'tglogin' && req.method === 'POST') {
+ try {
+ const r = await tg.startLogin()
+ return json(res, 200, r)
+ } catch (e) {
+ return json(res, 503, { ok: false, error: e.message })
+ }
+ }
+
+ if (action === 'tgcode' && req.method === 'POST') {
+ const raw = await readBody(req)
+ let body = {}
+ try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+ try {
+ const r = await tg.submitCode(body.code)
+ return json(res, 200, r)
+ } catch (e) {
+ return json(res, 422, { ok: false, error: e.message })
+ }
+ }
+
+ if (action === 'tgpass' && req.method === 'POST') {
+ const raw = await readBody(req)
+ let body = {}
+ try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+ try {
+ const r = await tg.submitPassword(body.password)
+ return json(res, 200, r)
+ } catch (e) {
+ return json(res, 422, { ok: false, error: e.message })
+ }
+ }
+
+ if (action === 'tgdialogs' && req.method === 'GET') {
+ try {
+ const dialogs = await tg.listDialogs(url.searchParams.get('limit') || 40)
+ return json(res, 200, { ok: true, dialogs })
+ } catch (e) {
+ return json(res, 503, { ok: false, error: e.message })
+ }
+ }
+
+ if (action === 'tgchat' && req.method === 'POST') {
+ const raw = await readBody(req)
+ let body = {}
+ try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+ try {
+ const chat = await tg.setChat(body.chat)
+ return json(res, 200, { ok: true, chat })
+ } catch (e) {
+ return json(res, 422, { ok: false, error: e.message })
+ }
+ }
+
+ if (action === 'tglogout' && req.method === 'POST') {
+ try {
+ const r = await tg.logout()
+ return json(res, 200, r)
+ } catch (e) {
+ return json(res, 503, { ok: false, error: e.message })
+ }
+ }
+
  return json(res, 404, { error: 'not found' })
  }
 
@@ -829,6 +919,26 @@ process.on('unhandledRejection', (e) => console.log('[bridge] unhandled rejectio
 process.on('uncaughtException', (e) => console.log('[bridge] uncaught exception:', e?.message || e))
 
 startBot().catch((e) => console.log('[bridge] start failed:', e.message))
+
+// ===== telegram destination =====
+// Signs in as the owner's own Telegram account, posts his WhatsApp DMs into his chat
+// with the bot there, and pushes the bot's replies back to him on WhatsApp.
+tg = createTelegram({
+ apiId: process.env.TG_API_ID,
+ apiHash: process.env.TG_API_HASH,
+ phone: process.env.TG_PHONE || '+' + OWNER,
+ getDb: () => getDb(BRIDGE_DB),
+ onReply: async ({ text, id }) => {
+ const t0 = Date.now()
+ try {
+ const wid = await sendText(String(text).slice(0, 4000))
+ console.log('[tg] reply', id, '-> whatsapp', wid, 'in', Date.now() - t0 + 'ms')
+ } catch (e) {
+ console.log('[tg] whatsapp send failed for reply', id, ':', e.message)
+ }
+ },
+})
+tg.start().catch((e) => console.log('[tg] start failed:', e.message))
 
 // Bot session first (it lives in ./sessions, restored from Atlas), then the bot worker.
 try {
