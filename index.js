@@ -390,6 +390,12 @@ const BROWSER = (Browsers && Browsers.ubuntu) ? Browsers.ubuntu('Chrome') : ['Ub
 const digits = (v) => String(v || '').replace(/\D/g, '')
 const NUMBER = digits(process.env.HAMDAN_NUMBER || process.env.BRIDGE_NUMBER || '9647801263726')
 const OWNER = digits(process.env.BRIDGE_OWNER || '201033284645')
+// WhatsApp delivers some chats under a linked ID (@lid) instead of the phone number,
+// so the owner's LID is accepted too, and any @lid is resolved to a PN when possible.
+const OWNER_LIDS = new Set(
+ String(process.env.BRIDGE_OWNER_LIDS || '167967782391821')
+ .split(',').map(s => digits(s)).filter(Boolean)
+)
 const DIR = process.env.HAMDAN_SESSION_DIR || './sessions/hamdan'
 // Pairing is on demand: a code is only requested when POST /bridge/pair is called,
 // so an expiring code never wastes WhatsApp's pairing rate limit.
@@ -447,7 +453,17 @@ async function onMessages({ messages, type }) {
  const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
  .filter(Boolean)
  .map(j => digits(String(j).split('@')[0].split(':')[0]))
- if (!ids.includes(OWNER)) {
+ let mine = ids.includes(OWNER) || ids.some(id => OWNER_LIDS.has(id))
+ if (!mine && jid.endsWith('@lid')) {
+ try {
+ const pn = sock && sock.signalRepository && sock.signalRepository.lidMapping && sock.signalRepository.lidMapping.getPNForLID
+ ? await sock.signalRepository.lidMapping.getPNForLID(jid)
+ : null
+ if (pn && digits(String(pn).split('@')[0].split(':')[0]) === OWNER) mine = true
+ else log('lid did not resolve to the owner:', jid, String(pn || 'no mapping'))
+ } catch (e) { log('lid resolve failed:', e.message) }
+ }
+ if (!mine) {
  log('DM ignored (not the owner number):', jid)
  continue
  }
