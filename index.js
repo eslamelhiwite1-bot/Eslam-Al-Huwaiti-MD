@@ -640,6 +640,32 @@ const server = http.createServer(async (req, res) => {
    }
  }
 
+ if (action === 'botrepair' && (req.method === 'POST' || req.method === 'GET')) {
+ // Wipe the bot's dead session on disk and in Atlas, then restart the worker so
+ // it asks WhatsApp for a fresh pairing code (the code prints to its stdout).
+ let files = 0
+ try {
+ const dir = path.join(process.cwd(), 'sessions')
+ for (const f of fs.readdirSync(dir)) {
+ const p = path.join(dir, f)
+ try { if (fs.statSync(p).isFile()) { fs.unlinkSync(p); files++ } } catch {}
+ }
+ } catch (e) { console.log('[bot] session wipe:', e.message) }
+ let docs = 0
+ try {
+ if (URI) {
+ const c = new MongoClient(URI, { serverSelectionTimeoutMS: 15000 })
+ await c.connect()
+ const r = await c.db(process.env.MONGODB_DB || 'wabot').collection('sessions').deleteMany({})
+ docs = r.deletedCount || 0
+ await c.close()
+ }
+ } catch (e) { console.log('[bot] atlas wipe:', e.message) }
+ botManualReset = true
+ try { if (botWorker) botWorker.kill() } catch {}
+ return json(res, 200, { ok: true, files, docs, restarting: true })
+ }
+
  if (action === 'botlog' && req.method === 'GET') {
  return json(res, 200, { ok: true, running: botRunning, pid: botWorker ? botWorker.pid : null, lines: botLog.slice(-120) })
  }
