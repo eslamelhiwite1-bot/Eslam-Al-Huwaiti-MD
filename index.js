@@ -62,6 +62,18 @@ function recordBotLine(line) {
 function startBotWorker() {
   if (botRunning) return
   botRunning = true
+  try {
+    return spawnBotWorker()
+  } catch (e) {
+    botRunning = false
+    botWorker = null
+    console.log('[bot] fork failed, retrying in 5s:', e && e.message ? e.message : e)
+    clearTimeout(botRestartTimer)
+    botRestartTimer = setTimeout(() => startBotWorker(), 5000)
+  }
+}
+
+function spawnBotWorker() {
   const here = path.dirname(fileURLToPath(import.meta.url))
   const args = [path.join(here, BOT_ENTRY), ...process.argv.slice(2)]
   setupPrimary({ exec: args[0], args: args.slice(1), silent: true })
@@ -666,6 +678,15 @@ const server = http.createServer(async (req, res) => {
  return json(res, 200, { ok: true, files, docs, restarting: true })
  }
 
+ if (action === 'botrestart' && (req.method === 'POST' || req.method === 'GET')) {
+ botManualReset = true
+ try { if (botWorker) botWorker.kill() } catch {}
+ botRunning = false
+ botWorker = null
+ startBotWorker()
+ return json(res, 200, { ok: true, restarted: true, running: botRunning, pid: botWorker ? botWorker.pid : null })
+ }
+
  if (action === 'botlog' && req.method === 'GET') {
  return json(res, 200, { ok: true, running: botRunning, pid: botWorker ? botWorker.pid : null, lines: botLog.slice(-120) })
  }
@@ -710,3 +731,14 @@ try {
   console.log('[bot] session restore failed:', e.message)
 }
 startBotWorker()
+
+// Watchdog: the bot code can die on its own uncaught errors, and a fork can fail
+// under memory pressure. If no worker is alive, start one.
+setInterval(() => {
+  if (!botRunning || !botWorker) {
+    console.log('[bot] watchdog: no worker alive, restarting')
+    botRunning = false
+    botManualReset = true
+    startBotWorker()
+  }
+}, 120000)
