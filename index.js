@@ -1254,11 +1254,29 @@ tg = createTelegram({
  apiHash: process.env.TG_API_HASH,
  phone: process.env.TG_PHONE || '+' + OWNER,
  getDb: () => getDb(BRIDGE_DB),
- onReply: async ({ text, id }) => {
+ onReply: async ({ text, id, media }) => {
  // The socket is briefly down during a restart or reconnect; a reply must not be
  // dropped because of that, so keep trying for up to a minute before giving up.
  const t0 = Date.now()
- const body = String(text).slice(0, 4000)
+ const body = String(text || '').slice(0, 4000)
+ // Mirror the media too: his Telegram reply may be a voice note, and text alone
+ // never reaches him there. Audio goes as a PTT bubble (or a file above the cap).
+ if (media && media.base64) {
+   try {
+     if (media.kind === 'audio') {
+       const r = await sendAudio({ base64: media.base64, mimetype: media.mime || 'audio/ogg', ptt: true, fileName: media.fileName })
+       console.log('[tg] reply', id, '-> whatsapp audio', r.id, r.asFile ? '(file)' : '(ptt)', r.size + 'B')
+     } else if (media.kind === 'image') {
+       const wid = await sendImage({ base64: media.base64, mimetype: media.mime || 'image/jpeg' })
+       console.log('[tg] reply', id, '-> whatsapp image', wid)
+     } else {
+       console.log('[tg] reply', id, 'media kind', media.kind, 'not mirrored')
+     }
+   } catch (e) {
+     console.log('[tg] media mirror failed for reply', id + ':', e.message)
+   }
+ }
+ if (!body) return
  for (let attempt = 1; attempt <= 30; attempt++) {
  try {
  const wid = await sendText(body)
