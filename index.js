@@ -779,7 +779,7 @@ export async function sendImage({ url, base64, mimetype, caption }, jidOverride)
 const PTT_MAX_BYTES = 2 * 1024 * 1024
 const AUDIO_MAX_BYTES = 16 * 1024 * 1024
 
-export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOverride) {
+export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds }, jidOverride) {
  // a voice note is coming: show «recording audio» for a moment instead of typing
  try {
    const jidR = jidOverride || ownerJid()
@@ -790,7 +790,12 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOve
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
- const mime = mimetype || 'audio/ogg'
+ // WhatsApp drops voice messages that arrive without the opus codecs suffix and the
+ // duration, so the server never acks them and nothing shows on the phone. Always send
+ // the full audio/ogg; codecs=opus mimetype plus a duration in seconds.
+ const mimeRaw = mimetype || 'audio/ogg'
+ const mime = /^audio\/ogg/i.test(mimeRaw) ? 'audio/ogg; codecs=opus' : mimeRaw
+ const durSec = Number.isFinite(Number(seconds)) && Number(seconds) > 0 ? Math.round(Number(seconds)) : null
  const buf = url ? null : Buffer.from(String(base64 || ''), 'base64')
  const size = buf ? buf.length : null
  if (size !== null && size > AUDIO_MAX_BYTES) throw new Error('audio is ' + size + ' bytes, over the 16 MB WhatsApp limit')
@@ -798,10 +803,10 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOve
  const content = asFile
  ? { document: buf, mimetype: mime, fileName: fileName || 'voice-note.ogg' }
  : url
- ? { audio: { url }, mimetype: mime, ptt: ptt !== false }
- : { audio: buf, mimetype: mime, ptt: ptt !== false }
+ ? { audio: { url }, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
+ : { audio: buf, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
  const sent = await sock.sendMessage(jid, content)
- console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime)
+ console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime, 'seconds', durSec)
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: asFile ? 'audio-file' : 'audio-ptt', bytes: size })
  return { id: sent?.key?.id || null, asFile, size }
 }
@@ -966,7 +971,7 @@ const server = http.createServer(async (req, res) => {
    if (!exists) return json(res, 404, { ok: false, to, error: 'number is not on WhatsApp' })
    try {
      const audio = hasAudio
-       ? await sendAudio({ url: audioUrl || null, base64: audioB64 || null, mimetype: mime || 'audio/ogg', ptt: body.ptt !== false, fileName: body.file_name || undefined }, jid)
+       ? await sendAudio({ url: audioUrl || null, base64: audioB64 || null, mimetype: mime || 'audio/ogg', ptt: body.ptt !== false, fileName: body.file_name || undefined, seconds: body.seconds }, jid)
        : null
      let docId = null
      if (hasDoc) {
