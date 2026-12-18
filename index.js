@@ -869,6 +869,49 @@ const server = http.createServer(async (req, res) => {
  return json(res, 200, { ok: true, ...state, pending })
  }
 
+ if (action === 'relink' && req.method === 'POST') {
+   // Recover from an unlinked device: WhatsApp closed the socket with 401 and the
+   // stored creds still say "registered", so requestCode() refuses to mint a code.
+   // Wipe the bridge session on disk and in Atlas, start a clean socket, then pair.
+   try {
+     try { sock?.end?.(undefined) } catch {}
+     const c = new MongoClient(URI, { serverSelectionTimeoutMS: 15000 })
+     await c.connect()
+     const db = c.db(HAMDAN_DB)
+     await db.collection('sessions').deleteMany({})
+     await db.collection('sessions_backup').deleteMany({})
+     await c.close()
+     try {
+       for (const f of fs.readdirSync(DIR)) {
+         const p = path.join(DIR, f)
+         try { if (fs.statSync(p).isFile()) fs.unlinkSync(p) } catch {}
+       }
+     } catch {}
+     sock = null
+     authState = null
+     saveCreds = null
+     state.linked = false
+     state.number = null
+     state.connection = 'starting'
+     state.lastCode = null
+     state.codeAt = 0
+     stopped = false
+     reconnecting = false
+     attempts = 0
+     await connect()
+     let code = null
+     let lastErr = null
+     for (let i = 0; i < 4 && !code; i++) {
+       await new Promise(r => setTimeout(r, 3000))
+       try { code = await requestCode(true) } catch (e) { lastErr = e.message }
+     }
+     if (!code) return json(res, 503, { ok: false, error: lastErr || 'could not request a pairing code' })
+     return json(res, 200, { ok: true, code, at: new Date().toISOString() })
+   } catch (e) {
+     return json(res, 503, { ok: false, error: e.message })
+   }
+ }
+
  if (action === 'pair' && req.method === 'POST') {
  try {
  const code = await pairNow()
