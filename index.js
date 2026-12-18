@@ -572,7 +572,7 @@ async function applyAck(updates) {
 // «typing...» must be refreshed: WhatsApp drops presence after ~10s, and the reply
 // often takes longer. Subscribe first, then re-send every 8s until the reply goes out.
 const presenceTimers = new Map()
-function presenceLog(entry) { state.presence = { ...entry, at: new Date().toISOString() } }
+function presenceLog(entry) { state.presence = { ...entry, at: new Date().toISOString() }; console.log('[bridge] presence', JSON.stringify(state.presence)) }
 async function startComposing(jid) {
  if (!jid || !sock) return
  try {
@@ -785,7 +785,7 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds 
    const jidR = jidOverride || ownerJid()
    await sock.sendPresenceUpdate('recording', jidR)
    presenceLog({ jid: jidR, step: 'recording', ok: true })
-   await new Promise(r => setTimeout(r, 2000))
+   await new Promise(r => setTimeout(r, 3000))
  } catch (e) { presenceLog({ jid: jidOverride || null, step: 'recording', ok: false, error: e.message }) }
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
