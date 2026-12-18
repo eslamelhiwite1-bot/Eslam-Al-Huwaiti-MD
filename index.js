@@ -845,6 +845,31 @@ export async function sendImage({ url, base64, mimetype, caption, noQuote }, jid
  return sent?.key?.id || null
 }
 
+// Video: same shape as an image, but WhatsApp shows it as a playable video bubble.
+export async function sendVideo({ url, base64, mimetype, caption, noQuote }, jidOverride) {
+ await stopComposing(jidOverride || ownerJid())
+ if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
+ const jid = jidOverride || ownerJid()
+ let quoted = noQuote ? null : peekQuote(jid)
+ const content = url
+ ? { video: { url }, mimetype: mimetype || 'video/mp4', caption: caption || undefined }
+ : { video: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'video/mp4', caption: caption || undefined }
+ let sent
+ try {
+   sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ } catch (e) {
+   if (!quoted) throw e
+   log('quoted video send failed, retrying unquoted:', e.message)
+   quoted = null
+   sent = await sock.sendMessage(jid, content)
+ }
+ if (quoted) consumeQuote(jid, quoted.key?.id)
+ log('video sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.key?.id : 'no quote',
+   'echo', sent?.message?.videoMessage?.contextInfo?.stanzaId || '-')
+ await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'video' })
+ return sent?.key?.id || null
+}
+
 // Voice notes: a short one goes as a real PTT bubble; a long one goes as an audio
 // file so it is never truncated or silently dropped. Hard cap is WhatsApp's 16 MB.
 const PTT_MAX_BYTES = 2 * 1024 * 1024
@@ -1030,13 +1055,16 @@ const server = http.createServer(async (req, res) => {
    const mime = typeof body.mime_type === 'string' ? body.mime_type.trim() : ''
    const audioUrl = typeof body.audio_url === 'string' ? body.audio_url.trim() : ''
    const audioB64 = typeof body.audio_base64 === 'string' ? body.audio_base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const vidUrl = typeof body.video_url === 'string' ? body.video_url.trim() : ''
+   const vidB64 = typeof body.video_base64 === 'string' ? body.video_base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const hasVideo = Boolean(vidUrl || vidB64)
    const docUrl = typeof body.document_url === 'string' ? body.document_url.trim() : ''
    const docB64 = typeof body.document_base64 === 'string' ? body.document_base64.replace(/^data:[^,]*,/, '').trim() : ''
    const hasDoc = Boolean(docUrl || docB64)
    const hasAudio = Boolean(audioUrl || audioB64)
    const hasImage = Boolean(imageUrl || b64)
    if (to.length < 8) return json(res, 400, { error: 'to must be a full international number, digits only' })
-   if (!hasImage && !hasAudio && !hasDoc && !text) return json(res, 400, { error: 'text, an image, audio or a document is required' })
+   if (!hasImage && !hasAudio && !hasDoc && !hasVideo && !text) return json(res, 400, { error: 'text, an image, audio, a video or a document is required' })
    if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
    if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
    if (!sock || !state.linked) return json(res, 503, { ok: false, error: 'WhatsApp socket is not connected' })
@@ -1065,14 +1093,19 @@ const server = http.createServer(async (req, res) => {
        console.log('[bridge] document sent', jid, docId, dbuf.length, 'mime', mime || 'application/octet-stream')
        await recordSent({ id: docId, to: jid.split('@')[0].split(':')[0], kind: 'document', bytes: dbuf.length })
      }
-     const id = hasDoc
+     const videoId = hasVideo
+       ? await sendVideo({ url: vidUrl || null, base64: vidB64 || null, mimetype: mime || 'video/mp4', caption: caption || text || '', noQuote: body.quote !== true }, jid)
+       : null
+     const id = hasVideo
+       ? videoId
+       : hasDoc
        ? docId
        : hasAudio
        ? audio.id
        : hasImage
        ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '', noQuote: body.quote !== true }, jid)
        : await sendText(text, jid, { noQuote: body.quote !== true })
-     const kind = hasDoc ? 'document' : hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
+     const kind = hasVideo ? 'video' : hasDoc ? 'document' : hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
      console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : '')
      return json(res, 200, { ok: true, id, to, kind, bytes: hasAudio ? audio.size : undefined })
    } catch (e) {
