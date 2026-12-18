@@ -732,19 +732,27 @@ export async function pairNow() {
  return requestCode(true)
 }
 
+// His chat with this line is the linked-ID thread, not the phone-number one: sends to
+// the phone jid land in a separate thread he never opens. Default to the LID, fall back
+// to the phone jid if no LID is known.
+function ownerJid() {
+ const lid = [...OWNER_LIDS][0]
+ return lid ? `${lid}@lid` : `${OWNER}@s.whatsapp.net`
+}
+
 export async function sendText(text, jidOverride) {
- await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
+ await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
- const jid = jidOverride || `${OWNER}@s.whatsapp.net`
+ const jid = jidOverride || ownerJid()
  const sent = await sock.sendMessage(jid, { text })
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'text' })
  return sent?.key?.id || null
 }
 
 export async function sendImage({ url, base64, mimetype, caption }, jidOverride) {
- await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
+ await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
- const jid = jidOverride || `${OWNER}@s.whatsapp.net`
+ const jid = jidOverride || ownerJid()
  const content = url
  ? { image: { url }, caption: caption || undefined }
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
@@ -761,14 +769,14 @@ const AUDIO_MAX_BYTES = 16 * 1024 * 1024
 export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOverride) {
  // a voice note is coming: show «recording audio» for a moment instead of typing
  try {
-   const jidR = jidOverride || `${OWNER}@s.whatsapp.net`
+   const jidR = jidOverride || ownerJid()
    await sock.sendPresenceUpdate('recording', jidR)
    presenceLog({ jid: jidR, step: 'recording', ok: true })
    await new Promise(r => setTimeout(r, 2000))
  } catch (e) { presenceLog({ jid: jidOverride || null, step: 'recording', ok: false, error: e.message }) }
- await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
+ await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
- const jid = jidOverride || `${OWNER}@s.whatsapp.net`
+ const jid = jidOverride || ownerJid()
  const mime = mimetype || 'audio/ogg'
  const buf = url ? null : Buffer.from(String(base64 || ''), 'base64')
  const size = buf ? buf.length : null
