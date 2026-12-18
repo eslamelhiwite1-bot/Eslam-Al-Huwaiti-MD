@@ -412,7 +412,7 @@ const TG_TAKEOVER = process.env.TG_TAKEOVER === '1'
 let tg = null
 
 const log = (...a) => console.log('[bridge]', ...a)
-const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0 }
+const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0, alert: null, downSince: null, lastOpenAt: null, reconnects: 0, alertNotified: false }
 
 let sock = null
 let saveCreds = null
@@ -460,6 +460,8 @@ async function onMessages({ messages, type }) {
  if (!msg?.message || msg.key?.fromMe) continue
  const jid = msg.key.remoteJid || ''
  if (!jid || jid === 'status@broadcast' || jid.endsWith('@g.us') || jid.endsWith('@newsletter')) continue
+ // show «typing...» to him while the reply is being prepared
+ try { await sock.sendPresenceUpdate('composing', msg.key.remoteJid) } catch {}
  const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
  .filter(Boolean)
  .map(j => digits(String(j).split('@')[0].split(':')[0]))
@@ -496,6 +498,18 @@ async function onMessages({ messages, type }) {
  } catch (e) {
  log('inbound error:', e.message)
  }
+ }
+}
+
+// Out-of-band alert: the Telegram session is a separate connection, so it still works
+// when the WhatsApp socket is down or logged out. One message per outage, one on recovery.
+async function alertTelegram(text) {
+ try {
+   if (!tg) return
+   await tg.deliver(text)
+   console.log('[alert] telegram:', text)
+ } catch (e) {
+   console.log('[alert] telegram failed:', e.message)
  }
 }
 
@@ -555,6 +569,13 @@ async function connect() {
  if (connection === 'open') {
  state.linked = true
  state.number = sock.user?.id || null
+ state.alert = null
+ state.downSince = null
+ state.lastOpenAt = Date.now()
+ if (state.alertNotified) {
+ state.alertNotified = false
+ alertTelegram('WhatsApp socket back up')
+ }
  attempts = 0
  console.log('✅ Tersambung')
  log('linked as', state.number)
@@ -562,6 +583,7 @@ async function connect() {
 
  if (connection === 'close') {
  state.linked = false
+ if (!state.downSince) state.downSince = Date.now()
  const code = lastDisconnect?.error?.output?.statusCode
  const loggedOut = code === (DisconnectReason?.loggedOut ?? 401)
  log('connection closed, status', code, loggedOut ? '(logged out)' : '')
@@ -583,13 +605,28 @@ async function connect() {
  return
  }
  stopped = true
- log('logged out: not reconnecting. The stored session is kept by the guard; a new pairing code is needed.')
+ state.alert = 'logged out - needs a relink code'
+ log('ALERT: logged out, not reconnecting. A relink (fresh pairing code) is needed.')
+ if (!state.alertNotified) {
+ state.alertNotified = true
+ alertTelegram('WhatsApp socket down, needs a relink')
+ }
  return
  }
  if (reconnecting) return
  reconnecting = true
- const wait = Math.min(3000 * 2 ** Math.min(attempts, 4), 30000)
+ // first retry is immediate, then a short backoff that never exceeds 15s
+ const wait = attempts === 0 ? 0 : Math.min(2000 * 2 ** Math.min(attempts - 1, 3), 15000)
  attempts += 1
+ state.reconnects = attempts
+ if (state.downSince && Date.now() - state.downSince > 120000 && !state.alert) {
+ state.alert = 'socket down over 2 minutes, still retrying'
+ log('ALERT: socket has been down over 2 minutes; still reconnecting (attempt ' + attempts + ')')
+ if (!state.alertNotified) {
+ state.alertNotified = true
+ alertTelegram('WhatsApp socket down for over 2 minutes, still retrying')
+ }
+ }
  setTimeout(() => { reconnecting = false; connect().catch(e => log('reconnect failed:', e.message)) }, wait)
  }
  })
@@ -619,6 +656,7 @@ export async function pairNow() {
 }
 
 export async function sendText(text, jidOverride) {
+ try { await sock.sendPresenceUpdate('paused', jidOverride || `${OWNER}@s.whatsapp.net`) } catch {}
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const sent = await sock.sendMessage(jid, { text })
@@ -626,6 +664,7 @@ export async function sendText(text, jidOverride) {
 }
 
 export async function sendImage({ url, base64, mimetype, caption }, jidOverride) {
+ try { await sock.sendPresenceUpdate('paused', jidOverride || `${OWNER}@s.whatsapp.net`) } catch {}
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const content = url
@@ -633,6 +672,29 @@ export async function sendImage({ url, base64, mimetype, caption }, jidOverride)
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
  const sent = await sock.sendMessage(jid, content)
  return sent?.key?.id || null
+}
+
+// Voice notes: a short one goes as a real PTT bubble; a long one goes as an audio
+// file so it is never truncated or silently dropped. Hard cap is WhatsApp's 16 MB.
+const PTT_MAX_BYTES = 2 * 1024 * 1024
+const AUDIO_MAX_BYTES = 16 * 1024 * 1024
+
+export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOverride) {
+ try { await sock.sendPresenceUpdate('paused', jidOverride || `${OWNER}@s.whatsapp.net`) } catch {}
+ if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
+ const jid = jidOverride || `${OWNER}@s.whatsapp.net`
+ const mime = mimetype || 'audio/ogg'
+ const buf = url ? null : Buffer.from(String(base64 || ''), 'base64')
+ const size = buf ? buf.length : null
+ if (size !== null && size > AUDIO_MAX_BYTES) throw new Error('audio is ' + size + ' bytes, over the 16 MB WhatsApp limit')
+ const asFile = size !== null ? size > PTT_MAX_BYTES : false
+ const content = asFile
+ ? { document: buf, mimetype: mime, fileName: fileName || 'voice-note.ogg' }
+ : url
+ ? { audio: { url }, mimetype: mime, ptt: ptt !== false }
+ : { audio: buf, mimetype: mime, ptt: ptt !== false }
+ const sent = await sock.sendMessage(jid, content)
+ return { id: sent?.key?.id || null, asFile, size }
 }
 
 // ===== http server =====
@@ -767,9 +829,12 @@ const server = http.createServer(async (req, res) => {
    const imageUrl = typeof body.image_url === 'string' ? body.image_url.trim() : ''
    const b64 = typeof body.base64 === 'string' ? body.base64.replace(/^data:[^,]*,/, '').trim() : ''
    const mime = typeof body.mime_type === 'string' ? body.mime_type.trim() : ''
+   const audioUrl = typeof body.audio_url === 'string' ? body.audio_url.trim() : ''
+   const audioB64 = typeof body.audio_base64 === 'string' ? body.audio_base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const hasAudio = Boolean(audioUrl || audioB64)
    const hasImage = Boolean(imageUrl || b64)
    if (to.length < 8) return json(res, 400, { error: 'to must be a full international number, digits only' })
-   if (!hasImage && !text) return json(res, 400, { error: 'text or an image is required' })
+   if (!hasImage && !hasAudio && !text) return json(res, 400, { error: 'text, an image or audio is required' })
    if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
    if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
    if (!sock || !state.linked) return json(res, 503, { ok: false, error: 'WhatsApp socket is not connected' })
@@ -784,11 +849,17 @@ const server = http.createServer(async (req, res) => {
    }
    if (!exists) return json(res, 404, { ok: false, to, error: 'number is not on WhatsApp' })
    try {
-     const id = hasImage
+     const audio = hasAudio
+       ? await sendAudio({ url: audioUrl || null, base64: audioB64 || null, mimetype: mime || 'audio/ogg', ptt: body.ptt !== false, fileName: body.file_name || undefined }, jid)
+       : null
+     const id = hasAudio
+       ? audio.id
+       : hasImage
        ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' }, jid)
        : await sendText(text, jid)
-     console.log('[bridge] sendto', to, id, hasImage ? '(image)' : '')
-     return json(res, 200, { ok: true, id, to, kind: hasImage ? 'image' : 'text' })
+     const kind = hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
+     console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : '')
+     return json(res, 200, { ok: true, id, to, kind, bytes: hasAudio ? audio.size : undefined })
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
@@ -1035,6 +1106,25 @@ const server = http.createServer(async (req, res) => {
  json(res, 500, { error: e.message })
  }
 })
+
+// Telegram is his second path to me: if WhatsApp is linked but Telegram is not, his
+// messages reach nobody. Flag it in status so the watchdog can speak up, and clear it
+// on its own once Telegram reconnects. Telegram cannot alert on its own outage.
+setInterval(() => {
+ try {
+   if (!tg) return
+   const tgOk = tg.ready()
+   if (state.linked && !tgOk) {
+     if (state.alert !== 'whatsapp up, telegram not connected') {
+       state.alert = 'whatsapp up, telegram not connected'
+       log('ALERT: WhatsApp linked but Telegram is not connected; his DMs reach nobody')
+     }
+   } else if (state.alert === 'whatsapp up, telegram not connected') {
+     state.alert = null
+     log('telegram reconnected; clearing the alert')
+   }
+ } catch {}
+}, 60000)
 
 server.listen(PORT, '0.0.0.0', () => console.log('[bridge] HTTP listening on :' + PORT))
 
