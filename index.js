@@ -774,10 +774,12 @@ function rememberInbound(key) {
  list.push({ id: key.id, at: Date.now() })
  while (list.length > 20) list.shift()
  replyQueue.set(jid, list)
+ log('quote queued', jid, key.id, 'size', list.length)
  }
 }
 function takeQuote(jid) {
  const list = replyQueue.get(jid)
+ log('quote lookup', jid, 'queued', list ? list.length : 'none', 'chats', replyQueue.size)
  if (!list || !list.length) return null
  const now = Date.now()
  while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
