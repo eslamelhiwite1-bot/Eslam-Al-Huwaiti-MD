@@ -538,9 +538,19 @@ async function applyAck(updates) {
    const c = await sentStore()
    for (const u of updates) {
      const id = u?.key?.id
-     if (!id || u?.update?.status == null) continue
-     const name = ACK_NAMES[u.update.status] || String(u.update.status)
-     await c.updateOne({ _id: id }, { $set: { status: name, status_code: u.update.status, updated_at: new Date() } })
+     if (!id) continue
+     const receipt = u?.receipt || null
+     let name = null
+     let code = u?.update?.status ?? null
+     if (receipt) {
+       if (receipt.receiptTimestamp) { name = 'delivered'; code = 3 }
+       if (receipt.readTimestamp) { name = 'read'; code = 4 }
+       if (receipt.playedTimestamp) { name = 'played'; code = 5 }
+     } else if (code != null) {
+       name = ACK_NAMES[code] || String(code)
+     }
+     if (!name) continue
+     await c.updateOne({ _id: id }, { $set: { status: name, status_code: code, updated_at: new Date() } })
    }
  } catch (e) { log('receipt update failed:', e.message) }
 }
@@ -627,6 +637,7 @@ async function connect() {
  sock.ev.on('creds.update', saveCreds)
  sock.ev.on('messages.upsert', onMessages)
  sock.ev.on('messages.update', (u) => { applyAck(u).catch(() => {}) })
+ sock.ev.on('message-receipt.update', (u) => { applyAck(u).catch(() => {}) })
 
  sock.ev.on('connection.update', async (u) => {
  const { connection, lastDisconnect } = u
@@ -748,6 +759,13 @@ const PTT_MAX_BYTES = 2 * 1024 * 1024
 const AUDIO_MAX_BYTES = 16 * 1024 * 1024
 
 export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOverride) {
+ // a voice note is coming: show «recording audio» for a moment instead of typing
+ try {
+   const jidR = jidOverride || `${OWNER}@s.whatsapp.net`
+   await sock.sendPresenceUpdate('recording', jidR)
+   presenceLog({ jid: jidR, step: 'recording', ok: true })
+   await new Promise(r => setTimeout(r, 2000))
+ } catch (e) { presenceLog({ jid: jidOverride || null, step: 'recording', ok: false, error: e.message }) }
  await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || `${OWNER}@s.whatsapp.net`
@@ -892,7 +910,9 @@ const server = http.createServer(async (req, res) => {
    const raw = await readBody(req)
    let body = {}
    try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
-   const to = String(body.to || '').replace(/[^0-9]/g, '')
+   const toRaw = String(body.to || '').trim()
+   const toJid = toRaw.includes('@') ? toRaw : null
+   const to = toJid ? toRaw.split('@')[0].split(':')[0] : toRaw.replace(/[^0-9]/g, '')
    const text = typeof body.text === 'string' ? body.text.trim() : ''
    const caption = typeof body.caption === 'string' ? body.caption.trim() : ''
    const imageUrl = typeof body.image_url === 'string' ? body.image_url.trim() : ''
@@ -907,12 +927,14 @@ const server = http.createServer(async (req, res) => {
    if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
    if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
    if (!sock || !state.linked) return json(res, 503, { ok: false, error: 'WhatsApp socket is not connected' })
-   const jid = `${to}@s.whatsapp.net`
-   let exists = null
+   const jid = toJid || `${to}@s.whatsapp.net`
+   let exists = toJid ? true : null
    try {
+     if (!toJid) {
      const hit = await sock.onWhatsApp(jid)
      const first = Array.isArray(hit) ? hit[0] : null
      exists = first ? Boolean(first.exists) : false
+     }
    } catch (e) {
      return json(res, 502, { ok: false, error: 'whatsapp lookup failed: ' + e.message })
    }
