@@ -1009,12 +1009,22 @@ tg = createTelegram({
  phone: process.env.TG_PHONE || '+' + OWNER,
  getDb: () => getDb(BRIDGE_DB),
  onReply: async ({ text, id }) => {
+ // The socket is briefly down during a restart or reconnect; a reply must not be
+ // dropped because of that, so keep trying for up to a minute before giving up.
  const t0 = Date.now()
+ const body = String(text).slice(0, 4000)
+ for (let attempt = 1; attempt <= 30; attempt++) {
  try {
- const wid = await sendText(String(text).slice(0, 4000))
- console.log('[tg] reply', id, '-> whatsapp', wid, 'in', Date.now() - t0 + 'ms')
+ const wid = await sendText(body)
+ console.log('[tg] reply', id, '-> whatsapp', wid, 'in', Date.now() - t0 + 'ms', attempt > 1 ? '(attempt ' + attempt + ')' : '')
+ return
  } catch (e) {
- console.log('[tg] whatsapp send failed for reply', id, ':', e.message)
+ if (attempt === 30) {
+ console.log('[tg] whatsapp send failed for reply', id, 'after', attempt, 'attempts:', e.message)
+ return
+ }
+ await new Promise(r => setTimeout(r, 2000))
+ }
  }
  },
 })
