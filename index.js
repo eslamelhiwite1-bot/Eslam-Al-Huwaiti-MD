@@ -894,6 +894,43 @@ const server = http.createServer(async (req, res) => {
  }
  }
 
+ // One-off password page: the vault types the 2FA password straight in, so it
+ // never travels through chat and never reaches an agent's context.
+ const page = (body) => {
+ res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' })
+ res.end('<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><title>Telegram sign-in</title>' +
+ '<style>body{font-family:system-ui,sans-serif;background:#0f1720;color:#e7edf3;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}' +
+ 'form{background:#17222d;padding:28px;border-radius:14px;width:min(92vw,360px)}h1{font-size:18px;margin:0 0 6px}p{font-size:13px;color:#93a4b5;margin:0 0 18px}' +
+ 'input,button{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:9px;border:1px solid #2b3a49;background:#0f1720;color:#e7edf3}' +
+ 'button{margin-top:12px;background:#2f81f7;border:0;font-weight:600;cursor:pointer}button:disabled{opacity:.6}</style></head><body><form method=post>' +
+ '<h1>Telegram sign-in</h1><p>' + body + '</p>' +
+ '<input type=password name=password autocomplete=current-password placeholder="Telegram password" required autofocus>' +
+ '<button type=submit>Sign in</button></form></body></html>')
+ return
+ }
+ if (action === 'tg2fa' && req.method === 'GET') {
+ return page('Enter the Telegram two-step password to finish signing in.')
+ }
+ if (action === 'tg2fa' && req.method === 'POST') {
+ const raw = await readBody(req)
+ let pw = ''
+ const ct = String(req.headers['content-type'] || '')
+ if (ct.includes('application/x-www-form-urlencoded')) {
+ pw = new URLSearchParams(raw).get('password') || ''
+ } else {
+ try { pw = JSON.parse(raw || '{}').password || '' } catch {}
+ }
+ if (!pw) return page('Password was empty. Go back and try again.')
+ try {
+ await tg.submitPassword(pw)
+ console.log('[tg] 2fa accepted')
+ return page('Signed in. You can close this page.')
+ } catch (e) {
+ console.log('[tg] 2fa failed:', e.message)
+ return page('That did not work: ' + String(e.message).replace(/[<>&]/g, '') + '. Go back and try again.')
+ }
+ }
+
  if (action === 'tglogout' && req.method === 'POST') {
  try {
  const r = await tg.logout()
