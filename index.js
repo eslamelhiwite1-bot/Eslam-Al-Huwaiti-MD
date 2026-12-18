@@ -467,6 +467,27 @@ function messageTs(msg) {
 
 async function onMessages({ messages, type }) {
  if (type !== 'notify' || !Array.isArray(messages)) return
+ // Quoted replies: remember the key of every inbound message so the reply that answers it
+ // can carry it as a quote. One key per reply, oldest first, and only for a few minutes.
+ const replyQueue = new Map()
+ const QUOTE_TTL_MS = 10 * 60 * 1000
+ function rememberInbound(key) {
+ if (!key?.remoteJid || !key?.id) return
+ const list = replyQueue.get(key.remoteJid) || []
+ list.push({ key: { remoteJid: key.remoteJid, fromMe: false, id: key.id, participant: key.participant }, at: Date.now() })
+ while (list.length > 20) list.shift()
+ replyQueue.set(key.remoteJid, list)
+ }
+ function takeQuote(jid) {
+ const list = replyQueue.get(jid)
+ if (!list || !list.length) return null
+ const now = Date.now()
+ while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
+ const hit = list.shift()
+ if (!list.length) replyQueue.delete(jid)
+ return hit ? hit.key : null
+ }
+
  for (const msg of messages) {
  try {
  if (!msg?.message || msg.key?.fromMe) continue
@@ -495,6 +516,7 @@ async function onMessages({ messages, type }) {
  if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
  await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
  log('stored inbound', msg.key.id, 'chars=' + text.length)
+ rememberInbound(msg.key)
  // Telegram destination: post it into his chat with the bot as him, right away.
  // If that fails the message stays unclaimed and the relay still picks it up.
  if (tg && tg.ready()) {
@@ -538,6 +560,7 @@ async function sentStore() {
  return sentCol
 }
 const ACK_NAMES = { 0: 'error', 1: 'pending', 2: 'sent', 3: 'delivered', 4: 'read', 5: 'played' }
+const ACK_RANK = { error: 0, pending: 1, sent: 2, delivered: 3, read: 4, played: 5 }
 async function recordSent({ id, to, kind, bytes }) {
  if (!id) return
  try {
@@ -562,6 +585,10 @@ async function applyAck(updates) {
        name = ACK_NAMES[code] || String(code)
      }
      if (!name) { log('ack', id, 'unhandled', JSON.stringify(u).slice(0, 300)); continue }
+     // Acks arrive out of order (a late "sent" after "delivered"), so a status may only
+     // ever move forward.
+     const cur = await c.findOne({ _id: id })
+     if (cur && (ACK_RANK[cur.status] ?? -1) > (ACK_RANK[name] ?? -1)) { log('ack', id, 'ignored stale', name, 'kept', cur.status); continue }
      log('ack', id, name, code)
      await c.updateOne({ _id: id }, { $set: { status: name, status_code: code, updated_at: new Date() } })
    }
@@ -753,23 +780,29 @@ function ownerJid() {
  return lid ? `${lid}@lid` : `${OWNER}@s.whatsapp.net`
 }
 
-export async function sendText(text, jidOverride) {
+export async function sendText(text, jidOverride, opts = {}) {
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
- const sent = await sock.sendMessage(jid, { text })
+ const quoted = opts.noQuote ? null : takeQuote(jid)
+ const sent = await sock.sendMessage(jid, { text }, quoted ? { quoted } : undefined)
+ log('text sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.id : 'no quote',
+   'echo', sent?.message?.extendedTextMessage?.contextInfo?.stanzaId || '-')
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'text' })
  return sent?.key?.id || null
 }
 
-export async function sendImage({ url, base64, mimetype, caption }, jidOverride) {
+export async function sendImage({ url, base64, mimetype, caption, noQuote }, jidOverride) {
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
+ const quoted = noQuote ? null : takeQuote(jid)
  const content = url
  ? { image: { url }, caption: caption || undefined }
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
- const sent = await sock.sendMessage(jid, content)
+ const sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ log('image sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.id : 'no quote',
+   'echo', sent?.message?.imageMessage?.contextInfo?.stanzaId || '-')
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'image' })
  return sent?.key?.id || null
 }
@@ -779,7 +812,7 @@ export async function sendImage({ url, base64, mimetype, caption }, jidOverride)
 const PTT_MAX_BYTES = 2 * 1024 * 1024
 const AUDIO_MAX_BYTES = 16 * 1024 * 1024
 
-export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds }, jidOverride) {
+export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds, noQuote }, jidOverride) {
  // a voice note is coming: show «recording audio» for a moment instead of typing
  try {
    const jidR = jidOverride || ownerJid()
@@ -805,8 +838,11 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds 
  : url
  ? { audio: { url }, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
  : { audio: buf, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
- const sent = await sock.sendMessage(jid, content)
- console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime, 'seconds', durSec)
+ const quoted = noQuote ? null : takeQuote(jid)
+ const sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime, 'seconds', durSec,
+   quoted ? 'quoted ' + quoted.id : 'no quote',
+   'echo', (sent?.message?.audioMessage?.contextInfo?.stanzaId || sent?.message?.documentMessage?.contextInfo?.stanzaId || '-'))
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: asFile ? 'audio-file' : 'audio-ptt', bytes: size })
  return { id: sent?.key?.id || null, asFile, size }
 }
@@ -987,8 +1023,8 @@ const server = http.createServer(async (req, res) => {
        : hasAudio
        ? audio.id
        : hasImage
-       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' }, jid)
-       : await sendText(text, jid)
+       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '', noQuote: body.quote !== true }, jid)
+       : await sendText(text, jid, { noQuote: body.quote !== true })
      const kind = hasDoc ? 'document' : hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
      console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : '')
      return json(res, 200, { ok: true, id, to, kind, bytes: hasAudio ? audio.size : undefined })
@@ -1018,8 +1054,8 @@ const server = http.createServer(async (req, res) => {
    if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
    try {
      const id = hasImage
-       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' })
-       : await sendText(text)
+       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '', noQuote: true })
+       : await sendText(text, null, { noQuote: true })
      console.log('[bridge] notify sent', id, hasImage ? '(image)' : '')
      return json(res, 200, { ok: true, id, kind: hasImage ? 'image' : 'text' })
    } catch (e) {
