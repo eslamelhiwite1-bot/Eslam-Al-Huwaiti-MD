@@ -469,6 +469,9 @@ async function onMessages({ messages, type }) {
  if (type !== 'notify' || !Array.isArray(messages)) return
  for (const msg of messages) {
  try {
+ // Every event is logged before any filter, so a dropped message is never invisible.
+ log('upsert', msg?.key?.id || '-', 'fromMe=' + Boolean(msg?.key?.fromMe), 'jid=' + String(msg?.key?.remoteJid || '-'),
+ 'keys=' + (msg?.message ? Object.keys(msg.message).join('|') : 'no-message'), 'type=' + String(msg?.type || '-'))
  if (!msg?.message || msg.key?.fromMe) continue
  const jid = msg.key.remoteJid || ''
  if (!jid || jid === 'status@broadcast' || jid.endsWith('@g.us') || jid.endsWith('@newsletter')) continue
@@ -491,8 +494,9 @@ async function onMessages({ messages, type }) {
  log('DM ignored (not the owner number):', jid)
  continue
  }
- const text = extractText(msg.message)
- const media = mediaOfWhatsApp(msg.message)
+ const body = unwrapMessage(msg.message)
+ const text = extractText(body)
+ const media = mediaOfWhatsApp(body)
  if (!text && !media) { log('DM with no text or media, skipped:', msg.key.id); continue }
  await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
  log('stored inbound', msg.key.id, 'chars=' + text.length, 'jid=' + jid, 'alt=' + String(msg.key.remoteJidAlt || '-'), media ? 'media=' + media.kind + ' ' + (media.mime || '') : 'media=none')
@@ -533,6 +537,21 @@ async function onMessages({ messages, type }) {
 // What kind of media a WhatsApp DM carries, if any. Used to post his images, videos and
 // documents into the Telegram chat instead of dropping them for having no text.
 const mediaLogger = pino({ level: 'silent' })
+
+// WhatsApp wraps some messages (view once, disappearing, document with caption) in an
+// envelope. The real content only shows once the envelope is opened.
+function unwrapMessage(message) {
+ let m = message
+ for (let i = 0; i < 4 && m; i += 1) {
+ if (m.ephemeralMessage?.message) { m = m.ephemeralMessage.message; continue }
+ if (m.viewOnceMessage?.message) { m = m.viewOnceMessage.message; continue }
+ if (m.viewOnceMessageV2?.message) { m = m.viewOnceMessageV2.message; continue }
+ if (m.viewOnceMessageV2Extension?.message) { m = m.viewOnceMessageV2Extension.message; continue }
+ if (m.documentWithCaptionMessage?.message) { m = m.documentWithCaptionMessage.message; continue }
+ break
+ }
+ return m
+}
 
 function mediaOfWhatsApp(message) {
  if (!message) return null
