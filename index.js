@@ -618,16 +618,16 @@ export async function pairNow() {
  return requestCode(true)
 }
 
-export async function sendText(text) {
+export async function sendText(text, jidOverride) {
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
- const jid = `${OWNER}@s.whatsapp.net`
+ const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const sent = await sock.sendMessage(jid, { text })
  return sent?.key?.id || null
 }
 
-export async function sendImage({ url, base64, mimetype, caption }) {
+export async function sendImage({ url, base64, mimetype, caption }, jidOverride) {
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
- const jid = `${OWNER}@s.whatsapp.net`
+ const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const content = url
  ? { image: { url }, caption: caption || undefined }
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
@@ -746,6 +746,49 @@ const server = http.createServer(async (req, res) => {
      await consumeReplyToken(replyToken)
      console.log('[bridge] replied to', doc.msg_id, 'as', id, hasImage ? '(image)' : '')
      return json(res, 200, { ok: true, id, msg_id: doc.msg_id, kind: hasImage ? 'image' : 'text' })
+   } catch (e) {
+     return json(res, 503, { ok: false, error: e.message })
+   }
+ }
+
+ if (action === 'sendto') {
+   // Send to any WhatsApp number from this line (not only the owner). The number is
+   // checked with onWhatsApp first so a typo cannot silently create a new chat.
+   if (req.method !== 'POST') {
+     res.setHeader('allow', 'POST')
+     return json(res, 405, { error: 'method not allowed: POST only' })
+   }
+   const raw = await readBody(req)
+   let body = {}
+   try { body = JSON.parse(raw || '{}') } catch { return json(res, 400, { error: 'invalid json' }) }
+   const to = String(body.to || '').replace(/[^0-9]/g, '')
+   const text = typeof body.text === 'string' ? body.text.trim() : ''
+   const caption = typeof body.caption === 'string' ? body.caption.trim() : ''
+   const imageUrl = typeof body.image_url === 'string' ? body.image_url.trim() : ''
+   const b64 = typeof body.base64 === 'string' ? body.base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const mime = typeof body.mime_type === 'string' ? body.mime_type.trim() : ''
+   const hasImage = Boolean(imageUrl || b64)
+   if (to.length < 8) return json(res, 400, { error: 'to must be a full international number, digits only' })
+   if (!hasImage && !text) return json(res, 400, { error: 'text or an image is required' })
+   if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
+   if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
+   if (!sock || !state.linked) return json(res, 503, { ok: false, error: 'WhatsApp socket is not connected' })
+   const jid = `${to}@s.whatsapp.net`
+   let exists = null
+   try {
+     const hit = await sock.onWhatsApp(jid)
+     const first = Array.isArray(hit) ? hit[0] : null
+     exists = first ? Boolean(first.exists) : false
+   } catch (e) {
+     return json(res, 502, { ok: false, error: 'whatsapp lookup failed: ' + e.message })
+   }
+   if (!exists) return json(res, 404, { ok: false, to, error: 'number is not on WhatsApp' })
+   try {
+     const id = hasImage
+       ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' }, jid)
+       : await sendText(text, jid)
+     console.log('[bridge] sendto', to, id, hasImage ? '(image)' : '')
+     return json(res, 200, { ok: true, id, to, kind: hasImage ? 'image' : 'text' })
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
