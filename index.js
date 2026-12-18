@@ -412,7 +412,7 @@ const TG_TAKEOVER = process.env.TG_TAKEOVER === '1'
 let tg = null
 
 const log = (...a) => console.log('[bridge]', ...a)
-const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0, alert: null, downSince: null, lastOpenAt: null, reconnects: 0, alertNotified: false }
+const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0, alert: null, downSince: null, lastOpenAt: null, reconnects: 0, alertNotified: false, presence: null }
 
 let sock = null
 let saveCreds = null
@@ -461,7 +461,7 @@ async function onMessages({ messages, type }) {
  const jid = msg.key.remoteJid || ''
  if (!jid || jid === 'status@broadcast' || jid.endsWith('@g.us') || jid.endsWith('@newsletter')) continue
  // show «typing...» to him while the reply is being prepared
- try { await sock.sendPresenceUpdate('composing', msg.key.remoteJid) } catch {}
+ await startComposing(msg.key.remoteJid)
  const ids = [msg.key.remoteJid, msg.key.remoteJidAlt, msg.key.participantAlt]
  .filter(Boolean)
  .map(j => digits(String(j).split('@')[0].split(':')[0]))
@@ -513,6 +513,71 @@ async function alertTelegram(text) {
  }
 }
 
+// ===== sent-message receipts =====
+// Baileys reports acks through messages.update; keep them so a send can be answered
+// with sent / delivered / read later instead of guessing.
+const SENT_COL = 'sent_messages'
+let sentCol = null
+async function sentStore() {
+ if (!sentCol) {
+   const d = await getDb(BRIDGE_DB)
+   sentCol = d.collection(SENT_COL)
+ }
+ return sentCol
+}
+const ACK_NAMES = { 0: 'error', 1: 'pending', 2: 'sent', 3: 'delivered', 4: 'read', 5: 'played' }
+async function recordSent({ id, to, kind, bytes }) {
+ if (!id) return
+ try {
+   const c = await sentStore()
+   await c.updateOne({ _id: id }, { $set: { to: to || null, kind: kind || null, bytes: bytes || null, status: 'sent', sent_at: new Date(), updated_at: new Date() } }, { upsert: true })
+ } catch (e) { log('receipt record failed:', e.message) }
+}
+async function applyAck(updates) {
+ try {
+   const c = await sentStore()
+   for (const u of updates) {
+     const id = u?.key?.id
+     if (!id || u?.update?.status == null) continue
+     const name = ACK_NAMES[u.update.status] || String(u.update.status)
+     await c.updateOne({ _id: id }, { $set: { status: name, status_code: u.update.status, updated_at: new Date() } })
+   }
+ } catch (e) { log('receipt update failed:', e.message) }
+}
+
+// ===== presence =====
+// «typing...» must be refreshed: WhatsApp drops presence after ~10s, and the reply
+// often takes longer. Subscribe first, then re-send every 8s until the reply goes out.
+const presenceTimers = new Map()
+function presenceLog(entry) { state.presence = { ...entry, at: new Date().toISOString() } }
+async function startComposing(jid) {
+ if (!jid || !sock) return
+ try {
+   await sock.presenceSubscribe(jid)
+   presenceLog({ jid, step: 'subscribed', ok: true })
+ } catch (e) { presenceLog({ jid, step: 'subscribe', ok: false, error: e.message }) }
+ const beat = async () => {
+   try {
+     await sock.sendPresenceUpdate('composing', jid)
+     presenceLog({ jid, step: 'composing', ok: true })
+   } catch (e) { presenceLog({ jid, step: 'composing', ok: false, error: e.message }) }
+ }
+ await beat()
+ if (presenceTimers.has(jid)) clearInterval(presenceTimers.get(jid))
+ const t = setInterval(beat, 4000)
+ presenceTimers.set(jid, t)
+ setTimeout(() => { const x = presenceTimers.get(jid); if (x) { clearInterval(x); presenceTimers.delete(jid) } }, 180000)
+}
+async function stopComposing(jid) {
+ const t = presenceTimers.get(jid)
+ if (t) { clearInterval(t); presenceTimers.delete(jid) }
+ if (!jid || !sock) return
+ try {
+   await sock.sendPresenceUpdate('paused', jid)
+   presenceLog({ jid, step: 'paused', ok: true })
+ } catch (e) { presenceLog({ jid, step: 'paused', ok: false, error: e.message }) }
+}
+
 async function requestCode(force = false) {
  if (!sock || authState?.creds?.registered) throw new Error('already linked')
  if (!force && Date.now() - lastCodeAt < 20000) throw new Error('cooldown, try again in a moment')
@@ -561,6 +626,7 @@ async function connect() {
 
  sock.ev.on('creds.update', saveCreds)
  sock.ev.on('messages.upsert', onMessages)
+ sock.ev.on('messages.update', (u) => { applyAck(u).catch(() => {}) })
 
  sock.ev.on('connection.update', async (u) => {
  const { connection, lastDisconnect } = u
@@ -656,21 +722,23 @@ export async function pairNow() {
 }
 
 export async function sendText(text, jidOverride) {
- try { await sock.sendPresenceUpdate('paused', jidOverride || `${OWNER}@s.whatsapp.net`) } catch {}
+ await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const sent = await sock.sendMessage(jid, { text })
+ await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'text' })
  return sent?.key?.id || null
 }
 
 export async function sendImage({ url, base64, mimetype, caption }, jidOverride) {
- try { await sock.sendPresenceUpdate('paused', jidOverride || `${OWNER}@s.whatsapp.net`) } catch {}
+ await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const content = url
  ? { image: { url }, caption: caption || undefined }
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
  const sent = await sock.sendMessage(jid, content)
+ await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'image' })
  return sent?.key?.id || null
 }
 
@@ -680,7 +748,7 @@ const PTT_MAX_BYTES = 2 * 1024 * 1024
 const AUDIO_MAX_BYTES = 16 * 1024 * 1024
 
 export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOverride) {
- try { await sock.sendPresenceUpdate('paused', jidOverride || `${OWNER}@s.whatsapp.net`) } catch {}
+ await stopComposing(jidOverride || `${OWNER}@s.whatsapp.net`)
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || `${OWNER}@s.whatsapp.net`
  const mime = mimetype || 'audio/ogg'
@@ -694,6 +762,7 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOve
  ? { audio: { url }, mimetype: mime, ptt: ptt !== false }
  : { audio: buf, mimetype: mime, ptt: ptt !== false }
  const sent = await sock.sendMessage(jid, content)
+ await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: asFile ? 'audio-file' : 'audio-ptt', bytes: size })
  return { id: sent?.key?.id || null, asFile, size }
 }
 
@@ -978,6 +1047,20 @@ const server = http.createServer(async (req, res) => {
      }
      if (!code) return json(res, 503, { ok: false, error: lastErr || 'could not request a pairing code' })
      return json(res, 200, { ok: true, code, at: new Date().toISOString() })
+   } catch (e) {
+     return json(res, 503, { ok: false, error: e.message })
+   }
+ }
+
+ if (action === 'receipt' && req.method === 'GET') {
+   // sent / delivered / read for a message we sent, straight from Baileys' acks
+   const id = String(url.searchParams.get('id') || '').trim()
+   if (!id) return json(res, 400, { error: 'id is required' })
+   try {
+     const c = await sentStore()
+     const doc = await c.findOne({ _id: id })
+     if (!doc) return json(res, 404, { ok: false, error: 'unknown message id' })
+     return json(res, 200, { ok: true, id, status: doc.status, status_code: doc.status_code ?? null, to: doc.to ?? null, kind: doc.kind ?? null, bytes: doc.bytes ?? null, sent_at: doc.sent_at ?? null, updated_at: doc.updated_at ?? null })
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
