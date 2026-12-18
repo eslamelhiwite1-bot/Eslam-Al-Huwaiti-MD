@@ -467,27 +467,6 @@ function messageTs(msg) {
 
 async function onMessages({ messages, type }) {
  if (type !== 'notify' || !Array.isArray(messages)) return
- // Quoted replies: remember the key of every inbound message so the reply that answers it
- // can carry it as a quote. One key per reply, oldest first, and only for a few minutes.
- const replyQueue = new Map()
- const QUOTE_TTL_MS = 10 * 60 * 1000
- function rememberInbound(key) {
- if (!key?.remoteJid || !key?.id) return
- const list = replyQueue.get(key.remoteJid) || []
- list.push({ key: { remoteJid: key.remoteJid, fromMe: false, id: key.id, participant: key.participant }, at: Date.now() })
- while (list.length > 20) list.shift()
- replyQueue.set(key.remoteJid, list)
- }
- function takeQuote(jid) {
- const list = replyQueue.get(jid)
- if (!list || !list.length) return null
- const now = Date.now()
- while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
- const hit = list.shift()
- if (!list.length) replyQueue.delete(jid)
- return hit ? hit.key : null
- }
-
  for (const msg of messages) {
  try {
  if (!msg?.message || msg.key?.fromMe) continue
@@ -778,6 +757,28 @@ export async function pairNow() {
 function ownerJid() {
  const lid = [...OWNER_LIDS][0]
  return lid ? `${lid}@lid` : `${OWNER}@s.whatsapp.net`
+}
+
+// Quoted replies: remember the key of every inbound message so the reply that answers it
+// can carry it as a quote. One key per reply, oldest first, and only for a few minutes.
+// These live at module scope because the senders below need them, not only the inbound loop.
+const replyQueue = new Map()
+const QUOTE_TTL_MS = 10 * 60 * 1000
+function rememberInbound(key) {
+ if (!key?.remoteJid || !key?.id) return
+ const list = replyQueue.get(key.remoteJid) || []
+ list.push({ key: { remoteJid: key.remoteJid, fromMe: false, id: key.id, participant: key.participant }, at: Date.now() })
+ while (list.length > 20) list.shift()
+ replyQueue.set(key.remoteJid, list)
+}
+function takeQuote(jid) {
+ const list = replyQueue.get(jid)
+ if (!list || !list.length) return null
+ const now = Date.now()
+ while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
+ const hit = list.shift()
+ if (!list.length) replyQueue.delete(jid)
+ return hit ? hit.key : null
 }
 
 export async function sendText(text, jidOverride, opts = {}) {
