@@ -494,7 +494,7 @@ async function onMessages({ messages, type }) {
  const text = extractText(msg.message)
  if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
  await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
- log('stored inbound', msg.key.id, 'chars=' + text.length)
+ log('stored inbound', msg.key.id, 'chars=' + text.length, 'jid=' + jid, 'alt=' + String(msg.key.remoteJidAlt || '-'))
  rememberInbound(msg.key)
  // Telegram destination: post it into his chat with the bot as him, right away.
  // If that fails the message stays unclaimed and the relay still picks it up.
@@ -765,11 +765,16 @@ function ownerJid() {
 const replyQueue = new Map()
 const QUOTE_TTL_MS = 10 * 60 * 1000
 function rememberInbound(key) {
- if (!key?.remoteJid || !key?.id) return
- const list = replyQueue.get(key.remoteJid) || []
- list.push({ key: { remoteJid: key.remoteJid, fromMe: false, id: key.id, participant: key.participant }, at: Date.now() })
+ if (!key?.id) return
+ // WhatsApp delivers the same message under both the linked-ID jid and the phone-number
+ // jid, and the reply may go out on either, so remember it under every jid it arrived as.
+ const jids = [key.remoteJid, key.remoteJidAlt].filter(Boolean)
+ for (const jid of new Set(jids)) {
+ const list = replyQueue.get(jid) || []
+ list.push({ id: key.id, at: Date.now() })
  while (list.length > 20) list.shift()
- replyQueue.set(key.remoteJid, list)
+ replyQueue.set(jid, list)
+ }
 }
 function takeQuote(jid) {
  const list = replyQueue.get(jid)
@@ -778,7 +783,8 @@ function takeQuote(jid) {
  while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
  const hit = list.shift()
  if (!list.length) replyQueue.delete(jid)
- return hit ? hit.key : null
+ // The quoted key must name the chat the reply is going out on, so build it here.
+ return hit ? { remoteJid: jid, fromMe: false, id: hit.id } : null
 }
 
 export async function sendText(text, jidOverride, opts = {}) {
