@@ -495,7 +495,7 @@ async function onMessages({ messages, type }) {
  if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
  await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
  log('stored inbound', msg.key.id, 'chars=' + text.length, 'jid=' + jid, 'alt=' + String(msg.key.remoteJidAlt || '-'))
- rememberInbound(msg.key)
+ rememberInbound(msg.key, msg.message)
  // Telegram destination: post it into his chat with the bot as him, right away.
  // If that fails the message stays unclaimed and the relay still picks it up.
  if (tg && tg.ready()) {
@@ -764,14 +764,14 @@ function ownerJid() {
 // These live at module scope because the senders below need them, not only the inbound loop.
 const replyQueue = new Map()
 const QUOTE_TTL_MS = 10 * 60 * 1000
-function rememberInbound(key) {
+function rememberInbound(key, message) {
  if (!key?.id) return
  // WhatsApp delivers the same message under both the linked-ID jid and the phone-number
  // jid, and the reply may go out on either, so remember it under every jid it arrived as.
  const jids = [key.remoteJid, key.remoteJidAlt].filter(Boolean)
  for (const jid of new Set(jids)) {
  const list = replyQueue.get(jid) || []
- list.push({ id: key.id, at: Date.now() })
+ list.push({ id: key.id, message: message || null, at: Date.now() })
  while (list.length > 20) list.shift()
  replyQueue.set(jid, list)
  log('quote queued', jid, key.id, 'size', list.length)
@@ -786,8 +786,9 @@ function peekQuote(jid) {
  const now = Date.now()
  while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
  if (!list.length) { replyQueue.delete(jid); return null }
- // The quoted key must name the chat the reply is going out on, so build it here.
- return { remoteJid: jid, fromMe: false, id: list[0].id }
+ // Baileys wants a whole message object here (it reads quoted.key.remoteJid), so hand it
+ // the original message with the key pointed at the chat the reply leaves on.
+ return { key: { remoteJid: jid, fromMe: false, id: list[0].id }, message: list[0].message || null }
 }
 function consumeQuote(jid, id) {
  const list = replyQueue.get(jid)
@@ -802,10 +803,19 @@ export async function sendText(text, jidOverride, opts = {}) {
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
- const quoted = opts.noQuote ? null : peekQuote(jid)
- const sent = await sock.sendMessage(jid, { text }, quoted ? { quoted } : undefined)
- if (quoted) consumeQuote(jid, quoted.id)
- log('text sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.id : 'no quote',
+ let quoted = opts.noQuote ? null : peekQuote(jid)
+ let sent
+ try {
+   sent = await sock.sendMessage(jid, { text }, quoted ? { quoted } : undefined)
+ } catch (e) {
+   // A reply must never be lost because the quote was rejected: send it plain instead.
+   if (!quoted) throw e
+   log('quoted text send failed, retrying unquoted:', e.message)
+   quoted = null
+   sent = await sock.sendMessage(jid, { text })
+ }
+ if (quoted) consumeQuote(jid, quoted.key?.id)
+ log('text sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.key?.id : 'no quote',
    'echo', sent?.message?.extendedTextMessage?.contextInfo?.stanzaId || '-')
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'text' })
  return sent?.key?.id || null
@@ -815,13 +825,21 @@ export async function sendImage({ url, base64, mimetype, caption, noQuote }, jid
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
- const quoted = noQuote ? null : peekQuote(jid)
+ let quoted = noQuote ? null : peekQuote(jid)
  const content = url
  ? { image: { url }, caption: caption || undefined }
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
- const sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
- if (quoted) consumeQuote(jid, quoted.id)
- log('image sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.id : 'no quote',
+ let sent
+ try {
+   sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ } catch (e) {
+   if (!quoted) throw e
+   log('quoted image send failed, retrying unquoted:', e.message)
+   quoted = null
+   sent = await sock.sendMessage(jid, content)
+ }
+ if (quoted) consumeQuote(jid, quoted.key?.id)
+ log('image sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.key?.id : 'no quote',
    'echo', sent?.message?.imageMessage?.contextInfo?.stanzaId || '-')
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'image' })
  return sent?.key?.id || null
@@ -858,11 +876,19 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds,
  : url
  ? { audio: { url }, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
  : { audio: buf, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
- const quoted = noQuote ? null : peekQuote(jid)
- const sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
- if (quoted) consumeQuote(jid, quoted.id)
+ let quoted = noQuote ? null : peekQuote(jid)
+ let sent
+ try {
+   sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ } catch (e) {
+   if (!quoted) throw e
+   log('quoted audio send failed, retrying unquoted:', e.message)
+   quoted = null
+   sent = await sock.sendMessage(jid, content)
+ }
+ if (quoted) consumeQuote(jid, quoted.key?.id)
  console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime, 'seconds', durSec,
-   quoted ? 'quoted ' + quoted.id : 'no quote',
+   quoted ? 'quoted ' + quoted.key?.id : 'no quote',
    'echo', (sent?.message?.audioMessage?.contextInfo?.stanzaId || sent?.message?.documentMessage?.contextInfo?.stanzaId || '-'))
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: asFile ? 'audio-file' : 'audio-ptt', bytes: size })
  return { id: sent?.key?.id || null, asFile, size }
