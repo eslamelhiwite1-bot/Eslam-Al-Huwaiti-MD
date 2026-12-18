@@ -411,6 +411,18 @@ const AUTO_PAIR = process.env.AUTO_PAIR === '1'
 const TG_TAKEOVER = process.env.TG_TAKEOVER === '1'
 let tg = null
 
+// Ring buffer of this process's own log lines, so runtime state can be read over
+// the segment-protected /mlog endpoint instead of the host's log pane.
+const MAIN_LOG = []
+const rawLog = console.log.bind(console)
+console.log = (...a) => {
+  try {
+    MAIN_LOG.push(new Date().toISOString() + ' ' + a.map((x) => (typeof x === 'string' ? x : (() => { try { return JSON.stringify(x) } catch { return String(x) } })())).join(' '))
+    while (MAIN_LOG.length > 400) MAIN_LOG.shift()
+  } catch {}
+  rawLog(...a)
+}
+
 const log = (...a) => console.log('[bridge]', ...a)
 const state = { linked: false, number: null, connection: 'starting', lastCode: null, codeAt: 0, alert: null, downSince: null, lastOpenAt: null, reconnects: 0, alertNotified: false, presence: null }
 
@@ -549,7 +561,8 @@ async function applyAck(updates) {
      } else if (code != null) {
        name = ACK_NAMES[code] || String(code)
      }
-     if (!name) continue
+     if (!name) { log('ack', id, 'unhandled', JSON.stringify(u).slice(0, 300)); continue }
+     log('ack', id, name, code)
      await c.updateOne({ _id: id }, { $set: { status: name, status_code: code, updated_at: new Date() } })
    }
  } catch (e) { log('receipt update failed:', e.message) }
@@ -788,6 +801,7 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName }, jidOve
  ? { audio: { url }, mimetype: mime, ptt: ptt !== false }
  : { audio: buf, mimetype: mime, ptt: ptt !== false }
  const sent = await sock.sendMessage(jid, content)
+ console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime)
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: asFile ? 'audio-file' : 'audio-ptt', bytes: size })
  return { id: sent?.key?.id || null, asFile, size }
 }
@@ -928,10 +942,13 @@ const server = http.createServer(async (req, res) => {
    const mime = typeof body.mime_type === 'string' ? body.mime_type.trim() : ''
    const audioUrl = typeof body.audio_url === 'string' ? body.audio_url.trim() : ''
    const audioB64 = typeof body.audio_base64 === 'string' ? body.audio_base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const docUrl = typeof body.document_url === 'string' ? body.document_url.trim() : ''
+   const docB64 = typeof body.document_base64 === 'string' ? body.document_base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const hasDoc = Boolean(docUrl || docB64)
    const hasAudio = Boolean(audioUrl || audioB64)
    const hasImage = Boolean(imageUrl || b64)
    if (to.length < 8) return json(res, 400, { error: 'to must be a full international number, digits only' })
-   if (!hasImage && !hasAudio && !text) return json(res, 400, { error: 'text, an image or audio is required' })
+   if (!hasImage && !hasAudio && !hasDoc && !text) return json(res, 400, { error: 'text, an image, audio or a document is required' })
    if (!hasImage && text.length > 4000) return json(res, 400, { error: 'text too long' })
    if (b64 && !mime) return json(res, 400, { error: 'mime_type is required with base64' })
    if (!sock || !state.linked) return json(res, 503, { ok: false, error: 'WhatsApp socket is not connected' })
@@ -951,12 +968,23 @@ const server = http.createServer(async (req, res) => {
      const audio = hasAudio
        ? await sendAudio({ url: audioUrl || null, base64: audioB64 || null, mimetype: mime || 'audio/ogg', ptt: body.ptt !== false, fileName: body.file_name || undefined }, jid)
        : null
-     const id = hasAudio
+     let docId = null
+     if (hasDoc) {
+       if (!docB64) throw new Error('document_url is not supported, send document_base64')
+       const dbuf = Buffer.from(docB64, 'base64')
+       const dres = await sock.sendMessage(jid, { document: dbuf, mimetype: mime || 'application/octet-stream', fileName: body.file_name || 'file.bin', caption: caption || text || '' })
+       docId = dres?.key?.id || null
+       console.log('[bridge] document sent', jid, docId, dbuf.length, 'mime', mime || 'application/octet-stream')
+       await recordSent({ id: docId, to: jid.split('@')[0].split(':')[0], kind: 'document', bytes: dbuf.length })
+     }
+     const id = hasDoc
+       ? docId
+       : hasAudio
        ? audio.id
        : hasImage
        ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '' }, jid)
        : await sendText(text, jid)
-     const kind = hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
+     const kind = hasDoc ? 'document' : hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
      console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : '')
      return json(res, 200, { ok: true, id, to, kind, bytes: hasAudio ? audio.size : undefined })
    } catch (e) {
@@ -1031,6 +1059,10 @@ const server = http.createServer(async (req, res) => {
 
  if (action === 'botlog' && req.method === 'GET') {
  return json(res, 200, { ok: true, running: botRunning, pid: botWorker ? botWorker.pid : null, lines: botLog.slice(-120) })
+ }
+
+ if (action === 'mlog' && req.method === 'GET') {
+ return json(res, 200, { ok: true, count: MAIN_LOG.length, lines: MAIN_LOG.slice(-200) })
  }
 
  if (action === 'status' && req.method === 'GET') {
