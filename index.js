@@ -777,24 +777,34 @@ function rememberInbound(key) {
  log('quote queued', jid, key.id, 'size', list.length)
  }
 }
-function takeQuote(jid) {
+// Peek, do not take: a failed send attempt must not burn the quote, or the automatic
+// retry goes out unquoted. The quote is removed only once WhatsApp accepts the message.
+function peekQuote(jid) {
  const list = replyQueue.get(jid)
  log('quote lookup', jid, 'queued', list ? list.length : 'none', 'chats', replyQueue.size)
  if (!list || !list.length) return null
  const now = Date.now()
  while (list.length && now - list[0].at > QUOTE_TTL_MS) list.shift()
- const hit = list.shift()
- if (!list.length) replyQueue.delete(jid)
+ if (!list.length) { replyQueue.delete(jid); return null }
  // The quoted key must name the chat the reply is going out on, so build it here.
- return hit ? { remoteJid: jid, fromMe: false, id: hit.id } : null
+ return { remoteJid: jid, fromMe: false, id: list[0].id }
+}
+function consumeQuote(jid, id) {
+ const list = replyQueue.get(jid)
+ if (!list || !id) return
+ const at = list.findIndex((x) => x.id === id)
+ if (at >= 0) list.splice(at, 1)
+ if (!list.length) replyQueue.delete(jid)
+ log('quote used', jid, id, 'left', list.length)
 }
 
 export async function sendText(text, jidOverride, opts = {}) {
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
- const quoted = opts.noQuote ? null : takeQuote(jid)
+ const quoted = opts.noQuote ? null : peekQuote(jid)
  const sent = await sock.sendMessage(jid, { text }, quoted ? { quoted } : undefined)
+ if (quoted) consumeQuote(jid, quoted.id)
  log('text sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.id : 'no quote',
    'echo', sent?.message?.extendedTextMessage?.contextInfo?.stanzaId || '-')
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'text' })
@@ -805,11 +815,12 @@ export async function sendImage({ url, base64, mimetype, caption, noQuote }, jid
  await stopComposing(jidOverride || ownerJid())
  if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
  const jid = jidOverride || ownerJid()
- const quoted = noQuote ? null : takeQuote(jid)
+ const quoted = noQuote ? null : peekQuote(jid)
  const content = url
  ? { image: { url }, caption: caption || undefined }
  : { image: Buffer.from(String(base64 || ''), 'base64'), mimetype: mimetype || 'image/jpeg', caption: caption || undefined }
  const sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ if (quoted) consumeQuote(jid, quoted.id)
  log('image sent', jid, sent?.key?.id, quoted ? 'quoted ' + quoted.id : 'no quote',
    'echo', sent?.message?.imageMessage?.contextInfo?.stanzaId || '-')
  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'image' })
@@ -847,8 +858,9 @@ export async function sendAudio({ url, base64, mimetype, ptt, fileName, seconds,
  : url
  ? { audio: { url }, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
  : { audio: buf, mimetype: mime, ptt: ptt !== false, ...(durSec ? { seconds: durSec } : {}) }
- const quoted = noQuote ? null : takeQuote(jid)
+ const quoted = noQuote ? null : peekQuote(jid)
  const sent = await sock.sendMessage(jid, content, quoted ? { quoted } : undefined)
+ if (quoted) consumeQuote(jid, quoted.id)
  console.log('[bridge] audio sent', jid, sent?.key?.id, asFile ? 'file' : 'ptt', size, 'mime', mime, 'seconds', durSec,
    quoted ? 'quoted ' + quoted.id : 'no quote',
    'echo', (sent?.message?.audioMessage?.contextInfo?.stanzaId || sent?.message?.documentMessage?.contextInfo?.stanzaId || '-'))
@@ -1365,6 +1377,7 @@ tg = createTelegram({
  console.log('[tg] reply', id, '-> whatsapp', wid, 'in', Date.now() - t0 + 'ms', attempt > 1 ? '(attempt ' + attempt + ')' : '')
  return
  } catch (e) {
+ console.log('[tg] reply', id, 'attempt', attempt, 'failed:', e.message)
  if (attempt === 30) {
  console.log('[tg] whatsapp send failed for reply', id, 'after', attempt, 'attempts:', e.message)
  return
