@@ -492,18 +492,34 @@ async function onMessages({ messages, type }) {
  continue
  }
  const text = extractText(msg.message)
- if (!text) { log('DM with no text, skipped:', msg.key.id); continue }
+ const media = mediaOfWhatsApp(msg.message)
+ if (!text && !media) { log('DM with no text or media, skipped:', msg.key.id); continue }
  await saveInbound({ msg_id: msg.key.id, ts: messageTs(msg), text })
- log('stored inbound', msg.key.id, 'chars=' + text.length, 'jid=' + jid, 'alt=' + String(msg.key.remoteJidAlt || '-'))
+ log('stored inbound', msg.key.id, 'chars=' + text.length, 'jid=' + jid, 'alt=' + String(msg.key.remoteJidAlt || '-'), media ? 'media=' + media.kind + ' ' + (media.mime || '') : 'media=none')
  rememberInbound(msg.key, msg.message)
  // Telegram destination: post it into his chat with the bot as him, right away.
  // If that fails the message stays unclaimed and the relay still picks it up.
  if (tg && tg.ready()) {
  try {
  const t0 = Date.now()
- const tgId = await tg.deliver(text)
+ let tgId = null
+ if (media) {
+ let buffer = null
+ try {
+ buffer = await B.downloadMediaMessage(msg, 'buffer', {}, { logger: mediaLogger, reuploadRequest: sock.updateMediaMessage })
+ } catch (e) { log('inbound media download failed:', msg.key.id, e.message) }
+ if (buffer && buffer.length) {
+ tgId = await tg.deliverFile({ buffer, mime: media.mime, caption: text, fileName: media.fileName, kind: media.kind })
+ log('telegram: DM media', msg.key.id, media.kind, buffer.length + 'B', '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
+ } else if (text) {
+ tgId = await tg.deliver(text)
+ log('telegram: DM', msg.key.id, '-> tg', tgId, '(media unavailable, text only)', 'in', Date.now() - t0 + 'ms')
+ }
+ } else {
+ tgId = await tg.deliver(text)
  log('telegram: DM', msg.key.id, '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
- if (TG_TAKEOVER) await claimForTelegram(msg.key.id)
+ }
+ if (TG_TAKEOVER && tgId) await claimForTelegram(msg.key.id)
  } catch (e) {
  log('telegram forward failed, leaving it for the relay:', e.message)
  }
@@ -512,6 +528,23 @@ async function onMessages({ messages, type }) {
  log('inbound error:', e.message)
  }
  }
+}
+
+// What kind of media a WhatsApp DM carries, if any. Used to post his images, videos and
+// documents into the Telegram chat instead of dropping them for having no text.
+const mediaLogger = pino({ level: 'silent' })
+
+function mediaOfWhatsApp(message) {
+ if (!message) return null
+ const pick = (node, kind, mime, fileName) => (node ? { kind, mime: node.mimetype || mime, fileName: fileName || node.fileName || null } : null)
+ return (
+ pick(message.imageMessage, 'image', 'image/jpeg') ||
+ pick(message.videoMessage, 'video', 'video/mp4') ||
+ pick(message.audioMessage, 'audio', 'audio/ogg') ||
+ pick(message.documentMessage, 'document', 'application/octet-stream') ||
+ pick(message.stickerMessage, 'image', 'image/webp') ||
+ null
+ )
 }
 
 // Out-of-band alert: the Telegram session is a separate connection, so it still works
