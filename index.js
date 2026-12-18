@@ -1419,9 +1419,14 @@ tg = createTelegram({
      if (media.kind === 'audio') {
        const r = await sendAudio({ base64: media.base64, mimetype: media.mime || 'audio/ogg', ptt: true, fileName: media.fileName })
        console.log('[tg] reply', id, '-> whatsapp audio', r.id, r.asFile ? '(file)' : '(ptt)', r.size + 'B')
-     } else if (media.kind === 'image') {
+     } else if (media.kind === 'image' || String(media.mime || '').startsWith('image/')) {
        const wid = await sendImage({ base64: media.base64, mimetype: media.mime || 'image/jpeg' })
        console.log('[tg] reply', id, '-> whatsapp image', wid)
+     } else if (String(media.mime || '').startsWith('video/')) {
+       // Video keeps its own bubble; the media classifier calls anything that is not audio
+       // or an image a document, so the mimetype decides here.
+       const wid = await sendVideo({ base64: media.base64, mimetype: media.mime || 'video/mp4' })
+       console.log('[tg] reply', id, '-> whatsapp video', wid, media.bytes + 'B')
      } else {
        console.log('[tg] reply', id, 'media kind', media.kind, 'not mirrored')
      }
