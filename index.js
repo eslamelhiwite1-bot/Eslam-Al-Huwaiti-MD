@@ -504,33 +504,57 @@ async function onMessages({ messages, type }) {
  // Telegram destination: post it into his chat with the bot as him, right away.
  // If that fails the message stays unclaimed and the relay still picks it up.
  if (tg && tg.ready()) {
+ if (media) {
+ // Never hold the inbound loop on a media download: WhatsApp's media fetch can stall,
+ // and while it stalls every later message from him waits behind it. Run it on its own.
+ void forwardInboundMedia(msg, media, text).catch((e) => log('inbound media forward failed:', msg.key.id, e.message))
+ } else {
  try {
  const t0 = Date.now()
- let tgId = null
- if (media) {
- let buffer = null
- try {
- buffer = await B.downloadMediaMessage(msg, 'buffer', {}, { logger: mediaLogger, reuploadRequest: sock.updateMediaMessage })
- } catch (e) { log('inbound media download failed:', msg.key.id, e.message) }
- if (buffer && buffer.length) {
- tgId = await tg.deliverFile({ buffer, mime: media.mime, caption: text, fileName: media.fileName, kind: media.kind })
- log('telegram: DM media', msg.key.id, media.kind, buffer.length + 'B', '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
- } else if (text) {
- tgId = await tg.deliver(text)
- log('telegram: DM', msg.key.id, '-> tg', tgId, '(media unavailable, text only)', 'in', Date.now() - t0 + 'ms')
- }
- } else {
- tgId = await tg.deliver(text)
+ const tgId = await tg.deliver(text)
  log('telegram: DM', msg.key.id, '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
- }
  if (TG_TAKEOVER && tgId) await claimForTelegram(msg.key.id)
  } catch (e) {
  log('telegram forward failed, leaving it for the relay:', e.message)
  }
  }
+ }
  } catch (e) {
  log('inbound error:', e.message)
  }
+ }
+}
+
+// Download one inbound media message and post it into the Telegram chat. Bounded by a
+// timeout and one retry, because a stalled fetch used to hang the whole inbound loop.
+async function forwardInboundMedia(msg, media, text) {
+ const t0 = Date.now()
+ const id = msg.key.id
+ let buffer = null
+ for (let attempt = 1; attempt <= 2 && !buffer; attempt += 1) {
+ try {
+ buffer = await Promise.race([
+ B.downloadMediaMessage(msg, 'buffer', {}, { logger: mediaLogger, reuploadRequest: sock.updateMediaMessage }),
+ new Promise((_, reject) => setTimeout(() => reject(new Error('timed out after 20s')), 20000)),
+ ])
+ } catch (e) {
+ log('inbound media download failed:', id, 'attempt', attempt, e.message)
+ }
+ }
+ if (!buffer || !buffer.length) {
+ log('inbound media unavailable:', id, media.kind, 'falling back to', text ? 'text only' : 'nothing')
+ if (text) {
+ try { await tg.deliver(text) } catch (e) { log('telegram forward failed:', e.message) }
+ }
+ return
+ }
+ try {
+ const tgId = await tg.deliverFile({ buffer, mime: media.mime, caption: text, fileName: media.fileName, kind: media.kind })
+ log('telegram: DM media', id, media.kind, buffer.length + 'B', '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
+ if (TG_TAKEOVER && tgId) await claimForTelegram(id)
+ } catch (e) {
+ log('telegram media forward failed:', id, e.message)
+ if (text) { try { await tg.deliver(text) } catch (e2) { log('telegram forward failed:', e2.message) } }
  }
 }
 
