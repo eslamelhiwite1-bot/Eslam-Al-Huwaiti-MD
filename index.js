@@ -948,14 +948,17 @@ export async function sendVideo({ url, base64, mimetype, caption, noQuote }, jid
  return sent?.key?.id || null
 }
 
-// Stickers. WhatsApp takes a webp (still or animated) or an mp4 for a sound sticker; it
-// converts nothing, so the file has to arrive already 512x512 and small. webm and tgs are
-// not sticker formats there. The bridge checks the bytes and sends them; it does not
-// transcode, except a Telegram video sticker (webm), which ffmpeg turns into mp4 here.
-const STICKER_MAX_BYTES = 1024 * 1024
-const STICKER_WARN_BYTES = 500 * 1024
+// Stickers. A WhatsApp sticker is a webp, still or animated; a sound sticker is that same
+// webp plus one short Ogg-Opus (or m4a) clip that plays when it is tapped. The bridge takes
+// the two pieces (sticker_base64 plus sound_base64) or one short mp4/webm with its own audio
+// and splits it with ffmpeg, because an mp4 is the file people actually have.
+const STICKER_STILL_MAX_BYTES = 100 * 1024
+const STICKER_ANIM_MAX_BYTES = 500 * 1024
+const STICKER_HARD_MAX_BYTES = 1024 * 1024
 const STICKER_MAX_SIDE = 512
 const STICKER_MAX_SECONDS = 10
+const STICKER_SOUND_MAX_BYTES = 256 * 1024
+const STICKER_SOUND_MAX_SECONDS = 10
 
 // Read the real shape of the file from its bytes, so a wrong mimetype from the caller
 // cannot make WhatsApp reject it silently.
@@ -1015,68 +1018,95 @@ function stickerInfo(buf) {
   return null
 }
 
-// Telegram video stickers arrive as webm, which WhatsApp will not take as a sticker.
-// ffmpeg ships with the service, so turn it into a square mp4 with its audio intact.
-async function webmToStickerMp4(buf) {
+// A sticker sound is Ogg Opus or m4a audio, nothing else.
+function stickerSoundInfo(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return null
+  if (buf.toString('ascii', 0, 4) === 'OggS') return { kind: 'opus', mime: 'audio/ogg' }
+  if (buf.toString('ascii', 4, 8) === 'ftyp') return { kind: 'm4a', mime: 'audio/mp4' }
+  return null
+}
+
+// Split a short video into the two halves of a sound sticker: a silent 512x512 animated
+// webp, and the sound as mono Ogg Opus the way WhatsApp's sticker guide asks for it.
+async function videoToSticker(buf) {
   const ff = process.env.FFMPEG_PATH || ffmpegPath
-  if (!ff) throw new Error('ffmpeg is not available here, so the webm sticker cannot be converted')
+  if (!ff) throw new Error('ffmpeg is not available here, so the mp4 cannot be split into a sticker and its sound')
   const dir = path.join(os.tmpdir(), 'sticker-' + process.pid)
   fs.mkdirSync(dir, { recursive: true })
-  const src = path.join(dir, crypto.randomUUID() + '.webm')
-  const out = path.join(dir, crypto.randomUUID() + '.mp4')
+  const src = path.join(dir, crypto.randomUUID() + '.mp4')
+  const webpPath = path.join(dir, crypto.randomUUID() + '.webp')
+  const soundPath = path.join(dir, crypto.randomUUID() + '.opus')
   fs.writeFileSync(src, buf)
-  try {
-    await new Promise((resolve, reject) => {
-      execFile(ff, [
-        '-y', '-i', src, '-t', String(STICKER_MAX_SECONDS),
-        '-vf', 'scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=black',
-        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '30',
-        '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out,
-      ], { timeout: 30000 }, (err, stdout, stderr) => {
-        if (err) reject(new Error(String(stderr || err.message).trim().split('\n').slice(-2).join(' ')))
-        else resolve()
-      })
+  const run = (args) => new Promise((resolve, reject) => {
+    execFile(ff, args, { timeout: 60000 }, (err, stdout, stderr) => {
+      if (err) reject(new Error(String(stderr || err.message).trim().split('\n').slice(-2).join(' ')))
+      else resolve()
     })
-    const outBuf = fs.readFileSync(out)
-    if (!outBuf.length) throw new Error('ffmpeg produced an empty mp4')
-    return outBuf
+  })
+  try {
+    await run(['-y', '-i', src, '-t', String(STICKER_MAX_SECONDS),
+      '-vf', 'fps=15,scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=black',
+      '-c:v', 'libwebp', '-lossless', '0', '-q:v', '55', '-loop', '0', '-an', webpPath])
+    const webp = fs.readFileSync(webpPath)
+    if (!webp.length) throw new Error('ffmpeg produced an empty webp')
+    let sound = null
+    try {
+      await run(['-y', '-i', src, '-t', String(STICKER_MAX_SECONDS), '-vn', '-ac', '1',
+        '-af', 'loudnorm,aresample=48000:async=1:first_pts=0',
+        '-c:a', 'libopus', '-b:a', '32k', '-map_metadata', '-1', soundPath])
+      const opus = fs.readFileSync(soundPath)
+      if (opus.length) sound = opus
+    } catch (e) {
+      log('sticker video has no usable audio track:', e.message)
+    }
+    return { webp, sound }
   } finally {
-    try { fs.unlinkSync(src) } catch {}
-    try { fs.unlinkSync(out) } catch {}
+    for (const p of [src, webpPath, soundPath]) { try { fs.unlinkSync(p) } catch {} }
   }
 }
 
-export async function sendSticker({ base64, mimetype, noQuote }, jidOverride) {
+export async function sendSticker({ base64, soundBase64, mimetype, noQuote }, jidOverride) {
   await stopComposing(jidOverride || ownerJid())
   if (!sock || !state.linked) throw new Error('WhatsApp socket is not connected')
   const jid = jidOverride || ownerJid()
-  let buf = Buffer.from(String(base64 || '').replace(/\s+/g, ''), 'base64')
-  if (!buf.length) throw new Error('sticker_base64 is required: the bridge does not fetch sticker urls')
-  let info = stickerInfo(buf)
-  if (!info) throw new Error('not a sticker file: expected a webp, or an mp4 for a sound sticker')
-  if (info.kind === 'webm') {
-    const converted = await webmToStickerMp4(buf)
-    info = stickerInfo(converted)
-    if (!info || info.kind !== 'mp4') throw new Error('webm sticker did not convert into an mp4')
-    buf = converted
+  let stickerBuf = Buffer.from(String(base64 || '').replace(/\s+/g, ''), 'base64')
+  if (!stickerBuf.length) throw new Error('sticker_base64 is required: the bridge does not fetch sticker urls')
+  if (stickerBuf.length > STICKER_HARD_MAX_BYTES) {
+    throw new Error('sticker source is ' + stickerBuf.length + ' bytes, over the 1 MB limit')
   }
-  if (buf.length > STICKER_MAX_BYTES) {
-    throw new Error('sticker is ' + buf.length + ' bytes, over the 1 MB cap WhatsApp enforces')
+  let soundBuf = soundBase64 ? Buffer.from(String(soundBase64).replace(/\s+/g, ''), 'base64') : null
+  let info = stickerInfo(stickerBuf)
+  if (!info) throw new Error('not a sticker file: expected a webp, or an mp4/webm with its own sound')
+  if (info.kind === 'mp4' || info.kind === 'webm') {
+    const split = await videoToSticker(stickerBuf)
+    stickerBuf = split.webp
+    if (!soundBuf) soundBuf = split.sound
+    info = stickerInfo(stickerBuf)
+    if (!info || info.kind !== 'webp') throw new Error('the video did not convert into a webp sticker')
+  }
+  const cap = info.animated ? STICKER_ANIM_MAX_BYTES : STICKER_STILL_MAX_BYTES
+  if (stickerBuf.length > cap) {
+    throw new Error('sticker is ' + stickerBuf.length + ' bytes; WhatsApp caps ' + (info.animated ? 'animated' : 'still') +
+      ' stickers at ' + Math.round(cap / 1024) + ' KB')
   }
   if (info.width && info.height && (info.width > STICKER_MAX_SIDE || info.height > STICKER_MAX_SIDE)) {
     throw new Error('sticker is ' + info.width + 'x' + info.height + '; WhatsApp wants 512x512 or smaller')
   }
-  if (info.kind === 'mp4' && info.seconds && info.seconds > STICKER_MAX_SECONDS) {
-    throw new Error('sound sticker is ' + info.seconds + 's long; WhatsApp sound stickers run ' + STICKER_MAX_SECONDS + 's or less')
+  let sound = null
+  if (soundBuf && soundBuf.length) {
+    const si = stickerSoundInfo(soundBuf)
+    if (!si) throw new Error('the sticker sound must be Ogg Opus (.opus) or AAC in .m4a')
+    if (soundBuf.length > STICKER_SOUND_MAX_BYTES) {
+      throw new Error('sticker sound is ' + soundBuf.length + ' bytes; WhatsApp caps it at 256 KB')
+    }
+    const secs = stickerInfo(soundBuf)?.seconds || null
+    if (secs && secs > STICKER_SOUND_MAX_SECONDS) {
+      throw new Error('sticker sound is ' + secs + 's long; WhatsApp allows ' + STICKER_SOUND_MAX_SECONDS + 's or less')
+    }
+    sound = { kind: si.kind, bytes: soundBuf.length, seconds: secs }
   }
-  if (buf.length > STICKER_WARN_BYTES) {
-    log('sticker is', buf.length, 'bytes; WhatsApp usually caps animated and sound stickers at 500 KB')
-  }
-  const content = {
-    sticker: buf,
-    mimetype: info.mime,
-    isAnimated: info.kind === 'mp4' || info.animated,
-  }
+  const content = { sticker: stickerBuf, mimetype: 'image/webp', isAnimated: info.animated }
+  if (soundBuf && soundBuf.length) content.sound = soundBuf
   let quoted = noQuote ? null : peekQuote(jid)
   let sent
   try {
@@ -1088,12 +1118,12 @@ export async function sendSticker({ base64, mimetype, noQuote }, jidOverride) {
     sent = await sock.sendMessage(jid, content)
   }
   if (quoted) consumeQuote(jid, quoted.key?.id)
-  log('sticker sent', jid, sent?.key?.id, info.kind, buf.length + 'B',
-    info.width ? info.width + 'x' + info.height : '', info.seconds ? info.seconds + 's' : '',
+  log('sticker sent', jid, sent?.key?.id, info.animated ? 'animated' : 'still', stickerBuf.length + 'B',
+    info.width ? info.width + 'x' + info.height : '', sound ? 'sound ' + sound.kind + ' ' + sound.bytes + 'B' : 'no sound',
     quoted ? 'quoted ' + quoted.key?.id : 'no quote',
     'echo', sent?.message?.stickerMessage?.contextInfo?.stanzaId || '-')
-  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: 'sticker', bytes: buf.length })
-  return { id: sent?.key?.id || null, kind: info.kind, bytes: buf.length, width: info.width, height: info.height, seconds: info.seconds }
+  await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: sound ? 'sticker-sound' : 'sticker', bytes: stickerBuf.length })
+  return { id: sent?.key?.id || null, kind: info.animated ? 'animated' : 'still', bytes: stickerBuf.length, width: info.width, height: info.height, sound }
 }
 
 // Voice notes: a short one goes as a real PTT bubble; a long one goes as an audio
@@ -1288,6 +1318,7 @@ const server = http.createServer(async (req, res) => {
    const docB64 = typeof body.document_base64 === 'string' ? body.document_base64.replace(/^data:[^,]*,/, '').trim() : ''
    const hasDoc = Boolean(docUrl || docB64)
    const stickerB64 = typeof body.sticker_base64 === 'string' ? body.sticker_base64.replace(/^data:[^,]*,/, '').trim() : ''
+   const soundB64 = typeof body.sound_base64 === 'string' ? body.sound_base64.replace(/^data:[^,]*,/, '').trim() : ''
    const hasSticker = Boolean(stickerB64)
    const hasAudio = Boolean(audioUrl || audioB64)
    const hasImage = Boolean(imageUrl || b64)
@@ -1310,7 +1341,7 @@ const server = http.createServer(async (req, res) => {
    if (!exists) return json(res, 404, { ok: false, to, error: 'number is not on WhatsApp' })
    try {
      const sticker = hasSticker
-       ? await sendSticker({ base64: stickerB64, mimetype: mime, noQuote: body.quote !== true }, jid)
+       ? await sendSticker({ base64: stickerB64, soundBase64: soundB64 || null, mimetype: mime, noQuote: body.quote !== true }, jid)
        : null
      const audio = hasAudio
        ? await sendAudio({ url: audioUrl || null, base64: audioB64 || null, mimetype: mime || 'audio/ogg', ptt: body.ptt !== false, fileName: body.file_name || undefined, seconds: body.seconds }, jid)
@@ -1339,8 +1370,8 @@ const server = http.createServer(async (req, res) => {
        ? await sendImage({ url: imageUrl || null, base64: b64 || null, mimetype: mime || null, caption: caption || text || '', noQuote: body.quote !== true }, jid)
        : await sendText(text, jid, { noQuote: body.quote !== true })
      const kind = hasSticker ? 'sticker' : hasVideo ? 'video' : hasDoc ? 'document' : hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
-     console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : hasSticker ? '(' + sticker.bytes + ' bytes ' + sticker.kind + ')' : '')
-     return json(res, 200, { ok: true, id, to, kind, bytes: hasSticker ? sticker.bytes : hasAudio ? audio.size : undefined })
+     console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : hasSticker ? '(' + sticker.bytes + ' bytes ' + sticker.kind + (sticker.sound ? ' + sound ' + sticker.sound.bytes + 'B' : '') + ')' : '')
+     return json(res, 200, { ok: true, id, to, kind, bytes: hasSticker ? sticker.bytes : hasAudio ? audio.size : undefined, sound: hasSticker ? sticker.sound : undefined })
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
@@ -1625,7 +1656,26 @@ setInterval(() => {
  } catch {}
 }, 60000)
 
-server.listen(PORT, '0.0.0.0', () => console.log('[bridge] HTTP listening on :' + PORT))
+server.listen(PORT, '0.0.0.0', () => {
+  console.log('[bridge] HTTP listening on :' + PORT)
+  // Which Baileys build is installed, and does it carry sticker sound support?
+  try {
+    const pkgPath = path.join(process.cwd(), 'node_modules', 'baileys', 'package.json')
+    const ver = JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version
+    let hits = -1
+    for (const rel of ['lib/Utils/messages.js', 'lib/Utils/messages.cjs', 'lib/index.js']) {
+      try {
+        const src = fs.readFileSync(path.join(process.cwd(), 'node_modules', 'baileys', rel), 'utf8')
+        hits = (src.match(/sound/gi) || []).length
+        if (hits > 0) { log('baileys', ver, 'sound mentions in', rel + ':', hits); break }
+      } catch {}
+    }
+    if (hits === 0) log('baileys', ver, 'no sound support found in its messages module')
+    else if (hits < 0) log('baileys', ver, 'could not read its messages module')
+  } catch (e) {
+    log('baileys build check failed:', e.message)
+  }
+})
 
 process.on('unhandledRejection', (e) => console.log('[bridge] unhandled rejection:', e?.message || e))
 process.on('uncaughtException', (e) => console.log('[bridge] uncaught exception:', e?.message || e))
