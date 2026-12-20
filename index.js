@@ -959,6 +959,54 @@ const STICKER_MAX_SIDE = 512
 const STICKER_MAX_SECONDS = 10
 const STICKER_SOUND_MAX_BYTES = 256 * 1024
 const STICKER_SOUND_MAX_SECONDS = 10
+// The two lines WhatsApp shows under a sticker: pack name, then publisher.
+const STICKER_PACK_NAME = '𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★'
+const STICKER_PUBLISHER = ''
+
+// Write the sticker metadata WhatsApp reads, as its own EXIF chunk in the webp.
+// Same layout the bot's own sticker code writes, done here without a dependency.
+function setStickerExif(webpBuffer, packname, publisher) {
+  if (!Buffer.isBuffer(webpBuffer) || webpBuffer.length < 12) return webpBuffer
+  if (webpBuffer.toString('ascii', 0, 4) !== 'RIFF' || webpBuffer.toString('ascii', 8, 12) !== 'WEBP') return webpBuffer
+  const json = Buffer.from(JSON.stringify({
+    'sticker-pack-id': crypto.randomBytes(32).toString('hex'),
+    'sticker-pack-name': packname,
+    'sticker-pack-publisher': publisher,
+    emojis: ['']
+  }), 'utf8')
+  const exif = Buffer.concat([
+    Buffer.from([0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x41, 0x57, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00]),
+    json
+  ])
+  exif.writeUIntLE(json.length, 14, 4)
+  const chunkHeader = Buffer.alloc(8)
+  chunkHeader.write('EXIF', 0, 'ascii')
+  chunkHeader.writeUInt32LE(exif.length, 4)
+  const pad = exif.length % 2 === 1 ? Buffer.from([0x00]) : Buffer.alloc(0)
+  // Walk the chunks in order, drop any EXIF already there, and append ours last,
+  // which is where the webp spec puts it. The VP8X flags bit 0x08 marks it present.
+  const parts = []
+  let off = 12
+  let sawVp8x = false
+  while (off + 8 <= webpBuffer.length) {
+    const id = webpBuffer.toString('ascii', off, off + 4)
+    const size = webpBuffer.readUInt32LE(off + 4)
+    const end = off + 8 + size + (size % 2)
+    if (end > webpBuffer.length) break
+    const chunk = Buffer.from(webpBuffer.subarray(off, end))
+    if (id === 'VP8X' && size >= 10) { chunk[8] = chunk[8] | 0x08; sawVp8x = true }
+    if (id !== 'EXIF') parts.push(chunk)
+    off = end
+  }
+  if (!sawVp8x) return webpBuffer
+  parts.push(chunkHeader, exif, pad)
+  const body = Buffer.concat(parts)
+  const header = Buffer.alloc(12)
+  header.write('RIFF', 0, 'ascii')
+  header.writeUInt32LE(body.length + 4, 4)
+  header.write('WEBP', 8, 'ascii')
+  return Buffer.concat([header, body])
+}
 
 // Read the real shape of the file from its bytes, so a wrong mimetype from the caller
 // cannot make WhatsApp reject it silently.
@@ -1105,6 +1153,7 @@ export async function sendSticker({ base64, soundBase64, mimetype, noQuote }, ji
     }
     sound = { kind: si.kind, bytes: soundBuf.length, seconds: secs }
   }
+  stickerBuf = setStickerExif(stickerBuf, STICKER_PACK_NAME, STICKER_PUBLISHER)
   const content = { sticker: stickerBuf, mimetype: 'image/webp', isAnimated: info.animated }
   if (soundBuf && soundBuf.length) content.sound = soundBuf
   let quoted = noQuote ? null : peekQuote(jid)
@@ -1120,6 +1169,7 @@ export async function sendSticker({ base64, soundBase64, mimetype, noQuote }, ji
   if (quoted) consumeQuote(jid, quoted.key?.id)
   log('sticker sent', jid, sent?.key?.id, info.animated ? 'animated' : 'still', stickerBuf.length + 'B',
     info.width ? info.width + 'x' + info.height : '', sound ? 'sound ' + sound.kind + ' ' + sound.bytes + 'B' : 'no sound',
+    'pack', STICKER_PACK_NAME + '/' + STICKER_PUBLISHER,
     quoted ? 'quoted ' + quoted.key?.id : 'no quote',
     'echo', sent?.message?.stickerMessage?.contextInfo?.stanzaId || '-')
   await recordSent({ id: sent?.key?.id, to: jid.split('@')[0].split(':')[0], kind: sound ? 'sticker-sound' : 'sticker', bytes: stickerBuf.length })
