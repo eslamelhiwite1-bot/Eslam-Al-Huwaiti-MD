@@ -550,13 +550,40 @@ async function forwardInboundMedia(msg, media, text) {
  }
  return
  }
+ let outgoing = { buffer, mime: media.mime, caption: text, fileName: media.fileName, kind: media.kind }
+ if (media.kind === 'sticker') {
  try {
- const tgId = await tg.deliverFile({ buffer, mime: media.mime, caption: text, fileName: media.fileName, kind: media.kind })
- log('telegram: DM media', id, media.kind, buffer.length + 'B', '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
+ const converted = await stickerToTelegram(buffer, Boolean(media.animated))
+ outgoing = { ...outgoing, ...converted }
+ log('inbound sticker converted:', id, '->', converted.kind, converted.buffer.length + 'B')
+ } catch (e) {
+ log('inbound sticker could not be converted, posting the webp as a file:', id, e.message)
+ }
+ }
+ try {
+ const tgId = await tg.deliverFile(outgoing)
+ log('telegram: DM media', id, outgoing.kind, outgoing.buffer.length + 'B', '-> tg', tgId, 'in', Date.now() - t0 + 'ms')
  if (TG_TAKEOVER && tgId) await claimForTelegram(id)
  } catch (e) {
  log('telegram media forward failed:', id, e.message)
  if (text) { try { await tg.deliver(text) } catch (e2) { log('telegram forward failed:', e2.message) } }
+ }
+ // The sound half of a sound sticker: without this the chat shows the picture and the
+ // sticker arrives silent, which is half the message.
+ if (media.kind === 'sticker' && media.sound) {
+ try {
+ const sound = await Promise.race([
+ B.downloadMediaMessage({ key: msg.key, message: { audioMessage: media.sound } }, 'buffer', {}, { logger: mediaLogger, reuploadRequest: sock.updateMediaMessage }),
+ new Promise((_, reject) => setTimeout(() => reject(new Error('timed out after 20s')), 20000)),
+ ])
+ if (sound && sound.length) {
+ const tgId = await tg.deliverFile({ buffer: sound, mime: 'audio/ogg', fileName: 'sticker-sound.ogg', kind: 'audio', caption: 'sticker sound' })
+ log('telegram: DM sticker sound', id, sound.length + 'B', '-> tg', tgId)
+ if (TG_TAKEOVER && tgId) await claimForTelegram(id)
+ }
+ } catch (e) {
+ log('inbound sticker sound failed:', id, e.message)
+ }
  }
 }
 
@@ -583,13 +610,74 @@ function mediaOfWhatsApp(message) {
  if (!message) return null
  const pick = (node, kind, mime, fileName) => (node ? { kind, mime: node.mimetype || mime, fileName: fileName || node.fileName || null } : null)
  return (
+ stickerOfWhatsApp(message) ||
  pick(message.imageMessage, 'image', 'image/jpeg') ||
  pick(message.videoMessage, 'video', 'video/mp4') ||
  pick(message.audioMessage, 'audio', 'audio/ogg') ||
  pick(message.documentMessage, 'document', 'application/octet-stream') ||
- pick(message.stickerMessage, 'image', 'image/webp') ||
  null
  )
+}
+
+// A WhatsApp sticker is a webp, and a sound sticker is wrapped the way WhatsApp hides it
+// from older clients: audioStickerMessage { message: { stickerMessage } }, with the sound
+// sitting on the sticker as its own audioMessage. Neither shape was recognised before, so
+// a sound sticker was dropped as "no text or media" and reached nobody.
+function stickerOfWhatsApp(message) {
+ const node = message.audioStickerMessage?.message?.stickerMessage || message.stickerMessage || null
+ if (!node) return null
+ const animated = Boolean(node.isAnimated)
+ return {
+ kind: 'sticker',
+ mime: 'image/webp',
+ fileName: animated ? 'sticker-animated.webp' : 'sticker.webp',
+ animated,
+ sound: node.audioMessage || null,
+ }
+}
+
+// Turn a sticker into something the chat can show: a still sticker becomes a png because
+// Telegram will not take a webp as a photo, an animated one becomes an mp4. If ffmpeg is
+// missing or refuses, the caller still posts the original webp as a file rather than drop it.
+async function stickerToTelegram(buffer, animated) {
+ const ff = process.env.FFMPEG_PATH || ffmpegPath
+ if (!ff) throw new Error('ffmpeg is not available to convert the sticker')
+ const dir = path.join(os.tmpdir(), 'tgsticker-' + process.pid)
+ fs.mkdirSync(dir, { recursive: true })
+ const src = path.join(dir, crypto.randomUUID() + '.webp')
+ const out = path.join(dir, crypto.randomUUID() + (animated ? '.mp4' : '.png'))
+ fs.writeFileSync(src, buffer)
+ const run = (args) => new Promise((resolve, reject) => {
+ execFile(ff, args, { timeout: 45000, maxBuffer: 4 << 20 }, (err, stdout, stderr) => {
+ if (err) reject(new Error(String(stderr || err.message).trim().split('\n').slice(-2).join(' ')))
+ else resolve(String(stderr || ''))
+ })
+ })
+ try {
+ let stderr = ''
+ if (!animated) {
+ stderr = await run(['-y', '-i', src, '-frames:v', '1', '-c:v', 'png', out])
+ } else {
+ try {
+ stderr = await run(['-y', '-i', src, '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '23', '-movflags', '+faststart', '-an', out])
+ } catch (e) {
+ if (/unknown encoder|encoder .* not found|libx264/i.test(e.message)) {
+ log('sticker mp4: libx264 unavailable, trying mpeg4:', e.message)
+ stderr = await run(['-y', '-i', src, '-pix_fmt', 'yuv420p', '-c:v', 'mpeg4', '-q:v', '4', '-an', out])
+ } else {
+ throw e
+ }
+ }
+ }
+ const converted = fs.readFileSync(out)
+ if (!converted.length) throw new Error('ffmpeg produced an empty file')
+ if (!animated) return { buffer: converted, mime: 'image/png', fileName: 'sticker.png', kind: 'image' }
+ const m = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(stderr)
+ const seconds = m ? Math.max(1, Math.round(Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]))) : null
+ return { buffer: converted, mime: 'video/mp4', fileName: 'sticker.mp4', kind: 'video', meta: { w: 512, h: 512, duration: seconds } }
+ } finally {
+ for (const p of [src, out]) { try { fs.unlinkSync(p) } catch {} }
+ }
 }
 
 // Out-of-band alert: the Telegram session is a separate connection, so it still works
