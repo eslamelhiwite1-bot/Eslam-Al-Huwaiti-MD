@@ -277,6 +277,62 @@ export function createSessionStore({ dir, dbName = HAMDAN_DB, collection = 'sess
 // Bridge inbox: WhatsApp DMs from Eslam's own number -> Mongo -> HTTP poller.
 
 const BRIDGE_DB = process.env.BRIDGE_DB || HAMDAN_DB
+
+// ===== single-instance lease =====
+// One WhatsApp session, one holder. Two instances on the same creds is exactly what
+// WhatsApp answers with a 401 and a logout (the Dec 18 failure), so a starting instance
+// takes a lease in Atlas and stays off the socket while another holder is alive.
+const LEASE_COL = 'bridge_lease'
+const LEASE_DOC = 'primary'
+const LEASE_TTL_MS = 90 * 1000
+const LEASE_BEAT_MS = 30 * 1000
+const INSTANCE_ID = crypto.randomUUID()
+let leaseHeld = false
+let leaseTimer = null
+let leaseRetryTimer = null
+
+async function leaseStore() {
+ const d = await getDb(BRIDGE_DB)
+ return d.collection(LEASE_COL)
+}
+
+async function takeLease() {
+ if (!hasMongo()) { leaseHeld = true; return true }
+ const c = await leaseStore()
+ const stale = new Date(Date.now() - LEASE_TTL_MS)
+ try {
+  await c.updateOne(
+   { _id: LEASE_DOC, $or: [{ holder: INSTANCE_ID }, { at: { $lt: stale } }] },
+   { $set: { holder: INSTANCE_ID, at: new Date() } },
+   { upsert: true }
+  )
+ } catch (e) {
+  if (e.code !== 11000) throw e
+ }
+ const doc = await c.findOne({ _id: LEASE_DOC })
+ leaseHeld = Boolean(doc && doc.holder === INSTANCE_ID)
+ if (!leaseHeld) log('lease held by another instance (' + String(doc && doc.holder).slice(0, 8) + '), staying off the socket')
+ return leaseHeld
+}
+
+async function beatLease() {
+ if (!leaseHeld) return
+ try {
+  const c = await leaseStore()
+  const r = await c.updateOne({ _id: LEASE_DOC, holder: INSTANCE_ID }, { $set: { at: new Date() } })
+  if (!r.matchedCount) {
+   leaseHeld = false
+   log('lease lost to another instance, closing the socket')
+   try { sock?.end(new Error('lease lost')) } catch {}
+  }
+ } catch (e) { log('lease heartbeat failed:', e.message) }
+}
+
+function startLeaseBeat() {
+ if (leaseTimer) return
+ leaseTimer = setInterval(() => { beatLease().catch(() => {}) }, LEASE_BEAT_MS)
+}
+
 const COLLECTION = 'bridge_inbox'
 
 let col = null
@@ -774,7 +830,18 @@ async function stopComposing(jid) {
 }
 
 async function requestCode(force = false) {
- if (!sock || authState?.creds?.registered) throw new Error('already linked')
+ // A logged-out device can still carry creds that read "registered", which used to make
+ // /pair refuse and force a full session wipe. Refuse only when we are actually linked.
+ if (!sock) throw new Error('not connected')
+ if (state.linked) throw new Error('already linked')
+ if (authState?.creds?.registered && !force) throw new Error('already linked')
+ // Forced pairing on a logged-out socket: drop the stale flag in memory only, never on
+ // disk, so a restart still finds the stored creds untouched.
+ if (force && authState?.creds?.registered) {
+  delete authState.creds.registered
+  delete authState.creds.me
+  log('cleared a stale registered flag in memory to request a pairing code')
+ }
  if (!force && Date.now() - lastCodeAt < 20000) throw new Error('cooldown, try again in a moment')
  lastCodeAt = Date.now()
  try {
@@ -900,6 +967,20 @@ async function connect() {
 }
 
 export async function startBot() {
+ if (!(await takeLease())) {
+  if (!leaseRetryTimer) leaseRetryTimer = setInterval(async () => {
+   if (leaseHeld) return
+   try {
+    if (await takeLease()) {
+     clearInterval(leaseRetryTimer)
+     leaseRetryTimer = null
+     startBot().catch(e => log('start after lease:', e.message))
+    }
+   } catch {}
+  }, LEASE_BEAT_MS)
+  return
+ }
+ startLeaseBeat()
  await store.restore()
  await connect()
  // keep a fresh code available while unpaired: if the code lapses, reconnect and print a new one
@@ -1040,13 +1121,22 @@ export async function sendVideo({ url, base64, mimetype, caption, noQuote }, jid
 // webp plus one short Ogg-Opus (or m4a) clip that plays when it is tapped. The bridge takes
 // the two pieces (sticker_base64 plus sound_base64) or one short mp4/webm with its own audio
 // and splits it with ffmpeg, because an mp4 is the file people actually have.
-const STICKER_STILL_MAX_BYTES = 100 * 1024
-const STICKER_ANIM_MAX_BYTES = 500 * 1024
-const STICKER_HARD_MAX_BYTES = 1024 * 1024
+// Every sticker cap sits behind one word. WhatsApp's published sticker-pack spec is 500 KB
+// and 10 s, but that is the pack spec for third-party sticker apps; stickers sent straight
+// through Baileys may take more, and the old bot here never capped the length at all.
+// 'standard' is the published numbers, 'extended' is the longer trial. Flip the word to go back.
+const STICKER_LIMITS_MODE = 'extended' // 'standard' | 'extended'
+const STICKER_LIMITS = {
+  standard: { stillBytes: 100 * 1024, animBytes: 500 * 1024, hardBytes: 1024 * 1024, maxSeconds: 10, soundBytes: 256 * 1024, soundSeconds: 10 },
+  extended: { stillBytes: 100 * 1024, animBytes: 1024 * 1024, hardBytes: 2 * 1024 * 1024, maxSeconds: 25, soundBytes: 256 * 1024, soundSeconds: 25 }
+}[STICKER_LIMITS_MODE]
+const STICKER_STILL_MAX_BYTES = STICKER_LIMITS.stillBytes
+const STICKER_ANIM_MAX_BYTES = STICKER_LIMITS.animBytes
+const STICKER_HARD_MAX_BYTES = STICKER_LIMITS.hardBytes
 const STICKER_MAX_SIDE = 512
-const STICKER_MAX_SECONDS = 10
-const STICKER_SOUND_MAX_BYTES = 256 * 1024
-const STICKER_SOUND_MAX_SECONDS = 10
+const STICKER_MAX_SECONDS = STICKER_LIMITS.maxSeconds
+const STICKER_SOUND_MAX_BYTES = STICKER_LIMITS.soundBytes
+const STICKER_SOUND_MAX_SECONDS = STICKER_LIMITS.soundSeconds
 // The two lines WhatsApp shows under a sticker: pack name, then publisher.
 const STICKER_PACK_NAME = '𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★'
 const STICKER_PUBLISHER = ''
