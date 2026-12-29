@@ -1056,6 +1056,110 @@ const STICKER_MAX_SIDE = 512
 const STICKER_MAX_SECONDS = STICKER_LIMITS.maxSeconds
 const STICKER_SOUND_MAX_BYTES = STICKER_LIMITS.soundBytes
 const STICKER_SOUND_MAX_SECONDS = STICKER_LIMITS.soundSeconds
+// Files leave the same way stickers do: one base64 body in /sendto, one document in the
+// chat with its own name, mime and caption, one receipt. The body cap sits above the
+// biggest file we accept once base64 has inflated it by a third.
+const FILE_MAX_BYTES = 48 * 1024 * 1024
+const REQUEST_MAX_BYTES = 68 * 1024 * 1024
+
+const MIME_BY_EXT = {
+  pdf: 'application/pdf',
+  apk: 'application/vnd.android.package-archive',
+  zip: 'application/zip',
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  txt: 'text/plain',
+  csv: 'text/csv',
+  json: 'application/json',
+  mp3: 'audio/mpeg',
+  mp4: 'video/mp4',
+  webp: 'image/webp',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+}
+
+function extOf(name) {
+  const m = /\.([A-Za-z0-9]{1,8})$/.exec(String(name || '').trim())
+  return m ? m[1].toLowerCase() : ''
+}
+
+function mimeForName(name, fallback) {
+  return MIME_BY_EXT[extOf(name)] || fallback || 'application/octet-stream'
+}
+
+// WhatsApp will not carry a .apk as a document, so an APK leaves wrapped in a zip it can
+// carry. Stored, not deflated: an APK is already compressed, so deflating it buys nothing
+// and a stored zip is built here without pulling in a dependency.
+const CRC_TABLE = (() => {
+  const t = new Int32Array(256)
+  for (let n = 0; n < 256; n += 1) {
+    let c = n
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+    t[n] = c
+  }
+  return t
+})()
+
+function crc32(buf) {
+  let c = -1
+  for (let i = 0; i < buf.length; i += 1) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8)
+  return (c ^ -1) >>> 0
+}
+
+// One entry, no compression, no extra fields: the smallest zip a phone will open.
+function zipStore(name, buf) {
+  const fileName = Buffer.from(name, 'utf8')
+  const crc = crc32(buf)
+  const local = Buffer.alloc(30)
+  local.writeUInt32LE(0x04034b50, 0)
+  local.writeUInt16LE(20, 4)
+  local.writeUInt16LE(0x0800, 6)
+  local.writeUInt16LE(0, 8)
+  local.writeUInt16LE(0, 10)
+  local.writeUInt16LE(0x21, 12)
+  local.writeUInt32LE(crc, 14)
+  local.writeUInt32LE(buf.length, 18)
+  local.writeUInt32LE(buf.length, 22)
+  local.writeUInt16LE(fileName.length, 26)
+  local.writeUInt16LE(0, 28)
+  const central = Buffer.alloc(46)
+  central.writeUInt32LE(0x02014b50, 0)
+  central.writeUInt16LE(20, 4)
+  central.writeUInt16LE(20, 6)
+  central.writeUInt16LE(0x0800, 8)
+  central.writeUInt16LE(0, 10)
+  central.writeUInt16LE(0, 12)
+  central.writeUInt16LE(0x21, 14)
+  central.writeUInt32LE(crc, 16)
+  central.writeUInt32LE(buf.length, 20)
+  central.writeUInt32LE(buf.length, 24)
+  central.writeUInt16LE(fileName.length, 28)
+  central.writeUInt16LE(0, 30)
+  central.writeUInt16LE(0, 32)
+  central.writeUInt16LE(0, 34)
+  central.writeUInt16LE(0, 36)
+  central.writeUInt32LE(0, 38)
+  central.writeUInt32LE(0, 42)
+  const end = Buffer.alloc(22)
+  end.writeUInt32LE(0x06054b50, 0)
+  end.writeUInt32LE(1, 8)
+  end.writeUInt32LE(1, 10)
+  end.writeUInt32LE(central.length + fileName.length, 12)
+  end.writeUInt32LE(local.length + fileName.length + buf.length, 16)
+  return Buffer.concat([local, fileName, buf, central, fileName, end])
+}
+
+// The name inside stays the original, so "PhoneDive.apk" arrives as "PhoneDive.apk.zip"
+// and unzipping hands back the APK under the name it had.
+function wrapApk(name, buf) {
+  const inner = name || 'app.apk'
+  return { buffer: zipStore(inner, buf), name: inner + '.zip', mime: 'application/zip' }
+}
 // The two lines WhatsApp shows under a sticker: pack name, then publisher.
 const STICKER_PACK_NAME = '𝐁𝐲 ➤ 𝐄𝐬𝐥𝐚𝐦 𝐀𝐥-𝐇𝐮𝐰𝐚𝐢𝐭𝐢 ᯓ★'
 const STICKER_PUBLISHER = ''
@@ -1348,7 +1452,7 @@ const readBody = (req) => new Promise((resolve, reject) => {
  let size = 0
  req.on('data', (chunk) => {
  size += chunk.length
- if (size > 12582912) { reject(new Error('body too large')); req.destroy(); return }
+ if (size > REQUEST_MAX_BYTES) { reject(new Error('body too large')); req.destroy(); return }
  raw += chunk
  })
  req.on('end', () => resolve(raw))
@@ -1494,12 +1598,28 @@ const server = http.createServer(async (req, res) => {
        ? await sendAudio({ url: audioUrl || null, base64: audioB64 || null, mimetype: mime || 'audio/ogg', ptt: body.ptt !== false, fileName: body.file_name || undefined, seconds: body.seconds }, jid)
        : null
      let docId = null
+     let docInfo = null
      if (hasDoc) {
        if (!docB64) throw new Error('document_url is not supported, send document_base64')
-       const dbuf = Buffer.from(docB64, 'base64')
-       const dres = await sock.sendMessage(jid, { document: dbuf, mimetype: mime || 'application/octet-stream', fileName: body.file_name || 'file.bin', caption: caption || text || '' })
+       let dbuf = Buffer.from(docB64, 'base64')
+       if (!dbuf.length) throw new Error('document is empty')
+       if (dbuf.length > FILE_MAX_BYTES) {
+         throw new Error('document is ' + dbuf.length + ' bytes, over the ' + Math.round(FILE_MAX_BYTES / (1024 * 1024)) + ' MB limit')
+       }
+       let dname = String(body.file_name || '').trim() || 'file.bin'
+       let dmime = mime || mimeForName(dname)
+       let wrapped = false
+       if (body.wrap_apk !== false && (extOf(dname) === 'apk' || dmime === 'application/vnd.android.package-archive')) {
+         const z = wrapApk(dname, dbuf)
+         dbuf = z.buffer
+         dname = z.name
+         dmime = z.mime
+         wrapped = true
+       }
+       const dres = await sock.sendMessage(jid, { document: dbuf, mimetype: dmime, fileName: dname, caption: caption || text || '' })
        docId = dres?.key?.id || null
-       console.log('[bridge] document sent', jid, docId, dbuf.length, 'mime', mime || 'application/octet-stream')
+       docInfo = { bytes: dbuf.length, fileName: dname, mime: dmime, wrapped }
+       console.log('[bridge] document sent', jid, docId, dbuf.length, 'mime', dmime, wrapped ? 'wrapped apk' : '')
        await recordSent({ id: docId, to: jid.split('@')[0].split(':')[0], kind: 'document', bytes: dbuf.length })
      }
      const videoId = hasVideo
@@ -1518,7 +1638,7 @@ const server = http.createServer(async (req, res) => {
        : await sendText(text, jid, { noQuote: body.quote !== true })
      const kind = hasSticker ? 'sticker' : hasVideo ? 'video' : hasDoc ? 'document' : hasAudio ? (audio.asFile ? 'audio-file' : 'audio-ptt') : hasImage ? 'image' : 'text'
      console.log('[bridge] sendto', to, id, kind, hasAudio ? '(' + audio.size + ' bytes)' : hasSticker ? '(' + sticker.bytes + ' bytes ' + sticker.kind + (sticker.sound ? ' + sound ' + sticker.sound.bytes + 'B' : '') + ')' : '')
-     return json(res, 200, { ok: true, id, to, kind, bytes: hasSticker ? sticker.bytes : hasAudio ? audio.size : undefined, sound: hasSticker ? sticker.sound : undefined })
+     return json(res, 200, { ok: true, id, to, kind, bytes: hasSticker ? sticker.bytes : hasAudio ? audio.size : undefined, sound: hasSticker ? sticker.sound : undefined, document: docInfo || undefined })
    } catch (e) {
      return json(res, 503, { ok: false, error: e.message })
    }
